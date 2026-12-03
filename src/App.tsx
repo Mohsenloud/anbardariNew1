@@ -2830,6 +2830,9 @@ export default function App() {
             purchaseInvoices={purchaseInvoices}
             inboundReceipts={inboundReceipts}
             products={products}
+            customers={customers}
+            invoices={invoices}
+            transactions={customerTransactions}
             settings={settings}
             currentUser={currentUser || undefined}
             onSavePurchaseInvoice={handleSavePurchaseInvoice}

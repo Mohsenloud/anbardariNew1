@@ -46,14 +46,26 @@ if ! docker compose version >/dev/null 2>&1; then
 fi
 
 # ۱. دریافت آخرین تغییرات کد از گیت قبل از ساخت کانتینر (با پشتیبانی از آپدیت خودکار اسکریپت deploy.sh)
+TARGET_REPO_URL="${GIT_REPO_URL:-https://github.com/Mohsenloud/anbardariNew1.git}"
 if [ "$SKIP_PULL" -eq 0 ] && [ -d ".git" ]; then
   git config core.filemode false || true
+  CURRENT_ORIGIN=$(git remote get-url origin 2>/dev/null || true)
+  if [ -z "$CURRENT_ORIGIN" ]; then
+    echo "🔗 تنظیم آدرس مخزن Git روی: ${TARGET_REPO_URL}"
+    git remote add origin "${TARGET_REPO_URL}"
+  elif printf '%s' "$CURRENT_ORIGIN" | grep -iqE 'anbardarinew(\.git)?/?$'; then
+    echo "🔄 تغییر آدرس مخزن قدیمی (${CURRENT_ORIGIN}) به مخزن جدید (${TARGET_REPO_URL})..."
+    git remote set-url origin "${TARGET_REPO_URL}"
+  fi
+
   CURRENT_BRANCH=$(git rev-parse --abbrev-ref HEAD 2>/dev/null || echo "main")
   BEFORE_DEPLOY_HASH=$(sha256sum deploy.sh 2>/dev/null | awk '{print $1}' || true)
 
   echo "📥 دریافت آخرین تغییرات از مخزن Git (شاخه: ${CURRENT_BRANCH})..."
   if ! git pull --ff-only origin "${CURRENT_BRANCH}"; then
-    echo "❌ خطا در دریافت تغییرات از گیت (ممکن است فایل‌های لوکال تغییر کرده باشند)."
+    echo "❌ خطا در دریافت تغییرات از گیت (ممکن است فایل‌های لوکال تغییر کرده یا تاریخچه مخزن جدید متفاوت باشد)."
+    echo "💡 در صورت تغییر مخزن یا تداخل، برای همگام‌سازی کامل با مخزن جدید اجرا کنید:"
+    echo "   git fetch origin && git reset --hard origin/${CURRENT_BRANCH} && ./deploy.sh"
     echo "🔎 وضعیت فعلی گیت:"
     git status -s || true
     exit 1

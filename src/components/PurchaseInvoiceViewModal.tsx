@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { PurchaseInvoice, StoreSettings, AppUser } from '../types';
+import { PurchaseInvoiceDebtSummary } from '../utils/purchaseDebtHelper';
 import { toPersianDigits, formatPrice } from '../utils/jalali';
 import { PAYMENT_METHOD_LABELS } from '../utils/storage';
 import { exportElementToPdf, printElementDirectly } from '../utils/pdfHelper';
@@ -38,6 +39,7 @@ interface PurchaseInvoiceViewModalProps {
   invoice: PurchaseInvoice;
   settings: StoreSettings;
   currentUser?: AppUser;
+  debtSummary?: PurchaseInvoiceDebtSummary;
   onClose: () => void;
   onOpenReceipt?: (receiptId: string) => void;
   onEdit?: (invoice: PurchaseInvoice) => void;
@@ -47,6 +49,7 @@ export const PurchaseInvoiceViewModal: React.FC<PurchaseInvoiceViewModalProps> =
   invoice,
   settings,
   currentUser,
+  debtSummary,
   onClose,
   onOpenReceipt,
   onEdit,
@@ -603,37 +606,46 @@ export const PurchaseInvoiceViewModal: React.FC<PurchaseInvoiceViewModalProps> =
                   </span>
                 </div>
 
-                <div className="pt-2 border-t border-slate-100 space-y-1.5 text-[11px]">
-                  <div className="flex justify-between">
-                    <span className="text-slate-500">وضعیت تسویه:</span>
-                    <strong className={invoice.paymentStatus === 'paid' ? 'text-emerald-700' : 'text-amber-700'}>
-                      {invoice.paymentStatus === 'paid'
-                        ? 'تسویه کامل'
-                        : invoice.paymentStatus === 'partial'
-                        ? 'پرداخت بیعانه / بخشی'
-                        : 'نسیه / حساب دفتری'}
-                    </strong>
-                  </div>
-                  <div className="flex justify-between">
-                    <span className="text-slate-500">مبلغ پرداخت‌شده:</span>
-                    <strong className="font-mono text-slate-900">
-                      {toPersianDigits(formatPrice(invoice.paidAmount))} تومان
-                    </strong>
-                  </div>
-                  {invoice.finalTotal - invoice.paidAmount > 0 && (
-                    <div className="flex justify-between text-rose-700 font-black">
-                      <span>مانده بدهی به طرف حساب:</span>
-                      <span className="font-mono">
-                        {toPersianDigits(formatPrice(invoice.finalTotal - invoice.paidAmount))} تومان
-                      </span>
+                {(() => {
+                  const rawPaid = Math.max(0, Number(invoice.paidAmount) || 0);
+                  const fallbackPaid = invoice.paymentStatus === 'paid' && rawPaid === 0 ? invoice.finalTotal : rawPaid;
+                  const modalEffectivePaid = debtSummary ? debtSummary.effectivePaid : fallbackPaid;
+                  const modalRemainingDebt = debtSummary ? debtSummary.remainingDebt : Math.max(0, invoice.finalTotal - fallbackPaid);
+                  const modalStatus = debtSummary ? debtSummary.effectivePaymentStatus : invoice.paymentStatus;
+                  return (
+                    <div className="pt-2 border-t border-slate-100 space-y-1.5 text-[11px]">
+                      <div className="flex justify-between">
+                        <span className="text-slate-500">وضعیت تسویه:</span>
+                        <strong className={modalStatus === 'paid' ? 'text-emerald-700' : 'text-amber-700'}>
+                          {modalStatus === 'paid'
+                            ? 'تسویه کامل'
+                            : modalStatus === 'partial'
+                            ? 'پرداخت بیعانه / بخشی'
+                            : 'نسیه / حساب دفتری'}
+                        </strong>
+                      </div>
+                      <div className="flex justify-between">
+                        <span className="text-slate-500">مبلغ پرداخت / تسویه‌شده:</span>
+                        <strong className="font-mono text-slate-900">
+                          {toPersianDigits(formatPrice(modalEffectivePaid))} تومان
+                        </strong>
+                      </div>
+                      {modalRemainingDebt > 0 && (
+                        <div className="flex justify-between text-rose-700 font-black">
+                          <span>مانده بدهی به طرف حساب:</span>
+                          <span className="font-mono">
+                            {toPersianDigits(formatPrice(modalRemainingDebt))} تومان
+                          </span>
+                        </div>
+                      )}
+                      {invoice.notes && (
+                        <div className="p-2 rounded-lg bg-slate-50 text-slate-600 text-[11px]">
+                          یادداشت: {invoice.notes}
+                        </div>
+                      )}
                     </div>
-                  )}
-                  {invoice.notes && (
-                    <div className="p-2 rounded-lg bg-slate-50 text-slate-600 text-[11px]">
-                      یادداشت: {invoice.notes}
-                    </div>
-                  )}
-                </div>
+                  );
+                })()}
               </div>
             </div>
           )}
@@ -863,14 +875,19 @@ export const PurchaseInvoiceViewModal: React.FC<PurchaseInvoiceViewModalProps> =
                 </div>
                 <div className="flex items-center justify-between">
                   <span className="text-slate-500">وضعیت پرداخت:</span>
-                  <strong className={invoice.paymentStatus === 'paid' ? 'text-emerald-700' : 'text-amber-700'}>
-                    {invoice.paymentStatus === 'paid' ? 'تسویه کامل شده' : invoice.paymentStatus === 'partial' ? 'پرداخت بیعانه / بخشی' : 'نسیه / حساب دفتری'}
-                  </strong>
+                  {(() => {
+                    const effectiveStatus = debtSummary ? debtSummary.effectivePaymentStatus : invoice.paymentStatus;
+                    return (
+                      <strong className={effectiveStatus === 'paid' ? 'text-emerald-700' : 'text-amber-700'}>
+                        {effectiveStatus === 'paid' ? 'تسویه کامل شده' : effectiveStatus === 'partial' ? 'پرداخت بیعانه / بخشی' : 'نسیه / حساب دفتری'}
+                      </strong>
+                    );
+                  })()}
                 </div>
                 <div className="flex items-center justify-between">
                   <span className="text-slate-500">مبلغ پرداخت شده:</span>
                   <strong className="font-mono text-slate-900">
-                    {toPersianDigits(formatPrice(invoice.paidAmount))} تومان
+                    {toPersianDigits(formatPrice(debtSummary ? debtSummary.effectivePaid : invoice.paidAmount))} تومان
                   </strong>
                 </div>
                 {invoice.paymentMethod === 'cheque' && (
@@ -895,8 +912,9 @@ export const PurchaseInvoiceViewModal: React.FC<PurchaseInvoiceViewModalProps> =
               {/* Totals Table */}
               {(() => {
                 const rawPaid = Math.max(0, Number(invoice.paidAmount) || 0);
-                const effectivePaid = invoice.paymentStatus === 'paid' && rawPaid === 0 ? invoice.finalTotal : rawPaid;
-                const remainingDue = Math.max(0, invoice.finalTotal - effectivePaid);
+                const fallbackPaid = invoice.paymentStatus === 'paid' && rawPaid === 0 ? invoice.finalTotal : rawPaid;
+                const effectivePaid = debtSummary ? debtSummary.effectivePaid : fallbackPaid;
+                const remainingDue = debtSummary ? debtSummary.remainingDebt : Math.max(0, invoice.finalTotal - effectivePaid);
                 const hasBreakdown = invoice.totalDiscount > 0 || (invoice.shippingCost && invoice.shippingCost > 0) || invoice.taxAmount > 0;
                 return (
                   <div className="border border-slate-300 rounded-xl overflow-hidden text-xs bg-white">

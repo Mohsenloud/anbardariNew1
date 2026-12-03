@@ -6,7 +6,10 @@ import {
   StoreSettings, 
   AppUser,
   PaymentStatus,
-  PaymentMethod
+  PaymentMethod,
+  Customer,
+  Invoice,
+  CustomerTransaction
 } from '../types';
 import { toPersianDigits, toEnglishDigits, formatPrice, getCurrentJalaliDate } from '../utils/jalali';
 import { NewPurchaseInvoiceModal } from './NewPurchaseInvoiceModal';
@@ -14,6 +17,7 @@ import { PurchaseInvoiceViewModal } from './PurchaseInvoiceViewModal';
 import { NumericInput } from './NumericInput';
 import { isPureServicePurchaseInvoice, hasServicePurchaseItems, isServiceItem } from '../utils/serviceHelper';
 import { StorageService, PAYMENT_METHOD_LABELS } from '../utils/storage';
+import { computePurchaseInvoicesDebtMap, PurchaseInvoiceDebtSummary } from '../utils/purchaseDebtHelper';
 import { canUserCreatePurchase, canUserSettleInvoice, canUserDeleteInvoice } from '../utils/permissions';
 import { 
   Plus, 
@@ -45,6 +49,9 @@ interface PurchaseInvoiceManagerProps {
   purchaseInvoices: PurchaseInvoice[];
   products: Product[];
   inboundReceipts: InboundReceipt[];
+  customers?: Customer[];
+  invoices?: Invoice[];
+  transactions?: CustomerTransaction[];
   settings: StoreSettings;
   currentUser?: AppUser;
   onSavePurchaseInvoice: (
@@ -59,6 +66,9 @@ interface PurchaseInvoiceManagerProps {
 export const PurchaseInvoiceManager: React.FC<PurchaseInvoiceManagerProps> = ({
   purchaseInvoices,
   products,
+  customers,
+  invoices,
+  transactions,
   settings,
   currentUser,
   onSavePurchaseInvoice,
@@ -96,10 +106,12 @@ export const PurchaseInvoiceManager: React.FC<PurchaseInvoiceManagerProps> = ({
 
   const handleOpenSettleModal = (inv: PurchaseInvoice) => {
     if (!canSettlePurchase) return;
+    const debtInfo = purchaseDebtMap.get(inv.id);
+    const currentRem = debtInfo ? debtInfo.remainingDebt : Math.max(0, (inv.finalTotal || 0) - (inv.paidAmount || 0));
     setSettlingInvoice(inv);
     setSettleStatus(inv.paymentStatus === 'unpaid' ? 'paid' : inv.paymentStatus);
     setSettleMethod(inv.paymentMethod && inv.paymentMethod !== 'credit' ? inv.paymentMethod : 'transfer');
-    setSettlePaidAmount(inv.paymentStatus === 'unpaid' ? inv.finalTotal : inv.paidAmount || inv.finalTotal);
+    setSettlePaidAmount(inv.paymentStatus === 'unpaid' ? (currentRem > 0 ? currentRem : inv.finalTotal) : inv.paidAmount || inv.finalTotal);
     setSettleTrackingDesc(inv.transferDescription || '');
     setSettleChequeNumber(inv.chequeNumber || '');
     setSettleChequeDueDate(inv.chequeDueDate || '');
@@ -162,6 +174,59 @@ export const PurchaseInvoiceManager: React.FC<PurchaseInvoiceManagerProps> = ({
     return Array.from(map.entries()).map(([id, name]) => ({ id, name }));
   }, [purchaseInvoices]);
 
+  const resolvedCustomers = useMemo(
+    () => (customers !== undefined ? customers : StorageService.getCustomers()),
+    [customers, purchaseInvoices]
+  );
+  const resolvedInvoices = useMemo(
+    () => (invoices !== undefined ? invoices : StorageService.getInvoices()),
+    [invoices, purchaseInvoices]
+  );
+  const resolvedTransactions = useMemo(
+    () => (transactions !== undefined ? transactions : StorageService.getCustomerTransactions()),
+    [transactions, purchaseInvoices]
+  );
+
+  // Reconciled debt summary per purchase invoice (direct paid + counterparty paid/received ledger)
+  const purchaseDebtMap = useMemo(
+    () =>
+      computePurchaseInvoicesDebtMap(
+        purchaseInvoices,
+        resolvedCustomers,
+        resolvedInvoices,
+        resolvedTransactions
+      ),
+    [purchaseInvoices, resolvedCustomers, resolvedInvoices, resolvedTransactions]
+  );
+
+  const getInvoiceDebtInfo = (inv: PurchaseInvoice): PurchaseInvoiceDebtSummary => {
+    const found = purchaseDebtMap.get(inv.id);
+    if (found) return found;
+    const finalTotal = Math.max(0, Number(inv.finalTotal) || 0);
+    const rawPaid = Math.max(0, Number(inv.paidAmount) || 0);
+    const directPaid =
+      inv.paymentStatus === 'paid' ? Math.max(finalTotal, rawPaid) : Math.min(finalTotal, rawPaid);
+    const remainingDebt = inv.paymentStatus === 'paid' ? 0 : Math.max(0, finalTotal - directPaid);
+    return {
+      invoiceId: inv.id,
+      finalTotal,
+      directPaid,
+      ledgerAllocated: 0,
+      effectivePaid: directPaid,
+      remainingDebt,
+      effectivePaymentStatus: remainingDebt <= 0 ? 'paid' : directPaid > 0 ? 'partial' : 'unpaid',
+      partyTotalPurchased: finalTotal,
+      partyTotalPaidOut: directPaid,
+      partyTotalReceivedIn: 0,
+      partyNetBalance: directPaid - finalTotal,
+      settledViaLedger: false,
+    };
+  };
+
+  const getInvoiceRemainingDebt = (inv: PurchaseInvoice): number => {
+    return getInvoiceDebtInfo(inv).remainingDebt;
+  };
+
   const filteredInvoices = useMemo(() => {
     const normalizeJalaliDateKey = (dateStr?: string): string => {
       const clean = toEnglishDigits(dateStr || '').trim();
@@ -213,7 +278,7 @@ export const PurchaseInvoiceManager: React.FC<PurchaseInvoiceManagerProps> = ({
         } else if (statusFilter === 'has_discrepancy') {
           matchesStatus = inv.status === 'has_discrepancy';
         } else if (statusFilter === 'unpaid') {
-          matchesStatus = inv.paymentStatus === 'unpaid' || inv.paymentStatus === 'partial';
+          matchesStatus = (purchaseDebtMap.get(inv.id)?.remainingDebt ?? getInvoiceRemainingDebt(inv)) > 0;
         } else if (statusFilter === 'services') {
           matchesStatus = hasServicePurchaseItems(inv, products);
         }
@@ -254,12 +319,7 @@ export const PurchaseInvoiceManager: React.FC<PurchaseInvoiceManagerProps> = ({
 
         return (originalIndexMap.get(a.id) ?? 0) - (originalIndexMap.get(b.id) ?? 0);
       });
-  }, [purchaseInvoices, products, searchQuery, statusFilter, creatorFilter]);
-
-  const getInvoiceRemainingDebt = (inv: PurchaseInvoice): number => {
-    if (inv.paymentStatus === 'paid') return 0;
-    return Math.max(0, (inv.finalTotal || 0) - (inv.paidAmount || 0));
-  };
+  }, [purchaseInvoices, products, searchQuery, statusFilter, creatorFilter, purchaseDebtMap]);
 
   const totalPurchasesAmount = purchaseInvoices.reduce((sum, inv) => sum + inv.finalTotal, 0);
   const serviceInvoicesCount = purchaseInvoices.filter((inv) => hasServicePurchaseItems(inv, products)).length;
@@ -994,9 +1054,10 @@ export const PurchaseInvoiceManager: React.FC<PurchaseInvoiceManagerProps> = ({
               {filteredInvoices.map((inv, index) => {
                 const hasDiscrepancy = inv.status === 'has_discrepancy';
                 const isPending = inv.status === 'pending_receipt';
-                const isPaid = inv.paymentStatus === 'paid';
-                const isPartial = inv.paymentStatus === 'partial';
-                const remainingDebt = getInvoiceRemainingDebt(inv);
+                const debtInfo = getInvoiceDebtInfo(inv);
+                const isPaid = debtInfo.effectivePaymentStatus === 'paid';
+                const isPartial = debtInfo.effectivePaymentStatus === 'partial';
+                const remainingDebt = debtInfo.remainingDebt;
                 const isServiceOnly = isPureServicePurchaseInvoice(inv, products);
                 const hasServices = hasServicePurchaseItems(inv, products);
 
@@ -1091,12 +1152,20 @@ export const PurchaseInvoiceManager: React.FC<PurchaseInvoiceManagerProps> = ({
                             {isPaid ? 'تسویه شده' : isPartial ? 'بیعانه / بخشی' : 'نسیه / پرداخت‌نشده'}
                           </span>
                           {remainingDebt > 0 ? (
-                            <span className="text-[10px] font-mono tabular-nums font-bold text-rose-700 bg-rose-50 px-1.5 py-0.5 rounded-md border border-rose-200">
-                              مانده بدهی: {toPersianDigits(formatPrice(remainingDebt))} ت
-                            </span>
+                            <>
+                              <span className="text-[10px] font-mono tabular-nums font-bold text-rose-700 bg-rose-50 px-1.5 py-0.5 rounded-md border border-rose-200">
+                                مانده بدهی: {toPersianDigits(formatPrice(remainingDebt))} ت
+                              </span>
+                              {debtInfo.effectivePaid > 0 && (
+                                <span className="text-[9.5px] font-mono tabular-nums text-slate-500">
+                                  {debtInfo.settledViaLedger ? 'پرداختی و تهاتر: ' : 'پرداختی: '}
+                                  {toPersianDigits(formatPrice(debtInfo.effectivePaid))} ت
+                                </span>
+                              )}
+                            </>
                           ) : (
                             <span className="text-[10px] font-bold text-emerald-700">
-                              مانده بدهی: ۰ تومان
+                              {debtInfo.settledViaLedger ? 'تسویه (با احتساب حساب طرف‌حساب)' : 'مانده بدهی: ۰ تومان'}
                             </span>
                           )}
                         </div>
@@ -1233,11 +1302,12 @@ export const PurchaseInvoiceManager: React.FC<PurchaseInvoiceManagerProps> = ({
                   {filteredInvoices.map((inv, index) => {
                     const hasDiscrepancy = inv.status === 'has_discrepancy';
                     const isPending = inv.status === 'pending_receipt';
-                    const isPaid = inv.paymentStatus === 'paid';
-                    const isPartial = inv.paymentStatus === 'partial';
+                    const debtInfo = getInvoiceDebtInfo(inv);
+                    const isPaid = debtInfo.effectivePaymentStatus === 'paid';
+                    const isPartial = debtInfo.effectivePaymentStatus === 'partial';
                     const isServiceOnly = isPureServicePurchaseInvoice(inv, products);
                     const hasServices = hasServicePurchaseItems(inv, products);
-                    const remainingDebt = getInvoiceRemainingDebt(inv);
+                    const remainingDebt = debtInfo.remainingDebt;
 
                     const itemsTooltip = inv.items && inv.items.length > 0
                       ? inv.items.map((i, idx) => `${toPersianDigits(idx + 1)}. ${i.productName} (${toPersianDigits(i.quantity)} ${i.unit || ''})`).join('\n')
@@ -1346,10 +1416,12 @@ export const PurchaseInvoiceManager: React.FC<PurchaseInvoiceManagerProps> = ({
                               }`}
                               title={
                                 isPaid
-                                  ? 'تسویه کامل شده (کلیک برای مشاهده/ویرایش پرداخت)'
+                                  ? debtInfo.settledViaLedger
+                                    ? 'تسویه کامل شده (با احتساب مبالغ پرداختی و دریافتی طرف‌حساب)'
+                                    : 'تسویه کامل شده (کلیک برای مشاهده/ویرایش پرداخت)'
                                   : isPartial
-                                  ? `پرداخت بیعانه / بخشی (مانده: ${toPersianDigits(formatPrice(remainingDebt))} تومان)`
-                                  : `نسیه / حساب دفتری (بدهکار: ${toPersianDigits(formatPrice(inv.finalTotal))} تومان)`
+                                  ? `پرداخت / تهاتر بخشی (${toPersianDigits(formatPrice(debtInfo.effectivePaid))} ت) — مانده بدهی: ${toPersianDigits(formatPrice(remainingDebt))} تومان`
+                                  : `نسیه / حساب دفتری (بدهکار: ${toPersianDigits(formatPrice(remainingDebt))} تومان)`
                               }
                             >
                               {isPaid ? (
@@ -1378,7 +1450,7 @@ export const PurchaseInvoiceManager: React.FC<PurchaseInvoiceManagerProps> = ({
                                 }}
                                 title={
                                   canSettlePurchase
-                                    ? `بدهی به ${inv.supplierName || 'فروشنده'}: ${toPersianDigits(formatPrice(remainingDebt))} تومان — کلیک برای ثبت پرداخت`
+                                    ? `بدهی به ${inv.supplierName || 'فروشنده'}: ${toPersianDigits(formatPrice(remainingDebt))} تومان${debtInfo.settledViaLedger ? ` (با کسر ${toPersianDigits(formatPrice(debtInfo.ledgerAllocated))} ت از پرداختی/دریافتی حساب)` : ''} — کلیک برای ثبت پرداخت`
                                     : `مانده بدهی به ${inv.supplierName || 'فروشنده'}: ${toPersianDigits(formatPrice(remainingDebt))} تومان`
                                 }
                                 className={`inline-flex items-center gap-1 font-mono tabular-nums font-black text-xs px-2 py-0.5 rounded-lg border transition-colors ${
@@ -1390,21 +1462,34 @@ export const PurchaseInvoiceManager: React.FC<PurchaseInvoiceManagerProps> = ({
                                 <span>{toPersianDigits(formatPrice(remainingDebt))}</span>
                                 <span className="text-[10px] font-normal opacity-80">ت</span>
                               </button>
-                              {isPartial && (inv.paidAmount || 0) > 0 && (
+                              {debtInfo.effectivePaid > 0 && (
                                 <span className="text-[10px] font-mono tabular-nums text-slate-400 mt-0.5">
-                                  پرداختی: {toPersianDigits(formatPrice(inv.paidAmount || 0))} ت
+                                  {debtInfo.ledgerAllocated > 0 && debtInfo.directPaid > 0
+                                    ? `پرداختی و تهاتر: ${toPersianDigits(formatPrice(debtInfo.effectivePaid))} ت`
+                                    : debtInfo.ledgerAllocated > 0
+                                    ? `پرداخت / تهاتر حساب: ${toPersianDigits(formatPrice(debtInfo.ledgerAllocated))} ت`
+                                    : `پرداختی: ${toPersianDigits(formatPrice(debtInfo.directPaid))} ت`}
                                 </span>
                               )}
                             </div>
                           ) : (
-                            <div className="flex justify-end">
+                            <div className="flex flex-col items-end">
                               <span
                                 className="inline-flex items-center gap-1 text-[11px] font-bold text-emerald-700 bg-emerald-50 border border-emerald-200/80 px-2 py-0.5 rounded-lg"
-                                title="بدهی این فاکتور به فروشنده به‌طور کامل تسویه شده است"
+                                title={
+                                  debtInfo.settledViaLedger
+                                    ? `بدهی این فاکتور با احتساب مبالغ پرداخت‌شده و دریافت‌شده طرف‌حساب (${toPersianDigits(formatPrice(debtInfo.ledgerAllocated))} تومان از گردش حساب) تسویه شده است`
+                                    : 'بدهی این فاکتور به فروشنده به‌طور کامل تسویه شده است'
+                                }
                               >
                                 <Check className="w-3 h-3 stroke-[2.5]" />
                                 <span>تسویه</span>
                               </span>
+                              {debtInfo.settledViaLedger && (
+                                <span className="text-[9.5px] text-emerald-700/80 font-medium mt-0.5">
+                                  تسویه از گردش حساب
+                                </span>
+                              )}
                             </div>
                           )}
                         </td>
@@ -1579,6 +1664,21 @@ export const PurchaseInvoiceManager: React.FC<PurchaseInvoiceManagerProps> = ({
               </button>
             </div>
 
+            {(() => {
+              const settleDebtInfo = getInvoiceDebtInfo(settlingInvoice);
+              if (settleDebtInfo.ledgerAllocated <= 0) return null;
+              return (
+                <div className="mb-3 p-2.5 rounded-xl bg-indigo-50/80 border border-indigo-200 text-[11px] text-indigo-900 space-y-1">
+                  <div className="font-bold">
+                    مبلغ {toPersianDigits(formatPrice(settleDebtInfo.ledgerAllocated))} تومان از مانده این فاکتور از طریق پرداختی‌ها/دریافتی‌های ثبت‌شده در حساب «{settlingInvoice.supplierName}» پوشش داده شده است.
+                  </div>
+                  <div className="text-[10.5px] text-indigo-700">
+                    مانده بدهی فعلی فاکتور: <strong className="font-mono">{toPersianDigits(formatPrice(settleDebtInfo.remainingDebt))}</strong> تومان
+                  </div>
+                </div>
+              );
+            })()}
+
             <form onSubmit={handleSaveQuickSettlement} className="space-y-3.5 text-xs">
               <div>
                 <label className="block font-bold text-slate-700 mb-1.5">وضعیت پرداخت هزینه / فاکتور:</label>
@@ -1730,6 +1830,7 @@ export const PurchaseInvoiceManager: React.FC<PurchaseInvoiceManagerProps> = ({
           invoice={viewingPurchaseInvoice}
           settings={settings}
           currentUser={currentUser}
+          debtSummary={purchaseDebtMap.get(viewingPurchaseInvoice.id)}
           onClose={() => setViewingPurchaseInvoice(null)}
           onEdit={
             canCreatePurchase

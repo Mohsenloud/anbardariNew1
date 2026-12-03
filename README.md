@@ -109,7 +109,7 @@ apt update && apt install -y git
 ```bash
 mkdir -p /var/www/app
 cd /var/www/app
-git clone https://github.com/Mohsenloud/anbardariNew.git .
+git clone https://github.com/Mohsenloud/anbardariNew1.git .
 ```
 
 #### ۳. راه‌اندازی، بیلد و اجرای کانتینرها (یک‌خطی):
@@ -169,8 +169,8 @@ ALTER SCHEMA public OWNER TO mana_user;
 ۳. **کلون سورس و نصب پکیج‌ها:**
 ```bash
 cd /var/www
-git clone https://github.com/YOUR_REPO/factor-app.git
-cd factor-app
+git clone https://github.com/Mohsenloud/anbardariNew1.git
+cd anbardariNew1
 npm install
 cp .env.example .env
 ```
@@ -217,8 +217,8 @@ sudo nginx -t && sudo systemctl restart nginx
 جهت تست و توسعه روی رایانه شخصی:
 ```bash
 # کلون و نصب
-git clone https://github.com/YOUR_REPO/factor-app.git
-cd factor-app
+git clone https://github.com/Mohsenloud/anbardariNew1.git
+cd anbardariNew1
 npm install
 
 # اجرای همزمان سرور Express و سرور توسعه Vite
