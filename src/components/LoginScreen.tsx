@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { StoreSettings, AppUser } from '../types';
 import { getCurrentJalaliDate, getCurrentJalaliTime, toPersianDigits } from '../utils/jalali';
 import {
@@ -65,6 +65,8 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({
   const [recoveryError, setRecoveryError] = useState('');
   const [recoveryInfo, setRecoveryInfo] = useState('');
   const [copiedCmd, setCopiedCmd] = useState(false);
+  const shieldTapCountRef = useRef(0);
+  const shieldTapResetTimerRef = useRef<number | null>(null);
 
   // Check recovery availability from server bootstrap
   useEffect(() => {
@@ -73,9 +75,7 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({
       if (!active || !boot) return;
       const enabled = Boolean(boot.telegramRecoveryEnabled);
       setTelegramRecoveryEnabled(enabled);
-      if (!enabled) {
-        setRecoveryTab('vps');
-      }
+      setRecoveryTab(enabled ? 'telegram' : 'vps');
     });
     return () => {
       active = false;
@@ -183,8 +183,8 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({
     onLoginSuccess(foundUser);
   };
 
-  const openRecoveryModal = () => {
-    setRecoveryUsername(username.trim() || 'admin');
+  const openRecoveryModal = useCallback(() => {
+    setRecoveryUsername((prev) => username.trim() || prev || 'admin');
     setRecoveryStep('request');
     setRecoveryCode('');
     setRecoveryNewPass('');
@@ -193,6 +193,70 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({
     setRecoveryInfo('');
     setRecoveryTab(telegramRecoveryEnabled ? 'telegram' : 'vps');
     setIsRecoveryOpen(true);
+  }, [username, telegramRecoveryEnabled]);
+
+  // Hidden Trigger 1: URL query/hash (?admin-recovery=1 or #admin-recovery)
+  useEffect(() => {
+    try {
+      const url = new URL(window.location.href);
+      const hasQueryTrigger =
+        url.searchParams.has('admin-recovery') &&
+        url.searchParams.get('admin-recovery') !== '0' &&
+        url.searchParams.get('admin-recovery') !== 'false';
+      const hasHashTrigger = url.hash.toLowerCase() === '#admin-recovery';
+
+      if (hasQueryTrigger || hasHashTrigger) {
+        setIsRecoveryOpen(true);
+        if (hasQueryTrigger) {
+          url.searchParams.delete('admin-recovery');
+        }
+        if (hasHashTrigger) {
+          url.hash = '';
+        }
+        window.history.replaceState({}, document.title, url.pathname + url.search + url.hash);
+      }
+    } catch {
+      // Ignore invalid URL environments
+    }
+  }, []);
+
+  // Hidden Trigger 2: Keyboard shortcut (Alt + Shift + R, layout-independent)
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.altKey && e.shiftKey && !e.ctrlKey && !e.metaKey && (e.code === 'KeyR' || e.key.toLowerCase() === 'r')) {
+        e.preventDefault();
+        openRecoveryModal();
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [openRecoveryModal]);
+
+  // Cleanup tap timer on unmount
+  useEffect(() => {
+    return () => {
+      if (shieldTapResetTimerRef.current !== null) {
+        window.clearTimeout(shieldTapResetTimerRef.current);
+      }
+    };
+  }, []);
+
+  // Hidden Trigger 3: 5 quick clicks/taps on the shield icon
+  const handleShieldSecretTap = () => {
+    shieldTapCountRef.current += 1;
+    if (shieldTapResetTimerRef.current !== null) {
+      window.clearTimeout(shieldTapResetTimerRef.current);
+    }
+    if (shieldTapCountRef.current >= 5) {
+      shieldTapCountRef.current = 0;
+      shieldTapResetTimerRef.current = null;
+      openRecoveryModal();
+      return;
+    }
+    shieldTapResetTimerRef.current = window.setTimeout(() => {
+      shieldTapCountRef.current = 0;
+      shieldTapResetTimerRef.current = null;
+    }, 2500);
   };
 
   const handleRequestTelegramOtp = async (e: React.FormEvent) => {
@@ -293,7 +357,10 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({
           {/* Card Header */}
           <div className="bg-gradient-to-r from-emerald-600 via-teal-600 to-slate-800 p-6 sm:p-8 text-white relative">
             <div className="flex items-center gap-3.5 mb-2">
-              <div className="w-12 h-12 rounded-2xl bg-white/15 backdrop-blur-md flex items-center justify-center shadow-inner border border-white/20">
+              <div
+                onClick={handleShieldSecretTap}
+                className="w-12 h-12 rounded-2xl bg-white/15 backdrop-blur-md flex items-center justify-center shadow-inner border border-white/20 select-none"
+              >
                 <ShieldCheck className="w-6 h-6 text-emerald-200" />
               </div>
               <div>
@@ -401,18 +468,6 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({
                 </button>
               </div>
             </form>
-
-            {/* Admin Password Recovery Trigger */}
-            <div className="pt-2 border-t border-slate-100 text-center">
-              <button
-                type="button"
-                onClick={openRecoveryModal}
-                className="inline-flex items-center gap-1.5 text-xs font-bold text-slate-500 hover:text-emerald-600 transition-colors cursor-pointer py-1"
-              >
-                <KeyRound className="w-3.5 h-3.5" />
-                <span>فراموشی رمز عبور ادمین؟ بازیابی رمز</span>
-              </button>
-            </div>
           </div>
         </div>
       </main>
