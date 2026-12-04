@@ -1172,7 +1172,7 @@ export async function parseProductsExcel(file: File): Promise<ProductImportResul
     let entry = productMap.get(key);
     if (!entry) {
       const existingParsedProducts = Array.from(productMap.values()).map((v) => v.product);
-      const autoCode = generateNextProductCode(existingParsedProducts);
+      const autoCode = generateNextProductCode(existingParsedProducts, rawCategory);
       const newProd: Product = {
         id: `prod-${Date.now()}-${Math.random().toString(36).substring(2, 6)}`,
         name: rawName.trim(),

@@ -1383,6 +1383,26 @@ export default function App() {
     );
   };
 
+  const handleBulkUpdateProducts = (updatedProducts: Product[], summaryMessage?: string) => {
+    if (!canCurrentUserManageInventory()) {
+      showToast('دسترسی غیرمجاز: سمت کاربری شما مجوز ویرایش کد کالاها را ندارد.');
+      return;
+    }
+    setProducts(updatedProducts);
+    StorageService.saveProducts(updatedProducts);
+    StorageService.logActivity({
+      category: 'warehouse',
+      actionType: 'edit_product',
+      actionTitle: 'کدگذاری کالاها بر اساس دسته‌بندی',
+      details: summaryMessage || `بروزرسانی دسته‌ای کد ${updatedProducts.length} کالا بر اساس دسته‌بندی`,
+      severity: 'info',
+      entityType: 'product',
+    });
+    if (summaryMessage) {
+      showToast(summaryMessage);
+    }
+  };
+
   const handleSaveProduct = (rawProduct: Product) => {
     if (!canCurrentUserManageInventory()) {
       showToast('دسترسی غیرمجاز: سمت کاربری شما مجوز تعریف یا ویرایش کالاها را ندارد.');
@@ -2791,6 +2811,7 @@ export default function App() {
             onUpdateInvoice={handleUpdateInvoice}
             onAddNewCustomer={handleAddNewCustomerQuick}
             onSaveProduct={handleSaveProduct}
+            onBulkUpdateProducts={handleBulkUpdateProducts}
             onCancel={() => {
               setEditingInvoice(null);
               setActiveTab(getDefaultTabForUser(currentUser, settings));

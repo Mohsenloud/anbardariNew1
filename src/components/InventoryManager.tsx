@@ -403,17 +403,18 @@ export const InventoryManager: React.FC<InventoryManagerProps> = ({
     return matchesSearch && matchesCategory && matchesStock;
   });
 
-  // Open New Product Modal - با تعیین خودکار کد و بارکد توسط سیستم
+  // Open New Product Modal - با تعیین خودکار کد بر اساس دسته‌بندی و بارکد توسط سیستم
   const handleOpenNewProduct = () => {
     if (!canMutateInventory) return;
-    const nextCode = generateNextProductCode(products);
+    const defaultCategory = selectedCategory !== 'all' ? selectedCategory : 'عمومی';
+    const nextCode = generateNextProductCode(products, defaultCategory, categories);
     const nextBarcode = generateProductBarcode(nextCode, products);
     setEditingProduct({
       id: '',
       code: nextCode,
       barcode: nextBarcode,
       name: '',
-      category: '',
+      category: defaultCategory,
       unit: 'عدد',
       buyPrice: 0,
       sellPrice: 0,
@@ -431,7 +432,7 @@ export const InventoryManager: React.FC<InventoryManagerProps> = ({
   const handleOpenEditProduct = (prod: Product) => {
     if (!canMutateInventory) return;
     const otherProducts = products.filter((p) => p.id !== prod.id);
-    const safeCode = prod.code?.trim() || generateNextProductCode(otherProducts);
+    const safeCode = prod.code?.trim() || generateNextProductCode(otherProducts, prod.category, categories);
     const safeBarcode = prod.barcode?.trim() || generateProductBarcode(safeCode, otherProducts);
     setEditingProduct({
       ...prod,
@@ -447,11 +448,11 @@ export const InventoryManager: React.FC<InventoryManagerProps> = ({
     setIsProductModalOpen(true);
   };
 
-  // تولید مجدد کد کالا توسط سیستم
+  // تولید مجدد کد کالا بر اساس دسته‌بندی توسط سیستم
   const handleRegenerateCode = () => {
     if (!editingProduct) return;
     const otherProducts = products.filter((p) => p.id !== editingProduct.id);
-    const newCode = generateNextProductCode(otherProducts);
+    const newCode = generateNextProductCode(otherProducts, editingProduct.category, categories);
     setEditingProduct({
       ...editingProduct,
       code: newCode,
@@ -552,7 +553,7 @@ export const InventoryManager: React.FC<InventoryManagerProps> = ({
     if (!canMutateInventory || !editingProduct || !editingProduct.name.trim()) return;
 
     const otherProducts = products.filter((p) => p.id !== editingProduct.id);
-    const finalCode = editingProduct.code.trim() || generateNextProductCode(otherProducts);
+    const finalCode = editingProduct.code.trim() || generateNextProductCode(otherProducts, editingProduct.category, categories);
     const finalBarcode = editingProduct.barcode?.trim() || generateProductBarcode(finalCode, otherProducts);
 
     const hasVars = !!editingProduct.hasVariants && (editingProduct.variants?.length || 0) > 0;
@@ -2464,7 +2465,19 @@ export const InventoryManager: React.FC<InventoryManagerProps> = ({
           onRegenerateCode={handleRegenerateCode}
           onOpenCategoryManager={() => setIsCategoryModalOpen(true)}
           onOpenVariantManager={() => setIsVariantModalOpen(true)}
-          onUpdateProduct={(updated) => setEditingProduct(updated)}
+          onUpdateProduct={(updated) => {
+            // برای کالای جدید هنگام تغییر دسته‌بندی، کد کالا به صورت خودکار بر اساس کد دسته جدید بروزرسانی شود
+            if (!updated.id && editingProduct && updated.category !== editingProduct.category) {
+              const autoPrevCode = generateNextProductCode(products, editingProduct.category, categories);
+              if (!updated.code || updated.code.trim() === autoPrevCode) {
+                const nextCode = generateNextProductCode(products, updated.category, categories);
+                const nextBarcode = generateProductBarcode(nextCode, products);
+                setEditingProduct({ ...updated, code: nextCode, barcode: nextBarcode });
+                return;
+              }
+            }
+            setEditingProduct(updated);
+          }}
           onToggleHasVariants={handleToggleHasVariants}
         />
       )}

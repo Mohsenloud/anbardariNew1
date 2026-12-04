@@ -27,57 +27,263 @@ export function generateEan13(prefix: string, seqNum: number): string {
   return `${first12}${checkDigit}`;
 }
 
+const CATEGORY_CODES_STORAGE_KEY = 'factor_app_category_codes_v1';
+
 /**
- * استخراج عدد از کد متنی (مانند '1005' یا 'P-1005' یا 'SRV-1002')
+ * نرمال‌سازی نام دسته‌بندی برای کلید نگاشت کد دسته (یکسان‌سازی ی/ک عربی و فارسی و فاصله‌ها)
  */
-export function extractNumericFromCode(code: string): number {
-  if (!code) return 0;
-  const match = code.match(/\d+/);
-  return match ? parseInt(match[0], 10) : 0;
+export function normalizeCategoryCodeKey(category?: string): string {
+  const cleaned = (category || 'عمومی')
+    .replace(/\u200c/g, ' ')
+    .replace(/ي/g, 'ی')
+    .replace(/ك/g, 'ک')
+    .replace(/\s+/g, ' ')
+    .trim();
+  return (cleaned || 'عمومی').toLowerCase();
+}
+
+function loadStoredCategoryCodes(): Record<string, string> {
+  if (typeof window === 'undefined' || !window.localStorage) return {};
+  try {
+    const raw = window.localStorage.getItem(CATEGORY_CODES_STORAGE_KEY);
+    if (!raw) return {};
+    const parsed = JSON.parse(raw);
+    if (parsed && typeof parsed === 'object') {
+      const cleaned: Record<string, string> = {};
+      Object.entries(parsed).forEach(([k, v]) => {
+        if (typeof k === 'string' && typeof v === 'string' && /^\d{1,4}$/.test(v.trim())) {
+          cleaned[normalizeCategoryCodeKey(k)] = v.trim().padStart(2, '0');
+        }
+      });
+      return cleaned;
+    }
+  } catch {
+    // ignore storage read failures
+  }
+  return {};
+}
+
+function saveStoredCategoryCodes(map: Record<string, string>): void {
+  if (typeof window === 'undefined' || !window.localStorage) return;
+  try {
+    window.localStorage.setItem(CATEGORY_CODES_STORAGE_KEY, JSON.stringify(map));
+  } catch {
+    // ignore storage write failures
+  }
+}
+
+function formatTwoDigitCode(n: number): string {
+  return String(Math.max(1, Math.floor(n))).padStart(2, '0');
 }
 
 /**
- * تعیین خودکار کد کالا/محصول بعدی توسط سیستم
- * با بررسی کلیه کدهای موجود و تولید کد متوالی آزاد نهایتاً ۳ رقمی (۱۰۱ تا ۹۹۹)
+ * دریافت نگاشت پایدار «دسته‌بندی ← کد عددی دسته» (مثلاً عمومی: 01، ابزار: 02، ...)
+ * کد دسته‌ها در حافظه محلی ذخیره می‌شوند و با کدهای دسته‌بندی‌شده موجود در کالاها (الگوی XX-YY) هماهنگ می‌مانند.
  */
-export function generateNextProductCode(existingProducts: Product[] = []): string {
-  const usedCodes = new Set<string>();
-  let maxThreeDigit = 100;
+export function getCategoryCodeMap(
+  categoriesList: string[] = [],
+  existingProducts: Product[] = []
+): Record<string, string> {
+  const stored = loadStoredCategoryCodes();
+  const map: Record<string, string> = { ...stored };
+  const usedCodes = new Set<string>(Object.values(map));
+  let mutated = false;
 
+  // ۱. استخراج کد دسته از کالاهایی که قبلاً الگوی XX-YY دارند (برای حفظ سازگاری بین دستگاه‌ها و بکاپ)
   existingProducts.forEach((p) => {
-    if (p.code) {
-      const trimmed = p.code.trim();
-      usedCodes.add(trimmed);
-      const num = extractNumericFromCode(trimmed);
-      // فقط کدهای حداکثر ۳ رقمی (۱۰۰ تا ۹۹۹) را در محاسبه دنباله در نظر می‌گیریم
-      if (num >= 100 && num <= 999 && num > maxThreeDigit) {
-        maxThreeDigit = num;
+    const catKey = normalizeCategoryCodeKey(p.category);
+    if (map[catKey]) return;
+    const rawCode = normalizeDigitsToEnglish((p.code || '').trim());
+    const match = rawCode.match(/^(\d{1,3})-(\d{1,4})$/);
+    if (match) {
+      const prefix = match[1].padStart(2, '0');
+      if (!usedCodes.has(prefix)) {
+        map[catKey] = prefix;
+        usedCodes.add(prefix);
+        mutated = true;
       }
     }
   });
 
-  // تلاش اول: تولید کد بعدی بعد از بزرگترین کد ۳ رقمی موجود
-  const candidate = maxThreeDigit + 1;
-  if (candidate <= 999 && !usedCodes.has(candidate.toString())) {
-    return candidate.toString();
-  }
-
-  // اگر کد بعدی موجود نبود، یافتن اولین کد خالی در بازه ۱۰۱ تا ۹۹۹
-  for (let i = 101; i <= 999; i++) {
-    if (!usedCodes.has(i.toString())) {
-      return i.toString();
+  // ۲. جمع‌آوری لیست یکتا و مرتب دسته‌بندی‌ها (عمومی ابتدا)
+  const orderedKeys: string[] = [];
+  const seenKeys = new Set<string>();
+  const pushCategory = (cat?: string) => {
+    const key = normalizeCategoryCodeKey(cat);
+    if (!seenKeys.has(key)) {
+      seenKeys.add(key);
+      orderedKeys.push(key);
     }
-  }
+  };
 
-  // در صورت پر بودن ۱۰۱ تا ۹۹۹، بررسی بازه ۱ تا ۱۰۰ (که باز هم حداکثر ۳ رقم است)
-  for (let i = 1; i <= 100; i++) {
-    if (!usedCodes.has(i.toString())) {
-      return i.toString();
+  pushCategory('عمومی');
+  categoriesList.forEach((c) => {
+    if (c && c.trim()) pushCategory(c);
+  });
+  existingProducts.forEach((p) => {
+    if (p.category && p.category.trim()) pushCategory(p.category);
+  });
+
+  // ۳. تخصیص کمترین کد عددی آزاد ۲ رقمی (01, 02, 03, ...) به دسته‌های جدید
+  orderedKeys.forEach((key) => {
+    if (!map[key]) {
+      let nextNum = 1;
+      while (usedCodes.has(formatTwoDigitCode(nextNum))) {
+        nextNum++;
+      }
+      const assigned = formatTwoDigitCode(nextNum);
+      map[key] = assigned;
+      usedCodes.add(assigned);
+      mutated = true;
     }
+  });
+
+  if (mutated) {
+    saveStoredCategoryCodes(map);
   }
 
-  // سقف نهایی کدهای ۳ رقمی
-  return '999';
+  return map;
+}
+
+/**
+ * دریافت کد عددی یک دسته‌بندی مشخص (مثلاً '01', '02', ...)
+ */
+export function getCategoryCode(
+  category?: string,
+  categoriesList: string[] = [],
+  existingProducts: Product[] = []
+): string {
+  const safeCat = (category || '').trim() || 'عمومی';
+  const map = getCategoryCodeMap([...categoriesList, safeCat], existingProducts);
+  return map[normalizeCategoryCodeKey(safeCat)] || '01';
+}
+
+/**
+ * حفظ کد دسته‌بندی هنگام تغییر نام یک دسته در مدیریت دسته‌بندی‌ها
+ */
+export function renameCategoryCode(oldName: string, newName: string): void {
+  const oldKey = normalizeCategoryCodeKey(oldName);
+  const newKey = normalizeCategoryCodeKey(newName);
+  if (!oldKey || !newKey || oldKey === newKey) return;
+  const stored = loadStoredCategoryCodes();
+  if (stored[oldKey] && !stored[newKey]) {
+    stored[newKey] = stored[oldKey];
+    delete stored[oldKey];
+    saveStoredCategoryCodes(stored);
+  }
+}
+
+/**
+ * استخراج عدد از کد متنی (مانند '01-02' ← 102، '1005' ← 1005، 'SRV-1002' ← 1002)
+ */
+export function extractNumericFromCode(code: string): number {
+  if (!code) return 0;
+  const normalized = normalizeDigitsToEnglish(code.trim());
+  const digitsOnly = normalized.replace(/\D/g, '');
+  if (!digitsOnly) return 0;
+  const parsed = parseInt(digitsOnly.slice(-9), 10);
+  return Number.isFinite(parsed) ? parsed : 0;
+}
+
+/**
+ * تعیین خودکار کد کالا/محصول بعدی بر اساس دسته‌بندی
+ * الگو: <کد دسته ۲ رقمی>-<شماره ترتیبی کالا در آن دسته> (مثلاً 01-01، 01-02، 02-01، 02-02)
+ */
+export function generateNextProductCode(
+  existingProducts: Product[] = [],
+  category?: string,
+  categoriesList: string[] = []
+): string {
+  const targetCategory = (category || '').trim() || 'عمومی';
+  const catCode = getCategoryCode(targetCategory, categoriesList, existingProducts);
+
+  const usedCodes = new Set<string>();
+  let maxSeqInCategory = 0;
+
+  existingProducts.forEach((p) => {
+    if (!p.code) return;
+    const normalized = normalizeDigitsToEnglish(p.code.trim()).toUpperCase();
+    usedCodes.add(normalized);
+
+    const catMatch = normalized.match(/^(\d{1,3})-(\d{1,4})$/);
+    if (catMatch && catMatch[1].padStart(2, '0') === catCode) {
+      const seq = parseInt(catMatch[2], 10);
+      if (Number.isFinite(seq) && seq > maxSeqInCategory) {
+        maxSeqInCategory = seq;
+      }
+    }
+  });
+
+  // تلاش اول: شماره بعدی بعد از بزرگترین شماره در همین دسته‌بندی
+  let seq = maxSeqInCategory + 1;
+  let candidate = `${catCode}-${formatTwoDigitCode(seq)}`;
+  while (usedCodes.has(candidate.toUpperCase())) {
+    seq++;
+    candidate = `${catCode}-${formatTwoDigitCode(seq)}`;
+  }
+
+  return candidate;
+}
+
+/**
+ * کدگذاری مجدد تمام کالاها بر اساس دسته‌بندی (الگوی XX-YY مانند 01-01، 01-02، 02-01)
+ */
+export function recomputeProductCodesByCategory(
+  products: Product[],
+  categoriesList: string[] = []
+): {
+  products: Product[];
+  changedCount: number;
+  categoryCodeMap: Record<string, string>;
+} {
+  const categoryCodeMap = getCategoryCodeMap(categoriesList, products);
+  const seqByCategory: Record<string, number> = {};
+  let changedCount = 0;
+
+  const updatedProducts = products.map((p) => {
+    const catKey = normalizeCategoryCodeKey(p.category);
+    const catCode = categoryCodeMap[catKey] || '01';
+    const nextSeq = (seqByCategory[catCode] || 0) + 1;
+    seqByCategory[catCode] = nextSeq;
+
+    const newCode = `${catCode}-${formatTwoDigitCode(nextSeq)}`;
+    const oldCode = (p.code || '').trim();
+    const isCodeChanged = oldCode !== newCode;
+    if (isCodeChanged) {
+      changedCount++;
+    }
+
+    let updatedVariants = p.variants;
+    if (p.hasVariants && Array.isArray(p.variants) && p.variants.length > 0) {
+      updatedVariants = p.variants.map((v, vIdx) => {
+        const oldVarCode = (v.code || '').trim();
+        let nextVarCode = oldVarCode;
+        if (!oldVarCode || (oldCode && oldVarCode.startsWith(`${oldCode}-`))) {
+          const suffix = oldCode && oldVarCode.startsWith(`${oldCode}-`)
+            ? oldVarCode.slice(oldCode.length + 1)
+            : '';
+          nextVarCode = suffix ? `${newCode}-${suffix}` : generateVariantCode(newCode, vIdx + 1, v.name);
+        }
+        return nextVarCode !== oldVarCode ? { ...v, code: nextVarCode } : v;
+      });
+    }
+
+    if (!isCodeChanged && updatedVariants === p.variants) {
+      return p;
+    }
+
+    return {
+      ...p,
+      code: newCode,
+      variants: updatedVariants,
+    };
+  });
+
+  return {
+    products: updatedProducts,
+    changedCount,
+    categoryCodeMap,
+  };
 }
 
 /**
@@ -272,11 +478,13 @@ export function ensureProductCodesAndBarcodes(products: Product[]): {
     }
   });
 
+  const assignedSoFar: Product[] = [...products];
   const updatedProducts = products.map((p, index) => {
     let pChanged = false;
     let code = p.code?.trim() || '';
     if (!code) {
-      code = (101 + index).toString();
+      code = generateNextProductCode(assignedSoFar, p.category);
+      assignedSoFar[index] = { ...p, code };
       pChanged = true;
       changed = true;
     }

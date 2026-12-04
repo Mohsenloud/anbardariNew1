@@ -45,6 +45,7 @@ import {
   generateNextInboundReceiptNumber,
   generateNextPurchaseInvoiceNumber,
   generateNextTransferNumber,
+  renameCategoryCode,
 } from './codeGenerator';
 import { apiFetch, hasAuthToken } from './authClient';
 
@@ -2449,6 +2450,7 @@ export const StorageService = {
       this.recordTombstone('categories', cleanOld);
     }
     this.saveCategories(updatedCategories, [cleanNew]);
+    renameCategoryCode(cleanOld, cleanNew);
 
     let updatedCount = 0;
     if (updateProducts) {
@@ -3953,9 +3955,9 @@ export const StorageService = {
     const otherProducts = products.filter((p) => p.id !== product.id);
     let toSave: Product = { ...product };
 
-    // تعیین خودکار کد کالا در صورت خالی بودن
+    // تعیین خودکار کد کالا بر اساس دسته‌بندی در صورت خالی بودن
     if (!toSave.code || !toSave.code.trim()) {
-      toSave.code = generateNextProductCode(otherProducts);
+      toSave.code = generateNextProductCode(otherProducts, toSave.category, this.getCategories());
     }
 
     // تعیین خودکار بارکد کالا در صورت خالی بودن

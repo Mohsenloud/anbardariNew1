@@ -736,12 +736,13 @@ export const NewPurchaseInvoiceModal: React.FC<NewPurchaseInvoiceModalProps> = (
     e.preventDefault();
     if (!newProductName.trim()) return;
 
-    const nextCode = generateNextProductCode(allAvailableProducts);
+    const targetCategory = newProductCategory.trim() || 'عمومی';
+    const nextCode = generateNextProductCode(allAvailableProducts, targetCategory);
     const newProd: Product = {
       id: `prod-${Date.now()}`,
       code: nextCode,
       name: newProductName.trim(),
-      category: newProductCategory.trim() || 'عمومی',
+      category: targetCategory,
       unit: newProductUnit.trim() || 'عدد',
       buyPrice: newProductBuyPrice,
       sellPrice: newProductSellPrice || newProductBuyPrice,

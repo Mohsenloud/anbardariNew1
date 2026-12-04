@@ -2,6 +2,7 @@ import React, { useState, useEffect, useRef, useMemo } from 'react';
 import { Product, ProductVariant } from '../types';
 import { toPersianDigits, formatNumber } from '../utils/jalali';
 import { normalizeCategoryName, categoryKey, COMMON_PRODUCT_UNITS } from '../utils/storage';
+import { getCategoryCode } from '../utils/codeGenerator';
 import { NumericInput } from './NumericInput';
 import {
   X,
@@ -204,25 +205,30 @@ export const ProductModal: React.FC<ProductModalProps> = ({
 
               {/* Product Code + Regenerate Button (4 cols on desktop) */}
               <div className="sm:col-span-4">
-                <label htmlFor="product-modal-code" className="block text-xs font-bold text-slate-800 mb-1.5">
-                  کد اختصاصی کالا
-                </label>
+                <div className="flex items-center justify-between mb-1.5">
+                  <label htmlFor="product-modal-code" className="block text-xs font-bold text-slate-800">
+                    کد اختصاصی کالا
+                  </label>
+                  <span className="text-[11px] font-mono tabular-nums text-slate-500">
+                    کد دسته: {toPersianDigits(getCategoryCode(product.category || 'عمومی', safeCategories))}
+                  </span>
+                </div>
                 <div className="flex items-center gap-1.5">
                   <input
                     type="text"
                     id="product-modal-code"
                     value={product.code}
                     onChange={(e) => onUpdateProduct({ ...product, code: e.target.value })}
-                    placeholder="101"
+                    placeholder="01-01"
                     maxLength={14}
                     dir="ltr"
-                    className="flex-1 min-w-0 h-10 bg-white border border-slate-300 rounded-xl px-3 text-sm font-mono font-bold text-slate-800 outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600 transition-all text-center"
+                    className="flex-1 min-w-0 h-10 bg-white border border-slate-300 rounded-xl px-3 text-sm font-mono tabular-nums font-bold text-slate-800 outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600 transition-all text-center"
                   />
                   <button
                     type="button"
                     onClick={onRegenerateCode}
                     className="h-10 w-10 shrink-0 flex items-center justify-center bg-slate-100 hover:bg-emerald-50 text-slate-600 hover:text-emerald-700 border border-slate-300 hover:border-emerald-300 rounded-xl transition-colors cursor-pointer"
-                    title="تولید خودکار کد بعدی"
+                    title="تولید خودکار کد بعدی بر اساس دسته‌بندی"
                   >
                     <RefreshCw className="w-4 h-4" />
                   </button>
@@ -355,6 +361,7 @@ export const ProductModal: React.FC<ProductModalProps> = ({
                       {filteredCategories.length > 0 ? (
                         filteredCategories.map((c) => {
                           const isSelected = categoryKey(product.category) === categoryKey(c);
+                          const catCode = getCategoryCode(c, safeCategories);
                           return (
                             <button
                               key={c}
@@ -373,11 +380,15 @@ export const ProductModal: React.FC<ProductModalProps> = ({
                               }`}
                             >
                               <div className="flex items-center gap-2 truncate">
-                                <Tag
-                                  className={`w-3.5 h-3.5 shrink-0 ${
-                                    isSelected ? 'text-emerald-600' : 'text-slate-400'
+                                <span
+                                  dir="ltr"
+                                  className={`font-mono tabular-nums text-[11px] font-bold shrink-0 ${
+                                    isSelected ? 'text-emerald-700' : 'text-slate-400'
                                   }`}
-                                />
+                                >
+                                  {toPersianDigits(catCode)}
+                                </span>
+                                <span className="text-slate-300">·</span>
                                 <span className="truncate">{c}</span>
                               </div>
                               {isSelected && <Check className="w-4 h-4 text-emerald-600 shrink-0" />}
