@@ -758,17 +758,25 @@ export const InvoiceBuilder: React.FC<InvoiceBuilderProps> = ({
   // Mobile Fast Product Search Results
   const mobileSearchResults = useMemo(() => {
     if (!mobileProductSearch.trim()) return [];
-    const q = mobileProductSearch.trim().toLowerCase();
+    const rawQ = mobileProductSearch.trim();
+    const q = rawQ.toLowerCase();
+    const qEng = normalizeDigitsToEnglish(rawQ).toLowerCase();
     return products
-      .filter(
-        (p) =>
+      .filter((p) => {
+        const catName = p.category || 'عمومی';
+        const catCode = categoryCodeMap[normalizeCategoryCodeKey(catName)] || '';
+        const codeEng = normalizeDigitsToEnglish(p.code || '').toLowerCase();
+        return (
           p.name.toLowerCase().includes(q) ||
           (p.code && p.code.toLowerCase().includes(q)) ||
-          (p.barcode && p.barcode.toLowerCase().includes(q)) ||
-          (p.category && p.category.toLowerCase().includes(q))
-      )
+          codeEng.includes(qEng) ||
+          (p.barcode && p.barcode.toLowerCase().includes(qEng)) ||
+          catName.toLowerCase().includes(q) ||
+          (catCode && catCode.includes(qEng))
+        );
+      })
       .slice(0, 6);
-  }, [mobileProductSearch, products]);
+  }, [mobileProductSearch, products, categoryCodeMap]);
 
   // Add a product from catalog (with variant support)
   const handleAddProduct = (prod: Product, variant?: ProductVariant) => {
@@ -816,6 +824,20 @@ export const InvoiceBuilder: React.FC<InvoiceBuilderProps> = ({
 
     if (variantPickerProduct) {
       setVariantPickerProduct(null);
+    }
+  };
+
+  // افزودن یا حذف مستقیم کالا از لیست فاکتور با کلیک مجدد (حالت انتخاب سریع انبار)
+  const handleToggleCatalogProduct = (prod: Product) => {
+    if (prod.hasVariants && prod.variants && prod.variants.length > 0) {
+      setVariantPickerProduct(prod);
+      return;
+    }
+    const alreadyInInvoice = items.some((it) => it.productId === prod.id);
+    if (alreadyInInvoice) {
+      setItems((prev) => prev.filter((it) => it.productId !== prod.id));
+    } else {
+      handleAddProduct(prod);
     }
   };
 
@@ -2109,43 +2131,79 @@ export const InvoiceBuilder: React.FC<InvoiceBuilderProps> = ({
           </div>
 
           {/* Instant Dropdown Search Results */}
-          {mobileSearchResults.length > 0 && (
-            <div className="absolute left-2.5 right-2.5 top-full mt-1 bg-white rounded-2xl shadow-xl border border-slate-200 p-2 z-30 space-y-1 divide-y divide-slate-100 max-h-64 overflow-y-auto animate-in fade-in zoom-in-98 duration-100">
-              <div className="px-2 py-1 text-[10px] font-bold text-slate-400 flex items-center justify-between">
-                <span>نتایج تطبیقی انبار:</span>
-                <span>{toPersianDigits(mobileSearchResults.length)} کالا</span>
-              </div>
-              {mobileSearchResults.map((prod) => (
-                <div
-                  key={prod.id}
-                  onClick={() => {
-                    if (prod.hasVariants && prod.variants && prod.variants.length > 0) {
-                      setVariantPickerProduct(prod);
-                    } else {
-                      handleAddProduct(prod);
-                    }
-                    setMobileProductSearch('');
-                  }}
-                  className="p-2 pt-2.5 hover:bg-emerald-50/70 rounded-xl flex items-center justify-between gap-2 cursor-pointer transition-colors"
-                >
-                  <div className="flex-1 min-w-0">
-                    <div className="font-extrabold text-xs text-slate-900 truncate">{prod.name}</div>
-                    <div className="flex items-center gap-2 text-[10px] text-slate-500 mt-0.5 flex-wrap">
-                      <span>موجودی: <b className="text-slate-800">{toPersianDigits(prod.stock)} {prod.unit || ''}</b></span>
-                      <span>•</span>
-                      <span className="text-emerald-700 font-bold">{formatPrice(prod.sellPrice)}</span>
-                      {prod.code && <span className="text-slate-400 font-mono">#{prod.code}</span>}
-                    </div>
-                  </div>
-                  <button
-                    type="button"
-                    className="px-2.5 py-1 bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-bold rounded-lg shrink-0 flex items-center gap-1 shadow-xs cursor-pointer"
-                  >
-                    <Plus className="w-3.5 h-3.5" />
-                    <span>افزودن</span>
-                  </button>
+          {mobileProductSearch.trim() && (
+            <div className="absolute left-2.5 right-2.5 top-full mt-1.5 bg-white rounded-2xl shadow-xl border border-slate-200 z-30 overflow-hidden max-h-72 overflow-y-auto animate-in fade-in duration-100">
+              {mobileSearchResults.length > 0 ? (
+                <div className="divide-y divide-slate-100">
+                  {mobileSearchResults.map((prod) => {
+                    const effectivePrice = getEffectiveProductPrice(prod, undefined, pricingTier);
+                    const isOutOfStock = prod.stock <= 0;
+                    const isInList = items.some((it) => it.productId === prod.id);
+                    return (
+                      <div
+                        key={prod.id}
+                        onClick={() => {
+                          handleToggleCatalogProduct(prod);
+                          setMobileProductSearch('');
+                        }}
+                        className={`px-3.5 py-2.5 flex items-center justify-between gap-3 cursor-pointer transition-colors ${
+                          isInList ? 'bg-emerald-50/50 active:bg-rose-50/60' : 'active:bg-emerald-50/70 hover:bg-slate-50'
+                        }`}
+                      >
+                        <div className="flex-1 min-w-0">
+                          <div className="font-bold text-[13px] text-slate-900 truncate">{prod.name}</div>
+                          <div className="flex items-center gap-1.5 text-[11px] text-slate-500 mt-0.5">
+                            <span className="font-mono tabular-nums font-bold text-slate-800">
+                              {formatPrice(effectivePrice)} {settings.currency}
+                            </span>
+                            <span className="text-slate-300">·</span>
+                            <span className={`font-mono tabular-nums ${isOutOfStock ? 'text-rose-600 font-semibold' : 'text-slate-500'}`}>
+                              {isOutOfStock ? 'ناموجود' : `موجودی ${toPersianDigits(prod.stock)}`}
+                            </span>
+                            {prod.code && (
+                              <>
+                                <span className="text-slate-300">·</span>
+                                <span dir="ltr" className="text-slate-400 font-mono tabular-nums">
+                                  {toPersianDigits(prod.code)}
+                                </span>
+                              </>
+                            )}
+                          </div>
+                        </div>
+                        <span
+                          className={`w-9 h-9 text-white rounded-xl shrink-0 flex items-center justify-center transition-colors ${
+                            isInList ? 'bg-emerald-600 active:bg-rose-600' : 'bg-slate-900 active:bg-emerald-600'
+                          }`}
+                        >
+                          {isInList ? (
+                            <Check className="w-4 h-4 stroke-[2.5]" />
+                          ) : (
+                            <Plus className="w-4 h-4 stroke-[2.5]" />
+                          )}
+                        </span>
+                      </div>
+                    );
+                  })}
                 </div>
-              ))}
+              ) : (
+                <div className="p-3.5 flex items-center justify-between gap-2 text-xs text-slate-500">
+                  <span className="truncate">کالایی با «{mobileProductSearch.trim()}» یافت نشد</span>
+                  {canEditCatalogProducts && (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        const term = mobileProductSearch.trim();
+                        setMobileProductSearch('');
+                        handleOpenCreateCatalogProduct(term);
+                      }}
+                      className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-slate-900 text-white font-bold text-[11px] shrink-0 whitespace-nowrap cursor-pointer"
+                    >
+                      <Plus className="w-3.5 h-3.5" />
+                      <span>تعریف کالا</span>
+                    </button>
+                  )}
+                </div>
+              )}
             </div>
           )}
         </div>
@@ -3638,27 +3696,36 @@ export const InvoiceBuilder: React.FC<InvoiceBuilderProps> = ({
       {/*                               MODALS                                      */}
       {/* ========================================================================= */}
 
-      {/* MODAL 1: PRODUCT CATALOG SELECTION (انتخاب کالا از انبار - مینیمال و خوانا) */}
+      {/* MODAL 1: PRODUCT CATALOG SELECTION (انتخاب کالا از انبار - بهینه برای موبایل و دسکتاپ) */}
       {isProductCatalogOpen && (
         <div
           id="product-catalog-modal-overlay"
           onClick={(e) => {
             if (e.target === e.currentTarget) setIsProductCatalogOpen(false);
           }}
-          className="fixed inset-0 z-50 bg-slate-900/55 backdrop-blur-xs flex items-center justify-center p-2 sm:p-4 animate-in fade-in duration-150"
+          className="fixed inset-0 z-50 bg-slate-900/55 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4 animate-in fade-in duration-150"
         >
           <div
             id="product-catalog-modal"
-            className="bg-white rounded-2xl w-full max-w-lg md:max-w-2xl lg:max-w-3xl xl:max-w-4xl shadow-2xl border border-slate-200 max-h-[92vh] sm:max-h-[88vh] flex flex-col overflow-hidden animate-in zoom-in-95 duration-150"
+            className="bg-white rounded-t-3xl sm:rounded-2xl w-full sm:max-w-2xl lg:max-w-3xl xl:max-w-4xl shadow-2xl border-t sm:border border-slate-200 h-[92dvh] sm:h-auto sm:max-h-[88vh] flex flex-col overflow-hidden animate-in slide-in-from-bottom-4 sm:zoom-in-95 duration-150"
           >
+            {/* Mobile Sheet Handle */}
+            <div className="sm:hidden flex justify-center pt-2.5 pb-0.5 bg-white shrink-0">
+              <span className="w-10 h-1 rounded-full bg-slate-300/90" />
+            </div>
+
             {/* Compact Minimal Header */}
-            <div className="flex items-center justify-between gap-2 px-4 py-3 sm:px-5 sm:py-3.5 bg-white border-b border-slate-200 shrink-0">
-              <div className="flex items-baseline gap-2.5 min-w-0">
-                <h3 className="font-bold text-slate-900 text-sm sm:text-base tracking-tight truncate">
-                  انتخاب کالا از انبار
+            <div className="flex items-center justify-between gap-2 px-4 py-2.5 sm:px-5 sm:py-3.5 bg-white border-b border-slate-100 sm:border-slate-200 shrink-0">
+              <div className="flex items-baseline gap-2 min-w-0">
+                <h3 className="font-bold text-slate-900 text-[15px] sm:text-base tracking-tight truncate">
+                  <span className="sm:hidden">انتخاب کالا</span>
+                  <span className="hidden sm:inline">انتخاب کالا از انبار</span>
                 </h3>
-                <span className="text-xs text-slate-500 font-mono tabular-nums whitespace-nowrap shrink-0">
-                  {toPersianDigits(filteredProducts.length)} از {toPersianDigits(products.length)}
+                <span className="text-xs text-slate-400 sm:text-slate-500 font-mono tabular-nums whitespace-nowrap shrink-0">
+                  <span className="sm:hidden">{toPersianDigits(filteredProducts.length)}</span>
+                  <span className="hidden sm:inline">
+                    {toPersianDigits(filteredProducts.length)} از {toPersianDigits(products.length)}
+                  </span>
                 </span>
               </div>
 
@@ -3680,18 +3747,19 @@ export const InvoiceBuilder: React.FC<InvoiceBuilderProps> = ({
                     type="button"
                     id="catalog-new-product-btn"
                     onClick={() => handleOpenCreateCatalogProduct('')}
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-900 hover:bg-emerald-600 text-white transition-colors cursor-pointer whitespace-nowrap shrink-0"
+                    className="h-9 sm:h-8 inline-flex items-center gap-1.5 px-3 rounded-xl sm:rounded-lg text-xs font-bold bg-slate-900 hover:bg-emerald-600 active:bg-emerald-600 text-white transition-colors cursor-pointer whitespace-nowrap shrink-0"
                     title="تعریف کالای جدید در انبار"
                   >
                     <Plus className="w-3.5 h-3.5 stroke-[2.5] shrink-0" />
-                    <span>کالای جدید</span>
+                    <span className="sm:hidden">جدید</span>
+                    <span className="hidden sm:inline">کالای جدید</span>
                   </button>
                 )}
 
                 <button
                   type="button"
                   onClick={() => setIsProductCatalogOpen(false)}
-                  className="w-8 h-8 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 flex items-center justify-center cursor-pointer transition-colors shrink-0"
+                  className="w-9 h-9 sm:w-8 sm:h-8 rounded-xl sm:rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 flex items-center justify-center cursor-pointer transition-colors shrink-0"
                   title="بستن پنجره"
                 >
                   <X className="w-4 h-4" />
@@ -3699,8 +3767,8 @@ export const InvoiceBuilder: React.FC<InvoiceBuilderProps> = ({
               </div>
             </div>
 
-            {/* Search & Category Strip */}
-            <div className="px-4 py-2.5 sm:px-5 sm:py-3 bg-slate-50/70 border-b border-slate-200/80 space-y-2.5 shrink-0">
+            {/* Clean Search & Category Strip */}
+            <div className="px-4 py-2.5 sm:px-5 sm:py-3 bg-white sm:bg-slate-50/70 border-b border-slate-200/80 space-y-2 shrink-0">
               <div className="flex items-center gap-2">
                 <div className="relative flex-1 min-w-0">
                   <Search className="w-4 h-4 text-slate-400 absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none" />
@@ -3708,14 +3776,14 @@ export const InvoiceBuilder: React.FC<InvoiceBuilderProps> = ({
                     type="text"
                     value={productCatalogSearch}
                     onChange={(e) => setProductCatalogSearch(e.target.value)}
-                    placeholder="جستجو با نام، کد کالا یا کد دسته..."
-                    className="w-full h-9 bg-white border border-slate-200 rounded-lg pr-9 pl-8 text-xs sm:text-sm text-slate-900 placeholder:text-slate-400 focus:border-emerald-600 focus:ring-2 focus:ring-emerald-500/15 focus:outline-none transition-all"
+                    placeholder="جستجوی نام یا کد کالا..."
+                    className="w-full h-10 sm:h-9 bg-slate-50 sm:bg-white border border-slate-200 rounded-xl sm:rounded-lg pr-9 pl-8 text-sm sm:text-sm text-slate-900 placeholder:text-slate-400 focus:bg-white focus:border-emerald-600 focus:ring-2 focus:ring-emerald-500/15 focus:outline-none transition-all"
                   />
                   {productCatalogSearch && (
                     <button
                       type="button"
                       onClick={() => setProductCatalogSearch('')}
-                      className="absolute left-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700 p-0.5 cursor-pointer"
+                      className="absolute left-2 top-1/2 -translate-y-1/2 w-7 h-7 flex items-center justify-center text-slate-400 hover:text-slate-700 cursor-pointer"
                       title="پاک کردن جستجو"
                     >
                       <X className="w-3.5 h-3.5" />
@@ -3726,43 +3794,32 @@ export const InvoiceBuilder: React.FC<InvoiceBuilderProps> = ({
                 <button
                   type="button"
                   onClick={() => setCatalogOnlyInStock(!catalogOnlyInStock)}
-                  className={`h-9 inline-flex items-center gap-1.5 px-3 rounded-lg border text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
+                  className={`h-10 sm:h-9 inline-flex items-center gap-1.5 px-3 rounded-xl sm:rounded-lg border text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
                     catalogOnlyInStock
                       ? 'bg-emerald-50 border-emerald-500 text-emerald-800'
-                      : 'bg-white border-slate-200 text-slate-600 hover:text-slate-900 hover:border-slate-300'
+                      : 'bg-slate-50 sm:bg-white border-slate-200 text-slate-600 hover:text-slate-900 hover:border-slate-300'
                   }`}
                 >
                   <Check className={`w-3.5 h-3.5 shrink-0 ${catalogOnlyInStock ? 'text-emerald-600' : 'text-slate-300'}`} />
                   <span>فقط موجود</span>
                 </button>
-
-                {canEditCatalogProducts && products.length > 0 && (
-                  <button
-                    type="button"
-                    onClick={handleRenumberAllProductsByCategory}
-                    className="sm:hidden h-9 w-9 inline-flex items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-600 hover:text-slate-900 transition-colors cursor-pointer shrink-0"
-                    title="کدگذاری دسته‌ای کالاها"
-                  >
-                    <Hash className="w-4 h-4" />
-                  </button>
-                )}
               </div>
 
               {/* Clean Category Filter Strip with Category Codes */}
               {categories.length > 0 && (
-                <div className="flex items-center gap-1 overflow-x-auto pb-0.5 text-xs no-scrollbar">
+                <div className="flex items-center gap-1.5 sm:gap-1 overflow-x-auto pb-0.5 text-xs no-scrollbar">
                   <button
                     type="button"
                     onClick={() => setCatalogCategory('all')}
-                    className={`px-2.5 py-1 rounded-md font-semibold whitespace-nowrap transition-colors cursor-pointer inline-flex items-center gap-1.5 shrink-0 ${
+                    className={`h-8 sm:h-auto px-3 sm:px-2.5 py-1 rounded-lg sm:rounded-md font-semibold whitespace-nowrap transition-colors cursor-pointer inline-flex items-center gap-1.5 shrink-0 ${
                       catalogCategory === 'all'
                         ? 'bg-slate-900 text-white'
-                        : 'text-slate-600 hover:bg-slate-200/70 hover:text-slate-900'
+                        : 'bg-slate-100/80 sm:bg-transparent text-slate-600 hover:bg-slate-200/70 hover:text-slate-900'
                     }`}
                   >
                     <span>همه</span>
                     <span
-                      className={`text-[11px] font-mono tabular-nums ${
+                      className={`hidden sm:inline text-[11px] font-mono tabular-nums ${
                         catalogCategory === 'all' ? 'text-slate-300' : 'text-slate-400'
                       }`}
                     >
@@ -3780,10 +3837,10 @@ export const InvoiceBuilder: React.FC<InvoiceBuilderProps> = ({
                         key={cat}
                         type="button"
                         onClick={() => setCatalogCategory(cat)}
-                        className={`px-2.5 py-1 rounded-md font-semibold whitespace-nowrap transition-colors cursor-pointer inline-flex items-center gap-1.5 shrink-0 ${
+                        className={`h-8 sm:h-auto px-3 sm:px-2.5 py-1 rounded-lg sm:rounded-md font-semibold whitespace-nowrap transition-colors cursor-pointer inline-flex items-center gap-1.5 shrink-0 ${
                           isActive
                             ? 'bg-slate-900 text-white'
-                            : 'text-slate-600 hover:bg-slate-200/70 hover:text-slate-900'
+                            : 'bg-slate-100/80 sm:bg-transparent text-slate-600 hover:bg-slate-200/70 hover:text-slate-900'
                         }`}
                       >
                         <span
@@ -3796,7 +3853,7 @@ export const InvoiceBuilder: React.FC<InvoiceBuilderProps> = ({
                         </span>
                         <span>{cat}</span>
                         <span
-                          className={`text-[11px] font-mono tabular-nums ${
+                          className={`hidden sm:inline text-[11px] font-mono tabular-nums ${
                             isActive ? 'text-slate-300' : 'text-slate-400'
                           }`}
                         >
@@ -3805,25 +3862,37 @@ export const InvoiceBuilder: React.FC<InvoiceBuilderProps> = ({
                       </button>
                     );
                   })}
+
+                  {/* Mobile-only clean renumber action tucked at end of strip */}
+                  {canEditCatalogProducts && products.length > 0 && (
+                    <button
+                      type="button"
+                      onClick={handleRenumberAllProductsByCategory}
+                      className="sm:hidden h-8 px-2.5 rounded-lg font-semibold text-slate-500 border border-slate-200 bg-white whitespace-nowrap inline-flex items-center gap-1 shrink-0 cursor-pointer"
+                    >
+                      <Hash className="w-3 h-3" />
+                      <span>کدگذاری دسته‌ای</span>
+                    </button>
+                  )}
                 </div>
               )}
             </div>
 
             {/* Minimal Single-Elevation Product List */}
-            <div className="flex-1 overflow-y-auto bg-white">
+            <div className="flex-1 overflow-y-auto overscroll-contain bg-white">
               {filteredProducts.length === 0 ? (
-                <div className="flex flex-col items-center justify-center py-14 px-4 text-center">
+                <div className="flex flex-col items-center justify-center py-14 px-5 text-center">
                   <Package className="w-8 h-8 text-slate-300 stroke-[1.5] mb-3" />
-                  <h4 className="text-sm font-bold text-slate-800 mb-1">کالایی با این مشخصات پیدا نشد</h4>
-                  <p className="text-xs text-slate-500 max-w-sm mb-4 leading-relaxed">
-                    عبارت جستجو یا فیلتر دسته را تغییر دهید یا همین حالا کالای جدید را ثبت کنید.
+                  <h4 className="text-sm font-bold text-slate-800 mb-1">کالایی پیدا نشد</h4>
+                  <p className="text-xs text-slate-500 max-w-xs mb-4 leading-relaxed">
+                    جستجو یا دسته را تغییر دهید یا همین حالا کالای جدید ثبت کنید.
                   </p>
                   <div className="flex flex-wrap items-center justify-center gap-2">
                     {canEditCatalogProducts && (
                       <button
                         type="button"
                         onClick={() => handleOpenCreateCatalogProduct(productCatalogSearch)}
-                        className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-bold bg-slate-900 hover:bg-emerald-600 text-white transition-colors cursor-pointer whitespace-nowrap"
+                        className="h-10 sm:h-9 inline-flex items-center gap-1.5 px-4 rounded-xl sm:rounded-lg text-xs font-bold bg-slate-900 hover:bg-emerald-600 text-white transition-colors cursor-pointer whitespace-nowrap"
                       >
                         <Plus className="w-3.5 h-3.5 stroke-[2.5]" />
                         <span>
@@ -3841,7 +3910,7 @@ export const InvoiceBuilder: React.FC<InvoiceBuilderProps> = ({
                           setCatalogCategory('all');
                           setCatalogOnlyInStock(false);
                         }}
-                        className="px-3.5 py-2 rounded-lg text-xs font-semibold bg-white border border-slate-300 text-slate-700 hover:bg-slate-50 transition-colors cursor-pointer whitespace-nowrap"
+                        className="h-10 sm:h-9 px-4 rounded-xl sm:rounded-lg text-xs font-semibold bg-white border border-slate-300 text-slate-700 hover:bg-slate-50 transition-colors cursor-pointer whitespace-nowrap"
                       >
                         حذف فیلترها
                       </button>
@@ -3860,54 +3929,73 @@ export const InvoiceBuilder: React.FC<InvoiceBuilderProps> = ({
                     const effectivePrice = getEffectiveProductPrice(p, undefined, pricingTier);
                     const isOutOfStock = p.stock <= 0;
                     const isLowStock = !isOutOfStock && p.stock <= (p.minStockAlert || 0);
+                    const displayCode = toPersianDigits(p.code || `${catCode}-00`);
 
                     return (
                       <div
                         key={p.id}
                         id={`catalog-product-${p.id}`}
-                        className={`px-3.5 sm:px-5 py-2.5 sm:py-3 flex items-center justify-between gap-2.5 sm:gap-4 transition-colors select-none ${
+                        className={`px-4 sm:px-5 py-3 flex items-center justify-between gap-3 sm:gap-4 transition-colors select-none ${
                           inInvoice
-                            ? 'bg-emerald-50/45 border-r-2 border-r-emerald-600'
-                            : 'bg-white hover:bg-slate-50/80 border-r-2 border-r-transparent'
+                            ? 'bg-emerald-50/50 border-r-2 border-r-emerald-600'
+                            : 'bg-white active:bg-slate-50 sm:hover:bg-slate-50/80 border-r-2 border-r-transparent'
                         }`}
                       >
                         {/* Clickable Row Main Content */}
                         <div
-                          onClick={() => {
-                            if (hasVariants) {
-                              setVariantPickerProduct(p);
-                            } else {
-                              handleAddProduct(p);
-                            }
-                          }}
-                          className="flex items-start sm:items-center gap-3 min-w-0 flex-1 cursor-pointer group"
-                          title="کلیک برای افزودن به فاکتور"
+                          onClick={() => handleToggleCatalogProduct(p)}
+                          className="flex items-center gap-3 min-w-0 flex-1 cursor-pointer group"
+                          title={inInvoice && !hasVariants ? 'کلیک مجدد برای حذف از لیست فاکتور' : 'کلیک برای افزودن به فاکتور'}
                         >
-                          {/* Product Code Column */}
+                          {/* Desktop-only Product Code Column (on mobile code sits inline to save width) */}
                           <span
                             dir="ltr"
-                            className={`font-mono tabular-nums text-[11px] sm:text-xs font-bold w-14 sm:w-16 shrink-0 text-right pt-0.5 sm:pt-0 transition-colors ${
+                            className={`hidden sm:inline-block font-mono tabular-nums text-xs font-bold w-16 shrink-0 text-right transition-colors ${
                               inInvoice ? 'text-emerald-700' : 'text-slate-400 group-hover:text-slate-600'
                             }`}
                           >
-                            {toPersianDigits(p.code || `${catCode}-00`)}
+                            {displayCode}
                           </span>
 
-                          {/* Readable Name + Unboxed Inline Metadata */}
+                          {/* Readable Name + Single Calm Metadata Line */}
                           <div className="min-w-0 flex-1">
-                            <div className="flex items-center gap-2 min-w-0">
-                              <span className="font-bold text-slate-900 text-[13px] sm:text-sm leading-snug group-hover:text-emerald-700 transition-colors truncate">
+                            <div className="flex items-baseline gap-1.5 min-w-0">
+                              <span className="font-bold text-slate-900 text-[14px] sm:text-sm leading-snug group-hover:text-emerald-700 transition-colors line-clamp-2 sm:line-clamp-none sm:truncate">
                                 {p.name}
                               </span>
                               {hasVariants && (
-                                <span className="text-[11px] text-purple-700 font-semibold shrink-0">
+                                <span className="hidden sm:inline text-[11px] text-purple-700 font-semibold shrink-0">
                                   ({toPersianDigits(p.variants!.length)} تنوع)
                                 </span>
                               )}
                             </div>
 
-                            <div className="flex items-center flex-wrap gap-x-1.5 gap-y-0.5 mt-0.5 text-[11px] sm:text-xs text-slate-500">
-                              <span className="truncate max-w-[140px]">
+                            {/* Mobile Single-Line Metadata: Price · Stock · Code */}
+                            <div className="sm:hidden flex items-center gap-1.5 mt-1 text-xs text-slate-500">
+                              <span className="font-mono tabular-nums font-bold text-slate-900">
+                                {formatPrice(effectivePrice)}
+                              </span>
+                              <span className="text-slate-300">·</span>
+                              <span
+                                className={`font-mono tabular-nums ${
+                                  isOutOfStock
+                                    ? 'text-rose-600 font-semibold'
+                                    : isLowStock
+                                    ? 'text-amber-700 font-semibold'
+                                    : 'text-slate-500'
+                                }`}
+                              >
+                                {isOutOfStock ? 'ناموجود' : `موجودی ${toPersianDigits(p.stock)}`}
+                              </span>
+                              <span className="text-slate-300">·</span>
+                              <span dir="ltr" className="font-mono tabular-nums text-[11px] text-slate-400">
+                                {displayCode}
+                              </span>
+                            </div>
+
+                            {/* Desktop Metadata: Category · Stock · Price */}
+                            <div className="hidden sm:flex items-center flex-wrap gap-x-1.5 gap-y-0.5 mt-0.5 text-xs text-slate-500">
+                              <span className="truncate max-w-[160px]">
                                 <span dir="ltr" className="font-mono tabular-nums text-slate-400">
                                   {toPersianDigits(catCode)}
                                 </span>{' '}
@@ -3935,7 +4023,7 @@ export const InvoiceBuilder: React.FC<InvoiceBuilderProps> = ({
                           </div>
                         </div>
 
-                        {/* Minimal Compact Row Controls */}
+                        {/* Minimal Row Controls (Mobile: quiet Info + 1 touch CTA; Desktop: Details, Edit, CTA) */}
                         <div className="flex items-center gap-1 sm:gap-1.5 shrink-0">
                           <button
                             type="button"
@@ -3943,8 +4031,8 @@ export const InvoiceBuilder: React.FC<InvoiceBuilderProps> = ({
                               e.stopPropagation();
                               setViewingCatalogProduct(p);
                             }}
-                            className="w-8 h-8 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 flex items-center justify-center transition-colors cursor-pointer shrink-0"
-                            title="جزئیات کالا"
+                            className="w-9 h-9 sm:w-8 sm:h-8 rounded-xl sm:rounded-lg text-slate-300 sm:text-slate-400 hover:text-slate-700 hover:bg-slate-100 flex items-center justify-center transition-colors cursor-pointer shrink-0"
+                            title="جزئیات و ویرایش کالا"
                           >
                             <Eye className="w-4 h-4" />
                           </button>
@@ -3956,7 +4044,7 @@ export const InvoiceBuilder: React.FC<InvoiceBuilderProps> = ({
                                 e.stopPropagation();
                                 handleOpenEditProduct(p);
                               }}
-                              className="w-8 h-8 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 flex items-center justify-center transition-colors cursor-pointer shrink-0"
+                              className="hidden sm:flex w-8 h-8 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 items-center justify-center transition-colors cursor-pointer shrink-0"
                               title="ویرایش مشخصات کالا"
                             >
                               <Pencil className="w-3.5 h-3.5" />
@@ -3970,7 +4058,7 @@ export const InvoiceBuilder: React.FC<InvoiceBuilderProps> = ({
                                 e.stopPropagation();
                                 setVariantPickerProduct(p);
                               }}
-                              className={`h-8 inline-flex items-center justify-center gap-1.5 px-2.5 rounded-lg text-xs font-bold border transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
+                              className={`h-10 sm:h-8 inline-flex items-center justify-center gap-1 px-3 sm:px-2.5 rounded-xl sm:rounded-lg text-xs font-bold border transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
                                 totalQtyInInvoice > 0
                                   ? 'bg-purple-600 text-white border-purple-600 hover:bg-purple-700'
                                   : 'bg-white text-purple-700 border-purple-200 hover:bg-purple-50'
@@ -3985,43 +4073,32 @@ export const InvoiceBuilder: React.FC<InvoiceBuilderProps> = ({
                                 </span>
                               )}
                             </button>
-                          ) : inInvoice ? (
-                            <div
-                              onClick={(e) => e.stopPropagation()}
-                              className="h-8 inline-flex items-center rounded-lg border border-emerald-300 bg-white overflow-hidden shrink-0"
-                            >
-                              <button
-                                type="button"
-                                onClick={() => handleAddProduct(p)}
-                                className="w-7 h-full flex items-center justify-center text-emerald-700 hover:bg-emerald-50 transition-colors cursor-pointer"
-                                title="افزایش تعداد"
-                              >
-                                <Plus className="w-3.5 h-3.5 stroke-[2.5]" />
-                              </button>
-                              <span className="min-w-[1.75rem] text-center text-xs font-mono tabular-nums font-bold text-emerald-800 px-1">
-                                {toPersianDigits(totalQtyInInvoice)}
-                              </span>
-                              <button
-                                type="button"
-                                onClick={() => handleDecrementProduct(p)}
-                                className="w-7 h-full flex items-center justify-center text-slate-600 hover:bg-rose-50 hover:text-rose-600 transition-colors cursor-pointer"
-                                title="کاهش تعداد"
-                              >
-                                <Minus className="w-3.5 h-3.5 stroke-[2.5]" />
-                              </button>
-                            </div>
                           ) : (
                             <button
                               type="button"
                               onClick={(e) => {
                                 e.stopPropagation();
-                                handleAddProduct(p);
+                                handleToggleCatalogProduct(p);
                               }}
-                              className="h-8 inline-flex items-center justify-center gap-1 px-3 rounded-lg text-xs font-bold bg-slate-900 hover:bg-emerald-600 text-white transition-colors cursor-pointer whitespace-nowrap shrink-0"
-                              title="افزودن به فاکتور"
+                              className={`w-10 h-10 sm:w-auto sm:h-8 inline-flex items-center justify-center gap-1 sm:px-3 rounded-xl sm:rounded-lg text-xs font-bold transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
+                                inInvoice
+                                  ? 'bg-emerald-600 hover:bg-rose-600 active:bg-rose-600 text-white'
+                                  : 'bg-slate-900 hover:bg-emerald-600 active:bg-emerald-600 text-white'
+                              }`}
+                              title={inInvoice ? 'کلیک مجدد برای حذف از لیست' : 'افزودن به فاکتور'}
+                              aria-label={inInvoice ? `حذف ${p.name} از لیست` : `افزودن ${p.name}`}
                             >
-                              <Plus className="w-3.5 h-3.5 stroke-[2.5] shrink-0" />
-                              <span>افزودن</span>
+                              {inInvoice ? (
+                                <>
+                                  <Check className="w-4 h-4 sm:w-3.5 sm:h-3.5 stroke-[2.5] shrink-0" />
+                                  <span className="hidden sm:inline">افزوده شد</span>
+                                </>
+                              ) : (
+                                <>
+                                  <Plus className="w-4 h-4 sm:w-3.5 sm:h-3.5 stroke-[2.5] shrink-0" />
+                                  <span className="hidden sm:inline">افزودن</span>
+                                </>
+                              )}
                             </button>
                           )}
                         </div>
@@ -4032,9 +4109,20 @@ export const InvoiceBuilder: React.FC<InvoiceBuilderProps> = ({
               )}
             </div>
 
-            {/* Minimal Bottom Bar */}
-            <div className="px-4 py-3 sm:px-5 bg-slate-50/70 border-t border-slate-200 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2.5 shrink-0">
-              <div className="flex items-center justify-between sm:justify-start gap-2.5 text-xs text-slate-600">
+            {/* Single-Row Thumb-Zone Bottom Bar on Mobile / Clean Summary Bar on Desktop */}
+            <div className="px-4 py-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] sm:px-5 sm:py-3 bg-white sm:bg-slate-50/70 border-t border-slate-200 flex items-center justify-between gap-3 shrink-0">
+              {/* Mobile Stacked Compact Summary */}
+              <div className="sm:hidden min-w-0">
+                <div className="text-[11px] text-slate-500 font-medium truncate">
+                  {toPersianDigits(items.length)} ردیف · {toPersianDigits(items.reduce((s, it) => s + it.quantity, 0))} قلم
+                </div>
+                <div className="text-sm font-bold font-mono tabular-nums text-slate-900 truncate">
+                  {formatPrice(finalTotal)} <span className="text-[11px] font-sans font-medium text-slate-500">{settings.currency}</span>
+                </div>
+              </div>
+
+              {/* Desktop Inline Summary */}
+              <div className="hidden sm:flex items-center gap-2.5 text-xs text-slate-600">
                 <span className="font-semibold">
                   انتخاب‌شده:{' '}
                   <strong className="font-mono tabular-nums text-emerald-700">
@@ -4044,7 +4132,7 @@ export const InvoiceBuilder: React.FC<InvoiceBuilderProps> = ({
                     ({toPersianDigits(items.reduce((s, it) => s + it.quantity, 0))} قلم)
                   </span>
                 </span>
-                <span className="text-slate-300 hidden sm:inline">·</span>
+                <span className="text-slate-300">·</span>
                 <span className="font-semibold">
                   جمع:{' '}
                   <strong className="font-mono tabular-nums text-slate-900">
@@ -4054,21 +4142,24 @@ export const InvoiceBuilder: React.FC<InvoiceBuilderProps> = ({
                 </span>
               </div>
 
-              <div className="flex items-center gap-2">
+              <div className="flex items-center gap-2 shrink-0">
                 <button
                   type="button"
                   onClick={() => setIsProductCatalogOpen(false)}
-                  className="flex-1 sm:flex-initial px-4 py-2 rounded-lg text-xs font-semibold bg-white hover:bg-slate-100 text-slate-700 border border-slate-200 transition-colors cursor-pointer whitespace-nowrap"
+                  className="hidden sm:inline-flex px-4 py-2 rounded-lg text-xs font-semibold bg-white hover:bg-slate-100 text-slate-700 border border-slate-200 transition-colors cursor-pointer whitespace-nowrap"
                 >
                   بستن
                 </button>
                 <button
                   type="button"
                   onClick={() => setIsProductCatalogOpen(false)}
-                  className="flex-2 sm:flex-initial inline-flex items-center justify-center gap-1.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs px-4 py-2 rounded-lg transition-colors cursor-pointer whitespace-nowrap"
+                  className="h-11 sm:h-auto inline-flex items-center justify-center gap-1.5 bg-emerald-600 hover:bg-emerald-700 active:scale-[0.98] text-white font-bold text-xs sm:text-xs px-5 sm:px-4 py-2 rounded-xl sm:rounded-lg transition-all cursor-pointer whitespace-nowrap"
                 >
                   <Check className="w-4 h-4 stroke-[2.5] shrink-0" />
-                  <span>تایید و بازگشت به فاکتور</span>
+                  <span className="sm:hidden">
+                    {items.length > 0 ? `تایید (${toPersianDigits(items.length)})` : 'تایید'}
+                  </span>
+                  <span className="hidden sm:inline">تایید و بازگشت به فاکتور</span>
                 </button>
               </div>
             </div>
