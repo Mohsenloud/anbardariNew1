@@ -108,8 +108,7 @@ export const JALALI_WEEKDAY_NAMES = [
 ];
 
 export function isJalaliLeapYear(jy: number): boolean {
-  const r = (jy - 474) % 128;
-  const mod = (r < 0 ? r + 128 : r) % 33;
+  const mod = ((jy % 33) + 33) % 33;
   return [1, 5, 9, 13, 17, 22, 26, 30].includes(mod);
 }
 

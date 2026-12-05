@@ -3,6 +3,7 @@ import { StoreSettings, WarehouseInfo, Product, StockMovement, SavedVehicle } fr
 import { toPersianDigits, toEnglishDigits } from '../utils/jalali';
 import { StorageService } from '../utils/storage';
 import { confirmAction } from '../utils/confirmDialog';
+import { getProductEffectiveStock, isProductLowStock } from '../utils/productVariants';
 import {
   Warehouse,
   Plus,
@@ -554,8 +555,8 @@ export const WarehouseSettingsManager: React.FC<WarehouseSettingsManagerProps> =
   };
 
   const defaultWh = warehouseList.find((w) => w.id === defaultWarehouseId) || warehouseList[0];
-  const lowStockCount = products.filter((p) => p.stock <= p.minStockAlert).length;
-  const totalStockUnits = products.reduce((sum, p) => sum + (p.stock || 0), 0);
+  const lowStockCount = products.filter((p) => isProductLowStock(p)).length;
+  const totalStockUnits = products.reduce((sum, p) => sum + getProductEffectiveStock(p), 0);
   const latestMovementDate = movements.length > 0 ? movements[0]?.date : '';
 
   return (

@@ -150,6 +150,7 @@ export default function App() {
     } catch {}
     return null;
   });
+  const [preselectedCustomerForInvoice, setPreselectedCustomerForInvoice] = useState<Customer | null>(null);
   const [isSettingsOpen, setIsSettingsOpen] = useState<boolean>(false);
   const [isLoginModalOpen, setIsLoginModalOpen] = useState<boolean>(false);
   const [loginTargetUser, setLoginTargetUser] = useState<AppUser | null>(null);
@@ -395,48 +396,71 @@ export default function App() {
     if (settings.autoDeductStock !== false && !newInvoice.isProforma) {
       newInvoice.items.forEach((item) => {
         if (!item.productId || isServiceItem(item, currentProducts)) return;
+        const qty = Number(item.quantity) || 0;
+        if (qty <= 0) return;
         const prodIndex = currentProducts.findIndex((p) => p.id === item.productId);
-        if (prodIndex !== -1) {
-          const prod = currentProducts[prodIndex];
-          const hasVariants = !!prod.hasVariants && Array.isArray(prod.variants) && prod.variants.length > 0;
-          let updatedVariants = hasVariants ? [...(prod.variants || [])] : undefined;
-          let variantLabel = '';
+        if (prodIndex === -1) return;
 
-          if (hasVariants && updatedVariants && item.variantId) {
-            updatedVariants = updatedVariants.map((v) => {
-              if (v.id === item.variantId) {
-                variantLabel = ` (${v.name})`;
-                const rawVarStock = (Number(v.stock) || 0) - item.quantity;
-                return { ...v, stock: settings.allowNegativeStock ? rawVarStock : Math.max(0, rawVarStock) };
-              }
-              return v;
-            });
+        const prod = currentProducts[prodIndex];
+        const hasVariants = !!prod.hasVariants && Array.isArray(prod.variants) && prod.variants.length > 0;
+        let updatedVariants = hasVariants ? [...(prod.variants || [])] : undefined;
+        let matchedVariantName = '';
+        let matchedVariantId: string | undefined;
+        let appliedDelta = 0;
+
+        if (hasVariants && updatedVariants) {
+          const vIdx = item.variantId
+            ? updatedVariants.findIndex((v) => v.id === item.variantId)
+            : -1;
+          if (vIdx === -1) {
+            // کالای دارای تنوع بدون شناسه تنوع معتبر: از تغییر موجودی و ثبت حرکت کاذب جلوگیری شود
+            return;
           }
+          const targetVar = updatedVariants[vIdx];
+          const oldVarStock = Number(targetVar.stock) || 0;
+          const rawVarStock = oldVarStock - qty;
+          const newVarStock = settings.allowNegativeStock ? rawVarStock : Math.max(0, rawVarStock);
+          appliedDelta = newVarStock - oldVarStock;
+          matchedVariantId = targetVar.id;
+          matchedVariantName = targetVar.name;
+          updatedVariants[vIdx] = { ...targetVar, stock: newVarStock };
+        }
 
-          const rawProdStock = (Number(prod.stock) || 0) - item.quantity;
-          const newStock = hasVariants && updatedVariants && updatedVariants.length > 0
+        const oldProdStock = Number(prod.stock) || 0;
+        const rawProdStock = oldProdStock - qty;
+        const newStock =
+          hasVariants && updatedVariants
             ? updatedVariants.reduce((s, v) => s + (Number(v.stock) || 0), 0)
-            : (settings.allowNegativeStock ? rawProdStock : Math.max(0, rawProdStock));
+            : settings.allowNegativeStock
+            ? rawProdStock
+            : Math.max(0, rawProdStock);
 
-          currentProducts[prodIndex] = {
-            ...prod,
-            variants: hasVariants ? updatedVariants : undefined,
-            stock: newStock,
-            updatedAt: today,
-          };
+        if (!hasVariants) {
+          appliedDelta = newStock - oldProdStock;
+        }
 
-          // Record kardex / stock movement
+        currentProducts[prodIndex] = {
+          ...prod,
+          variants: hasVariants ? updatedVariants : undefined,
+          stock: newStock,
+          updatedAt: today,
+        };
+
+        if (appliedDelta !== 0) {
+          const variantLabel = matchedVariantName ? ` (${matchedVariantName})` : '';
           newMovements.push({
             id: `mov-${Date.now()}-${Math.random().toString(36).substring(2, 5)}`,
             productId: prod.id,
             productName: `${prod.name}${variantLabel}`,
+            variantId: matchedVariantId,
+            variantName: matchedVariantName || undefined,
             type: 'sale',
-            quantity: -item.quantity,
+            quantity: appliedDelta,
             remainingStock: newStock,
             invoiceId: newInvoice.id,
             invoiceNumber: newInvoice.invoiceNumber,
             date: today,
-            note: `کسر بابت فاکتور فروش شماره ${newInvoice.invoiceNumber}${variantLabel ? ` [تنوع: ${item.variantName || variantLabel.replace(/[()]/g, '')}]` : ''}`,
+            note: `کسر بابت فاکتور فروش شماره ${newInvoice.invoiceNumber}${matchedVariantName ? ` [تنوع: ${matchedVariantName}]` : ''}`,
           });
         }
       });
@@ -536,6 +560,7 @@ export default function App() {
       setViewingInvoice(savedInvoice);
     }
 
+    setPreselectedCustomerForInvoice(null);
     setActiveTab('invoices');
   };
 
@@ -545,6 +570,7 @@ export default function App() {
       showToast('دسترسی غیرمجاز: سمت کاربری شما مجوز ویرایش فاکتور فروش را ندارد.');
       return;
     }
+    setPreselectedCustomerForInvoice(null);
     setEditingInvoice(invoice);
     setActiveTab('new-invoice');
   };
@@ -555,10 +581,10 @@ export default function App() {
       return;
     }
     const today = getCurrentJalaliDate();
+    let currentProducts = [...products];
 
     // If auto-deduct stock is enabled, adjust inventory stock based on quantity changes
     if (settings.autoDeductStock !== false) {
-      let currentProducts = [...products];
       const newMovements: StockMovement[] = [];
 
       const applyItemStockDelta = (
@@ -574,26 +600,37 @@ export default function App() {
         const prod = currentProducts[prodIndex];
         const hasVariants = !!prod.hasVariants && Array.isArray(prod.variants) && prod.variants.length > 0;
         let updatedVariants = hasVariants ? [...(prod.variants || [])] : undefined;
-        let variantLabel = '';
+        let matchedVariantId: string | undefined;
+        let matchedVariantName = '';
+        let appliedDelta = 0;
 
-        if (hasVariants && updatedVariants && variantId) {
-          updatedVariants = updatedVariants.map((v) => {
-            if (v.id === variantId) {
-              variantLabel = ` (${v.name})`;
-              const rawVarStock = (Number(v.stock) || 0) - qtySoldDelta;
-              return { ...v, stock: settings.allowNegativeStock ? rawVarStock : Math.max(0, rawVarStock) };
-            }
-            return v;
-          });
+        if (hasVariants && updatedVariants) {
+          const vIdx = variantId ? updatedVariants.findIndex((v) => v.id === variantId) : -1;
+          if (vIdx === -1) {
+            return;
+          }
+          const targetVar = updatedVariants[vIdx];
+          const oldVarStock = Number(targetVar.stock) || 0;
+          const rawVarStock = oldVarStock - qtySoldDelta;
+          const newVarStock = settings.allowNegativeStock ? rawVarStock : Math.max(0, rawVarStock);
+          appliedDelta = newVarStock - oldVarStock;
+          matchedVariantId = targetVar.id;
+          matchedVariantName = targetVar.name;
+          updatedVariants[vIdx] = { ...targetVar, stock: newVarStock };
         }
 
-        const rawProdStock = (Number(prod.stock) || 0) - qtySoldDelta;
+        const oldProdStock = Number(prod.stock) || 0;
+        const rawProdStock = oldProdStock - qtySoldDelta;
         const newStock =
-          hasVariants && updatedVariants && updatedVariants.length > 0
+          hasVariants && updatedVariants
             ? updatedVariants.reduce((s, v) => s + (Number(v.stock) || 0), 0)
             : settings.allowNegativeStock
             ? rawProdStock
             : Math.max(0, rawProdStock);
+
+        if (!hasVariants) {
+          appliedDelta = newStock - oldProdStock;
+        }
 
         currentProducts[prodIndex] = {
           ...prod,
@@ -602,18 +639,23 @@ export default function App() {
           updatedAt: today,
         };
 
-        newMovements.push({
-          id: `mov-${Date.now()}-${Math.random().toString(36).substring(2, 5)}`,
-          productId: prod.id,
-          productName: `${prod.name}${variantLabel}`,
-          type: qtySoldDelta > 0 ? 'sale' : 'return',
-          quantity: -qtySoldDelta,
-          remainingStock: newStock,
-          invoiceId: updatedInvoice.id,
-          invoiceNumber: updatedInvoice.invoiceNumber,
-          date: today,
-          note: `${reasonPrefix}${variantLabel ? ` [تنوع: ${variantName || variantLabel.replace(/[()]/g, '')}]` : ''}`,
-        });
+        if (appliedDelta !== 0) {
+          const variantLabel = matchedVariantName ? ` (${matchedVariantName})` : '';
+          newMovements.push({
+            id: `mov-${Date.now()}-${Math.random().toString(36).substring(2, 5)}`,
+            productId: prod.id,
+            productName: `${prod.name}${variantLabel}`,
+            variantId: matchedVariantId,
+            variantName: matchedVariantName || variantName || undefined,
+            type: appliedDelta < 0 ? 'sale' : 'return',
+            quantity: appliedDelta,
+            remainingStock: newStock,
+            invoiceId: updatedInvoice.id,
+            invoiceNumber: updatedInvoice.invoiceNumber,
+            date: today,
+            note: `${reasonPrefix}${matchedVariantName ? ` [تنوع: ${matchedVariantName}]` : ''}`,
+          });
+        }
       };
 
       if (!originalInvoice.isProforma && !updatedInvoice.isProforma) {
@@ -748,7 +790,7 @@ export default function App() {
     }
 
     if (convertedFromProformaDuringEdit && liveSettings.telegramBotEnabled) {
-      const hasGoods = hasPhysicalGoods(savedUpdatedInvoice, products);
+      const hasGoods = hasPhysicalGoods(savedUpdatedInvoice, currentProducts);
       const shouldSendExitIssue =
         liveSettings.telegramAutoSendExitSlipIssue ??
         (Boolean(liveSettings.telegramAutoSendExitSlip) && liveSettings.telegramAutoSendOnlyConfirmed === false);
@@ -833,50 +875,70 @@ export default function App() {
     if (settings.autoDeductStock !== false) {
       proformaInvoice.items.forEach((item) => {
         if (!item.productId || isServiceItem(item, currentProducts)) return;
+        const qty = Number(item.quantity) || 0;
+        if (qty <= 0) return;
         const prodIndex = currentProducts.findIndex((p) => p.id === item.productId);
-        if (prodIndex !== -1) {
-          const prod = currentProducts[prodIndex];
-          const hasVariants = !!prod.hasVariants && Array.isArray(prod.variants) && prod.variants.length > 0;
-          let updatedVariants = hasVariants ? [...(prod.variants || [])] : undefined;
-          let variantLabel = '';
+        if (prodIndex === -1) return;
 
-          if (hasVariants && updatedVariants && item.variantId) {
-            updatedVariants = updatedVariants.map((v) => {
-              if (v.id === item.variantId) {
-                variantLabel = ` (${v.name})`;
-                const rawVarStock = (Number(v.stock) || 0) - item.quantity;
-                return { ...v, stock: settings.allowNegativeStock ? rawVarStock : Math.max(0, rawVarStock) };
-              }
-              return v;
-            });
+        const prod = currentProducts[prodIndex];
+        const hasVariants = !!prod.hasVariants && Array.isArray(prod.variants) && prod.variants.length > 0;
+        let updatedVariants = hasVariants ? [...(prod.variants || [])] : undefined;
+        let matchedVariantId: string | undefined;
+        let matchedVariantName = '';
+        let appliedDelta = 0;
+
+        if (hasVariants && updatedVariants) {
+          const vIdx = item.variantId
+            ? updatedVariants.findIndex((v) => v.id === item.variantId)
+            : -1;
+          if (vIdx === -1) {
+            return;
           }
+          const targetVar = updatedVariants[vIdx];
+          const oldVarStock = Number(targetVar.stock) || 0;
+          const rawVarStock = oldVarStock - qty;
+          const newVarStock = settings.allowNegativeStock ? rawVarStock : Math.max(0, rawVarStock);
+          appliedDelta = newVarStock - oldVarStock;
+          matchedVariantId = targetVar.id;
+          matchedVariantName = targetVar.name;
+          updatedVariants[vIdx] = { ...targetVar, stock: newVarStock };
+        }
 
-          const rawStock = (Number(prod.stock) || 0) - item.quantity;
-          const newStock =
-            hasVariants && updatedVariants && updatedVariants.length > 0
-              ? updatedVariants.reduce((s, v) => s + (Number(v.stock) || 0), 0)
-              : settings.allowNegativeStock
-              ? rawStock
-              : Math.max(0, rawStock);
+        const oldStock = Number(prod.stock) || 0;
+        const rawStock = oldStock - qty;
+        const newStock =
+          hasVariants && updatedVariants
+            ? updatedVariants.reduce((s, v) => s + (Number(v.stock) || 0), 0)
+            : settings.allowNegativeStock
+            ? rawStock
+            : Math.max(0, rawStock);
 
-          currentProducts[prodIndex] = {
-            ...prod,
-            variants: hasVariants ? updatedVariants : undefined,
-            stock: newStock,
-            updatedAt: today,
-          };
+        if (!hasVariants) {
+          appliedDelta = newStock - oldStock;
+        }
 
+        currentProducts[prodIndex] = {
+          ...prod,
+          variants: hasVariants ? updatedVariants : undefined,
+          stock: newStock,
+          updatedAt: today,
+        };
+
+        if (appliedDelta !== 0) {
+          const variantLabel = matchedVariantName ? ` (${matchedVariantName})` : '';
           newMovements.push({
             id: `mov-${Date.now()}-${Math.random().toString(36).substring(2, 5)}`,
             productId: prod.id,
             productName: `${prod.name}${variantLabel}`,
+            variantId: matchedVariantId,
+            variantName: matchedVariantName || undefined,
             type: 'sale',
-            quantity: -item.quantity,
+            quantity: appliedDelta,
             remainingStock: newStock,
             invoiceId: proformaInvoice.id,
             invoiceNumber: finalNumber,
             date: today,
-            note: `کسر بابت تبدیل پیش‌فاکتور ${proformaInvoice.invoiceNumber} به فاکتور رسمی ${finalNumber}${variantLabel ? ` [تنوع: ${item.variantName || variantLabel.replace(/[()]/g, '')}]` : ''}`,
+            note: `کسر بابت تبدیل پیش‌فاکتور ${proformaInvoice.invoiceNumber} به فاکتور رسمی ${finalNumber}${matchedVariantName ? ` [تنوع: ${matchedVariantName}]` : ''}`,
           });
         }
       });
@@ -984,7 +1046,7 @@ export default function App() {
 
     // حواله خروج به صورت اتمیک داخل saveInvoiceTransaction صادر و همگام‌سازی شده است
     const savedConvertedInvoice = StorageService.getInvoices().find((inv) => inv.id === proformaInvoice.id) || convertedInvoice;
-    const hasGoods = hasPhysicalGoods(savedConvertedInvoice, products);
+    const hasGoods = hasPhysicalGoods(savedConvertedInvoice, currentProducts);
     const assignedSlipLog = hasGoods ? (StorageService.getExitSlipLogs()[proformaInvoice.id] || savedConvertedInvoice.exitSlip || null) : null;
 
     showToast(
@@ -1039,48 +1101,57 @@ export default function App() {
 
     invoice.items.forEach((item) => {
       if (!item.productId || isServiceItem(item, currentProducts)) return;
+      const qty = Number(item.quantity) || 0;
+      if (qty <= 0) return;
       const prodIndex = currentProducts.findIndex((p) => p.id === item.productId);
-      if (prodIndex !== -1) {
-        const prod = currentProducts[prodIndex];
-        const hasVariants = !!prod.hasVariants && Array.isArray(prod.variants) && prod.variants.length > 0;
-        let updatedVariants = hasVariants ? [...(prod.variants || [])] : undefined;
-        let variantLabel = '';
+      if (prodIndex === -1) return;
 
-        if (hasVariants && updatedVariants && item.variantId) {
-          updatedVariants = updatedVariants.map((v) => {
-            if (v.id === item.variantId) {
-              variantLabel = ` (${v.name})`;
-              return { ...v, stock: (Number(v.stock) || 0) + (Number(item.quantity) || 0) };
-            }
-            return v;
-          });
+      const prod = currentProducts[prodIndex];
+      const hasVariants = !!prod.hasVariants && Array.isArray(prod.variants) && prod.variants.length > 0;
+      let updatedVariants = hasVariants ? [...(prod.variants || [])] : undefined;
+      let matchedVariantId: string | undefined;
+      let matchedVariantName = '';
+
+      if (hasVariants && updatedVariants) {
+        const vIdx = item.variantId
+          ? updatedVariants.findIndex((v) => v.id === item.variantId)
+          : -1;
+        if (vIdx === -1) {
+          return;
         }
-
-        const newStock =
-          hasVariants && updatedVariants && updatedVariants.length > 0
-            ? updatedVariants.reduce((s, v) => s + (Number(v.stock) || 0), 0)
-            : (Number(prod.stock) || 0) + (Number(item.quantity) || 0);
-
-        currentProducts[prodIndex] = {
-          ...prod,
-          variants: hasVariants ? updatedVariants : undefined,
-          stock: newStock,
-          updatedAt: today,
-        };
-
-        returnMovements.push({
-          id: `mov-${Date.now()}-${Math.random().toString(36).substring(2, 5)}`,
-          productId: prod.id,
-          productName: `${prod.name}${variantLabel}`,
-          type: 'return',
-          quantity: item.quantity,
-          remainingStock: newStock,
-          invoiceId: invoice.id,
-          invoiceNumber: invoice.invoiceNumber,
-          date: today,
-          note: `برگشت به انبار بابت مرجوعی فاکتور ${invoice.invoiceNumber}${variantLabel ? ` [تنوع: ${item.variantName || variantLabel.replace(/[()]/g, '')}]` : ''}`,
-        });
+        const targetVar = updatedVariants[vIdx];
+        matchedVariantId = targetVar.id;
+        matchedVariantName = targetVar.name;
+        updatedVariants[vIdx] = { ...targetVar, stock: (Number(targetVar.stock) || 0) + qty };
       }
+
+      const newStock =
+        hasVariants && updatedVariants
+          ? updatedVariants.reduce((s, v) => s + (Number(v.stock) || 0), 0)
+          : (Number(prod.stock) || 0) + qty;
+
+      currentProducts[prodIndex] = {
+        ...prod,
+        variants: hasVariants ? updatedVariants : undefined,
+        stock: newStock,
+        updatedAt: today,
+      };
+
+      const variantLabel = matchedVariantName ? ` (${matchedVariantName})` : '';
+      returnMovements.push({
+        id: `mov-${Date.now()}-${Math.random().toString(36).substring(2, 5)}`,
+        productId: prod.id,
+        productName: `${prod.name}${variantLabel}`,
+        variantId: matchedVariantId,
+        variantName: matchedVariantName || undefined,
+        type: 'return',
+        quantity: qty,
+        remainingStock: newStock,
+        invoiceId: invoice.id,
+        invoiceNumber: invoice.invoiceNumber,
+        date: today,
+        note: `برگشت به انبار بابت مرجوعی فاکتور ${invoice.invoiceNumber}${matchedVariantName ? ` [تنوع: ${matchedVariantName}]` : ''}`,
+      });
     });
 
     // Mark invoice as deleted so background sync never resurrects it
@@ -1838,6 +1909,8 @@ export default function App() {
       showToast('دسترسی غیرمجاز: سمت کاربری شما مجوز صدور فاکتور فروش را ندارد.');
       return;
     }
+    setEditingInvoice(null);
+    setPreselectedCustomerForInvoice(customer);
     setActiveTab('new-invoice');
   };
 
@@ -1950,13 +2023,26 @@ export default function App() {
       newProductsCreated.forEach((p) => StorageService.saveProduct(p));
     }
 
-    // Update buyPrice / purchasePrice of existing physical products if a new positive buyPrice was entered
+    // Update buyPrice / purchasePrice of existing physical products (and variant buyPrice) if a new positive buyPrice was entered
     try {
       const latestProducts = StorageService.getProducts();
       newPurchaseInvoice.items.forEach((item) => {
         if (item.isService || item.itemType === 'service' || !item.productId || (item.buyPrice || 0) <= 0) return;
         const existingProd = latestProducts.find((p) => p.id === item.productId);
-        if (existingProd && existingProd.buyPrice !== item.buyPrice) {
+        if (!existingProd) return;
+
+        if (item.variantId && existingProd.hasVariants && Array.isArray(existingProd.variants)) {
+          const targetVar = existingProd.variants.find((v) => v.id === item.variantId);
+          if (targetVar && targetVar.buyPrice !== item.buyPrice) {
+            StorageService.saveProduct({
+              ...existingProd,
+              variants: existingProd.variants.map((v) =>
+                v.id === item.variantId ? { ...v, buyPrice: item.buyPrice } : v
+              ),
+              updatedAt: getCurrentJalaliDate(),
+            });
+          }
+        } else if (existingProd.buyPrice !== item.buyPrice) {
           StorageService.saveProduct({
             ...existingProd,
             buyPrice: item.buyPrice,
@@ -2206,19 +2292,20 @@ export default function App() {
     };
     StorageService.saveInboundReceipt(updatedReceipt);
 
-    // 2. Increase inventory stock for each product by receivedQuantity and record movements
+    // 2. Increase inventory stock for each product (and specific variant) by receivedQuantity and record movements
     verifiedItems.forEach((item) => {
       if (item.receivedQuantity > 0) {
         StorageService.adjustStock(
           item.productId,
           'purchase',
           item.receivedQuantity,
-          `ورود به انبار طی حواله ${receipt.receiptNumber} (فاکتور خرید ${receipt.purchaseInvoiceNumber})${
+          `ورود به انبار طی حواله ${receipt.receiptNumber}${item.variantName ? ` [تنوع: ${item.variantName}]` : ''} (فاکتور خرید ${receipt.purchaseInvoiceNumber})${
             item.discrepancy !== 0
               ? ` [مغایرت: ${item.discrepancy > 0 ? '+' : ''}${item.discrepancy} ${item.discrepancyReason || ''}]`
               : ''
           }`,
-          receipt.purchaseInvoiceNumber
+          receipt.purchaseInvoiceNumber,
+          item.variantId
         );
       }
     });
@@ -2707,6 +2794,7 @@ export default function App() {
         onLogout={handleLogout}
         onOpenNewInvoice={() => {
           setEditingInvoice(null);
+          setPreselectedCustomerForInvoice(null);
           setActiveTab('new-invoice');
         }}
         onOpenSettings={() => {
@@ -2736,6 +2824,7 @@ export default function App() {
           onLogout={handleLogout}
           onOpenNewInvoice={() => {
             setEditingInvoice(null);
+            setPreselectedCustomerForInvoice(null);
             setActiveTab('new-invoice');
           }}
           onOpenSettings={() => {
@@ -2782,6 +2871,7 @@ export default function App() {
             onNewInvoice={() => {
               if (currentUser?.permissions.canCreateInvoice) {
                 setEditingInvoice(null);
+                setPreselectedCustomerForInvoice(null);
                 setActiveTab('new-invoice');
               }
             }}
@@ -2800,11 +2890,18 @@ export default function App() {
 
         {activeTab === 'new-invoice' && isTabPermitted('new-invoice', currentUser, settings) && (
           <InvoiceBuilder
-            key={editingInvoice ? `edit-${editingInvoice.id}` : 'new-invoice'}
+            key={
+              editingInvoice
+                ? `edit-${editingInvoice.id}`
+                : preselectedCustomerForInvoice
+                ? `new-invoice-cust-${preselectedCustomerForInvoice.id}`
+                : 'new-invoice'
+            }
             products={products}
             customers={customers}
             settings={settings}
             editingInvoice={editingInvoice}
+            initialCustomer={editingInvoice ? null : preselectedCustomerForInvoice}
             currentUser={currentUser || undefined}
             onToggleSidebar={handleToggleSidebar}
             onSaveInvoice={handleSaveInvoice}
@@ -2814,6 +2911,7 @@ export default function App() {
             onBulkUpdateProducts={handleBulkUpdateProducts}
             onCancel={() => {
               setEditingInvoice(null);
+              setPreselectedCustomerForInvoice(null);
               setActiveTab(getDefaultTabForUser(currentUser, settings));
             }}
           />
@@ -2833,6 +2931,7 @@ export default function App() {
             onNewInvoice={() => {
               if (!isReadOnlyUser(currentUser) && currentUser?.permissions.canCreateInvoice) {
                 setEditingInvoice(null);
+                setPreselectedCustomerForInvoice(null);
                 setActiveTab('new-invoice');
               }
             }}
@@ -2860,6 +2959,7 @@ export default function App() {
             onDeletePurchaseInvoice={handleDeletePurchaseInvoice}
             onNavigateToWarehouseReceipt={(receiptId) => {
               setSelectedInboundReceiptId(receiptId);
+              setInventorySubTab('inbound-receipts');
               setActiveTab('inventory');
             }}
           />
@@ -2983,6 +3083,8 @@ export default function App() {
             currentUser={currentUser || undefined}
             onOpenNewInvoice={() => {
               if (currentUser?.permissions.canCreateInvoice) {
+                setEditingInvoice(null);
+                setPreselectedCustomerForInvoice(null);
                 setActiveTab('new-invoice');
               }
             }}
@@ -3200,6 +3302,7 @@ export default function App() {
         currentUser={currentUser || undefined}
         onNewInvoice={() => {
           setEditingInvoice(null);
+          setPreselectedCustomerForInvoice(null);
           setActiveTab('new-invoice');
         }}
         onLogout={handleLogout}

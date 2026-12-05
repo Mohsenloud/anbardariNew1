@@ -6,6 +6,8 @@ import { exportInvoicesListToExcel } from '../utils/excelHelper';
 import { StorageService } from '../utils/storage';
 import { canUserSettleInvoice, isReadOnlyUser } from '../utils/permissions';
 import { sendProformaFollowUpReminder } from '../utils/telegramService';
+import { isServiceItem } from '../utils/serviceHelper';
+import { getAvailableStockForItem } from '../utils/productVariants';
 import { CustomerExportModal } from './CustomerExportModal';
 import { InvoiceQuickDetailsModal } from './InvoiceQuickDetailsModal';
 import { CustomerBulkPaymentModal } from './CustomerBulkPaymentModal';
@@ -378,15 +380,32 @@ export const InvoicesList: React.FC<InvoicesListProps> = ({
     return { totalAmount, totalCollected, totalDebt };
   }, [filteredInvoices]);
 
-  // Overall KPI calculations
-  const totalSalesVolume = useMemo(() => invoices.reduce((sum, inv) => sum + inv.finalTotal, 0), [invoices]);
+  // Overall KPI calculations (excluding proformas)
+  const regularInvoices = useMemo(() => invoices.filter((inv) => !inv.isProforma), [invoices]);
+  const regularStatusCounts = useMemo(() => {
+    let paid = 0;
+    let partial = 0;
+    let unpaid = 0;
+    regularInvoices.forEach((inv) => {
+      if (inv.paymentStatus === 'paid') paid++;
+      else if (inv.paymentStatus === 'partial') partial++;
+      else unpaid++;
+    });
+    return { paid, partial, unpaid };
+  }, [regularInvoices]);
+  const totalSalesVolume = useMemo(
+    () => regularInvoices.reduce((sum, inv) => sum + inv.finalTotal, 0),
+    [regularInvoices]
+  );
   const totalReceivedCash = useMemo(() => {
-    return invoices.reduce((sum, inv) => {
+    return regularInvoices.reduce((sum, inv) => {
       if (inv.paymentStatus === 'paid') return sum + inv.finalTotal;
-      if (inv.paymentStatus === 'partial') return sum + (inv.paidAmount || 0);
+      if (inv.paymentStatus === 'partial') {
+        return sum + Math.min(inv.finalTotal, Math.max(0, inv.paidAmount || 0));
+      }
       return sum;
     }, 0);
-  }, [invoices]);
+  }, [regularInvoices]);
   const totalPendingDebt = Math.max(0, totalSalesVolume - totalReceivedCash);
 
   // Debtor customers for bulk payment settlement
@@ -770,7 +789,7 @@ export const InvoicesList: React.FC<InvoicesListProps> = ({
               </div>
             </div>
             <span className="text-[10px] bg-emerald-50 text-emerald-700 border border-emerald-200 px-2 py-0.5 rounded-lg font-bold">
-              {toPersianDigits(statusCounts.paid)} تسویه
+              {toPersianDigits(regularStatusCounts.paid)} تسویه
             </span>
           </div>
 
@@ -785,7 +804,7 @@ export const InvoicesList: React.FC<InvoicesListProps> = ({
               </div>
             </div>
             <span className="text-[10px] bg-amber-50 text-amber-800 border border-amber-200 px-2 py-0.5 rounded-lg font-bold">
-              {toPersianDigits(statusCounts.unpaid + statusCounts.partial)} باز
+              {toPersianDigits(regularStatusCounts.unpaid + regularStatusCounts.partial)} باز
             </span>
           </div>
         </div>
@@ -2009,16 +2028,17 @@ export const InvoicesList: React.FC<InvoicesListProps> = ({
                     </thead>
                     <tbody className="divide-y divide-slate-100">
                       {proformaToConvert.items.map((item, idx) => {
-                        const prod = products.find((p) => p.id === item.productId);
-                        const currentStock = prod ? prod.stock : 0;
-                        const isSufficient = currentStock >= item.quantity;
+                        const rowIsService = !item.productId || isServiceItem(item, products);
+                        const prod = !rowIsService ? products.find((p) => p.id === item.productId) : undefined;
+                        const currentStock = prod ? getAvailableStockForItem(prod, item.variantId) : 0;
+                        const isSufficient = rowIsService || !prod ? true : currentStock >= item.quantity;
                         const remaining = currentStock - item.quantity;
 
                         return (
                           <tr key={idx} className="hover:bg-slate-50">
                             <td className="p-2 font-medium text-slate-800">
                               {item.productName}
-                              {item.variantName && (
+                              {item.variantName && !item.productName.includes(item.variantName) && (
                                 <span className="text-slate-400 text-[10.5px] mr-1">
                                   ({item.variantName})
                                 </span>
@@ -2028,10 +2048,24 @@ export const InvoicesList: React.FC<InvoicesListProps> = ({
                               {toPersianDigits(item.quantity)} {item.unit}
                             </td>
                             <td className="p-2 text-center font-mono text-slate-700">
-                              {toPersianDigits(currentStock)} {item.unit}
+                              {rowIsService ? (
+                                <span className="text-slate-400">—</span>
+                              ) : prod ? (
+                                <span>{toPersianDigits(currentStock)} {item.unit}</span>
+                              ) : (
+                                <span className="text-slate-400">—</span>
+                              )}
                             </td>
                             <td className="p-2 text-center">
-                              {isSufficient ? (
+                              {rowIsService ? (
+                                <span className="inline-flex items-center gap-1 text-[11px] text-sky-700 bg-sky-50 px-2 py-0.5 rounded font-bold">
+                                  خدمت / غیرانباری
+                                </span>
+                              ) : !prod ? (
+                                <span className="inline-flex items-center gap-1 text-[11px] text-slate-600 bg-slate-100 px-2 py-0.5 rounded font-bold">
+                                  ناموجود در کاتالوگ
+                                </span>
+                              ) : isSufficient ? (
                                 <span className="inline-flex items-center gap-1 text-[11px] text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded font-bold">
                                   <CheckCircle2 className="w-3 h-3" />
                                   <span>کافی (باقی: {toPersianDigits(remaining)})</span>

@@ -48,6 +48,7 @@ import {
   renameCategoryCode,
 } from './codeGenerator';
 import { apiFetch, hasAuthToken } from './authClient';
+import { normalizeSearchText } from './searchHelper';
 
 function safeLocalStorageSet(key: string, value: string): boolean {
   try {
@@ -2959,6 +2960,46 @@ export const StorageService = {
   } {
     const rawEntries: Omit<CustomerLedgerEntry, 'balance' | 'balanceStatus'>[] = [];
 
+    const normalizePhoneKey = (phone?: string): string => {
+      const digits = toEnglishDigits(phone || '').replace(/[^\d]/g, '');
+      if (digits.length >= 10) return digits.slice(-10);
+      return digits;
+    };
+
+    const normalizeIdDigits = (val?: string): string =>
+      toEnglishDigits(val || '').replace(/[^\d]/g, '').trim();
+
+    const normalizeJalaliSortKey = (dateStr?: string): string => {
+      const clean = toEnglishDigits(dateStr || '').trim().replace(/-/g, '/');
+      const parts = clean.split('/');
+      if (parts.length === 3) {
+        return `${parts[0].padStart(4, '0')}/${parts[1].padStart(2, '0')}/${parts[2].padStart(2, '0')}`;
+      }
+      return clean;
+    };
+
+    const custNormName = normalizeSearchText(customer.name);
+    const custPhone = normalizePhoneKey(customer.phone);
+    const custNatId = normalizeIdDigits(customer.nationalId);
+    const isRealCustomerId =
+      Boolean(customer.id) &&
+      !customer.id.startsWith('adhoc-') &&
+      customer.id !== 'cust-public' &&
+      customer.id !== 'guest';
+
+    let allRegisteredCustomers: Customer[] = [];
+    try {
+      allRegisteredCustomers = StorageService.getCustomers();
+    } catch {
+      allRegisteredCustomers = [];
+    }
+    const sameNameCustomers = custNormName
+      ? allRegisteredCustomers.filter((c) => normalizeSearchText(c.name) === custNormName)
+      : [];
+    const hasMultipleHomonyms = sameNameCustomers.length > 1;
+    const isRegisteredHomonym =
+      hasMultipleHomonyms && sameNameCustomers.some((c) => c.id === customer.id);
+
     // 0. Map product IDs to their recorded inbound/purchase suppliers
     const productSuppliersMap = new Map<string, Set<string>>();
     try {
@@ -2977,6 +3018,7 @@ export const StorageService = {
       });
       const purchases = StorageService.getPurchaseInvoices();
       purchases.forEach((pur) => {
+        if (pur.status === 'cancelled') return;
         if (pur.supplierName && pur.supplierName.trim()) {
           pur.items.forEach((it) => {
             if (it.productId) {
@@ -2995,10 +3037,42 @@ export const StorageService = {
     // 1. Process all sales invoices (excluding proformas)
     const customerInvoices = invoices.filter((inv) => {
       if (inv.isProforma) return false;
-      return (
-        (inv.customerId && inv.customerId === customer.id) ||
-        (inv.customerName && inv.customerName.trim().toLowerCase() === customer.name.trim().toLowerCase())
-      );
+      const invCustId = (inv.customerId || '').trim();
+      if (invCustId && invCustId !== 'guest' && !invCustId.startsWith('adhoc-')) {
+        if (invCustId === customer.id) return true;
+        if (isRealCustomerId) return false;
+      }
+
+      const invNormName = normalizeSearchText(inv.customerName);
+      if (!custNormName || invNormName !== custNormName) return false;
+
+      const invPhone = normalizePhoneKey(inv.customerPhone);
+      if (invPhone && custPhone && invPhone !== custPhone) return false;
+
+      const invNatId = normalizeIdDigits(inv.customerNationalId);
+      if (invNatId && custNatId && invNatId !== custNatId) return false;
+
+      if (isRegisteredHomonym) {
+        if (invPhone) {
+          const phoneMatches = sameNameCustomers.filter(
+            (c) => normalizePhoneKey(c.phone) === invPhone
+          );
+          if (phoneMatches.length > 0) {
+            return custPhone === invPhone;
+          }
+        }
+        if (invNatId) {
+          const natMatches = sameNameCustomers.filter(
+            (c) => normalizeIdDigits(c.nationalId) === invNatId
+          );
+          if (natMatches.length > 0) {
+            return custNatId === invNatId;
+          }
+        }
+        return sameNameCustomers[0]?.id === customer.id;
+      }
+
+      return true;
     });
 
     let unpaidInvoicesCount = 0;
@@ -3093,10 +3167,17 @@ export const StorageService = {
 
     // 2. Process all standalone transactions for this customer
     const customerTxns = transactions.filter((t) => {
-      return (
-        (t.customerId && t.customerId === customer.id) ||
-        (t.customerName && t.customerName.trim().toLowerCase() === customer.name.trim().toLowerCase())
-      );
+      const txnCustId = (t.customerId || '').trim();
+      if (txnCustId && txnCustId !== 'guest' && !txnCustId.startsWith('adhoc-')) {
+        if (txnCustId === customer.id) return true;
+        if (isRealCustomerId) return false;
+      }
+      const txnNormName = normalizeSearchText(t.customerName);
+      if (!custNormName || txnNormName !== custNormName) return false;
+      if (isRegisteredHomonym) {
+        return sameNameCustomers[0]?.id === customer.id;
+      }
+      return true;
     });
 
     customerTxns.forEach((txn) => {
@@ -3136,10 +3217,38 @@ export const StorageService = {
     // 2.5. Process all purchase invoices where this customer/party is the supplier/vendor
     const allPurchases = purchaseInvoices || StorageService.getPurchaseInvoices();
     const customerPurchases = allPurchases.filter((pur) => {
-      return (
-        pur.supplierName &&
-        pur.supplierName.trim().toLowerCase() === customer.name.trim().toLowerCase()
-      );
+      if (pur.status === 'cancelled') return false;
+
+      const purNormName = normalizeSearchText(pur.supplierName);
+      if (!custNormName || purNormName !== custNormName) return false;
+
+      const purPhone = normalizePhoneKey(pur.supplierPhone);
+      if (purPhone && custPhone && purPhone !== custPhone) return false;
+
+      const purEco = normalizeIdDigits(pur.supplierEconomicCode);
+      if (purEco && custNatId && purEco !== custNatId) return false;
+
+      if (isRegisteredHomonym) {
+        if (purPhone) {
+          const phoneMatches = sameNameCustomers.filter(
+            (c) => normalizePhoneKey(c.phone) === purPhone
+          );
+          if (phoneMatches.length > 0) {
+            return custPhone === purPhone;
+          }
+        }
+        if (purEco) {
+          const ecoMatches = sameNameCustomers.filter(
+            (c) => normalizeIdDigits(c.nationalId) === purEco
+          );
+          if (ecoMatches.length > 0) {
+            return custNatId === purEco;
+          }
+        }
+        return sameNameCustomers[0]?.id === customer.id;
+      }
+
+      return true;
     });
 
     customerPurchases.forEach((pur) => {
@@ -3224,7 +3333,7 @@ export const StorageService = {
 
     // 3. Chronological sorting
     rawEntries.sort((a, b) => {
-      const cmp = a.date.localeCompare(b.date);
+      const cmp = normalizeJalaliSortKey(a.date).localeCompare(normalizeJalaliSortKey(b.date));
       if (cmp !== 0) return cmp;
       
       // On the same date, invoice/purchase_invoice should appear before payment
@@ -4037,32 +4146,78 @@ export const StorageService = {
     type: StockMovementType,
     quantity: number,
     note?: string,
-    referenceInvoice?: string
+    referenceInvoice?: string,
+    variantId?: string
   ) {
+    const absQuantity = Math.abs(Number(quantity) || 0);
+    if (absQuantity === 0) return;
+
     const products = this.getProducts();
     const prod = products.find((p) => p.id === productId);
     if (!prod) return;
 
     const isAdding = type === 'purchase' || type === 'return' || (type === 'adjustment' && quantity > 0);
-    const absQuantity = Math.abs(quantity);
-    const newStock = isAdding ? prod.stock + absQuantity : Math.max(0, prod.stock - absQuantity);
+    const hasVariants = !!prod.hasVariants && Array.isArray(prod.variants) && prod.variants.length > 0;
+    const today = getCurrentJalaliDate();
+
+    let newStock = Number(prod.stock) || 0;
+    let actualDelta = 0;
+    let matchedVariantId: string | undefined;
+    let matchedVariantName: string | undefined;
+
+    if (hasVariants && prod.variants) {
+      let targetIdx = variantId ? prod.variants.findIndex((v) => v.id === variantId) : -1;
+      if (targetIdx === -1 && !variantId && prod.variants.length === 1) {
+        targetIdx = 0;
+      }
+      if (targetIdx === -1) {
+        // Variant product without matching variantId: do not desync prod.stock from prod.variants
+        return;
+      }
+      const targetVariant = prod.variants[targetIdx];
+      const oldVStock = Number(targetVariant.stock) || 0;
+      const newVStock = isAdding ? oldVStock + absQuantity : Math.max(0, oldVStock - absQuantity);
+      actualDelta = newVStock - oldVStock;
+      matchedVariantId = targetVariant.id;
+      matchedVariantName = targetVariant.name;
+
+      prod.variants = prod.variants.map((v, idx) =>
+        idx === targetIdx ? { ...v, stock: newVStock } : v
+      );
+      newStock = prod.variants.reduce((sum, v) => sum + (Number(v.stock) || 0), 0);
+    } else {
+      const oldStock = Number(prod.stock) || 0;
+      newStock = isAdding ? oldStock + absQuantity : Math.max(0, oldStock - absQuantity);
+      actualDelta = newStock - oldStock;
+    }
+
     prod.stock = newStock;
-    prod.updatedAt = getCurrentJalaliDate();
+    prod.updatedAt = today;
     this.saveProducts(products);
 
-    const movements = this.getMovements();
-    const newMovement: StockMovement = {
-      id: `mov-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
-      productId: prod.id,
-      productName: prod.name,
-      type,
-      quantity: isAdding ? absQuantity : -absQuantity,
-      remainingStock: newStock,
-      date: getCurrentJalaliDate(),
-      note: note || (isAdding ? 'ورود به انبار' : 'خروج از انبار'),
-      invoiceId: referenceInvoice,
-    };
-    this.saveMovements([newMovement, ...movements]);
+    if (actualDelta !== 0) {
+      const movements = this.getMovements();
+      const newMovement: StockMovement = {
+        id: `mov-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+        productId: prod.id,
+        productName: matchedVariantName ? `${prod.name} (${matchedVariantName})` : prod.name,
+        variantId: matchedVariantId,
+        variantName: matchedVariantName,
+        type,
+        quantity: actualDelta,
+        remainingStock: newStock,
+        date: today,
+        note:
+          note ||
+          `${actualDelta > 0 ? 'ورود به انبار' : 'خروج از انبار'}${
+            matchedVariantName ? ` [تنوع: ${matchedVariantName}]` : ''
+          }`,
+        invoiceId: referenceInvoice,
+      };
+      this.saveMovements([newMovement, ...movements]);
+    }
+
+    this.notifyChange();
   },
 
   getMovements(): StockMovement[] {
@@ -5578,7 +5733,9 @@ export const StorageService = {
     const isScrapped = returnData.healthStatus === 'scrapped';
 
     const updatedItems = targetTransfer.items.map((item) => {
-      const returnedItem = returnData.itemsReturned.find((r) => r.itemId === item.id || r.productId === item.productId);
+      const returnedItem = returnData.itemsReturned.find((r) =>
+        r.itemId ? r.itemId === item.id : r.productId === item.productId
+      );
       if (returnedItem && returnedItem.quantity > 0) {
         const newReturnedQty = (item.returnedQuantity || 0) + returnedItem.quantity;
 
@@ -5586,20 +5743,35 @@ export const StorageService = {
           const pIdx = updatedProducts.findIndex((p) => p.id === item.productId);
           if (pIdx !== -1) {
             const prod = { ...updatedProducts[pIdx] };
-            if (item.variantId && prod.hasVariants && Array.isArray(prod.variants)) {
-              prod.variants = prod.variants.map((v) => {
-                if (v.id === item.variantId) {
-                  return { ...v, stock: v.stock + returnedItem.quantity };
-                }
-                return v;
-              });
-              prod.stock = prod.variants.reduce((sum, v) => sum + (v.stock || 0), 0);
+            const hasVariants = !!prod.hasVariants && Array.isArray(prod.variants) && prod.variants.length > 0;
+            let matchedVariant = item.variantId && prod.variants
+              ? prod.variants.find((v) => v.id === item.variantId)
+              : undefined;
+            if (!matchedVariant && hasVariants && !item.variantId && prod.variants!.length === 1) {
+              matchedVariant = prod.variants![0];
+            }
+
+            if (hasVariants && !matchedVariant) {
+              return {
+                ...item,
+                returnedQuantity: newReturnedQty,
+              };
+            }
+
+            if (hasVariants && prod.variants && matchedVariant) {
+              prod.variants = prod.variants.map((v) =>
+                v.id === matchedVariant!.id
+                  ? { ...v, stock: (Number(v.stock) || 0) + returnedItem.quantity }
+                  : v
+              );
+              prod.stock = prod.variants.reduce((sum, v) => sum + (Number(v.stock) || 0), 0);
             } else {
-              prod.stock = prod.stock + returnedItem.quantity;
+              prod.stock = (Number(prod.stock) || 0) + returnedItem.quantity;
             }
             prod.updatedAt = getCurrentJalaliDate();
             updatedProducts[pIdx] = prod;
 
+            const resolvedVariantName = matchedVariant?.name || item.variantName;
             const vehicleTxt = returnData.returnVehicleInfo ? ` (با خودرو: ${returnData.returnVehicleInfo})` : '';
             const returnerTxt = returnData.returnerName ? ` توسط ${returnData.returnerName}` : '';
             const healthTxt =
@@ -5611,9 +5783,9 @@ export const StorageService = {
             newMovements.push({
               id: `mov-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
               productId: prod.id,
-              productName: prod.name,
-              variantId: item.variantId,
-              variantName: item.variantName,
+              productName: resolvedVariantName ? `${prod.name} (${resolvedVariantName})` : prod.name,
+              variantId: matchedVariant?.id || item.variantId,
+              variantName: resolvedVariantName,
               type: 'direct_in',
               quantity: returnedItem.quantity,
               remainingStock: prod.stock,

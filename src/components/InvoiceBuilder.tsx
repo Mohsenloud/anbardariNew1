@@ -5,6 +5,11 @@ import { confirmAction } from '../utils/confirmDialog';
 import { canUserViewBuyPrices } from '../utils/storage';
 import { isReadOnlyUser } from '../utils/permissions';
 import { isServiceItem } from '../utils/serviceHelper';
+import {
+  getProductEffectiveStock,
+  getAvailableStockForItem,
+  getProductEffectiveBuyPrice,
+} from '../utils/productVariants';
 import { NumericInput } from './NumericInput';
 import { 
   Plus, 
@@ -79,6 +84,7 @@ interface InvoiceBuilderProps {
   settings: StoreSettings;
   initialIsProforma?: boolean;
   editingInvoice?: Invoice | null;
+  initialCustomer?: Customer | null;
   currentUser?: AppUser;
   onSaveInvoice: (invoice: Invoice, shouldPrint: boolean) => void;
   onUpdateInvoice?: (originalInvoice: Invoice, updatedInvoice: Invoice, shouldPrint: boolean) => void;
@@ -95,6 +101,7 @@ export const InvoiceBuilder: React.FC<InvoiceBuilderProps> = ({
   settings,
   initialIsProforma = false,
   editingInvoice,
+  initialCustomer,
   currentUser,
   onSaveInvoice,
   onUpdateInvoice,
@@ -155,7 +162,7 @@ export const InvoiceBuilder: React.FC<InvoiceBuilderProps> = ({
     } catch {}
     return null;
   };
-  const savedDraft = !editingInvoice ? getSavedDraft() : null;
+  const savedDraft = !editingInvoice && !initialCustomer ? getSavedDraft() : null;
 
   const [invoiceType, setInvoiceType] = useState<'standard' | 'official' | 'thermal' | 'simple'>(() => {
     if (editingInvoice) return editingInvoice.type || 'standard';
@@ -174,26 +181,31 @@ export const InvoiceBuilder: React.FC<InvoiceBuilderProps> = ({
     if (editingInvoice && editingInvoice.customerId && editingInvoice.customerId !== 'guest') {
       return editingInvoice.customerId;
     }
+    if (initialCustomer) return initialCustomer.id;
     if (savedDraft?.selectedCustomerId) return savedDraft.selectedCustomerId;
     return '';
   });
   const [customerName, setCustomerName] = useState<string>(() => {
     if (editingInvoice) return editingInvoice.customerName || 'متفرقه';
+    if (initialCustomer) return initialCustomer.name || 'متفرقه';
     if (savedDraft?.customerName) return savedDraft.customerName;
     return 'متفرقه';
   });
   const [customerPhone, setCustomerPhone] = useState<string>(() => {
     if (editingInvoice) return editingInvoice.customerPhone || '';
+    if (initialCustomer) return initialCustomer.phone || '';
     if (savedDraft?.customerPhone) return savedDraft.customerPhone;
     return '';
   });
   const [customerAddress, setCustomerAddress] = useState<string>(() => {
     if (editingInvoice) return editingInvoice.customerAddress || '';
+    if (initialCustomer) return initialCustomer.address || '';
     if (savedDraft?.customerAddress) return savedDraft.customerAddress;
     return '';
   });
   const [customerNationalId, setCustomerNationalId] = useState<string>(() => {
     if (editingInvoice) return editingInvoice.customerNationalId || '';
+    if (initialCustomer) return initialCustomer.nationalId || '';
     if (savedDraft?.customerNationalId) return savedDraft.customerNationalId;
     return '';
   });
@@ -488,8 +500,16 @@ export const InvoiceBuilder: React.FC<InvoiceBuilderProps> = ({
 
   // سطح قیمت‌گذاری فعال فاکتور (عادی یا همکار/عمده) - متناسب با نوع مشتری انتخاب‌شده
   const [pricingTier, setPricingTier] = useState<'regular' | 'colleague'>(() => {
-    const initialCustId = selectedCustomerId || editingInvoice?.customerId || savedDraft?.selectedCustomerId || '';
-    const matchedCust = customers.find((c) => c.id === initialCustId);
+    const initialCustId =
+      selectedCustomerId ||
+      editingInvoice?.customerId ||
+      initialCustomer?.id ||
+      savedDraft?.selectedCustomerId ||
+      '';
+    const matchedCust =
+      initialCustomer && initialCustomer.id === initialCustId
+        ? initialCustomer
+        : customers.find((c) => c.id === initialCustId);
     return matchedCust?.customerType === 'colleague' ? 'colleague' : 'regular';
   });
 
@@ -705,7 +725,7 @@ export const InvoiceBuilder: React.FC<InvoiceBuilderProps> = ({
       list = list.filter((p) => categoryKey(p.category || 'عمومی') === targetKey);
     }
     if (catalogOnlyInStock) {
-      list = list.filter((p) => p.stock > 0);
+      list = list.filter((p) => getProductEffectiveStock(p) > 0);
     }
     if (productCatalogSearch.trim()) {
       const rawQ = productCatalogSearch.trim();
@@ -804,6 +824,7 @@ export const InvoiceBuilder: React.FC<InvoiceBuilderProps> = ({
     } else {
       // Add new row using active pricing tier (regular vs colleague/wholesale)
       const unitPrice = getEffectiveProductPrice(prod, variant, pricingTier);
+      const unitBuyPrice = getProductEffectiveBuyPrice(prod, variant);
       const newItem: InvoiceItem = {
         id: `row-${Date.now()}-${Math.random().toString(36).substring(2, 5)}`,
         productId: prod.id,
@@ -813,7 +834,7 @@ export const InvoiceBuilder: React.FC<InvoiceBuilderProps> = ({
         unit: prod.unit || 'عدد',
         quantity: 1,
         unitPrice: unitPrice,
-        buyPrice: prod.buyPrice,
+        buyPrice: unitBuyPrice,
         discount: 0,
         total: unitPrice,
         variantId: variant?.id,
@@ -833,27 +854,37 @@ export const InvoiceBuilder: React.FC<InvoiceBuilderProps> = ({
       setVariantPickerProduct(prod);
       return;
     }
-    const alreadyInInvoice = items.some((it) => it.productId === prod.id);
+    const alreadyInInvoice = items.some((it) => it.productId === prod.id && !it.variantId);
     if (alreadyInInvoice) {
-      setItems((prev) => prev.filter((it) => it.productId !== prod.id));
+      setItems((prev) => prev.filter((it) => !(it.productId === prod.id && !it.variantId)));
     } else {
       handleAddProduct(prod);
     }
   };
 
-  // Decrement or remove product from invoice directly in catalog modal
-  const handleDecrementProduct = (prod: Product) => {
-    const existingIndex = items.findIndex((it) => it.productId === prod.id);
-    if (existingIndex !== -1) {
+  // Decrement or remove product from invoice directly in catalog modal (variant-aware)
+  const handleDecrementProduct = (prod: Product, variantId?: string) => {
+    const existingIndex = items.findIndex((it) =>
+      variantId !== undefined
+        ? it.productId === prod.id && it.variantId === variantId
+        : it.productId === prod.id && !it.variantId
+    );
+    const fallbackIndex =
+      existingIndex !== -1
+        ? existingIndex
+        : variantId === undefined
+        ? items.findIndex((it) => it.productId === prod.id)
+        : -1;
+    if (fallbackIndex !== -1) {
       setItems((prev) => {
         const next = [...prev];
-        const item = { ...next[existingIndex] };
+        const item = { ...next[fallbackIndex] };
         if (item.quantity > 1) {
           item.quantity -= 1;
           item.total = Math.max(0, item.quantity * item.unitPrice - (item.discount || 0));
-          next[existingIndex] = item;
+          next[fallbackIndex] = item;
         } else {
-          next.splice(existingIndex, 1);
+          next.splice(fallbackIndex, 1);
         }
         return next;
       });
@@ -900,7 +931,7 @@ export const InvoiceBuilder: React.FC<InvoiceBuilderProps> = ({
       barcode: safeBarcode,
       category: safeCategory,
       unit: prod.unit || 'عدد',
-      stock: prod.stock ?? 0,
+      stock: getProductEffectiveStock(prod),
       minStockAlert: prod.minStockAlert ?? 5,
       buyPrice: prod.buyPrice ?? 0,
       sellPrice: prod.sellPrice ?? 0,
@@ -1001,6 +1032,8 @@ export const InvoiceBuilder: React.FC<InvoiceBuilderProps> = ({
     const finalBarcode =
       editProductForm.barcode.trim() || generateProductBarcode(finalCode, otherProducts);
 
+    const hasVariants =
+      Boolean(editingCatalogProduct.hasVariants && editingCatalogProduct.variants && editingCatalogProduct.variants.length > 0);
     const updatedProduct: Product = {
       ...editingCatalogProduct,
       name: editProductForm.name.trim(),
@@ -1008,7 +1041,9 @@ export const InvoiceBuilder: React.FC<InvoiceBuilderProps> = ({
       barcode: finalBarcode,
       category: matchedExistingCategory,
       unit: editProductForm.unit.trim() || 'عدد',
-      stock: Math.max(0, Number(editProductForm.stock) || 0),
+      stock: hasVariants
+        ? getProductEffectiveStock(editingCatalogProduct)
+        : Math.max(0, Number(editProductForm.stock) || 0),
       minStockAlert: Math.max(0, Number(editProductForm.minStockAlert) || 0),
       buyPrice: Math.max(0, Number(editProductForm.buyPrice) || 0),
       sellPrice: Math.max(0, Number(editProductForm.sellPrice) || 0),
@@ -1026,17 +1061,26 @@ export const InvoiceBuilder: React.FC<InvoiceBuilderProps> = ({
       StorageService.saveProduct(updatedProduct);
     }
 
-    // Update current invoice items if this product was already in items
+    // Update current invoice items if this product was already in items (preserving variant metadata & price)
     setItems((prev) =>
       prev.map((it) => {
         if (it.productId === updatedProduct.id) {
-          const effectivePrice = getEffectiveProductPrice(updatedProduct, undefined, pricingTier);
+          const matchedVariant = it.variantId
+            ? updatedProduct.variants?.find((v) => v.id === it.variantId)
+            : undefined;
+          const resolvedVariantName = matchedVariant?.name || it.variantName;
+          const effectivePrice = getEffectiveProductPrice(updatedProduct, matchedVariant, pricingTier);
+          const effectiveBuyPrice = getProductEffectiveBuyPrice(updatedProduct, matchedVariant);
           return {
             ...it,
-            productCode: updatedProduct.code,
-            barcode: updatedProduct.barcode,
-            productName: updatedProduct.name,
+            productCode: matchedVariant?.code || updatedProduct.code,
+            barcode: matchedVariant?.barcode || updatedProduct.barcode,
+            productName: resolvedVariantName
+              ? `${updatedProduct.name} (${resolvedVariantName})`
+              : updatedProduct.name,
+            variantName: resolvedVariantName,
             unitPrice: effectivePrice,
+            buyPrice: effectiveBuyPrice,
             total: Math.max(0, it.quantity * effectivePrice - (it.discount || 0)),
           };
         }
@@ -1210,16 +1254,17 @@ export const InvoiceBuilder: React.FC<InvoiceBuilderProps> = ({
     setIsNewCustomerFormOpen(false);
   };
 
+  const normalizeInvoiceItemsList = (list: InvoiceItem[]): InvoiceItem[] =>
+    list.map((it) =>
+      it.quantity < 1
+        ? { ...it, quantity: 1, total: Math.max(0, 1 * it.unitPrice - (it.discount || 0)) }
+        : it
+    );
+
   // Continue to checkout or validate
   const handleProceedToCheckout = () => {
     // Normalize any zero quantities to 1
-    setItems((prev) =>
-      prev.map((it) =>
-        it.quantity < 1
-          ? { ...it, quantity: 1, total: Math.max(0, 1 * it.unitPrice - (it.discount || 0)) }
-          : it
-      )
-    );
+    setItems((prev) => normalizeInvoiceItemsList(prev));
     if (items.length === 0) {
       setErrorMessage('لطفاً ابتدا حداقل یک کالا یا آیتم به فاکتور اضافه کنید.');
       setTimeout(() => setErrorMessage(''), 3000);
@@ -1237,8 +1282,14 @@ export const InvoiceBuilder: React.FC<InvoiceBuilderProps> = ({
       return;
     }
 
+    const normalizedItems = normalizeInvoiceItemsList(items);
+    const hasNormalizedChanges = normalizedItems.some((it, idx) => it !== items[idx]);
+    if (hasNormalizedChanges) {
+      setItems(normalizedItems);
+    }
+
     if (settings.enableProforma === false && !isProforma) {
-      handleConfirmSaveWithType(false, shouldPrint);
+      handleConfirmSaveWithType(false, shouldPrint, normalizedItems);
       return;
     }
 
@@ -1249,13 +1300,28 @@ export const InvoiceBuilder: React.FC<InvoiceBuilderProps> = ({
   };
 
   // Confirmed execution of final save with user's selected type (Invoice vs Proforma)
-  const handleConfirmSaveWithType = async (asProforma: boolean, shouldPrint: boolean) => {
+  const handleConfirmSaveWithType = async (
+    asProforma: boolean,
+    shouldPrint: boolean,
+    overrideItems?: InvoiceItem[]
+  ) => {
     setSaveTypePromptModal({ isOpen: false, shouldPrint: false });
+
+    const workingItems = normalizeInvoiceItemsList(overrideItems ?? items);
+    const workingSubtotal = workingItems.reduce((sum, item) => sum + item.quantity * item.unitPrice, 0);
+    const workingRowDiscounts =
+      !isEditing && settings.enableItemDiscount === false
+        ? 0
+        : workingItems.reduce((sum, item) => sum + (item.discount || 0), 0);
+    const workingTotalDiscount = workingRowDiscounts + effectiveExtraDiscount;
+    const workingTaxableAmount = Math.max(0, workingSubtotal - workingTotalDiscount);
+    const workingTaxAmount = taxEnabled ? Math.round((workingTaxableAmount * safeTaxRate) / 100) : 0;
+    const workingFinalTotal = workingTaxableAmount + workingTaxAmount;
 
     // Stock check if saving as official Invoice (deducting stock)
     if (!asProforma && settings.autoDeductStock !== false) {
       const requestedMap = new Map<string, { productId: string; variantId?: string; quantity: number }>();
-      items.forEach((item) => {
+      workingItems.forEach((item) => {
         if (!item.productId || isServiceItem(item, products)) return;
         const key = `${item.productId}::${item.variantId || ''}`;
         const prev = requestedMap.get(key);
@@ -1346,13 +1412,13 @@ export const InvoiceBuilder: React.FC<InvoiceBuilderProps> = ({
 
     const effectivePaidAmount =
       paymentStatus === 'paid'
-        ? finalTotal
+        ? workingFinalTotal
         : paymentStatus === 'unpaid'
         ? 0
-        : Math.min(finalTotal, Math.max(0, Number(paidAmount) || 0));
+        : Math.min(workingFinalTotal, Math.max(0, Number(paidAmount) || 0));
     const effectivePaymentStatus: PaymentStatus =
       paymentStatus === 'partial'
-        ? effectivePaidAmount >= finalTotal && finalTotal > 0
+        ? effectivePaidAmount >= workingFinalTotal && workingFinalTotal > 0
           ? 'paid'
           : effectivePaidAmount <= 0
           ? 'unpaid'
@@ -1378,12 +1444,12 @@ export const InvoiceBuilder: React.FC<InvoiceBuilderProps> = ({
       customerGender: editingInvoice?.customerGender || customers.find((c) => c.id === selectedCustomerId)?.gender,
       customerTitlePrefix: editingInvoice?.customerTitlePrefix || customers.find((c) => c.id === selectedCustomerId)?.titlePrefix,
       date: invoiceDate,
-      items,
-      subtotal,
-      totalDiscount,
+      items: workingItems,
+      subtotal: workingSubtotal,
+      totalDiscount: workingTotalDiscount,
       taxRate: taxEnabled ? safeTaxRate : 0,
-      taxAmount,
-      finalTotal,
+      taxAmount: workingTaxAmount,
+      finalTotal: workingFinalTotal,
       paymentStatus: effectivePaymentStatus,
       paymentMethod: effectivePaymentMethod,
       paidAmount: effectivePaidAmount,
@@ -2137,7 +2203,8 @@ export const InvoiceBuilder: React.FC<InvoiceBuilderProps> = ({
                 <div className="divide-y divide-slate-100">
                   {mobileSearchResults.map((prod) => {
                     const effectivePrice = getEffectiveProductPrice(prod, undefined, pricingTier);
-                    const isOutOfStock = prod.stock <= 0;
+                    const effectiveStock = getProductEffectiveStock(prod);
+                    const isOutOfStock = effectiveStock <= 0;
                     const isInList = items.some((it) => it.productId === prod.id);
                     return (
                       <div
@@ -2158,7 +2225,7 @@ export const InvoiceBuilder: React.FC<InvoiceBuilderProps> = ({
                             </span>
                             <span className="text-slate-300">·</span>
                             <span className={`font-mono tabular-nums ${isOutOfStock ? 'text-rose-600 font-semibold' : 'text-slate-500'}`}>
-                              {isOutOfStock ? 'ناموجود' : `موجودی ${toPersianDigits(prod.stock)}`}
+                              {isOutOfStock ? 'ناموجود' : `موجودی ${toPersianDigits(effectiveStock)}`}
                             </span>
                             {prod.code && (
                               <>
@@ -2877,7 +2944,7 @@ export const InvoiceBuilder: React.FC<InvoiceBuilderProps> = ({
                               {prod.code && <span className="font-mono bg-slate-100 px-1.5 py-0.2 rounded text-slate-700">#{prod.code}</span>}
                               {prod.barcode && <span className="font-mono text-slate-400">بارکد: {prod.barcode}</span>}
                               <span>•</span>
-                              <span>موجودی: <b className="text-slate-800">{toPersianDigits(prod.stock)} {prod.unit || ''}</b></span>
+                              <span>موجودی: <b className="text-slate-800">{toPersianDigits(getProductEffectiveStock(prod))} {prod.unit || ''}</b></span>
                               <span>•</span>
                               <span className="text-emerald-700 font-extrabold">{formatPrice(prod.sellPrice)}</span>
                             </div>
@@ -2975,7 +3042,9 @@ export const InvoiceBuilder: React.FC<InvoiceBuilderProps> = ({
                       <tbody className="divide-y divide-slate-100 font-medium text-slate-800">
                         {displayedItems.map((item, idx) => {
                           const prod = products.find((p) => p.id === item.productId);
-                          const isShortage = prod && !isProforma && item.quantity > prod.stock;
+                          const rowIsService = !item.productId || isServiceItem(item, products);
+                          const availableStock = prod ? getAvailableStockForItem(prod, item.variantId) : 0;
+                          const isShortage = Boolean(prod && !rowIsService && !isProforma && item.quantity > availableStock);
                           const realIdx = items.findIndex((it) => it.id === item.id);
                           const actualIndex = realIdx !== -1 ? realIdx : idx;
                           const isDraggingThis = draggedIndex === actualIndex;
@@ -3309,7 +3378,7 @@ export const InvoiceBuilder: React.FC<InvoiceBuilderProps> = ({
                             </div>
                             <div className="flex items-center gap-2 mt-1 text-[11px] text-slate-500">
                               <span>کد: <b className="font-mono">{prod.code}</b></span>
-                              <span>• موجودی: <b className={prod.stock <= 0 ? 'text-rose-600 font-bold' : 'text-slate-700'}>{toPersianDigits(prod.stock)}</b></span>
+                              <span>• موجودی: <b className={getProductEffectiveStock(prod) <= 0 ? 'text-rose-600 font-bold' : 'text-slate-700'}>{toPersianDigits(getProductEffectiveStock(prod))}</b></span>
                             </div>
                           </div>
 
@@ -3499,6 +3568,9 @@ export const InvoiceBuilder: React.FC<InvoiceBuilderProps> = ({
                       onClick={() => {
                         setPaymentStatus('paid');
                         setPaidAmount(finalTotal);
+                        if (paymentMethod === 'credit') {
+                          setPaymentMethod(enabledPaymentMethods.find((m) => m !== 'credit') || 'cash');
+                        }
                       }}
                       className={`py-1.5 text-center rounded-xl text-xs font-bold border transition-colors cursor-pointer ${
                         paymentStatus === 'paid'
@@ -3513,7 +3585,12 @@ export const InvoiceBuilder: React.FC<InvoiceBuilderProps> = ({
                       type="button"
                       onClick={() => {
                         setPaymentStatus('partial');
-                        setPaidAmount(Math.round(finalTotal / 2));
+                        if (paidAmount <= 0 || paidAmount >= finalTotal) {
+                          setPaidAmount(Math.round(finalTotal / 2));
+                        }
+                        if (paymentMethod === 'credit') {
+                          setPaymentMethod(enabledPaymentMethods.find((m) => m !== 'credit') || 'cash');
+                        }
                       }}
                       className={`py-1.5 text-center rounded-xl text-xs font-bold border transition-colors cursor-pointer ${
                         paymentStatus === 'partial'
@@ -3529,6 +3606,7 @@ export const InvoiceBuilder: React.FC<InvoiceBuilderProps> = ({
                       onClick={() => {
                         setPaymentStatus('unpaid');
                         setPaidAmount(0);
+                        setPaymentMethod('credit');
                       }}
                       className={`py-1.5 text-center rounded-xl text-xs font-bold border transition-colors cursor-pointer ${
                         paymentStatus === 'unpaid'
@@ -3927,8 +4005,9 @@ export const InvoiceBuilder: React.FC<InvoiceBuilderProps> = ({
                     const catName = p.category?.trim() || 'عمومی';
                     const catCode = categoryCodeMap[normalizeCategoryCodeKey(catName)] || '01';
                     const effectivePrice = getEffectiveProductPrice(p, undefined, pricingTier);
-                    const isOutOfStock = p.stock <= 0;
-                    const isLowStock = !isOutOfStock && p.stock <= (p.minStockAlert || 0);
+                    const effectiveStock = getProductEffectiveStock(p);
+                    const isOutOfStock = effectiveStock <= 0;
+                    const isLowStock = !isOutOfStock && effectiveStock <= (p.minStockAlert || 0);
                     const displayCode = toPersianDigits(p.code || `${catCode}-00`);
 
                     return (
@@ -3985,7 +4064,7 @@ export const InvoiceBuilder: React.FC<InvoiceBuilderProps> = ({
                                     : 'text-slate-500'
                                 }`}
                               >
-                                {isOutOfStock ? 'ناموجود' : `موجودی ${toPersianDigits(p.stock)}`}
+                                {isOutOfStock ? 'ناموجود' : `موجودی ${toPersianDigits(effectiveStock)}`}
                               </span>
                               <span className="text-slate-300">·</span>
                               <span dir="ltr" className="font-mono tabular-nums text-[11px] text-slate-400">
@@ -4013,7 +4092,7 @@ export const InvoiceBuilder: React.FC<InvoiceBuilderProps> = ({
                               >
                                 {isOutOfStock
                                   ? 'ناموجود'
-                                  : `موجودی: ${toPersianDigits(p.stock)} ${p.unit || 'عدد'}`}
+                                  : `موجودی: ${toPersianDigits(effectiveStock)} ${p.unit || 'عدد'}`}
                               </span>
                               <span className="text-slate-300">·</span>
                               <span className="font-mono tabular-nums font-semibold text-slate-800">
@@ -4845,7 +4924,7 @@ export const InvoiceBuilder: React.FC<InvoiceBuilderProps> = ({
 
             <div className="pt-2.5 border-t border-slate-100 flex items-center justify-between gap-2">
               <span className="text-[11px] sm:text-xs text-slate-500">
-                موجودی کل کالا: <strong className="text-slate-800 font-mono">{toPersianDigits(variantPickerProduct.stock)} {variantPickerProduct.unit}</strong>
+                موجودی کل کالا: <strong className="text-slate-800 font-mono">{toPersianDigits(getProductEffectiveStock(variantPickerProduct))} {variantPickerProduct.unit}</strong>
               </span>
               <button
                 type="button"
@@ -5979,15 +6058,30 @@ export const InvoiceBuilder: React.FC<InvoiceBuilderProps> = ({
                 </label>
                 {(() => {
                   const catalogProd = products.find((p) => p.id === mobileEditingItem.productId);
-                  if (catalogProd && catalogProd.sellPrice !== mobileEditUnitPrice) {
+                  if (
+                    !catalogProd ||
+                    mobileEditingItem.isService ||
+                    isServiceItem(mobileEditingItem, products)
+                  ) {
+                    return null;
+                  }
+                  const matchedVariant = mobileEditingItem.variantId
+                    ? catalogProd.variants?.find((v) => v.id === mobileEditingItem.variantId)
+                    : undefined;
+                  const baseWarehousePrice = getEffectiveProductPrice(
+                    catalogProd,
+                    matchedVariant,
+                    pricingTier
+                  );
+                  if (baseWarehousePrice !== mobileEditUnitPrice) {
                     return (
                       <button
                         type="button"
-                        onClick={() => setMobileEditUnitPrice(catalogProd.sellPrice)}
+                        onClick={() => setMobileEditUnitPrice(baseWarehousePrice)}
                         className="text-[10px] text-indigo-600 hover:text-indigo-800 font-bold underline cursor-pointer"
                         title="بازگردانی به قیمت پیش‌فرض انبار"
                       >
-                        قیمت پایه انبار: {formatPrice(catalogProd.sellPrice)}
+                        قیمت پایه انبار: {formatPrice(baseWarehousePrice)}
                       </button>
                     );
                   }

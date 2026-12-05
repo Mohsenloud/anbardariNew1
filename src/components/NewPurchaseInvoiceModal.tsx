@@ -48,6 +48,11 @@ import {
   Wrench
 } from 'lucide-react';
 import { isServiceItem } from '../utils/serviceHelper';
+import {
+  getProductEffectiveStock,
+  getProductEffectiveBuyPrice,
+  hasActiveVariants,
+} from '../utils/productVariants';
 
 interface NewPurchaseInvoiceModalProps {
   products: Product[];
@@ -656,13 +661,18 @@ export const NewPurchaseInvoiceModal: React.FC<NewPurchaseInvoiceModalProps> = (
     const prod = allAvailableProducts.find((p) => p.id === productId);
     if (!prod) return;
 
+    const defaultVariant = hasActiveVariants(prod) ? prod.variants![0] : undefined;
     const next = [...items];
     const item = { ...next[index] };
     item.productId = prod.id;
     item.productName = prod.name;
-    item.productCode = prod.code;
+    item.productCode = defaultVariant?.code || prod.code;
     item.unit = prod.unit;
-    item.buyPrice = prod.purchasePrice || prod.buyPrice || 0;
+    item.variantId = defaultVariant?.id;
+    item.variantName = defaultVariant?.name;
+    item.buyPrice = defaultVariant
+      ? getProductEffectiveBuyPrice(prod, defaultVariant)
+      : (prod.purchasePrice || prod.buyPrice || 0);
     item.total = Math.max(0, item.quantity * item.buyPrice - item.discount);
     item.isService = false;
     item.itemType = 'product';
@@ -674,11 +684,41 @@ export const NewPurchaseInvoiceModal: React.FC<NewPurchaseInvoiceModalProps> = (
     setValidationError(null);
   };
 
+  const handleVariantSelect = (index: number, variantId: string) => {
+    const current = items[index];
+    if (!current) return;
+    const prod = allAvailableProducts.find((p) => p.id === current.productId);
+    if (!prod || !hasActiveVariants(prod)) return;
+    const variant = prod.variants!.find((v) => v.id === variantId);
+    if (!variant) return;
+
+    const next = [...items];
+    const newBuyPrice = getProductEffectiveBuyPrice(prod, variant);
+    const updated = {
+      ...current,
+      variantId: variant.id,
+      variantName: variant.name,
+      productCode: variant.code || prod.code,
+      buyPrice: newBuyPrice,
+      total: Math.max(0, (Number(current.quantity) || 0) * newBuyPrice - (Number(current.discount) || 0)),
+    };
+    next[index] = updated;
+    setItems(next);
+  };
+
   const handleQuickAddProductFromSearch = (prod: Product) => {
-    const buyPrice = prod.purchasePrice || prod.buyPrice || 0;
+    const defaultVariant = hasActiveVariants(prod) ? prod.variants![0] : undefined;
+    const buyPrice = defaultVariant
+      ? getProductEffectiveBuyPrice(prod, defaultVariant)
+      : (prod.purchasePrice || prod.buyPrice || 0);
     setItems((prev) => {
-      // Check if product already exists in rows
-      const existingIdx = prev.findIndex((it) => !it.isService && it.productId === prod.id);
+      // Check if same product + variant already exists in rows
+      const existingIdx = prev.findIndex(
+        (it) =>
+          !it.isService &&
+          it.productId === prod.id &&
+          (it.variantId || '') === (defaultVariant?.id || '')
+      );
       if (existingIdx !== -1) {
         const updated = [...prev];
         const current = updated[existingIdx];
@@ -698,8 +738,10 @@ export const NewPurchaseInvoiceModal: React.FC<NewPurchaseInvoiceModalProps> = (
             ...prev[0],
             productId: prod.id,
             productName: prod.name,
-            productCode: prod.code,
+            productCode: defaultVariant?.code || prod.code,
             unit: prod.unit || 'عدد',
+            variantId: defaultVariant?.id,
+            variantName: defaultVariant?.name,
             quantity: 1,
             buyPrice,
             discount: 0,
@@ -716,8 +758,10 @@ export const NewPurchaseInvoiceModal: React.FC<NewPurchaseInvoiceModalProps> = (
           id: `item-${Date.now()}-${prev.length + 1}`,
           productId: prod.id,
           productName: prod.name,
-          productCode: prod.code,
+          productCode: defaultVariant?.code || prod.code,
           unit: prod.unit || 'عدد',
+          variantId: defaultVariant?.id,
+          variantName: defaultVariant?.name,
           quantity: 1,
           buyPrice,
           discount: 0,
@@ -906,29 +950,48 @@ export const NewPurchaseInvoiceModal: React.FC<NewPurchaseInvoiceModalProps> = (
         }
       }
 
+      const usedReceiptItemIds = new Set<string>();
       const updatedReceiptItems = existingReceipt
         ? physicalItems.map((item, idx) => {
-            const existingItem = existingReceipt?.items.find((ri) => ri.productId === item.productId);
-            const received = existingItem
-              ? existingReceipt.status === 'confirmed' && existingItem.receivedQuantity === existingItem.expectedQuantity
-                ? item.quantity
-                : existingItem.receivedQuantity
-              : 0;
+            const targetVarId = item.variantId || '';
+            const existingItem = existingReceipt?.items.find(
+              (ri) =>
+                !usedReceiptItemIds.has(ri.id) &&
+                ri.productId === item.productId &&
+                (ri.variantId || '') === targetVarId
+            );
+            if (existingItem) {
+              usedReceiptItemIds.add(existingItem.id);
+            }
+            // اگر رسید قبلاً توسط انبار شمارش و تایید شده باشد، تعداد تحویلی واقعی نباید بی‌سروصدا تغییر کند؛
+            // بلکه همان شمارش قبلی حفظ می‌شود تا اختلاف جدید به صورت مغایرت ثبت و پیگیری گردد.
+            const received =
+              existingReceipt.status === 'pending_verification'
+                ? 0
+                : existingItem
+                ? existingItem.receivedQuantity
+                : 0;
             return {
               id: existingItem?.id || `rec-item-${Date.now()}-${idx}`,
               productId: item.productId,
               productName: item.productName,
               productCode: item.productCode,
               unit: item.unit,
+              variantId: item.variantId,
+              variantName: item.variantName,
               expectedQuantity: item.quantity,
               receivedQuantity: received,
               discrepancy: received - item.quantity,
+              discrepancyReason:
+                received - item.quantity !== 0 ? existingItem?.discrepancyReason : undefined,
               buyPrice: item.buyPrice,
+              sellPrice: item.sellPrice,
             };
           })
         : [];
       const totalExpectedQty = physicalItems.reduce((sum, i) => sum + i.quantity, 0);
       const totalReceivedQty = updatedReceiptItems.reduce((sum, i) => sum + i.receivedQuantity, 0);
+      const hasAnyDiscrepancy = updatedReceiptItems.some((ri) => ri.discrepancy !== 0);
 
       inboundReceipt = existingReceipt
         ? {
@@ -949,7 +1012,9 @@ export const NewPurchaseInvoiceModal: React.FC<NewPurchaseInvoiceModalProps> = (
             status:
               existingReceipt.status === 'pending_verification'
                 ? 'pending_verification'
-                : totalReceivedQty - totalExpectedQty !== 0
+                : existingReceipt.status === 'rejected'
+                ? 'rejected'
+                : hasAnyDiscrepancy
                 ? 'has_discrepancy'
                 : 'confirmed',
             notes: notes.trim() || existingReceipt.notes || `رسید ورود انبار متناظر با فاکتور خرید ${invoiceNumber.trim()}`,
@@ -972,10 +1037,13 @@ export const NewPurchaseInvoiceModal: React.FC<NewPurchaseInvoiceModalProps> = (
               productName: item.productName,
               productCode: item.productCode,
               unit: item.unit,
+              variantId: item.variantId,
+              variantName: item.variantName,
               expectedQuantity: item.quantity,
               receivedQuantity: 0,
               discrepancy: -item.quantity,
               buyPrice: item.buyPrice,
+              sellPrice: item.sellPrice,
             })),
             totalExpectedQuantity: totalExpectedQty,
             totalReceivedQuantity: 0,
@@ -1737,7 +1805,7 @@ export const NewPurchaseInvoiceModal: React.FC<NewPurchaseInvoiceModalProps> = (
 
                                 <div className="flex items-center justify-between sm:justify-end gap-3 shrink-0 text-[11px] w-full sm:w-auto pt-1 sm:pt-0 border-t sm:border-t-0 border-slate-100">
                                   <span className="text-slate-500">
-                                    موجودی: <strong className="font-mono text-slate-800">{toPersianDigits(p.stock)}</strong> {p.unit}
+                                    موجودی: <strong className="font-mono text-slate-800">{toPersianDigits(getProductEffectiveStock(p))}</strong> {p.unit}
                                   </span>
                                   <span className="font-mono font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200/60">
                                     خرید: {toPersianDigits(formatPrice(p.purchasePrice || p.buyPrice || 0))} ت
@@ -1863,7 +1931,7 @@ export const NewPurchaseInvoiceModal: React.FC<NewPurchaseInvoiceModalProps> = (
                                     <span className="truncate">
                                       {selectedProd.name}{' '}
                                       <span className="text-[10px] font-mono text-slate-500 font-normal">
-                                        (کد: {toPersianDigits(selectedProd.code)} | موجودی: {toPersianDigits(selectedProd.stock)})
+                                        (کد: {toPersianDigits(selectedProd.code)} | موجودی: {toPersianDigits(getProductEffectiveStock(selectedProd))})
                                       </span>
                                     </span>
                                   ) : (
@@ -1872,6 +1940,21 @@ export const NewPurchaseInvoiceModal: React.FC<NewPurchaseInvoiceModalProps> = (
                                 </div>
                                 <ChevronDown className="w-3.5 h-3.5 text-slate-400 shrink-0" />
                               </button>
+
+                              {selectedProd && hasActiveVariants(selectedProd) && (
+                                <select
+                                  value={item.variantId || ''}
+                                  onChange={(e) => handleVariantSelect(index, e.target.value)}
+                                  className="mt-1 w-full px-2 py-1 rounded-lg border border-purple-200 bg-purple-50/70 text-purple-900 font-bold text-[11px] focus:outline-none focus:border-purple-500 cursor-pointer"
+                                >
+                                  <option value="">-- انتخاب تنوع کالا --</option>
+                                  {selectedProd.variants!.map((v) => (
+                                    <option key={v.id} value={v.id}>
+                                      تنوع: {v.name} (موجودی: {toPersianDigits(v.stock)})
+                                    </option>
+                                  ))}
+                                </select>
+                              )}
 
                               {isRowOpen && (
                                 <div className="absolute top-full right-0 left-0 mt-1 bg-white rounded-xl shadow-2xl border border-slate-200 z-50 p-1.5 min-w-[300px] animate-in fade-in duration-100">
@@ -1920,7 +2003,7 @@ export const NewPurchaseInvoiceModal: React.FC<NewPurchaseInvoiceModalProps> = (
                                             </span>
                                           </span>
                                           <span className="text-[10px] font-mono text-slate-500 shrink-0">
-                                            موجودی: {toPersianDigits(p.stock)} {p.unit}
+                                            موجودی: {toPersianDigits(getProductEffectiveStock(p))} {p.unit}
                                           </span>
                                         </button>
                                       ))
@@ -2130,11 +2213,26 @@ export const NewPurchaseInvoiceModal: React.FC<NewPurchaseInvoiceModalProps> = (
                         >
                           <span className="truncate">
                             {selectedProd
-                              ? `${selectedProd.name} (کد ${toPersianDigits(selectedProd.code)} | موجودی: ${toPersianDigits(selectedProd.stock)})`
+                              ? `${selectedProd.name} (کد ${toPersianDigits(selectedProd.code)} | موجودی: ${toPersianDigits(getProductEffectiveStock(selectedProd))})`
                               : '-- جستجو و انتخاب کالا --'}
                           </span>
                           <ChevronDown className="w-4 h-4 text-slate-400 shrink-0" />
                         </button>
+
+                        {selectedProd && hasActiveVariants(selectedProd) && (
+                          <select
+                            value={item.variantId || ''}
+                            onChange={(e) => handleVariantSelect(index, e.target.value)}
+                            className="mt-1.5 w-full h-8 px-2.5 rounded-xl border border-purple-200 bg-purple-50/70 text-purple-900 font-bold text-[11px]"
+                          >
+                            <option value="">-- انتخاب تنوع کالا --</option>
+                            {selectedProd.variants!.map((v) => (
+                              <option key={v.id} value={v.id}>
+                                تنوع: {v.name} (موجودی: {toPersianDigits(v.stock)})
+                              </option>
+                            ))}
+                          </select>
+                        )}
 
                         {isRowOpen && (
                           <div className="absolute top-full right-0 left-0 mt-1 bg-white rounded-xl shadow-2xl border border-slate-200 z-50 p-2">
@@ -2170,7 +2268,7 @@ export const NewPurchaseInvoiceModal: React.FC<NewPurchaseInvoiceModalProps> = (
                                       </span>
                                     </span>
                                     <span className="text-[10px] font-mono text-slate-500 shrink-0 mr-1">
-                                      موجودی: {toPersianDigits(p.stock)} {p.unit}
+                                      موجودی: {toPersianDigits(getProductEffectiveStock(p))} {p.unit}
                                     </span>
                                   </button>
                                 ))

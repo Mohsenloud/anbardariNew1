@@ -1,6 +1,11 @@
 import React, { useState } from 'react';
 import { Product, Invoice, InboundReceipt, DirectTransfer } from '../types';
 import { toPersianDigits, formatPrice, formatNumber } from '../utils/jalali';
+import {
+  getProductEffectiveStock,
+  getProductExactBuyValue,
+  getProductExactSellValue,
+} from '../utils/productVariants';
 import { 
   X, 
   BarChart3, 
@@ -47,41 +52,19 @@ export const WarehouseStatsModal: React.FC<WarehouseStatsModalProps> = ({
 
   // Inventory calculations
   const totalItemsCount = products.length;
-  const totalStockUnits = products.reduce((sum, p) => {
-    if (p.hasVariants && p.variants && p.variants.length > 0) {
-      return sum + p.variants.reduce((vSum, v) => vSum + (v.stock || 0), 0);
-    }
-    return sum + (p.stock || 0);
-  }, 0);
+  const totalStockUnits = products.reduce((sum, p) => sum + getProductEffectiveStock(p), 0);
 
   const lowStockProducts = products.filter((p) => {
-    const currentStock = p.hasVariants && p.variants && p.variants.length > 0
-      ? p.variants.reduce((sum, v) => sum + (v.stock || 0), 0)
-      : (p.stock || 0);
+    const currentStock = getProductEffectiveStock(p);
     const minStock = p.minStockAlert || 5;
     return currentStock > 0 && currentStock <= minStock;
   });
 
-  const outOfStockProducts = products.filter((p) => {
-    const currentStock = p.hasVariants && p.variants && p.variants.length > 0
-      ? p.variants.reduce((sum, v) => sum + (v.stock || 0), 0)
-      : (p.stock || 0);
-    return currentStock <= 0;
-  });
+  const outOfStockProducts = products.filter((p) => getProductEffectiveStock(p) <= 0);
 
-  const totalBuyValue = products.reduce((sum, p) => {
-    if (p.hasVariants && p.variants && p.variants.length > 0) {
-      return sum + p.variants.reduce((vSum, v) => vSum + ((v.stock || 0) * (v.buyPrice || p.buyPrice || 0)), 0);
-    }
-    return sum + ((p.stock || 0) * (p.buyPrice || 0));
-  }, 0);
+  const totalBuyValue = products.reduce((sum, p) => sum + getProductExactBuyValue(p), 0);
 
-  const totalSaleValue = products.reduce((sum, p) => {
-    if (p.hasVariants && p.variants && p.variants.length > 0) {
-      return sum + p.variants.reduce((vSum, v) => vSum + ((v.stock || 0) * (v.sellPrice || p.sellPrice || 0)), 0);
-    }
-    return sum + ((p.stock || 0) * (p.sellPrice || 0));
-  }, 0);
+  const totalSaleValue = products.reduce((sum, p) => sum + getProductExactSellValue(p), 0);
 
   // Exit slips calculations
   const regularInvoices = invoices.filter((inv) => !inv.isProforma);
@@ -280,7 +263,7 @@ export const WarehouseStatsModal: React.FC<WarehouseStatsModalProps> = ({
                       <div key={prod.id} className="bg-white p-2.5 rounded-xl border border-amber-200/80 flex items-center justify-between text-xs">
                         <span className="font-bold text-slate-800 truncate max-w-[200px]">{prod.name}</span>
                         <span className="font-black text-amber-700 font-mono bg-amber-100 px-2 py-0.5 rounded-md text-[11px]">
-                          {toPersianDigits(prod.stock)} {prod.unit || 'عدد'}
+                          {toPersianDigits(getProductEffectiveStock(prod))} {prod.unit || 'عدد'}
                         </span>
                       </div>
                     ))}

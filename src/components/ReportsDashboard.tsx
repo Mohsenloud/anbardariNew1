@@ -21,6 +21,7 @@ import {
 } from '../utils/jalali';
 import { isServiceItem } from '../utils/serviceHelper';
 import { StorageService, canUserViewBuyPrices } from '../utils/storage';
+import { normalizeSearchText } from '../utils/searchHelper';
 import { isTabPermitted, isReadOnlyUser } from '../utils/permissions';
 import { JalaliDatePicker } from './JalaliDatePicker';
 import { PurchaseInvoiceViewModal } from './PurchaseInvoiceViewModal';
@@ -938,26 +939,63 @@ export const ReportsDashboard: React.FC<ReportsDashboardProps> = ({
       entries: CustomerLedgerEntry[];
     }
 
+    const allConfirmedSales = invoices.filter((inv) => !inv.isProforma);
+    const allActivePurchases = purchaseInvoices.filter((pi) => pi.status !== 'cancelled');
+    const allTxns = transactions.length > 0 ? transactions : StorageService.getCustomerTransactions();
+
+    const normPhoneKey = (phone?: string): string => {
+      const digits = toEnglishDigits(phone || '').replace(/[^\d]/g, '');
+      return digits.length >= 10 ? digits.slice(-10) : digits;
+    };
+
     const partyMap = new Map<string, Customer>();
     const allRegisteredCustomers = customers.length > 0 ? customers : StorageService.getCustomers();
+    const registeredById = new Map<string, Customer>();
+    const registeredByNormName = new Map<string, Customer[]>();
 
     allRegisteredCustomers.forEach((c) => {
-      const cleanName = (c.name || '').trim();
-      if (!cleanName) return;
-      const key = cleanName.toLowerCase();
-      if (!partyMap.has(key)) {
-        partyMap.set(key, c);
+      registeredById.set(c.id, c);
+      partyMap.set(`cust:${c.id}`, c);
+      const norm = normalizeSearchText(c.name);
+      if (norm) {
+        const list = registeredByNormName.get(norm) || [];
+        list.push(c);
+        registeredByNormName.set(norm, list);
       }
     });
 
+    const findMatchingRegisteredCustomer = (
+      idCandidate?: string,
+      nameCandidate?: string,
+      phoneCandidate?: string
+    ): boolean => {
+      if (idCandidate && registeredById.has(idCandidate)) return true;
+      const norm = normalizeSearchText(nameCandidate);
+      if (!norm) return false;
+      const matches = registeredByNormName.get(norm) || [];
+      if (matches.length === 0) return false;
+      const cleanPhone = normPhoneKey(phoneCandidate);
+      if (matches.length === 1) {
+        const regPhone = normPhoneKey(matches[0].phone);
+        if (cleanPhone && regPhone && cleanPhone !== regPhone) return false;
+        return true;
+      }
+      if (cleanPhone) {
+        return matches.some((m) => normPhoneKey(m.phone) === cleanPhone);
+      }
+      return true;
+    };
+
     // Also include any ad-hoc customers from sales invoices
-    confirmedInvoices.forEach((inv) => {
+    allConfirmedSales.forEach((inv) => {
       const cleanName = (inv.customerName || '').trim();
       if (!cleanName) return;
-      const key = cleanName.toLowerCase();
+      if (findMatchingRegisteredCustomer(inv.customerId, cleanName, inv.customerPhone)) return;
+      const norm = normalizeSearchText(cleanName);
+      const key = `adhoc:${norm}`;
       if (!partyMap.has(key)) {
         partyMap.set(key, {
-          id: inv.customerId || `adhoc-cust-${key}`,
+          id: inv.customerId && inv.customerId !== 'guest' ? inv.customerId : key,
           name: cleanName,
           phone: inv.customerPhone || '',
           address: inv.customerAddress || '',
@@ -968,13 +1006,15 @@ export const ReportsDashboard: React.FC<ReportsDashboardProps> = ({
     });
 
     // Also include any ad-hoc suppliers / service providers from purchase invoices
-    periodPurchaseInvoices.forEach((pi) => {
+    allActivePurchases.forEach((pi) => {
       const cleanName = (pi.supplierName || '').trim();
       if (!cleanName) return;
-      const key = cleanName.toLowerCase();
+      if (findMatchingRegisteredCustomer(undefined, cleanName, pi.supplierPhone)) return;
+      const norm = normalizeSearchText(cleanName);
+      const key = `adhoc:${norm}`;
       if (!partyMap.has(key)) {
         partyMap.set(key, {
-          id: `adhoc-supp-${key}`,
+          id: key,
           name: cleanName,
           phone: pi.supplierPhone || '',
           address: pi.supplierAddress || '',
@@ -989,13 +1029,15 @@ export const ReportsDashboard: React.FC<ReportsDashboardProps> = ({
     });
 
     // Also include any ad-hoc parties from standalone transactions
-    periodTransactions.forEach((tx) => {
+    allTxns.forEach((tx) => {
       const cleanName = (tx.customerName || '').trim();
       if (!cleanName) return;
-      const key = cleanName.toLowerCase();
+      if (findMatchingRegisteredCustomer(tx.customerId, cleanName)) return;
+      const norm = normalizeSearchText(cleanName);
+      const key = `adhoc:${norm}`;
       if (!partyMap.has(key)) {
         partyMap.set(key, {
-          id: tx.customerId || `adhoc-txn-${key}`,
+          id: tx.customerId && tx.customerId !== 'guest' ? tx.customerId : key,
           name: cleanName,
           phone: '',
           createdAt: tx.date || '',
@@ -1013,12 +1055,12 @@ export const ReportsDashboard: React.FC<ReportsDashboardProps> = ({
     partyMap.forEach((custObj, key) => {
       const ledger = StorageService.buildCustomerLedger(
         custObj,
-        confirmedInvoices,
-        periodTransactions,
-        periodPurchaseInvoices
+        allConfirmedSales,
+        allTxns,
+        allActivePurchases
       );
 
-      // Skip registered parties that have zero activity and zero balance in the selected period
+      // Skip registered parties that have zero activity and zero balance across all history
       if (ledger.entries.length === 0 && ledger.netBalance === 0) {
         return;
       }
@@ -1148,9 +1190,9 @@ export const ReportsDashboard: React.FC<ReportsDashboardProps> = ({
     };
   }, [
     customers,
-    confirmedInvoices,
-    periodPurchaseInvoices,
-    periodTransactions,
+    invoices,
+    purchaseInvoices,
+    transactions,
     dcStatusFilter,
     dcRoleFilter,
     dcSearchQuery,
@@ -3467,7 +3509,7 @@ export const ReportsDashboard: React.FC<ReportsDashboardProps> = ({
                           {/* Expandable Drill-down: Exact Invoices where this customer bought this product */}
                           {isExpanded && (
                             <tr className="bg-slate-50/90">
-                              <td colSpan={11} className="p-3 sm:p-4 border-b border-indigo-100">
+                              <td colSpan={canViewBuyPrices ? 11 : 10} className="p-3 sm:p-4 border-b border-indigo-100">
                                 <div className="bg-white rounded-xl border border-indigo-200/80 p-3 space-y-2.5 shadow-2xs">
                                   <div className="flex items-center justify-between text-xs font-bold text-indigo-950 pb-2 border-b border-slate-100">
                                     <span>

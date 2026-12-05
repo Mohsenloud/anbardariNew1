@@ -14,6 +14,13 @@ import { formatPrice, toPersianDigits, getCurrentJalaliDate, getCurrentJalaliTim
 import { StorageService, canUserViewBuyPrices } from '../utils/storage';
 import { getRoleBadgeConfig, isTabPermitted } from '../utils/permissions';
 import { clearAppCacheAndReload, getLastCacheUpdatedTime } from '../utils/appUpdater';
+import {
+  getProductEffectiveStock,
+  getProductEffectiveSellPrice,
+  getProductBuyValuation,
+  isProductLowStock,
+  hasActiveVariants,
+} from '../utils/productVariants';
 import { NumericInput } from './NumericInput';
 import { CustomerTransactionModal } from './CustomerTransactionModal';
 import { 
@@ -286,16 +293,13 @@ export const QuickDashboard: React.FC<QuickDashboardProps> = ({
     };
   }, [customers, invoices]);
 
-  // Warehouse inventory valuation (ارزش ریالی انبار)
+  // Warehouse inventory valuation (ارزش ریالی انبار با محاسبه دقیق تنوع‌ها)
   const totalInventoryValuation = useMemo(() => {
-    return products.reduce((sum, p) => {
-      const unitValue = p.buyPrice || p.sellPrice || 0;
-      return sum + (p.stock * unitValue);
-    }, 0);
+    return products.reduce((sum, p) => sum + getProductBuyValuation(p), 0);
   }, [products]);
 
   const lowStockProducts = useMemo(() => {
-    return products.filter((p) => p.stock <= p.minStockAlert);
+    return products.filter((p) => isProductLowStock(p));
   }, [products]);
 
   // Stock audit adjustments local state
@@ -708,23 +712,36 @@ export const QuickDashboard: React.FC<QuickDashboardProps> = ({
     setIsWarehouseModalOpen(false);
   };
 
-  // Stocktaking Adjustment Submission
-  const handleApplyAudit = (productId: string) => {
-    const count = auditQuantities[productId];
+  // Stocktaking Adjustment Submission (with variant support)
+  const handleApplyAudit = (productId: string, variantId?: string) => {
+    const key = variantId ? `${productId}::${variantId}` : productId;
+    const count = auditQuantities[key];
     if (count === undefined || isNaN(count)) return;
     const prod = products.find((p) => p.id === productId);
     if (!prod) return;
 
-    const diff = count - prod.stock;
+    const matchedVariant =
+      variantId && hasActiveVariants(prod)
+        ? prod.variants!.find((v) => v.id === variantId)
+        : undefined;
+    if (hasActiveVariants(prod) && !matchedVariant) return;
+
+    const systemStock = matchedVariant
+      ? Number(matchedVariant.stock) || 0
+      : Number(prod.stock) || 0;
+    const diff = count - systemStock;
     if (diff === 0) return;
 
     StorageService.adjustStock(
       productId,
       'adjustment',
       diff,
-      auditNotes[productId] || 'انبارگردانی و تطبیق موجودی فیزیکی'
+      auditNotes[key] || 'انبارگردانی و تطبیق موجودی فیزیکی',
+      undefined,
+      matchedVariant?.id
     );
-    setAuditSuccessMsg(`موجودی «${prod.name}» به ${toPersianDigits(count)} اصلاح شد.`);
+    const label = matchedVariant ? `${prod.name} (${matchedVariant.name})` : prod.name;
+    setAuditSuccessMsg(`موجودی «${label}» به ${toPersianDigits(count)} اصلاح شد.`);
     setTimeout(() => setAuditSuccessMsg(''), 3000);
   };
 
@@ -1217,7 +1234,7 @@ export const QuickDashboard: React.FC<QuickDashboardProps> = ({
                             {p.name}
                           </span>
                           <span className="text-[11px] text-rose-600 font-bold block mt-0.5">
-                            موجودی فعلی: {toPersianDigits(p.stock)} {p.unit} (حداقل: {toPersianDigits(p.minStockAlert)})
+                            موجودی فعلی: {toPersianDigits(getProductEffectiveStock(p))} {p.unit} (حداقل: {toPersianDigits(p.minStockAlert)})
                           </span>
                         </div>
                         {canInventory && (
@@ -1709,7 +1726,9 @@ export const QuickDashboard: React.FC<QuickDashboardProps> = ({
 
               <div className="space-y-1.5">
                 {products.slice(0, 7).map((p, idx) => {
-                  const isLow = p.stock <= p.minStockAlert;
+                  const effectiveStock = getProductEffectiveStock(p);
+                  const isLow = effectiveStock <= p.minStockAlert;
+                  const displaySellPrice = getProductEffectiveSellPrice(p);
                   return (
                     <div
                       key={`chart-p-${p.id}`}
@@ -1722,11 +1741,11 @@ export const QuickDashboard: React.FC<QuickDashboardProps> = ({
                         <span className="font-bold text-slate-800 truncate max-w-[200px] sm:max-w-xs">{p.name}</span>
                       </div>
                       <div className="flex items-center gap-2 shrink-0">
-                        <span className="text-slate-500 font-mono">{formatPrice(p.sellPrice)}</span>
+                        <span className="text-slate-500 font-mono">{formatPrice(displaySellPrice)}</span>
                         <span className={`px-2.5 py-0.5 rounded-lg font-bold text-[11px] font-mono ${
                           isLow ? 'bg-rose-50 text-rose-600 border border-rose-200' : 'bg-slate-100 text-slate-700'
                         }`}>
-                          {toPersianDigits(p.stock)} {p.unit}
+                          {toPersianDigits(effectiveStock)} {p.unit}
                         </span>
                       </div>
                     </div>
@@ -1935,65 +1954,98 @@ export const QuickDashboard: React.FC<QuickDashboardProps> = ({
             )}
 
             <div className="space-y-2.5 max-h-[50vh] overflow-y-auto pr-1">
-              {products.map((p, idx) => {
-                const currentPhysical = auditQuantities[p.id] ?? p.stock;
-                const diff = currentPhysical - p.stock;
+              {products
+                .flatMap((p) =>
+                  hasActiveVariants(p)
+                    ? p.variants!.map((v) => ({
+                        key: `${p.id}::${v.id}`,
+                        productId: p.id,
+                        variantId: v.id,
+                        name: `${p.name} (${v.name})`,
+                        code: v.code || p.code,
+                        unit: p.unit,
+                        systemStock: Number(v.stock) || 0,
+                        isVariant: true,
+                      }))
+                    : [
+                        {
+                          key: p.id,
+                          productId: p.id,
+                          variantId: undefined,
+                          name: p.name,
+                          code: p.code,
+                          unit: p.unit,
+                          systemStock: Number(p.stock) || 0,
+                          isVariant: false,
+                        },
+                      ]
+                )
+                .map((row, idx) => {
+                  const currentPhysical = auditQuantities[row.key] ?? row.systemStock;
+                  const diff = currentPhysical - row.systemStock;
 
-                return (
-                  <div
-                    key={p.id}
-                    className={`p-3 rounded-2xl border border-slate-200/80 space-y-2 ${
-                      idx % 2 === 1 ? 'bg-slate-100/80' : 'bg-slate-50/50'
-                    }`}
-                  >
-                    <div className="flex items-center justify-between text-xs">
-                      <span className="font-extrabold text-slate-800">{p.name}</span>
-                      <span className="text-[11px] text-slate-500">کد: {toPersianDigits(p.code)}</span>
-                    </div>
-
-                    <div className="flex items-center justify-between gap-3 text-xs">
-                      <div className="text-slate-500">
-                        موجودی سیستمی: <strong className="text-slate-800">{formatNumber(p.stock)} {p.unit}</strong>
-                      </div>
-
-                      <div className="flex items-center gap-2">
-                        <label className="text-slate-600 font-bold text-[11px]">شمارش جدید:</label>
-                        <div className="w-20">
-                          <NumericInput
-                            min={0}
-                            value={currentPhysical}
-                            onChange={(num) => {
-                              setAuditQuantities((prev) => ({
-                                ...prev,
-                                [p.id]: num,
-                              }));
-                            }}
-                            textAlign="center"
-                            className="w-full bg-white border border-slate-300 rounded-lg px-2 py-1 text-center font-bold text-xs focus:ring-1 focus:ring-emerald-500"
-                          />
+                  return (
+                    <div
+                      key={row.key}
+                      className={`p-3 rounded-2xl border border-slate-200/80 space-y-2 ${
+                        idx % 2 === 1 ? 'bg-slate-100/80' : 'bg-slate-50/50'
+                      }`}
+                    >
+                      <div className="flex items-center justify-between text-xs gap-2">
+                        <div className="flex items-center gap-1.5 min-w-0">
+                          <span className="font-extrabold text-slate-800 truncate">{row.name}</span>
+                          {row.isVariant && (
+                            <span className="text-[10px] bg-purple-100 text-purple-800 font-bold px-1.5 py-0.2 rounded shrink-0">
+                              تنوع
+                            </span>
+                          )}
                         </div>
-                        {diff !== 0 && (
-                          <button
-                            type="button"
-                            onClick={() => handleApplyAudit(p.id)}
-                            className="bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-[11px] px-2.5 py-1 rounded-lg transition-colors cursor-pointer"
-                          >
-                            ثبت
-                          </button>
-                        )}
+                        <span className="text-[11px] text-slate-500 shrink-0">کد: {toPersianDigits(row.code)}</span>
                       </div>
-                    </div>
 
-                    {diff !== 0 && (
-                      <div className="text-[11px] flex items-center gap-1 font-bold">
-                        <span className={diff > 0 ? 'text-teal-600' : 'text-rose-600'}>
-                          اختلاف: {diff > 0 ? `+${formatNumber(diff)}` : formatNumber(diff)} {p.unit} ({diff > 0 ? 'مازاد' : 'کسری'})
-                        </span>
+                      <div className="flex items-center justify-between gap-3 text-xs">
+                        <div className="text-slate-500">
+                          موجودی سیستمی: <strong className="text-slate-800">{formatNumber(row.systemStock)} {row.unit}</strong>
+                        </div>
+
+                        <div className="flex items-center gap-2">
+                          <label className="text-slate-600 font-bold text-[11px]">شمارش جدید:</label>
+                          <div className="w-20">
+                            <NumericInput
+                              min={0}
+                              value={currentPhysical}
+                              onChange={(num) => {
+                                setAuditQuantities((prev) => ({
+                                  ...prev,
+                                  [row.key]: num,
+                                }));
+                              }}
+                              textAlign="center"
+                              className="w-full bg-white border border-slate-300 rounded-lg px-2 py-1 text-center font-bold text-xs focus:ring-1 focus:ring-emerald-500"
+                            />
+                          </div>
+                          {diff !== 0 && (
+                            <button
+                              type="button"
+                              onClick={() => handleApplyAudit(row.productId, row.variantId)}
+                              className="bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-[11px] px-2.5 py-1 rounded-lg transition-colors cursor-pointer"
+                            >
+                              ثبت
+                            </button>
+                          )}
+                        </div>
                       </div>
-                    )}
-                  </div>
-                );
-              })}
+
+                      {diff !== 0 && (
+                        <div className="text-[11px] flex items-center gap-1 font-bold">
+                          <span className={diff > 0 ? 'text-teal-600' : 'text-rose-600'}>
+                            اختلاف: {diff > 0 ? `+${formatNumber(diff)}` : formatNumber(diff)} {row.unit} ({diff > 0 ? 'مازاد' : 'کسری'})
+                          </span>
+                        </div>
+                      )}
+                    </div>
+                  );
+                })}
             </div>
           </div>
         </div>

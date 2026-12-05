@@ -1,4 +1,4 @@
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useEffect } from 'react';
 import { 
   PurchaseInvoice, 
   Product, 
@@ -104,14 +104,29 @@ export const PurchaseInvoiceManager: React.FC<PurchaseInvoiceManagerProps> = ({
   const [settleChequeNumber, setSettleChequeNumber] = useState<string>('');
   const [settleChequeDueDate, setSettleChequeDueDate] = useState<string>('');
 
+  const [storageVersion, setStorageVersion] = useState(0);
+  useEffect(() => {
+    if (customers !== undefined && invoices !== undefined && transactions !== undefined) return;
+    return StorageService.subscribe(() => setStorageVersion((v) => v + 1));
+  }, [customers, invoices, transactions]);
+
   const handleOpenSettleModal = (inv: PurchaseInvoice) => {
     if (!canSettlePurchase) return;
-    const debtInfo = purchaseDebtMap.get(inv.id);
-    const currentRem = debtInfo ? debtInfo.remainingDebt : Math.max(0, (inv.finalTotal || 0) - (inv.paidAmount || 0));
+    const debtInfo = getInvoiceDebtInfo(inv);
+    const currentRem = debtInfo.remainingDebt;
+    const maxDirectForFull = Math.max(0, (inv.finalTotal || 0) - debtInfo.ledgerAllocated);
     setSettlingInvoice(inv);
-    setSettleStatus(inv.paymentStatus === 'unpaid' ? 'paid' : inv.paymentStatus);
+    setSettleStatus(
+      debtInfo.effectivePaymentStatus === 'unpaid' || currentRem <= 0
+        ? 'paid'
+        : debtInfo.effectivePaymentStatus
+    );
     setSettleMethod(inv.paymentMethod && inv.paymentMethod !== 'credit' ? inv.paymentMethod : 'transfer');
-    setSettlePaidAmount(inv.paymentStatus === 'unpaid' ? (currentRem > 0 ? currentRem : inv.finalTotal) : inv.paidAmount || inv.finalTotal);
+    setSettlePaidAmount(
+      debtInfo.effectivePaymentStatus === 'unpaid' || currentRem <= 0
+        ? maxDirectForFull
+        : Math.min(maxDirectForFull, Math.max(0, inv.paidAmount || 0))
+    );
     setSettleTrackingDesc(inv.transferDescription || '');
     setSettleChequeNumber(inv.chequeNumber || '');
     setSettleChequeDueDate(inv.chequeDueDate || '');
@@ -120,20 +135,34 @@ export const PurchaseInvoiceManager: React.FC<PurchaseInvoiceManagerProps> = ({
   const handleSaveQuickSettlement = (e: React.FormEvent) => {
     e.preventDefault();
     if (!settlingInvoice) return;
+    const debtInfo = getInvoiceDebtInfo(settlingInvoice);
+    const ledgerAllocated = debtInfo.ledgerAllocated;
+    const directNeededForFull = Math.max(0, (settlingInvoice.finalTotal || 0) - ledgerAllocated);
     const finalPaid =
       settleStatus === 'paid'
-        ? settlingInvoice.finalTotal
+        ? directNeededForFull
         : settleStatus === 'unpaid'
         ? 0
-        : Math.min(settlingInvoice.finalTotal, Math.max(0, settlePaidAmount));
+        : Math.min(directNeededForFull, Math.max(0, settlePaidAmount));
+    const totalEffectiveAfter = finalPaid + ledgerAllocated;
     const effectiveStatus: PaymentStatus =
-      settleStatus === 'partial'
-        ? finalPaid >= settlingInvoice.finalTotal && settlingInvoice.finalTotal > 0
-          ? 'paid'
-          : finalPaid <= 0
-          ? 'unpaid'
-          : 'partial'
-        : settleStatus;
+      settleStatus === 'unpaid'
+        ? 'unpaid'
+        : settleStatus === 'paid'
+        ? ledgerAllocated > 0 && finalPaid < settlingInvoice.finalTotal
+          ? finalPaid <= 0
+            ? 'unpaid'
+            : 'partial'
+          : 'paid'
+        : totalEffectiveAfter >= settlingInvoice.finalTotal && settlingInvoice.finalTotal > 0
+        ? ledgerAllocated > 0 && finalPaid < settlingInvoice.finalTotal
+          ? finalPaid <= 0
+            ? 'unpaid'
+            : 'partial'
+          : 'paid'
+        : finalPaid <= 0
+        ? 'unpaid'
+        : 'partial';
     const effectiveMethod: PaymentMethod =
       effectiveStatus === 'unpaid'
         ? 'credit'
@@ -148,7 +177,7 @@ export const PurchaseInvoiceManager: React.FC<PurchaseInvoiceManagerProps> = ({
       transferDescription: effectiveStatus !== 'unpaid' ? settleTrackingDesc.trim() || undefined : undefined,
       chequeNumber: effectiveStatus !== 'unpaid' && effectiveMethod === 'cheque' ? settleChequeNumber.trim() || undefined : settlingInvoice.chequeNumber,
       chequeDueDate: effectiveStatus !== 'unpaid' && effectiveMethod === 'cheque' ? settleChequeDueDate.trim() || undefined : settlingInvoice.chequeDueDate,
-      updatedAt: new Date().toISOString(),
+      updatedAt: getCurrentJalaliDate(),
     };
     const existingReceipt = settlingInvoice.inboundReceiptId
       ? StorageService.getInboundReceipts().find((r) => r.id === settlingInvoice.inboundReceiptId) || null
@@ -176,15 +205,15 @@ export const PurchaseInvoiceManager: React.FC<PurchaseInvoiceManagerProps> = ({
 
   const resolvedCustomers = useMemo(
     () => (customers !== undefined ? customers : StorageService.getCustomers()),
-    [customers, purchaseInvoices]
+    [customers, storageVersion]
   );
   const resolvedInvoices = useMemo(
     () => (invoices !== undefined ? invoices : StorageService.getInvoices()),
-    [invoices, purchaseInvoices]
+    [invoices, storageVersion]
   );
   const resolvedTransactions = useMemo(
     () => (transactions !== undefined ? transactions : StorageService.getCustomerTransactions()),
-    [transactions, purchaseInvoices]
+    [transactions, storageVersion]
   );
 
   // Reconciled debt summary per purchase invoice (direct paid + counterparty paid/received ledger)
@@ -227,31 +256,31 @@ export const PurchaseInvoiceManager: React.FC<PurchaseInvoiceManagerProps> = ({
     return getInvoiceDebtInfo(inv).remainingDebt;
   };
 
+  const normalizeJalaliDateKey = (dateStr?: string): string => {
+    const clean = toEnglishDigits(dateStr || '').trim().replace(/-/g, '/');
+    const parts = clean.split('/');
+    if (parts.length === 3) {
+      const y = parts[0].padStart(4, '0');
+      const m = parts[1].padStart(2, '0');
+      const d = parts[2].padStart(2, '0');
+      return `${y}/${m}/${d}`;
+    }
+    return clean;
+  };
+
+  const getPurchaseInvoiceTimestamp = (inv: PurchaseInvoice): number => {
+    if (inv.createdAt) {
+      const parsed = Date.parse(toEnglishDigits(inv.createdAt));
+      if (!Number.isNaN(parsed)) return parsed;
+    }
+    const idMatch = (inv.id || '').match(/(\d{10,})/);
+    if (idMatch) {
+      return Number(idMatch[1]) || 0;
+    }
+    return 0;
+  };
+
   const filteredInvoices = useMemo(() => {
-    const normalizeJalaliDateKey = (dateStr?: string): string => {
-      const clean = toEnglishDigits(dateStr || '').trim();
-      const parts = clean.split(/[/-]/);
-      if (parts.length === 3) {
-        const y = parts[0].padStart(4, '0');
-        const m = parts[1].padStart(2, '0');
-        const d = parts[2].padStart(2, '0');
-        return `${y}/${m}/${d}`;
-      }
-      return clean;
-    };
-
-    const getInvoiceTimestamp = (inv: PurchaseInvoice): number => {
-      if (inv.createdAt) {
-        const parsed = Date.parse(toEnglishDigits(inv.createdAt));
-        if (!Number.isNaN(parsed)) return parsed;
-      }
-      const idMatch = (inv.id || '').match(/(\d{10,})/);
-      if (idMatch) {
-        return Number(idMatch[1]) || 0;
-      }
-      return 0;
-    };
-
     const originalIndexMap = new Map<string, number>();
     purchaseInvoices.forEach((inv, idx) => {
       originalIndexMap.set(inv.id, idx);
@@ -298,8 +327,8 @@ export const PurchaseInvoiceManager: React.FC<PurchaseInvoiceManagerProps> = ({
           return dateB.localeCompare(dateA);
         }
 
-        const timeA = getInvoiceTimestamp(a);
-        const timeB = getInvoiceTimestamp(b);
+        const timeA = getPurchaseInvoiceTimestamp(a);
+        const timeB = getPurchaseInvoiceTimestamp(b);
         if (timeA !== timeB) {
           return timeB - timeA;
         }
@@ -321,20 +350,28 @@ export const PurchaseInvoiceManager: React.FC<PurchaseInvoiceManagerProps> = ({
       });
   }, [purchaseInvoices, products, searchQuery, statusFilter, creatorFilter, purchaseDebtMap]);
 
-  const totalPurchasesAmount = purchaseInvoices.reduce((sum, inv) => sum + inv.finalTotal, 0);
-  const serviceInvoicesCount = purchaseInvoices.filter((inv) => hasServicePurchaseItems(inv, products)).length;
-  const totalServicesSpent = purchaseInvoices.reduce((sum, inv) => {
+  const activePurchaseInvoices = useMemo(
+    () => purchaseInvoices.filter((inv) => inv.status !== 'cancelled'),
+    [purchaseInvoices]
+  );
+  const totalPurchasesAmount = activePurchaseInvoices.reduce((sum, inv) => sum + inv.finalTotal, 0);
+  const serviceInvoicesCount = activePurchaseInvoices.filter((inv) => hasServicePurchaseItems(inv, products)).length;
+  const totalServicesSpent = activePurchaseInvoices.reduce((sum, inv) => {
     const srvSum = (inv.items || [])
       .filter((it) => isServiceItem(it, products))
       .reduce((s, it) => s + (it.total || 0), 0);
     return sum + srvSum;
   }, 0);
-  const pendingReceiptCount = purchaseInvoices.filter((inv) => inv.status === 'pending_receipt').length;
-  const discrepancyCount = purchaseInvoices.filter((inv) => inv.status === 'has_discrepancy').length;
-  const unpaidCount = purchaseInvoices.filter((inv) => getInvoiceRemainingDebt(inv) > 0).length;
-  const totalRemainingDebtAll = purchaseInvoices.reduce((sum, inv) => sum + getInvoiceRemainingDebt(inv), 0);
-  const totalFilteredAmount = filteredInvoices.reduce((sum, inv) => sum + (inv.finalTotal || 0), 0);
-  const totalFilteredRemainingDebt = filteredInvoices.reduce((sum, inv) => sum + getInvoiceRemainingDebt(inv), 0);
+  const pendingReceiptCount = activePurchaseInvoices.filter((inv) => inv.status === 'pending_receipt').length;
+  const discrepancyCount = activePurchaseInvoices.filter((inv) => inv.status === 'has_discrepancy').length;
+  const unpaidCount = activePurchaseInvoices.filter((inv) => getInvoiceRemainingDebt(inv) > 0).length;
+  const totalRemainingDebtAll = activePurchaseInvoices.reduce((sum, inv) => sum + getInvoiceRemainingDebt(inv), 0);
+  const totalFilteredAmount = filteredInvoices
+    .filter((inv) => inv.status !== 'cancelled')
+    .reduce((sum, inv) => sum + (inv.finalTotal || 0), 0);
+  const totalFilteredRemainingDebt = filteredInvoices
+    .filter((inv) => inv.status !== 'cancelled')
+    .reduce((sum, inv) => sum + getInvoiceRemainingDebt(inv), 0);
 
   // Per-Product Purchase Report Aggregation
   const productPurchaseStats = useMemo(() => {
@@ -363,18 +400,32 @@ export const PurchaseInvoiceManager: React.FC<PurchaseInvoiceManagerProps> = ({
       maxBuyPrice: number;
       lastBuyPrice: number;
       lastPurchaseDate: string;
+      lastPurchaseTimestamp: number;
       lastSupplierName: string;
       records: ProductPurchaseRecord[];
     }
 
     const map = new Map<string, ProductStatEntry>();
 
-    // Sort invoices chronologically ascending so the latest processed updates lastPurchaseDate
-    const sortedInvoices = [...purchaseInvoices].sort((a, b) =>
-      toEnglishDigits(a.date || '').localeCompare(toEnglishDigits(b.date || ''))
-    );
+    // Sort active invoices chronologically ascending so the latest processed updates lastPurchaseDate & lastBuyPrice
+    const sortedInvoices = activePurchaseInvoices.slice().sort((a, b) => {
+      const dateA = normalizeJalaliDateKey(a.date);
+      const dateB = normalizeJalaliDateKey(b.date);
+      if (dateA !== dateB) return dateA.localeCompare(dateB);
+
+      const timeA = getPurchaseInvoiceTimestamp(a);
+      const timeB = getPurchaseInvoiceTimestamp(b);
+      if (timeA !== timeB) return timeA - timeB;
+
+      return toEnglishDigits(a.invoiceNumber || '').localeCompare(
+        toEnglishDigits(b.invoiceNumber || ''),
+        undefined,
+        { numeric: true }
+      );
+    });
 
     sortedInvoices.forEach((inv) => {
+      const invTime = getPurchaseInvoiceTimestamp(inv);
       inv.items.forEach((item) => {
         const key = item.productId || item.productName.trim().toLowerCase();
         if (!key) return;
@@ -414,6 +465,7 @@ export const PurchaseInvoiceManager: React.FC<PurchaseInvoiceManagerProps> = ({
             maxBuyPrice: price,
             lastBuyPrice: price,
             lastPurchaseDate: inv.date,
+            lastPurchaseTimestamp: invTime,
             lastSupplierName: inv.supplierName || 'نامشخص',
             records: [record],
           });
@@ -427,6 +479,7 @@ export const PurchaseInvoiceManager: React.FC<PurchaseInvoiceManagerProps> = ({
             existing.lastBuyPrice = price;
           }
           existing.lastPurchaseDate = inv.date;
+          existing.lastPurchaseTimestamp = invTime;
           existing.lastSupplierName = inv.supplierName || existing.lastSupplierName;
           existing.records.unshift(record); // newest first in records list
         }
@@ -449,13 +502,16 @@ export const PurchaseInvoiceManager: React.FC<PurchaseInvoiceManagerProps> = ({
       if (productStatsSort === 'totalQty') return b.totalQuantity - a.totalQuantity;
       if (productStatsSort === 'invoiceCount') return b.invoiceCount - a.invoiceCount;
       if (productStatsSort === 'lastDate') {
-        return toEnglishDigits(b.lastPurchaseDate).localeCompare(toEnglishDigits(a.lastPurchaseDate));
+        const dA = normalizeJalaliDateKey(a.lastPurchaseDate);
+        const dB = normalizeJalaliDateKey(b.lastPurchaseDate);
+        if (dA !== dB) return dB.localeCompare(dA);
+        return b.lastPurchaseTimestamp - a.lastPurchaseTimestamp;
       }
       return b.totalSpent - a.totalSpent;
     });
 
     return list;
-  }, [purchaseInvoices, products, productStatsSearch, productStatsSort]);
+  }, [activePurchaseInvoices, products, productStatsSearch, productStatsSort]);
 
   const handleConfirmDelete = () => {
     if (invoiceToDelete) {
@@ -1666,104 +1722,110 @@ export const PurchaseInvoiceManager: React.FC<PurchaseInvoiceManagerProps> = ({
 
             {(() => {
               const settleDebtInfo = getInvoiceDebtInfo(settlingInvoice);
-              if (settleDebtInfo.ledgerAllocated <= 0) return null;
+              const targetDirectFull = Math.max(0, (settlingInvoice.finalTotal || 0) - settleDebtInfo.ledgerAllocated);
               return (
-                <div className="mb-3 p-2.5 rounded-xl bg-indigo-50/80 border border-indigo-200 text-[11px] text-indigo-900 space-y-1">
-                  <div className="font-bold">
-                    مبلغ {toPersianDigits(formatPrice(settleDebtInfo.ledgerAllocated))} تومان از مانده این فاکتور از طریق پرداختی‌ها/دریافتی‌های ثبت‌شده در حساب «{settlingInvoice.supplierName}» پوشش داده شده است.
-                  </div>
-                  <div className="text-[10.5px] text-indigo-700">
-                    مانده بدهی فعلی فاکتور: <strong className="font-mono">{toPersianDigits(formatPrice(settleDebtInfo.remainingDebt))}</strong> تومان
-                  </div>
-                </div>
-              );
-            })()}
-
-            <form onSubmit={handleSaveQuickSettlement} className="space-y-3.5 text-xs">
-              <div>
-                <label className="block font-bold text-slate-700 mb-1.5">وضعیت پرداخت هزینه / فاکتور:</label>
-                <div className="grid grid-cols-3 gap-1.5 sm:gap-2">
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setSettleStatus('paid');
-                      setSettlePaidAmount(settlingInvoice.finalTotal);
-                    }}
-                    className={`py-2 px-1.5 rounded-xl font-bold border text-center cursor-pointer transition-all ${
-                      settleStatus === 'paid'
-                        ? 'bg-emerald-600 text-white border-emerald-600 shadow-xs'
-                        : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100'
-                    }`}
-                  >
-                    تسویه کامل
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setSettleStatus('partial')}
-                    className={`py-2 px-1.5 rounded-xl font-bold border text-center cursor-pointer transition-all ${
-                      settleStatus === 'partial'
-                        ? 'bg-amber-600 text-white border-amber-600 shadow-xs'
-                        : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100'
-                    }`}
-                  >
-                    پرداخت بخشی
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setSettleStatus('unpaid');
-                      setSettlePaidAmount(0);
-                    }}
-                    className={`py-2 px-1.5 rounded-xl font-bold border text-center cursor-pointer transition-all ${
-                      settleStatus === 'unpaid'
-                        ? 'bg-rose-600 text-white border-rose-600 shadow-xs'
-                        : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100'
-                    }`}
-                  >
-                    نسیه (دفتری)
-                  </button>
-                </div>
-              </div>
-
-              {settleStatus !== 'unpaid' && (
                 <>
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                    <div>
-                      <label className="block font-bold text-slate-700 mb-1">روش پرداخت وجه:</label>
-                      <select
-                        value={settleMethod}
-                        onChange={(e) => setSettleMethod(e.target.value as PaymentMethod)}
-                        className="w-full h-10 sm:h-9 px-2.5 rounded-xl border border-slate-300 bg-white font-bold text-slate-800 focus:outline-none focus:border-emerald-500"
-                      >
-                        {Object.entries(PAYMENT_METHOD_LABELS)
-                          .filter(([k]) => k !== 'credit')
-                          .map(([key, label]) => (
-                            <option key={key} value={key}>
-                              {label}
-                            </option>
-                          ))}
-                      </select>
-                    </div>
-
-                    <div>
-                      <label className="block font-bold text-slate-700 mb-1">مبلغ پرداختی (تومان):</label>
-                      <NumericInput
-                        value={settleStatus === 'paid' ? settlingInvoice.finalTotal : settlePaidAmount}
-                        disabled={settleStatus === 'paid'}
-                        onChange={(val) => setSettlePaidAmount(val)}
-                        className="w-full h-10 sm:h-9 px-3 rounded-xl border border-slate-300 bg-white font-mono font-bold text-emerald-700 text-left disabled:bg-slate-100"
-                      />
-                    </div>
-                  </div>
-
-                  {settleStatus === 'partial' && (
-                    <div className="flex items-center justify-between px-3 py-2 rounded-xl bg-rose-50 border border-rose-200 text-[11px]">
-                      <span className="font-bold text-rose-800">مانده بدهی پس از این پرداخت:</span>
-                      <span className="font-mono font-black text-rose-700">
-                        {toPersianDigits(formatPrice(Math.max(0, settlingInvoice.finalTotal - settlePaidAmount)))} تومان
-                      </span>
+                  {settleDebtInfo.ledgerAllocated > 0 && (
+                    <div className="mb-3 p-2.5 rounded-xl bg-indigo-50/80 border border-indigo-200 text-[11px] text-indigo-900 space-y-1">
+                      <div className="font-bold">
+                        مبلغ {toPersianDigits(formatPrice(settleDebtInfo.ledgerAllocated))} تومان از مانده این فاکتور از طریق پرداختی‌ها/دریافتی‌های ثبت‌شده در حساب «{settlingInvoice.supplierName}» پوشش داده شده است.
+                      </div>
+                      <div className="text-[10.5px] text-indigo-700">
+                        مانده بدهی فعلی فاکتور: <strong className="font-mono">{toPersianDigits(formatPrice(settleDebtInfo.remainingDebt))}</strong> تومان
+                      </div>
                     </div>
                   )}
+
+                  <form onSubmit={handleSaveQuickSettlement} className="space-y-3.5 text-xs">
+                    <div>
+                      <label className="block font-bold text-slate-700 mb-1.5">وضعیت پرداخت هزینه / فاکتور:</label>
+                      <div className="grid grid-cols-3 gap-1.5 sm:gap-2">
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setSettleStatus('paid');
+                            setSettlePaidAmount(targetDirectFull);
+                          }}
+                          className={`py-2 px-1.5 rounded-xl font-bold border text-center cursor-pointer transition-all ${
+                            settleStatus === 'paid'
+                              ? 'bg-emerald-600 text-white border-emerald-600 shadow-xs'
+                              : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100'
+                          }`}
+                        >
+                          تسویه کامل
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => setSettleStatus('partial')}
+                          className={`py-2 px-1.5 rounded-xl font-bold border text-center cursor-pointer transition-all ${
+                            settleStatus === 'partial'
+                              ? 'bg-amber-600 text-white border-amber-600 shadow-xs'
+                              : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100'
+                          }`}
+                        >
+                          پرداخت بخشی
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setSettleStatus('unpaid');
+                            setSettlePaidAmount(0);
+                          }}
+                          className={`py-2 px-1.5 rounded-xl font-bold border text-center cursor-pointer transition-all ${
+                            settleStatus === 'unpaid'
+                              ? 'bg-rose-600 text-white border-rose-600 shadow-xs'
+                              : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100'
+                          }`}
+                        >
+                          نسیه (دفتری)
+                        </button>
+                      </div>
+                    </div>
+
+                    {settleStatus !== 'unpaid' && (
+                      <>
+                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                          <div>
+                            <label className="block font-bold text-slate-700 mb-1">روش پرداخت وجه:</label>
+                            <select
+                              value={settleMethod}
+                              onChange={(e) => setSettleMethod(e.target.value as PaymentMethod)}
+                              className="w-full h-10 sm:h-9 px-2.5 rounded-xl border border-slate-300 bg-white font-bold text-slate-800 focus:outline-none focus:border-emerald-500"
+                            >
+                              {Object.entries(PAYMENT_METHOD_LABELS)
+                                .filter(([k]) => k !== 'credit')
+                                .map(([key, label]) => (
+                                  <option key={key} value={key}>
+                                    {label}
+                                  </option>
+                                ))}
+                            </select>
+                          </div>
+
+                          <div>
+                            <label className="block font-bold text-slate-700 mb-1">مبلغ پرداختی (تومان):</label>
+                            <NumericInput
+                              value={settleStatus === 'paid' ? targetDirectFull : settlePaidAmount}
+                              disabled={settleStatus === 'paid'}
+                              onChange={(val) => setSettlePaidAmount(val)}
+                              className="w-full h-10 sm:h-9 px-3 rounded-xl border border-slate-300 bg-white font-mono font-bold text-emerald-700 text-left disabled:bg-slate-100"
+                            />
+                          </div>
+                        </div>
+
+                        {settleStatus === 'partial' && (
+                          <div className="flex items-center justify-between px-3 py-2 rounded-xl bg-rose-50 border border-rose-200 text-[11px]">
+                            <span className="font-bold text-rose-800">مانده بدهی پس از این پرداخت:</span>
+                            <span className="font-mono font-black text-rose-700">
+                              {toPersianDigits(
+                                formatPrice(
+                                  Math.max(0, settlingInvoice.finalTotal - settleDebtInfo.ledgerAllocated - settlePaidAmount)
+                                )
+                              )}{' '}
+                              تومان
+                            </span>
+                          </div>
+                        )}
 
                   {settleMethod === 'cheque' && (
                     <div className="grid grid-cols-2 gap-2 p-2.5 bg-amber-50/70 rounded-xl border border-amber-200">
@@ -1820,6 +1882,9 @@ export const PurchaseInvoiceManager: React.FC<PurchaseInvoiceManagerProps> = ({
                 </button>
               </div>
             </form>
+                </>
+              );
+            })()}
           </div>
         </div>
       )}

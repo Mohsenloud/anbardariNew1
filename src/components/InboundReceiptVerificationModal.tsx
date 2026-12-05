@@ -76,16 +76,46 @@ export const InboundReceiptVerificationModal: React.FC<InboundReceiptVerificatio
   const handleLinkCatalogProduct = (index: number, selectedProductId: string) => {
     const found = catalogProducts.find((p) => p.id === selectedProductId);
     if (!found) return;
+    const defaultVariant =
+      found.hasVariants && Array.isArray(found.variants) && found.variants.length > 0
+        ? found.variants[0]
+        : undefined;
     setItems((prev) => {
       const copy = [...prev];
       copy[index] = {
         ...copy[index],
         productId: found.id,
         productName: found.name,
-        productCode: found.code,
+        productCode: defaultVariant?.code || found.code,
+        variantId: defaultVariant?.id,
+        variantName: defaultVariant?.name,
         unit: copy[index].unit || found.unit || 'عدد',
-        buyPrice: found.buyPrice || copy[index].buyPrice || 0,
+        buyPrice:
+          (defaultVariant?.buyPrice && defaultVariant.buyPrice > 0
+            ? defaultVariant.buyPrice
+            : found.buyPrice) ||
+          copy[index].buyPrice ||
+          0,
         matchConfidence: 'exact',
+      };
+      return copy;
+    });
+  };
+
+  const handleSelectItemVariant = (index: number, variantId: string) => {
+    setItems((prev) => {
+      const copy = [...prev];
+      const current = copy[index];
+      const catalogProd = catalogProducts.find((p) => p.id === current.productId);
+      const variant = catalogProd?.variants?.find((v) => v.id === variantId);
+      copy[index] = {
+        ...current,
+        variantId: variant?.id,
+        variantName: variant?.name,
+        productCode: variant?.code || catalogProd?.code || current.productCode,
+        buyPrice:
+          (variant?.buyPrice && variant.buyPrice > 0 ? variant.buyPrice : catalogProd?.buyPrice) ||
+          current.buyPrice,
       };
       return copy;
     });
@@ -295,12 +325,46 @@ export const InboundReceiptVerificationModal: React.FC<InboundReceiptVerificatio
                             </span>
                           )}
                         </div>
-                        <div className="text-[10px] text-slate-400 font-mono flex items-center gap-2">
+                        <div className="text-[10px] text-slate-400 font-mono flex items-center gap-2 flex-wrap">
                           <span>کد: {toPersianDigits(item.productCode)}</span>
+                          {item.variantName && (
+                            <span className="font-sans px-1.5 py-0.2 rounded bg-purple-50 text-purple-700 border border-purple-200 font-bold">
+                              تنوع: {item.variantName}
+                            </span>
+                          )}
                           <span className="sm:hidden text-slate-600 font-sans">
                             • فاکتور: <strong className="font-mono">{toPersianDigits(item.expectedQuantity)} {item.unit || 'عدد'}</strong>
                           </span>
                         </div>
+                        {(() => {
+                          const linkedProd = catalogProducts.find((p) => p.id === item.productId);
+                          if (
+                            linkedProd &&
+                            linkedProd.hasVariants &&
+                            Array.isArray(linkedProd.variants) &&
+                            linkedProd.variants.length > 0 &&
+                            !item.variantId
+                          ) {
+                            return (
+                              <div className="flex items-center gap-1.5 pt-0.5">
+                                <select
+                                  disabled={isReadOnly}
+                                  value={item.variantId || ''}
+                                  onChange={(e) => handleSelectItemVariant(idx, e.target.value)}
+                                  className="w-full max-w-[230px] text-[11px] bg-purple-50 border border-purple-300 rounded-md px-2 py-1 text-purple-900 font-bold outline-none focus:border-purple-500 disabled:opacity-60"
+                                >
+                                  <option value="">-- انتخاب تنوع کالا --</option>
+                                  {linkedProd.variants.map((v) => (
+                                    <option key={v.id} value={v.id}>
+                                      {v.name} (موجودی فعلی: {toPersianDigits(v.stock)})
+                                    </option>
+                                  ))}
+                                </select>
+                              </div>
+                            );
+                          }
+                          return null;
+                        })()}
                         {receipt.source === 'telegram_voice' && (isUnmatchedVoiceItem(item) || item.matchConfidence === 'fuzzy') && catalogProducts.length > 0 && (
                           <div className="flex items-center gap-1.5 pt-0.5">
                             <Link2 className="w-3 h-3 text-slate-400 shrink-0" />
