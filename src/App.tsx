@@ -199,7 +199,13 @@ export default function App() {
     setInboundReceipts(StorageService.getInboundReceipts());
     setExitSlipLogs(StorageService.getExitSlipLogs());
     setMovements(StorageService.getMovements());
-    setSettings(StorageService.getSettings());
+    const nextSettings = StorageService.getSettings();
+    setSettings((prev) => {
+      try {
+        if (JSON.stringify(prev) === JSON.stringify(nextSettings)) return prev;
+      } catch {}
+      return nextSettings;
+    });
     setUserMessages(StorageService.getUserMessages());
     setMessageRecipients(StorageService.getMessageRecipients());
     const loadedUsers = StorageService.getUsers();
@@ -342,18 +348,6 @@ export default function App() {
       window.removeEventListener('online', onOnline);
     };
   }, []);
-
-  // Enforce tab access permissions whenever user, activeTab, or settings change
-  useEffect(() => {
-    if (currentUser) {
-      if (!isTabPermitted(activeTab, currentUser, settings)) {
-        const safeLanding = getDefaultTabForUser(currentUser, settings);
-        if (safeLanding && safeLanding !== activeTab) {
-          setActiveTab(safeLanding);
-        }
-      }
-    }
-  }, [currentUser, settings, activeTab]);
 
   const showToast = (msg: string) => {
     setToastMessage(msg);
@@ -2978,6 +2972,7 @@ export default function App() {
               onDeleteProduct={handleDeleteProduct}
               onAdjustStock={handleAdjustStock}
               onImportProducts={handleImportProducts}
+              onRefreshProducts={() => setProducts(StorageService.getProducts())}
               onConfirmInboundReceipt={handleConfirmInboundReceipt}
               selectedInboundReceiptId={selectedInboundReceiptId}
               initialSubTab={inventorySubTab}

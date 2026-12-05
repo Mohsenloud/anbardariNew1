@@ -83,6 +83,9 @@ export const CustomerBulkPaymentModal: React.FC<CustomerBulkPaymentModalProps> =
           return sum + remaining;
         }, 0)
       );
+      if (unpaidCustomerInvoices.length === 0) {
+        setSettleMode('custom_amount');
+      }
     }
   }, [isOpen, customer, unpaidCustomerInvoices]);
 
@@ -143,6 +146,11 @@ export const CustomerBulkPaymentModal: React.FC<CustomerBulkPaymentModalProps> =
     }
     return allocationPreview.reduce((sum, item) => sum + item.changeAmount, 0);
   }, [settleMode, customDepositAmount, allocationPreview]);
+
+  const isSubmitDisabled =
+    settleMode === 'custom_amount'
+      ? !customDepositAmount || customDepositAmount <= 0
+      : allocationPreview.length === 0 || totalAllocated <= 0;
 
   // Submit handler
   const handleSubmit = (e: React.FormEvent) => {
@@ -279,98 +287,108 @@ export const CustomerBulkPaymentModal: React.FC<CustomerBulkPaymentModalProps> =
           </div>
 
           {unpaidCustomerInvoices.length === 0 ? (
-            <div className="p-8 text-center bg-slate-50 rounded-2xl border border-dashed border-slate-200 space-y-2">
-              <CheckCircle2 className="w-10 h-10 text-emerald-600 mx-auto" />
-              <div className="font-bold text-slate-800 text-sm">تمامی فاکتورهای این مشتری تسویه کامل شده‌اند!</div>
-              <p className="text-xs text-slate-500">هیچ فاکتور نسیه یا پرداخت‌نشده‌ای برای این مشتری وجود ندارد.</p>
+            <div className="p-4 bg-emerald-50/70 rounded-2xl border border-emerald-200 flex items-center gap-3">
+              <CheckCircle2 className="w-7 h-7 text-emerald-600 shrink-0" />
+              <div className="space-y-0.5">
+                <div className="font-bold text-slate-900 text-xs sm:text-sm">
+                  تمامی فاکتورهای این مشتری تسویه کامل شده‌اند
+                </div>
+                <p className="text-[11px] text-slate-600">
+                  در حال حاضر فاکتور نسیه یا پرداخت‌نشده‌ای وجود ندارد؛ می‌توانید مبلغ واریزی را به‌صورت علی‌الحساب در حساب مشتری ثبت کنید.
+                </p>
+              </div>
             </div>
           ) : (
-            <>
-              {/* Step 1: Mode Selector */}
-              <div className="space-y-2">
-                <label className="block text-xs font-bold text-slate-800">
-                  ۱. نحوه اعمال واریزی مشتری:
-                </label>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                  <button
-                    type="button"
-                    onClick={() => setSettleMode('custom_amount')}
-                    className={`p-3 rounded-xl border text-right transition-all cursor-pointer flex items-start gap-2.5 ${
-                      settleMode === 'custom_amount'
-                        ? 'bg-emerald-50/80 border-emerald-500 text-emerald-950 ring-2 ring-emerald-500/20 shadow-xs'
-                        : 'bg-white border-slate-200 text-slate-700 hover:bg-slate-50'
-                    }`}
-                  >
-                    <div className={`w-4 h-4 rounded-full border mt-0.5 flex items-center justify-center shrink-0 ${
-                      settleMode === 'custom_amount' ? 'border-emerald-600 bg-emerald-600 text-white' : 'border-slate-300'
-                    }`}>
-                      {settleMode === 'custom_amount' && <Check className="w-3 h-3 stroke-[3]" />}
+            /* Step 1: Mode Selector */
+            <div className="space-y-2">
+              <label className="block text-xs font-bold text-slate-800">
+                ۱. نحوه اعمال واریزی مشتری:
+              </label>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                <button
+                  type="button"
+                  onClick={() => setSettleMode('custom_amount')}
+                  className={`p-3 rounded-xl border text-right transition-all cursor-pointer flex items-start gap-2.5 ${
+                    settleMode === 'custom_amount'
+                      ? 'bg-emerald-50/80 border-emerald-500 text-emerald-950 ring-2 ring-emerald-500/20 shadow-xs'
+                      : 'bg-white border-slate-200 text-slate-700 hover:bg-slate-50'
+                  }`}
+                >
+                  <div className={`w-4 h-4 rounded-full border mt-0.5 flex items-center justify-center shrink-0 ${
+                    settleMode === 'custom_amount' ? 'border-emerald-600 bg-emerald-600 text-white' : 'border-slate-300'
+                  }`}>
+                    {settleMode === 'custom_amount' && <Check className="w-3 h-3 stroke-[3]" />}
+                  </div>
+                  <div>
+                    <div className="font-bold text-xs">ثبت واریزی در حساب مشتری</div>
+                    <div className="text-[11px] text-slate-500 mt-0.5">
+                      مبلغ واریزی در پرونده و حساب دفتری طرف‌حساب ثبت می‌شود.
                     </div>
-                    <div>
-                      <div className="font-bold text-xs">ثبت واریزی در حساب مشتری</div>
-                      <div className="text-[11px] text-slate-500 mt-0.5">
-                        مبلغ واریزی در پرونده و حساب دفتری طرف‌حساب ثبت می‌شود.
-                      </div>
-                    </div>
-                  </button>
+                  </div>
+                </button>
 
-                  <button
-                    type="button"
-                    onClick={() => setSettleMode('full_selected')}
-                    className={`p-3 rounded-xl border text-right transition-all cursor-pointer flex items-start gap-2.5 ${
-                      settleMode === 'full_selected'
-                        ? 'bg-amber-50/80 border-amber-500 text-amber-950 ring-2 ring-amber-500/20 shadow-xs'
-                        : 'bg-white border-slate-200 text-slate-700 hover:bg-slate-50'
-                    }`}
-                  >
-                    <div className={`w-4 h-4 rounded-full border mt-0.5 flex items-center justify-center shrink-0 ${
-                      settleMode === 'full_selected' ? 'border-amber-600 bg-amber-600 text-white' : 'border-slate-300'
-                    }`}>
-                      {settleMode === 'full_selected' && <Check className="w-3 h-3 stroke-[3]" />}
+                <button
+                  type="button"
+                  onClick={() => setSettleMode('full_selected')}
+                  className={`p-3 rounded-xl border text-right transition-all cursor-pointer flex items-start gap-2.5 ${
+                    settleMode === 'full_selected'
+                      ? 'bg-amber-50/80 border-amber-500 text-amber-950 ring-2 ring-amber-500/20 shadow-xs'
+                      : 'bg-white border-slate-200 text-slate-700 hover:bg-slate-50'
+                  }`}
+                >
+                  <div className={`w-4 h-4 rounded-full border mt-0.5 flex items-center justify-center shrink-0 ${
+                    settleMode === 'full_selected' ? 'border-amber-600 bg-amber-600 text-white' : 'border-slate-300'
+                  }`}>
+                    {settleMode === 'full_selected' && <Check className="w-3 h-3 stroke-[3]" />}
+                  </div>
+                  <div>
+                    <div className="font-bold text-xs">تسویه کامل فاکتورهای انتخاب‌شده</div>
+                    <div className="text-[11px] text-slate-500 mt-0.5">
+                      فقط فاکتورهای تیک‌خورده به صورت ۱۰۰٪ تسویه‌شده علامت‌گذاری می‌شوند.
                     </div>
-                    <div>
-                      <div className="font-bold text-xs">تسویه کامل فاکتورهای انتخاب‌شده</div>
-                      <div className="text-[11px] text-slate-500 mt-0.5">
-                        فقط فاکتورهای تیک‌خورده به صورت ۱۰۰٪ تسویه‌شده علامت‌گذاری می‌شوند.
-                      </div>
-                    </div>
-                  </button>
-                </div>
+                  </div>
+                </button>
               </div>
+            </div>
+          )}
 
-              {/* Custom Amount Input if mode is custom_amount */}
-              {settleMode === 'custom_amount' && (
-                <div className="p-3.5 bg-emerald-50/50 rounded-xl border border-emerald-200 space-y-2">
-                  <label className="block text-xs font-bold text-emerald-950">
-                    مبلغ واریزی فیش / رسید مشتری ({settings.currency || 'تومان'}):
-                  </label>
-                  <div className="flex items-center gap-2">
-                    <NumericInput
-                      id="custom-deposit-amount-input"
-                      min={0}
-                      value={customDepositAmount || ''}
-                      onChange={(num) => setCustomDepositAmount(num)}
-                      className="w-full bg-white border border-emerald-300 rounded-xl px-3 py-2 text-sm font-bold font-mono text-emerald-900 outline-none focus:ring-2 focus:ring-emerald-500"
-                      placeholder="مثال: ۵۰,۰۰۰,۰۰۰"
-                      currency={settings.currency || 'تومان'}
-                      showWords={true}
-                    />
-                    <button
-                      type="button"
-                      onClick={() => setCustomDepositAmount(totalRemainingDebt)}
-                      className="px-3 py-2 bg-emerald-600 text-white rounded-xl text-xs font-bold shrink-0 hover:bg-emerald-700 transition-colors cursor-pointer self-start mt-0.5"
-                    >
-                      تسویه کل مانده
-                    </button>
-                  </div>
-                  <div className="text-[11px] text-slate-500">
-                    معادل حروف/خوانا: <span className="font-bold text-slate-800">{formatPrice(customDepositAmount, settings.currency)}</span>
-                  </div>
-                </div>
-              )}
+          {/* Custom Amount Input if mode is custom_amount (also available for on-account advance payments) */}
+          {settleMode === 'custom_amount' && (
+            <div className="p-3.5 bg-emerald-50/50 rounded-xl border border-emerald-200 space-y-2">
+              <label className="block text-xs font-bold text-emerald-950">
+                {unpaidCustomerInvoices.length === 0
+                  ? `مبلغ واریزی علی‌الحساب در حساب مشتری (${settings.currency || 'تومان'}):`
+                  : `مبلغ واریزی فیش / رسید مشتری (${settings.currency || 'تومان'}):`}
+              </label>
+              <div className="flex items-center gap-2">
+                <NumericInput
+                  id="custom-deposit-amount-input"
+                  min={0}
+                  value={customDepositAmount || ''}
+                  onChange={(num) => setCustomDepositAmount(num)}
+                  className="w-full bg-white border border-emerald-300 rounded-xl px-3 py-2 text-sm font-bold font-mono text-emerald-900 outline-none focus:ring-2 focus:ring-emerald-500"
+                  placeholder="مثال: ۵۰,۰۰۰,۰۰۰"
+                  currency={settings.currency || 'تومان'}
+                  showWords={true}
+                />
+                {totalRemainingDebt > 0 && (
+                  <button
+                    type="button"
+                    onClick={() => setCustomDepositAmount(totalRemainingDebt)}
+                    className="px-3 py-2 bg-emerald-600 text-white rounded-xl text-xs font-bold shrink-0 hover:bg-emerald-700 transition-colors cursor-pointer self-start mt-0.5"
+                  >
+                    تسویه کل مانده
+                  </button>
+                )}
+              </div>
+              <div className="text-[11px] text-slate-500">
+                معادل حروف/خوانا: <span className="font-bold text-slate-800">{formatPrice(customDepositAmount, settings.currency)}</span>
+              </div>
+            </div>
+          )}
 
-              {/* Step 2: Invoices Selection List (Only shown when explicitly settling chosen invoices) */}
-              {settleMode === 'full_selected' && (
+          {/* Step 2: Invoices Selection List (Only shown when explicitly settling chosen invoices) */}
+          {unpaidCustomerInvoices.length > 0 && settleMode === 'full_selected' && (
               <div className="space-y-2">
                 <div className="flex items-center justify-between">
                   <label className="block text-xs font-bold text-slate-800">
@@ -514,8 +532,6 @@ export const CustomerBulkPaymentModal: React.FC<CustomerBulkPaymentModalProps> =
                   </span>
                 </div>
               )}
-            </>
-          )}
 
           {/* Action Buttons */}
           <div className="pt-3 border-t border-slate-200 flex items-center justify-end gap-2">
@@ -528,11 +544,15 @@ export const CustomerBulkPaymentModal: React.FC<CustomerBulkPaymentModalProps> =
             </button>
             <button
               type="submit"
-              disabled={allocationPreview.length === 0 || totalAllocated === 0}
+              disabled={isSubmitDisabled}
               className="flex items-center gap-1.5 px-5 py-2.5 bg-emerald-600 hover:bg-emerald-700 active:bg-emerald-800 text-white rounded-xl text-xs font-black transition-all shadow-md cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
             >
               <Check className="w-4 h-4" />
-              <span>ثبت واریزی و تسویه فاکتورها ({formatPrice(totalAllocated, settings.currency)})</span>
+              <span>
+                {settleMode === 'custom_amount'
+                  ? `ثبت واریزی در حساب مشتری (${formatPrice(totalAllocated, settings.currency)})`
+                  : `ثبت واریزی و تسویه فاکتورها (${formatPrice(totalAllocated, settings.currency)})`}
+              </span>
             </button>
           </div>
         </form>

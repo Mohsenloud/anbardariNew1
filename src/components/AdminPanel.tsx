@@ -103,7 +103,7 @@ interface AdminPanelProps {
   invoices: Invoice[];
   movements: StockMovement[];
   users: AppUser[];
-  currentUser: AppUser;
+  currentUser?: AppUser;
   onSaveSettings: (newSettings: StoreSettings) => void;
   onReloadData: () => void;
   onNavigateToTab: (tab: string) => void;
@@ -133,6 +133,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
 }) => {
   const safeInitialSettings = settings || StorageService.getSettings();
   const [formData, setFormData] = useState<StoreSettings>({ ...safeInitialSettings });
+  const lastSyncedSettingsJsonRef = useRef<string>(JSON.stringify(safeInitialSettings));
 
   const canAccessFullAdmin = Boolean(
     currentUser && (currentUser.role === 'admin' || currentUser.permissions.canAccessAdmin)
@@ -196,9 +197,26 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
   }, [canAccessFullAdmin, canManageUsers]);
 
   useEffect(() => {
-    if (settings) {
-      setFormData({ ...settings });
+    if (!settings) return;
+    let incomingJson = '';
+    try {
+      incomingJson = JSON.stringify(settings);
+    } catch {
+      return;
     }
+    if (incomingJson === lastSyncedSettingsJsonRef.current) {
+      return;
+    }
+    setFormData((prev) => {
+      let isDirty = false;
+      try {
+        isDirty = JSON.stringify(prev) !== lastSyncedSettingsJsonRef.current;
+      } catch {
+        isDirty = false;
+      }
+      lastSyncedSettingsJsonRef.current = incomingJson;
+      return isDirty ? prev : { ...settings };
+    });
   }, [settings]);
   const [adminInvoiceSearch, setAdminInvoiceSearch] = useState('');
   const [adminInvoiceStatus, setAdminInvoiceStatus] = useState<'all' | 'paid' | 'partial' | 'unpaid'>('all');
@@ -216,7 +234,9 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
   }, [formData, settings]);
 
   const handleDiscardChanges = () => {
-    setFormData({ ...(settings || StorageService.getSettings()) });
+    const baseline = settings || StorageService.getSettings();
+    lastSyncedSettingsJsonRef.current = JSON.stringify(baseline);
+    setFormData({ ...baseline });
   };
 
   // Weblink / Customer Portal centralized manager states
@@ -1064,7 +1084,9 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
         if (success) {
           setImportStatus('پشتیبان با موفقیت بازیابی شد.');
           onReloadData();
-          setFormData(StorageService.getSettings());
+          const importedSettings = StorageService.getSettings();
+          lastSyncedSettingsJsonRef.current = JSON.stringify(importedSettings);
+          setFormData(importedSettings);
           setTimeout(() => setImportStatus(''), 3000);
         } else {
           setImportStatus('خطا: قالب فایل پشتیبان معتبر نیست.');
@@ -1099,7 +1121,9 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
     if (confirmed) {
       StorageService.resetToDefaults();
       onReloadData();
-      setFormData(StorageService.getSettings());
+      const resetSettings = StorageService.getSettings();
+      lastSyncedSettingsJsonRef.current = JSON.stringify(resetSettings);
+      setFormData(resetSettings);
       setImportStatus('سامانه با داده‌های پیش‌فرض بارگذاری شد.');
       setTimeout(() => setImportStatus(''), 2500);
     }
@@ -1114,6 +1138,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
     if (confirmed) {
       StorageService.clearAllData();
       const defaultSettings = StorageService.resetSettingsToDefault();
+      lastSyncedSettingsJsonRef.current = JSON.stringify(defaultSettings);
       setFormData(defaultSettings);
       onReloadData();
       setImportStatus('تنظیمات کارخانه اعمال شد و کلیه اطلاعات پاک گردید.');

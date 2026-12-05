@@ -63,7 +63,7 @@ export const InvoiceViewModal: React.FC<InvoiceViewModalProps> = ({
   const [isTelegramModalOpen, setIsTelegramModalOpen] = useState(false);
   const [isShareLinkModalOpen, setIsShareLinkModalOpen] = useState(false);
   const [isDateModalOpen, setIsDateModalOpen] = useState(false);
-  const [activeInvoice, setActiveInvoice] = useState<Invoice>(invoice!);
+  const [activeInvoice, setActiveInvoice] = useState<Invoice | null>(invoice);
   const [activeSettings, setActiveSettings] = useState<StoreSettings>(settings);
   const [notification, setNotification] = useState<string | null>(null);
   const [isDimensionsPanelOpen, setIsDimensionsPanelOpen] = useState(false);
@@ -71,6 +71,8 @@ export const InvoiceViewModal: React.FC<InvoiceViewModalProps> = ({
     ...DEFAULT_PRINT_LAYOUT,
     ...(settings.printLayout || {}),
   }));
+
+  const currentInvoice = activeInvoice || invoice;
 
   useEffect(() => {
     if (settings.printLayout) {
@@ -105,9 +107,7 @@ export const InvoiceViewModal: React.FC<InvoiceViewModalProps> = ({
   };
 
   useEffect(() => {
-    if (invoice) {
-      setActiveInvoice(invoice);
-    }
+    setActiveInvoice(invoice);
   }, [invoice]);
 
   useEffect(() => {
@@ -160,29 +160,29 @@ export const InvoiceViewModal: React.FC<InvoiceViewModalProps> = ({
   }, [orientation]);
 
   const buyerMobile = useMemo(() => {
-    if (!invoice) return '';
-    if (invoice.customerPhone && invoice.customerPhone.trim()) return invoice.customerPhone.trim();
+    if (!currentInvoice) return '';
+    if (currentInvoice.customerPhone && currentInvoice.customerPhone.trim()) return currentInvoice.customerPhone.trim();
     try {
       const customers = StorageService.getCustomers();
-      if (invoice.customerId) {
-        const found = customers.find((c) => c.id === invoice.customerId);
+      if (currentInvoice.customerId) {
+        const found = customers.find((c) => c.id === currentInvoice.customerId);
         if (found?.phone) return found.phone;
       }
-      if (invoice.customerName) {
+      if (currentInvoice.customerName) {
         const found = customers.find(
-          (c) => c.name.trim().toLowerCase() === invoice.customerName.trim().toLowerCase()
+          (c) => c.name.trim().toLowerCase() === currentInvoice.customerName.trim().toLowerCase()
         );
         if (found?.phone) return found.phone;
       }
     } catch {}
     return '';
-  }, [invoice?.customerPhone, invoice?.customerId, invoice?.customerName]);
+  }, [currentInvoice?.customerPhone, currentInvoice?.customerId, currentInvoice?.customerName]);
 
   const creatorInfo = useMemo(() => {
-    return resolveInvoiceCreatorInfo(activeInvoice || invoice);
-  }, [activeInvoice, invoice]);
+    return resolveInvoiceCreatorInfo(currentInvoice);
+  }, [currentInvoice]);
 
-  if (!invoice) return null;
+  if (!currentInvoice) return null;
 
   const currentTemplate = template;
   const isA5 = pageSize === 'a5';
@@ -193,10 +193,10 @@ export const InvoiceViewModal: React.FC<InvoiceViewModalProps> = ({
   const isA4Portrait = !isA5 && !isLandscape;
   const scaleRatio = isA5 ? (isLandscape ? 0.88 : 0.85) : (isLandscape ? 0.96 : 1.0);
   const isProformaInvoice = Boolean(
-    invoice.isProforma || 
-    invoice.invoiceNumber?.toUpperCase().startsWith('PF') || 
-    invoice.invoiceNumber?.toUpperCase().startsWith('PRE') || 
-    (invoice.type as string) === 'proforma'
+    currentInvoice.isProforma || 
+    currentInvoice.invoiceNumber?.toUpperCase().startsWith('PF') || 
+    currentInvoice.invoiceNumber?.toUpperCase().startsWith('PRE') || 
+    (currentInvoice.type as string) === 'proforma'
   );
   const liveRowMinH = Math.max(18, Math.round((currentPrintLayout.tableRowMinHeight || 34) * scaleRatio));
   const liveRowPy = Math.max(0, Math.round((currentPrintLayout.tableRowPaddingY ?? 6) * scaleRatio));
@@ -221,30 +221,30 @@ export const InvoiceViewModal: React.FC<InvoiceViewModalProps> = ({
   const autoApplyOfficialTax = settings.autoApplyOfficialTax !== false;
   const isOfficial = currentTemplate === 'official';
 
-  const effectiveTaxRate = (invoice.taxRate && invoice.taxRate > 0)
-    ? invoice.taxRate
+  const effectiveTaxRate = (currentInvoice.taxRate && currentInvoice.taxRate > 0)
+    ? currentInvoice.taxRate
     : (isOfficial && autoApplyOfficialTax ? officialTaxPercent : 0);
 
-  const taxableAmount = Math.max(0, invoice.subtotal - invoice.totalDiscount);
+  const taxableAmount = Math.max(0, currentInvoice.subtotal - currentInvoice.totalDiscount);
 
-  const effectiveTaxAmount = (invoice.taxAmount && invoice.taxAmount > 0 && (!isOfficial || invoice.taxRate === effectiveTaxRate))
-    ? invoice.taxAmount
+  const effectiveTaxAmount = (currentInvoice.taxAmount && currentInvoice.taxAmount > 0 && (!isOfficial || currentInvoice.taxRate === effectiveTaxRate))
+    ? currentInvoice.taxAmount
     : (effectiveTaxRate > 0 ? Math.round((taxableAmount * effectiveTaxRate) / 100) : 0);
 
-  const effectiveFinalTotal = (effectiveTaxAmount > 0 && (!invoice.taxAmount || invoice.taxAmount === 0))
+  const effectiveFinalTotal = (effectiveTaxAmount > 0 && (!currentInvoice.taxAmount || currentInvoice.taxAmount === 0))
     ? taxableAmount + effectiveTaxAmount
-    : invoice.finalTotal;
+    : currentInvoice.finalTotal;
 
-  const rawPaidAmount = Math.max(0, Number(invoice.paidAmount) || 0);
-  const effectivePaidAmount = invoice.paymentStatus === 'paid' && rawPaidAmount === 0
+  const rawPaidAmount = Math.max(0, Number(currentInvoice.paidAmount) || 0);
+  const effectivePaidAmount = currentInvoice.paymentStatus === 'paid' && rawPaidAmount === 0
     ? effectiveFinalTotal
     : rawPaidAmount;
   const remainingPayable = Math.max(0, effectiveFinalTotal - effectivePaidAmount);
 
   const handlePrint = () => {
-    const docTitle = invoice.isProforma
-      ? `پیش‌فاکتور فروش شماره ${invoice.invoiceNumber} (${pageSize.toUpperCase()} ${orientation === 'portrait' ? 'عمودی' : 'افقی'})`
-      : `فاکتور فروش شماره ${invoice.invoiceNumber} (${pageSize.toUpperCase()} ${orientation === 'portrait' ? 'عمودی' : 'افقی'})`;
+    const docTitle = currentInvoice.isProforma
+      ? `پیش‌فاکتور فروش شماره ${currentInvoice.invoiceNumber} (${pageSize.toUpperCase()} ${orientation === 'portrait' ? 'عمودی' : 'افقی'})`
+      : `فاکتور فروش شماره ${currentInvoice.invoiceNumber} (${pageSize.toUpperCase()} ${orientation === 'portrait' ? 'عمودی' : 'افقی'})`;
     const printOptions = {
       pageSize,
       orientation,
@@ -263,7 +263,7 @@ export const InvoiceViewModal: React.FC<InvoiceViewModalProps> = ({
       setIsExportingPdf(true);
       // Yield to browser paint cycle so loading spinner and feedback appear instantly (0ms delay)
       await new Promise((resolve) => setTimeout(resolve, 25));
-      const filename = getInvoicePdfFilename(invoice);
+      const filename = getInvoicePdfFilename(currentInvoice);
       await exportElementToPdf('printable-invoice', filename, {
         pageSize,
         orientation,
@@ -279,23 +279,23 @@ export const InvoiceViewModal: React.FC<InvoiceViewModalProps> = ({
   };
 
   const getInvoiceShareText = () => {
-    const titleText = invoice.isProforma
+    const titleText = currentInvoice.isProforma
       ? `🧾 *پیش‌فاکتور فروش ${settings.storeName || 'فروشگاه'}*`
       : `🧾 *فاکتور فروش ${settings.storeName || 'فروشگاه'}*`;
-    const numLabel = invoice.isProforma ? 'شماره پیش‌فاکتور' : 'شماره فاکتور';
+    const numLabel = currentInvoice.isProforma ? 'شماره پیش‌فاکتور' : 'شماره فاکتور';
     const lines = [
       titleText,
-      `${numLabel}: ${toPersianDigits(invoice.invoiceNumber)}`,
-      `تاریخ صدور: ${invoice.date}`,
-      `خریدار: ${invoice.customerName}`,
+      `${numLabel}: ${toPersianDigits(currentInvoice.invoiceNumber)}`,
+      `تاریخ صدور: ${currentInvoice.date}`,
+      `خریدار: ${currentInvoice.customerName}`,
       creatorInfo.hasCreator && creatorInfo.phone ? `تلفن: ${toPersianDigits(creatorInfo.phone)}` : '',
       `---------------------------------`,
-      ...invoice.items.map(
+      ...currentInvoice.items.map(
         (it, idx) =>
           `${toPersianDigits(idx + 1)}. ${it.productName} (${toPersianDigits(it.quantity)} ${it.unit || 'عدد'}) - ${formatPrice(it.total, settings.currency)}`
       ),
       `---------------------------------`,
-      `جمع کل: *${formatPrice(invoice.finalTotal, settings.currency)}*`,
+      `جمع کل: *${formatPrice(currentInvoice.finalTotal, settings.currency)}*`,
       settings.phone ? `تلفن فروشگاه: ${toPersianDigits(settings.phone)}` : '',
       `با تشکر از حسن انتخاب شما`
     ].filter(Boolean);
@@ -323,7 +323,7 @@ export const InvoiceViewModal: React.FC<InvoiceViewModalProps> = ({
   const handleSharePdfDirectly = async () => {
     setIsExportingPdf(true);
     try {
-      const filename = getInvoicePdfFilename(invoice, { includeExtension: true });
+      const filename = getInvoicePdfFilename(currentInvoice, { includeExtension: true });
       const { success, blob, file, error } = await generatePdfBlob('printable-invoice', filename, {
         pageSize,
         orientation,
@@ -341,8 +341,8 @@ export const InvoiceViewModal: React.FC<InvoiceViewModalProps> = ({
       if (navigator.canShare && navigator.canShare({ files: [shareFile] })) {
         await navigator.share({
           files: [shareFile],
-          title: invoice.isProforma ? `پیش‌فاکتور شماره ${toPersianDigits(invoice.invoiceNumber)}` : `فاکتور شماره ${toPersianDigits(invoice.invoiceNumber)}`,
-          text: `فایل PDF ${invoice.isProforma ? 'پیش‌فاکتور' : 'فاکتور'} برای ${invoice.customerName}`,
+          title: currentInvoice.isProforma ? `پیش‌فاکتور شماره ${toPersianDigits(currentInvoice.invoiceNumber)}` : `فاکتور شماره ${toPersianDigits(currentInvoice.invoiceNumber)}`,
+          text: `فایل PDF ${currentInvoice.isProforma ? 'پیش‌فاکتور' : 'فاکتور'} برای ${currentInvoice.customerName}`,
         });
         showToast('فایل PDF فاکتور با موفقیت به اشتراک گذاشته شد.');
       } else {
@@ -370,7 +370,7 @@ export const InvoiceViewModal: React.FC<InvoiceViewModalProps> = ({
   // Text-only direct messengers sending
   const handleSendWhatsApp = () => {
     const text = encodeURIComponent(getInvoiceShareText());
-    const phone = invoice.customerPhone ? invoice.customerPhone.replace(/[^0-9]/g, '') : (settings.whatsappNumber ? settings.whatsappNumber.replace(/[^0-9]/g, '') : '');
+    const phone = currentInvoice.customerPhone ? currentInvoice.customerPhone.replace(/[^0-9]/g, '') : (settings.whatsappNumber ? settings.whatsappNumber.replace(/[^0-9]/g, '') : '');
     const intlPhone = phone.startsWith('09') ? `98${phone.slice(1)}` : phone;
     const url = intlPhone ? `https://api.whatsapp.com/send?phone=${intlPhone}&text=${text}` : `https://api.whatsapp.com/send?text=${text}`;
     window.open(url, '_blank');
@@ -407,7 +407,7 @@ export const InvoiceViewModal: React.FC<InvoiceViewModalProps> = ({
 
   const handleSendSms = () => {
     const text = encodeURIComponent(getInvoiceShareText());
-    const phone = invoice.customerPhone ? invoice.customerPhone.replace(/[^0-9]/g, '') : '';
+    const phone = currentInvoice.customerPhone ? currentInvoice.customerPhone.replace(/[^0-9]/g, '') : '';
     const url = `sms:${phone}?body=${text}`;
     window.open(url, '_self');
   };
@@ -417,7 +417,7 @@ export const InvoiceViewModal: React.FC<InvoiceViewModalProps> = ({
     if (navigator.share) {
       try {
         await navigator.share({
-          title: `فاکتور فروش شماره ${invoice.invoiceNumber}`,
+          title: `فاکتور فروش شماره ${currentInvoice.invoiceNumber}`,
           text: text,
         });
       } catch (err) {
@@ -430,6 +430,16 @@ export const InvoiceViewModal: React.FC<InvoiceViewModalProps> = ({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-4 bg-slate-900/60 backdrop-blur-xs overflow-y-auto">
+      {/* Visible Notification Toast across main modal & nested share modal */}
+      {notification && (
+        <div className="fixed top-4 left-1/2 -translate-x-1/2 z-[80] no-print pointer-events-none px-4 w-full max-w-md flex justify-center">
+          <div className="bg-emerald-600 text-white px-4 py-2.5 rounded-xl shadow-xl border border-emerald-400/50 text-xs font-bold flex items-center gap-2 pointer-events-auto animate-in fade-in slide-in-from-top-2 duration-150">
+            <CheckCircle className="w-4 h-4 shrink-0" />
+            <span>{notification}</span>
+          </div>
+        </div>
+      )}
+
       {/* Modal Dialog Card */}
       <div className="bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-4xl my-auto overflow-hidden flex flex-col max-h-[95vh]">
         {/* Modal Top Control Bar (Hidden on Print) */}
@@ -438,19 +448,19 @@ export const InvoiceViewModal: React.FC<InvoiceViewModalProps> = ({
           <div className="bg-slate-900 text-white px-3 sm:px-5 py-2.5 flex items-center justify-between gap-2 border-b border-slate-800">
             {/* Title & Document Badges */}
             <div className="flex items-center gap-2 min-w-0">
-              <span className={`p-1.5 rounded-lg ${invoice.isProforma ? 'bg-indigo-500/20 text-indigo-400 border border-indigo-500/30' : 'bg-emerald-500/20 text-emerald-400 border border-emerald-500/30'} shrink-0`}>
+              <span className={`p-1.5 rounded-lg ${currentInvoice.isProforma ? 'bg-indigo-500/20 text-indigo-400 border border-indigo-500/30' : 'bg-emerald-500/20 text-emerald-400 border border-emerald-500/30'} shrink-0`}>
                 <Receipt className="w-4 h-4" />
               </span>
               <div className="flex items-center gap-1.5 min-w-0 flex-wrap">
                 <h3 className="font-bold text-xs sm:text-sm text-white truncate">
-                  {invoice.isProforma ? 'پیش‌فاکتور شماره' : 'فاکتور شماره'} {toPersianDigits(invoice.invoiceNumber)}
+                  {currentInvoice.isProforma ? 'پیش‌فاکتور شماره' : 'فاکتور شماره'} {toPersianDigits(currentInvoice.invoiceNumber)}
                 </h3>
-                {invoice.isProforma && (
+                {currentInvoice.isProforma && (
                   <span className="text-[10px] bg-indigo-500/25 text-indigo-300 font-bold px-1.5 py-0.5 rounded border border-indigo-400/30 whitespace-nowrap">
                     غیرقطعی - بدون کسر انبار
                   </span>
                 )}
-                {invoice.convertedFromProforma && (
+                {currentInvoice.convertedFromProforma && (
                   <span className="text-[10px] bg-emerald-500/25 text-emerald-300 font-bold px-1.5 py-0.5 rounded border border-emerald-400/30 whitespace-nowrap">
                     تبدیل‌شده از پیش‌فاکتور
                   </span>
@@ -662,7 +672,7 @@ export const InvoiceViewModal: React.FC<InvoiceViewModalProps> = ({
                   <button
                     type="button"
                     id="modal-convert-proforma-btn"
-                    onClick={() => onConvertProforma(invoice)}
+                    onClick={() => onConvertProforma(currentInvoice)}
                     className="flex items-center gap-1.5 bg-indigo-600 hover:bg-indigo-500 text-white px-2.5 py-1 rounded-lg text-xs font-bold transition-all cursor-pointer shadow-xs whitespace-nowrap shrink-0"
                     title="تبدیل به فاکتور رسمی و کسر از انبار"
                   >
@@ -678,9 +688,9 @@ export const InvoiceViewModal: React.FC<InvoiceViewModalProps> = ({
                     id="modal-edit-invoice-btn"
                     onClick={() => {
                       onClose();
-                      onEditInvoice(invoice);
+                      onEditInvoice(currentInvoice);
                     }}
-                    title={invoice.isProforma ? 'ویرایش پیش‌فاکتور' : 'ویرایش فاکتور'}
+                    title={currentInvoice.isProforma ? 'ویرایش پیش‌فاکتور' : 'ویرایش فاکتور'}
                     className="flex items-center gap-1 bg-slate-700 hover:bg-slate-600 text-slate-200 hover:text-white px-2.5 py-1 rounded-lg text-xs font-bold border border-slate-600 transition-all cursor-pointer whitespace-nowrap shrink-0"
                   >
                     <Pencil className="w-3 h-3 text-blue-400" />
@@ -1058,7 +1068,7 @@ export const InvoiceViewModal: React.FC<InvoiceViewModalProps> = ({
             {/* TEMPLATE: SIMPLE & HIGH READABILITY */}
             {currentTemplate === 'simple' ? (
               <SimpleInvoiceLayout 
-                invoice={invoice} 
+                invoice={currentInvoice} 
                 settings={{ ...activeSettings, printLayout: currentPrintLayout }} 
                 pageSize={pageSize}
                 orientation={orientation}
@@ -1087,7 +1097,7 @@ export const InvoiceViewModal: React.FC<InvoiceViewModalProps> = ({
                         {/* Center: Title centered */}
                         <div className="flex-1 text-center">
                           <h1 className={`font-black text-slate-900 tracking-wide ${isA5 ? 'text-sm' : 'text-lg'}`}>
-                            {invoice.isProforma ? 'پیش‌فاکتور فروش' : 'فاکتور فروش'}
+                            {currentInvoice.isProforma ? 'پیش‌فاکتور فروش' : 'فاکتور فروش'}
                           </h1>
                         </div>
 
@@ -1095,16 +1105,16 @@ export const InvoiceViewModal: React.FC<InvoiceViewModalProps> = ({
                         <div className="w-auto sm:w-1/3 flex justify-end text-left shrink-0">
                           <div className={`flex flex-wrap items-center justify-end gap-x-3 gap-y-1 text-slate-700 font-bold ${isA5 ? 'text-[9.5px]' : 'text-xs'}`}>
                             <div className="flex items-center gap-1">
-                              <span>{invoice.isProforma ? 'شماره پیش‌فاکتور:' : 'شماره فاکتور:'}</span>
+                              <span>{currentInvoice.isProforma ? 'شماره پیش‌فاکتور:' : 'شماره فاکتور:'}</span>
                               <strong className="font-mono text-slate-900 font-black tracking-wide">
-                                {toPersianDigits(invoice.invoiceNumber)}
+                                {toPersianDigits(currentInvoice.invoiceNumber)}
                               </strong>
                             </div>
                             <span className="text-slate-300">|</span>
                             <div className="flex items-center gap-1">
                               <span>تاریخ:</span>
                               <strong className="text-slate-900 font-bold">
-                                {toPersianDigits(activeInvoice?.date || invoice.date || getCurrentJalaliDate())}
+                                {toPersianDigits(currentInvoice.date || getCurrentJalaliDate())}
                               </strong>
                               <button
                                 type="button"
@@ -1172,7 +1182,7 @@ export const InvoiceViewModal: React.FC<InvoiceViewModalProps> = ({
                         {/* Badge / Title */}
                         <div className="text-center sm:text-left self-center sm:self-auto shrink-0">
                           <h1 className={`font-black text-slate-900 tracking-wide border-b-2 border-slate-800 pb-0.5 ${isA5 ? 'text-sm' : 'text-lg'}`}>
-                            {invoice.isProforma
+                            {currentInvoice.isProforma
                               ? 'پیش‌فاکتور فروش کالا'
                               : 'فاکتور فروش کالا'}
                           </h1>
@@ -1180,7 +1190,7 @@ export const InvoiceViewModal: React.FC<InvoiceViewModalProps> = ({
                             <div className="flex items-center gap-1.5">
                               <span>تاریخ:</span>
                               <strong className="text-slate-900 font-bold">
-                                {toPersianDigits(activeInvoice?.date || invoice.date || getCurrentJalaliDate())}
+                                {toPersianDigits(currentInvoice.date || getCurrentJalaliDate())}
                               </strong>
                               <button
                                 type="button"
@@ -1192,9 +1202,9 @@ export const InvoiceViewModal: React.FC<InvoiceViewModalProps> = ({
                               </button>
                             </div>
                             <div className="flex items-center gap-1.5 pt-0.5">
-                              <span>{invoice.isProforma ? 'شماره پیش‌فاکتور:' : 'شماره فاکتور:'}</span>
+                              <span>{currentInvoice.isProforma ? 'شماره پیش‌فاکتور:' : 'شماره فاکتور:'}</span>
                               <strong className={`text-slate-900 font-black tracking-wide ${isA5 ? 'text-xs' : 'text-sm'}`}>
-                                {toPersianDigits(invoice.invoiceNumber)}
+                                {toPersianDigits(currentInvoice.invoiceNumber)}
                               </strong>
                             </div>
                             {creatorInfo.hasCreator && creatorInfo.phone && (
@@ -1223,11 +1233,11 @@ export const InvoiceViewModal: React.FC<InvoiceViewModalProps> = ({
                           </div>
                         </div>
                         <div className="space-y-0.5 text-slate-700">
-                          <p><strong>نام فروشنده / شرکت:</strong> {invoice.sellerName || settings.sellerName || settings.storeName || '---'}</p>
-                          <p><strong>شماره اقتصادی:</strong> <span className="font-mono font-bold" dir="ltr">{toPersianDigits(invoice.sellerEconomicCode || settings.economicCode || '---')}</span></p>
-                          <p><strong>شماره ثبت / مجوز:</strong> <span className="font-mono" dir="ltr">{toPersianDigits(invoice.sellerRegistrationNumber || settings.registrationNumber || invoice.sellerNationalCode || settings.nationalCode || '---')}</span></p>
-                          <p><strong>شماره تلفن:</strong> <span className="font-mono" dir="ltr">{toPersianDigits(invoice.sellerPhone || settings.phone || settings.mobile || '---')}</span></p>
-                          <p><strong>نشانی و آدرس:</strong> {invoice.sellerAddress || settings.address || '---'}</p>
+                          <p><strong>نام فروشنده / شرکت:</strong> {currentInvoice.sellerName || settings.sellerName || settings.storeName || '---'}</p>
+                          <p><strong>شماره اقتصادی:</strong> <span className="font-mono font-bold" dir="ltr">{toPersianDigits(currentInvoice.sellerEconomicCode || settings.economicCode || '---')}</span></p>
+                          <p><strong>شماره ثبت / مجوز:</strong> <span className="font-mono" dir="ltr">{toPersianDigits(currentInvoice.sellerRegistrationNumber || settings.registrationNumber || currentInvoice.sellerNationalCode || settings.nationalCode || '---')}</span></p>
+                          <p><strong>شماره تلفن:</strong> <span className="font-mono" dir="ltr">{toPersianDigits(currentInvoice.sellerPhone || settings.phone || settings.mobile || '---')}</span></p>
+                          <p><strong>نشانی و آدرس:</strong> {currentInvoice.sellerAddress || settings.address || '---'}</p>
                         </div>
                       </div>
 
@@ -1237,9 +1247,9 @@ export const InvoiceViewModal: React.FC<InvoiceViewModalProps> = ({
                           مشخصات خریدار:
                         </div>
                         <div className="space-y-0.5 text-slate-700">
-                          <p><strong>نام خریدار / شرکت:</strong> {invoice.customerName || 'مشتری محترم'}</p>
-                          <p><strong>شناسه ملی / کد اقتصادی:</strong> {toPersianDigits(invoice.customerNationalId || '---')}</p>
-                          <p><strong>نشانی خریدار:</strong> {invoice.customerAddress || '---'}</p>
+                          <p><strong>نام خریدار / شرکت:</strong> {currentInvoice.customerName || 'مشتری محترم'}</p>
+                          <p><strong>شناسه ملی / کد اقتصادی:</strong> {toPersianDigits(currentInvoice.customerNationalId || '---')}</p>
+                          <p><strong>نشانی خریدار:</strong> {currentInvoice.customerAddress || '---'}</p>
                           <p><strong>موبایل خریدار:</strong> {buyerMobile ? toPersianDigits(buyerMobile) : '---'}</p>
                         </div>
                       </div>
@@ -1247,9 +1257,9 @@ export const InvoiceViewModal: React.FC<InvoiceViewModalProps> = ({
                   ) : (
                     /* Standard customer info bar */
                     <div className={`bg-slate-50 border border-slate-200 rounded-lg flex flex-wrap justify-between items-center gap-2 text-slate-700 ${isA5 ? 'p-1.5 text-[10px]' : 'p-2 text-xs'}`}>
-                      <div><strong>خریدار:</strong> {invoice.customerName || 'مشتری محترم'}</div>
+                      <div><strong>خریدار:</strong> {currentInvoice.customerName || 'مشتری محترم'}</div>
                       <div><strong>موبایل خریدار:</strong> <span className="font-mono">{buyerMobile ? toPersianDigits(buyerMobile) : '---'}</span></div>
-                      {invoice.customerAddress && <div><strong>آدرس:</strong> {invoice.customerAddress}</div>}
+                      {currentInvoice.customerAddress && <div><strong>آدرس:</strong> {currentInvoice.customerAddress}</div>}
                     </div>
                   )}
                 </div>
@@ -1403,7 +1413,7 @@ export const InvoiceViewModal: React.FC<InvoiceViewModalProps> = ({
                       </tr>
                     </thead>
                     <tbody>
-                      {invoice.items.map((item, idx) => {
+                      {currentInvoice.items.map((item, idx) => {
                         const itemNet = Math.max(0, item.total);
                         const itemTotalWithTax = isOfficial
                           ? Math.round(itemNet + (itemNet * effectiveTaxRate) / 100)
@@ -1584,44 +1594,44 @@ export const InvoiceViewModal: React.FC<InvoiceViewModalProps> = ({
                         <div className="flex items-center justify-between font-bold text-slate-800">
                           <span>روش دریافت وجه:</span>
                           <span className="text-sky-800 bg-sky-100/80 px-2 py-0.5 rounded text-[11px]">
-                            {invoice.paymentMethod === 'cheque' 
+                            {currentInvoice.paymentMethod === 'cheque' 
                               ? 'چک بانکی' 
-                              : invoice.paymentMethod === 'cash' 
+                              : currentInvoice.paymentMethod === 'cash' 
                               ? 'نقدی' 
-                              : invoice.paymentMethod === 'transfer' 
+                              : currentInvoice.paymentMethod === 'transfer' 
                               ? 'واریز به حساب' 
-                              : invoice.paymentMethod === 'pos' 
+                              : currentInvoice.paymentMethod === 'pos' 
                               ? 'کارتخوان (POS)' 
                               : 'حساب دفتری / نسیه'}
                           </span>
                         </div>
 
                         {/* اطلاعات چک در صورت وجود */}
-                        {invoice.paymentMethod === 'cheque' && (
+                        {currentInvoice.paymentMethod === 'cheque' && (
                           <div className="bg-sky-50/80 border border-sky-200/80 rounded-lg p-1.5 text-[11px] space-y-1 text-slate-800">
                             <div className="font-bold text-sky-900 flex items-center gap-1">
                               <span>📑 مشخصات چک:</span>
                             </div>
-                            {invoice.chequeNumber && (
-                              <div>شماره چک / صیادی: <strong>{toPersianDigits(invoice.chequeNumber)}</strong></div>
+                            {currentInvoice.chequeNumber && (
+                              <div>شماره چک / صیادی: <strong>{toPersianDigits(currentInvoice.chequeNumber)}</strong></div>
                             )}
-                            {invoice.chequeDueDate && (
-                              <div>تاریخ سررسید چک: <strong>{toPersianDigits(invoice.chequeDueDate)}</strong></div>
+                            {currentInvoice.chequeDueDate && (
+                              <div>تاریخ سررسید چک: <strong>{toPersianDigits(currentInvoice.chequeDueDate)}</strong></div>
                             )}
-                            {invoice.chequeName && (
-                              <div>نام چک (صاحب حساب/بانک): <strong>{invoice.chequeName}</strong></div>
+                            {currentInvoice.chequeName && (
+                              <div>نام چک (صاحب حساب/بانک): <strong>{currentInvoice.chequeName}</strong></div>
                             )}
                           </div>
                         )}
 
                         {/* اطلاعات واریز به حساب در صورت وجود */}
-                        {invoice.paymentMethod === 'transfer' && (
+                        {currentInvoice.paymentMethod === 'transfer' && (
                           <div className="bg-indigo-50/80 border border-indigo-200/80 rounded-lg p-1.5 text-[11px] space-y-1 text-slate-800">
                             <div className="font-bold text-indigo-900 flex items-center gap-1">
                               <span>🏦 مشخصات واریز به حساب:</span>
                             </div>
-                            {invoice.transferDescription ? (
-                              <div className="leading-relaxed">{invoice.transferDescription.replace(/فروشگاه/g, '').replace(/\s+/g, ' ').trim()}</div>
+                            {currentInvoice.transferDescription ? (
+                              <div className="leading-relaxed">{currentInvoice.transferDescription.replace(/فروشگاه/g, '').replace(/\s+/g, ' ').trim()}</div>
                             ) : (
                               <div className="text-slate-500 italic">واریز به حساب بانکی</div>
                             )}
@@ -1629,17 +1639,17 @@ export const InvoiceViewModal: React.FC<InvoiceViewModalProps> = ({
                         )}
 
                         {/* اطلاعات نقدی */}
-                        {invoice.paymentMethod === 'cash' && (
+                        {currentInvoice.paymentMethod === 'cash' && (
                           <div className="text-[11px] text-emerald-800 bg-emerald-50/80 border border-emerald-200/80 rounded-lg p-1">
                             ✓ دریافت کامل وجه به صورت نقدی در صندوق
                           </div>
                         )}
                       </div>
 
-                      {cleanInvoiceNotes(invoice.notes) && (
+                      {cleanInvoiceNotes(currentInvoice.notes) && (
                         <div className="text-slate-800 leading-relaxed text-xs">
                           <strong className="text-slate-900 font-bold">توضیحات فاکتور:</strong>
-                          <p className="mt-0.5 whitespace-pre-line font-medium leading-relaxed">{cleanInvoiceNotes(invoice.notes)}</p>
+                          <p className="mt-0.5 whitespace-pre-line font-medium leading-relaxed">{cleanInvoiceNotes(currentInvoice.notes)}</p>
                         </div>
                       )}
                       {cleanInvoiceNotes(settings.invoiceFooterText) && (
@@ -1651,16 +1661,16 @@ export const InvoiceViewModal: React.FC<InvoiceViewModalProps> = ({
 
                     {/* Calculations Table */}
                     <div className="border border-slate-300 rounded-xl overflow-hidden text-xs">
-                      {!isOfficial && (invoice.totalDiscount > 0 || effectiveTaxAmount > 0) && (
+                      {!isOfficial && (currentInvoice.totalDiscount > 0 || effectiveTaxAmount > 0) && (
                         <>
                           <div className="p-2 flex justify-between border-b border-slate-200 bg-slate-50">
                             <span className="text-slate-600">جمع ناخالص اقلام:</span>
-                            <span className="font-semibold text-slate-800 tabular-nums">{formatPrice(invoice.subtotal, settings.currency)}</span>
+                            <span className="font-semibold text-slate-800 tabular-nums">{formatPrice(currentInvoice.subtotal, settings.currency)}</span>
                           </div>
-                          {invoice.totalDiscount > 0 && (
+                          {currentInvoice.totalDiscount > 0 && (
                             <div className="p-2 flex justify-between border-b border-slate-200 text-rose-700 bg-white">
                               <span>مجموع تخفیفات:</span>
-                              <span className="tabular-nums">-{formatPrice(invoice.totalDiscount, settings.currency)}</span>
+                              <span className="tabular-nums">-{formatPrice(currentInvoice.totalDiscount, settings.currency)}</span>
                             </div>
                           )}
                           {effectiveTaxAmount > 0 && (
@@ -1743,17 +1753,17 @@ export const InvoiceViewModal: React.FC<InvoiceViewModalProps> = ({
                   <h2 className="font-bold text-sm text-slate-900">{settings.storeName}</h2>
                   <p className="text-[11px] text-slate-500">{settings.phone}</p>
                   <p className="text-[11px] font-bold text-slate-800 mt-1">
-                    {invoice.isProforma ? 'پیش‌فاکتور فروش کالا' : 'رسید فروش کالا'}
+                    {currentInvoice.isProforma ? 'پیش‌فاکتور فروش کالا' : 'رسید فروش کالا'}
                   </p>
                 </div>
 
                 <div className="text-right text-[11px] space-y-1 border-b border-dashed border-slate-300 pb-2">
                   <div>
-                    {invoice.isProforma ? 'پیش‌فاکتور:' : 'فاکتور:'}{' '}
-                    <strong>{toPersianDigits(invoice.invoiceNumber)}</strong>
+                    {currentInvoice.isProforma ? 'پیش‌فاکتور:' : 'فاکتور:'}{' '}
+                    <strong>{toPersianDigits(currentInvoice.invoiceNumber)}</strong>
                   </div>
-                  <div>تاریخ: {invoice.date}</div>
-                  <div>مشتری: {invoice.customerName}</div>
+                  <div>تاریخ: {currentInvoice.date}</div>
+                  <div>مشتری: {currentInvoice.customerName}</div>
                   {creatorInfo.hasCreator && creatorInfo.phone && (
                     <div>تلفن: <span dir="ltr">{toPersianDigits(creatorInfo.phone)}</span></div>
                   )}
@@ -1761,7 +1771,7 @@ export const InvoiceViewModal: React.FC<InvoiceViewModalProps> = ({
 
                 {/* Items */}
                 <div className="text-right text-[11px] space-y-2 border-b-2 border-dashed border-slate-400 pb-2">
-                  {invoice.items.map((item, idx) => (
+                  {currentInvoice.items.map((item, idx) => (
                     <div key={idx} className="flex justify-between items-start">
                       <div>
                         <div className="font-bold text-slate-800">{item.productName}</div>
@@ -1784,16 +1794,16 @@ export const InvoiceViewModal: React.FC<InvoiceViewModalProps> = ({
 
                 {/* Totals */}
                 <div className="text-right text-[11px] space-y-1 border-b border-dashed border-slate-300 pb-2">
-                  {(invoice.totalDiscount > 0 || effectiveTaxAmount > 0) && (
+                  {(currentInvoice.totalDiscount > 0 || effectiveTaxAmount > 0) && (
                     <>
                       <div className="flex justify-between">
                         <span>جمع اقلام:</span>
-                        <span>{formatPrice(invoice.subtotal, settings.currency)}</span>
+                        <span>{formatPrice(currentInvoice.subtotal, settings.currency)}</span>
                       </div>
-                      {invoice.totalDiscount > 0 && (
+                      {currentInvoice.totalDiscount > 0 && (
                         <div className="flex justify-between text-rose-600">
                           <span>تخفیف:</span>
-                          <span>-{formatPrice(invoice.totalDiscount, settings.currency)}</span>
+                          <span>-{formatPrice(currentInvoice.totalDiscount, settings.currency)}</span>
                         </div>
                       )}
                       {effectiveTaxAmount > 0 && (
@@ -1826,25 +1836,25 @@ export const InvoiceViewModal: React.FC<InvoiceViewModalProps> = ({
                   <div className="pt-1.5 border-t border-dotted border-slate-300 text-[10px] text-slate-700">
                     <div>
                       روش پرداخت: <strong>
-                        {invoice.paymentMethod === 'cheque' 
+                        {currentInvoice.paymentMethod === 'cheque' 
                           ? 'چک' 
-                          : invoice.paymentMethod === 'cash' 
+                          : currentInvoice.paymentMethod === 'cash' 
                           ? 'نقدی' 
-                          : invoice.paymentMethod === 'transfer' 
+                          : currentInvoice.paymentMethod === 'transfer' 
                           ? 'واریز به حساب' 
-                          : invoice.paymentMethod === 'pos' 
+                          : currentInvoice.paymentMethod === 'pos' 
                           ? 'کارتخوان' 
                           : 'دفتری'}
                       </strong>
                     </div>
-                    {invoice.paymentMethod === 'cheque' && invoice.chequeNumber && (
+                    {currentInvoice.paymentMethod === 'cheque' && currentInvoice.chequeNumber && (
                       <div className="text-[9px] text-slate-600">
-                        چک: {invoice.chequeNumber} {invoice.chequeDueDate ? `(سررسید: ${invoice.chequeDueDate})` : ''}
+                        چک: {currentInvoice.chequeNumber} {currentInvoice.chequeDueDate ? `(سررسید: ${currentInvoice.chequeDueDate})` : ''}
                       </div>
                     )}
-                    {invoice.paymentMethod === 'transfer' && invoice.transferDescription && (
+                    {currentInvoice.paymentMethod === 'transfer' && currentInvoice.transferDescription && (
                       <div className="text-[9px] text-slate-600">
-                        پیگیری: {invoice.transferDescription}
+                        پیگیری: {currentInvoice.transferDescription}
                       </div>
                     )}
                   </div>
@@ -2148,12 +2158,6 @@ export const InvoiceViewModal: React.FC<InvoiceViewModalProps> = ({
                   <span>{copied ? 'کپی شد!' : 'کپی متن فاکتور'}</span>
                 </button>
               </div>
-
-              {notification && (
-                <div className="p-2.5 bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs rounded-xl text-center font-bold">
-                  {notification}
-                </div>
-              )}
             </div>
 
             {/* Modal Footer */}
@@ -2175,12 +2179,12 @@ export const InvoiceViewModal: React.FC<InvoiceViewModalProps> = ({
           isOpen={isTelegramModalOpen}
           onClose={() => setIsTelegramModalOpen(false)}
           settings={settings}
-          documentTitle={`فاکتور فروش شماره ${invoice.invoiceNumber}`}
-          defaultFilename={getInvoicePdfFilename(invoice, { includeExtension: true })}
-          defaultCaption={formatInvoiceTelegramCaption(invoice, settings)}
-          customerName={invoice.customerName}
+          documentTitle={`فاکتور فروش شماره ${currentInvoice.invoiceNumber}`}
+          defaultFilename={getInvoicePdfFilename(currentInvoice, { includeExtension: true })}
+          defaultCaption={formatInvoiceTelegramCaption(currentInvoice, settings)}
+          customerName={currentInvoice.customerName}
           pdfBlobGenerator={async () => {
-            const filename = getInvoicePdfFilename(invoice, { includeExtension: true });
+            const filename = getInvoicePdfFilename(currentInvoice, { includeExtension: true });
             const invoiceQualityPreset = (settings?.pdfInvoiceQuality as any) || 'standard';
             return await generatePdfBlob('printable-invoice', filename, {
               pageSize,
@@ -2198,7 +2202,7 @@ export const InvoiceViewModal: React.FC<InvoiceViewModalProps> = ({
       {isShareLinkModalOpen && (
         <InvoiceShareLinkModal
           isOpen={isShareLinkModalOpen}
-          invoice={activeInvoice || invoice}
+          invoice={currentInvoice}
           settings={settings}
           onClose={() => setIsShareLinkModalOpen(false)}
           onUpdateInvoice={(updated) => {
@@ -2208,14 +2212,14 @@ export const InvoiceViewModal: React.FC<InvoiceViewModalProps> = ({
       )}
 
       {/* Date Picker Modal */}
-      {invoice && (
+      {currentInvoice && (
         <InvoiceDateModal
           isOpen={isDateModalOpen}
-          currentDate={activeInvoice?.date || invoice.date}
-          invoiceNumber={activeInvoice?.invoiceNumber || invoice.invoiceNumber}
-          isProforma={activeInvoice?.isProforma ?? invoice.isProforma}
+          currentDate={currentInvoice.date}
+          invoiceNumber={currentInvoice.invoiceNumber}
+          isProforma={currentInvoice.isProforma}
           onSave={(newDate) => {
-            const updated = { ...(activeInvoice || invoice), date: newDate };
+            const updated = { ...currentInvoice, date: newDate };
             StorageService.updateInvoice(updated);
             setActiveInvoice(updated);
             setNotification(`تاریخ فاکتور به ${toPersianDigits(newDate)} تغییر یافت.`);

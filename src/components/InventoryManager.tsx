@@ -82,6 +82,7 @@ interface InventoryManagerProps {
     exactStock?: number
   ) => void;
   onImportProducts?: (products: Product[], mode: 'merge' | 'replace') => void;
+  onRefreshProducts?: () => void;
   onConfirmInboundReceipt?: (
     receiptId: string,
     verifiedItems: InboundReceiptItem[],
@@ -106,6 +107,7 @@ export const InventoryManager: React.FC<InventoryManagerProps> = ({
   onDeleteProduct,
   onAdjustStock,
   onImportProducts,
+  onRefreshProducts,
   onConfirmInboundReceipt,
   selectedInboundReceiptId,
   initialSubTab,
@@ -355,9 +357,7 @@ export const InventoryManager: React.FC<InventoryManagerProps> = ({
       if (categoryKey(selectedCategory) === categoryKey(oldName)) {
         setSelectedCategory(cleanNew);
       }
-      if (onImportProducts) {
-        onImportProducts(StorageService.getProducts(), 'replace');
-      }
+      onRefreshProducts?.();
     }
     return success;
   };
@@ -370,9 +370,7 @@ export const InventoryManager: React.FC<InventoryManagerProps> = ({
       if (categoryKey(selectedCategory) === categoryKey(name)) {
         setSelectedCategory('all');
       }
-      if (onImportProducts) {
-        onImportProducts(StorageService.getProducts(), 'replace');
-      }
+      onRefreshProducts?.();
     }
     return success;
   };
@@ -843,7 +841,7 @@ export const InventoryManager: React.FC<InventoryManagerProps> = ({
     if (!canMutateInventory) return;
     StorageService.createDirectTransferDispatch(data);
     setDirectTransfers(StorageService.getDirectTransfers());
-    onImportProducts?.(StorageService.getProducts(), 'replace');
+    onRefreshProducts?.();
     notifyToast(`حواله خروج دستگاه / امانی (${data.transferNumber}) با موفقیت ثبت شد.`, 'success');
   };
 
@@ -865,7 +863,7 @@ export const InventoryManager: React.FC<InventoryManagerProps> = ({
     if (!canMutateInventory) return;
     StorageService.recordDirectTransferReturn(transferId, returnData);
     setDirectTransfers(StorageService.getDirectTransfers());
-    onImportProducts?.(StorageService.getProducts(), 'replace');
+    onRefreshProducts?.();
     notifyToast('بازگشت کالا / دستگاه به انبار با موفقیت ثبت شد.', 'success');
   };
 
@@ -874,7 +872,7 @@ export const InventoryManager: React.FC<InventoryManagerProps> = ({
     StorageService.deleteDirectTransfer(transferId, returnStock);
     setDirectTransfers(StorageService.getDirectTransfers());
     if (returnStock) {
-      onImportProducts?.(StorageService.getProducts(), 'replace');
+      onRefreshProducts?.();
     }
     notifyToast('حواله امانی / تعمیرات حذف شد.', 'info');
   };
@@ -3296,9 +3294,7 @@ export const InventoryManager: React.FC<InventoryManagerProps> = ({
           }}
           onReloadProducts={() => {
             setCategoriesList(StorageService.getCategories());
-            if (onImportProducts) {
-              onImportProducts(StorageService.getProducts(), 'replace');
-            }
+            onRefreshProducts?.();
           }}
           onSelectCategory={(cat) => setSelectedCategory(cat)}
           onClose={() => setIsCategoryModalOpen(false)}

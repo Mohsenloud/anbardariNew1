@@ -1759,8 +1759,10 @@ function getTehranJalaliDateTime(date: Date = new Date()): { dateOnly: string; t
 }
 
 function getRequestClientIp(req?: express.Request): string {
-  if (!req) return 'system';
-  const fwd = req.headers['x-forwarded-for'];
+  if (!req || typeof req !== 'object') return 'system';
+  const headers = (req as any).headers;
+  if (!headers && !req.ip && !req.socket?.remoteAddress) return 'system';
+  const fwd = headers?.['x-forwarded-for'];
   let ip = '';
   if (typeof fwd === 'string' && fwd.trim()) {
     ip = fwd.split(',')[0].trim();
@@ -1775,7 +1777,7 @@ function getRequestClientIp(req?: express.Request): string {
 }
 
 function parseUserAgentSummary(req?: express.Request): string {
-  if (!req) return 'هسته سرور';
+  if (!req || typeof req !== 'object' || !(req as any).headers) return 'هسته سرور';
   const ua = String(req.headers['user-agent'] || '');
   if (!ua) return 'مرورگر وب';
   if (/curl|wget|node-fetch|undici|python/i.test(ua)) return 'درخواست API / اسکریپت';
@@ -5329,9 +5331,9 @@ async function checkAndSendServerProformaReminders(overrides?: {
         inv.deleted !== true
     );
     const sentInvoiceNumbers: string[] = [];
+    const sentUpdates: Array<{ invoiceId?: string; invoiceNumber?: string; sentAt: string }> = [];
     const errors: string[] = [];
     let dueCount = 0;
-    let modified = false;
 
     for (const inv of activeProformas) {
       const days = calculateInvoiceDaysAgeServer(inv);
@@ -5396,9 +5398,12 @@ async function checkAndSendServerProformaReminders(overrides?: {
               },
             });
             if (ok && data.ok) {
-              inv.proformaReminderSentAt = new Date().toISOString();
+              sentUpdates.push({
+                invoiceId: inv.id,
+                invoiceNumber: inv.invoiceNumber,
+                sentAt: new Date().toISOString(),
+              });
               sentInvoiceNumbers.push(inv.invoiceNumber);
-              modified = true;
               console.log(`[Proforma Reminder] Sent 7-day follow-up alert for proforma #${inv.invoiceNumber} (${days} days) to Telegram (${targetChatId}).`);
             } else {
               errors.push(`پیش‌فاکتور #${inv.invoiceNumber}: ${data.description || 'خطا در ارسال'}`);
@@ -5410,11 +5415,45 @@ async function checkAndSendServerProformaReminders(overrides?: {
       }
     }
 
-    if (modified) {
-      writeDatabase(dbData, true, true);
-      if (getPostgresStatus().connected) {
-        saveStateToPostgres(dbData).catch(() => {});
-      }
+    if (sentUpdates.length > 0) {
+      await enqueueDbWrite(async () => {
+        const { data: latestDb } = await getLatestConvergedDatabase();
+        const currentInvoices = Array.isArray(latestDb?.invoices) ? [...latestDb.invoices] : [];
+        let anyUpdated = false;
+
+        for (const upd of sentUpdates) {
+          const idx = currentInvoices.findIndex(
+            (inv: any) =>
+              inv &&
+              !inv.isDeleted &&
+              inv.deleted !== true &&
+              ((upd.invoiceId && inv.id === upd.invoiceId) ||
+                (!upd.invoiceId && upd.invoiceNumber && inv.invoiceNumber === upd.invoiceNumber))
+          );
+          if (idx >= 0) {
+            currentInvoices[idx] = {
+              ...currentInvoices[idx],
+              proformaReminderSentAt: upd.sentAt,
+            };
+            anyUpdated = true;
+          }
+        }
+
+        if (!anyUpdated) return;
+        const nextDb = {
+          ...latestDb,
+          invoices: currentInvoices,
+          updatedAt: new Date().toISOString(),
+        };
+        writeDatabase(nextDb, true, true);
+        if (getPostgresStatus().connected) {
+          try {
+            await saveStateToPostgres(nextDb);
+          } catch (pgErr: any) {
+            console.warn('[Postgres Proforma Reminder Sync Notice]:', pgErr?.message);
+          }
+        }
+      });
     }
 
     return {
@@ -5558,9 +5597,16 @@ async function checkAndSendCustomerFollowUpReminders(overrides?: {
 
     const todayJalali = getJalaliDateStr(new Date());
     const sentCustomerNames: string[] = [];
+    const sentUpdates: Array<{
+      customerId?: string;
+      customerName?: string;
+      noteId?: string;
+      noteIndex: number;
+      custDueDate?: string;
+      sentAt: string;
+    }> = [];
     const errors: string[] = [];
     let dueCount = 0;
-    let modified = false;
 
     const targetCustomers = overrides?.customerId
       ? customers.filter((c: any) => c.id === overrides.customerId)
@@ -5642,15 +5688,15 @@ async function checkAndSendCustomerFollowUpReminders(overrides?: {
           },
         });
         if (ok && data.ok) {
-          const nowIso = new Date().toISOString();
-          if (targetNote) {
-            targetNote.telegramReminderSentAt = nowIso;
-          }
-          if (custDueDate) {
-            cust.lastTelegramReminderForDate = custDueDate;
-          }
+          sentUpdates.push({
+            customerId: cust.id,
+            customerName: cust.name,
+            noteId: targetNote?.id,
+            noteIndex: targetNote ? followUps.indexOf(targetNote) : -1,
+            custDueDate: custDueDate || undefined,
+            sentAt: new Date().toISOString(),
+          });
           sentCustomerNames.push(cust.name);
-          modified = true;
           console.log(`[Follow-Up Reminder] Sent Telegram call reminder for customer "${cust.name}" (due: ${dueLabel}).`);
         } else {
           errors.push(`مشتری «${cust.name}»: ${data.description || 'خطا در ارسال به تلگرام'}`);
@@ -5660,11 +5706,51 @@ async function checkAndSendCustomerFollowUpReminders(overrides?: {
       }
     }
 
-    if (modified) {
-      writeDatabase(dbData, true, true);
-      if (getPostgresStatus().connected) {
-        saveStateToPostgres(dbData).catch(() => {});
-      }
+    if (sentUpdates.length > 0) {
+      await enqueueDbWrite(async () => {
+        const { data: latestDb } = await getLatestConvergedDatabase();
+        const currentCustomers = Array.isArray(latestDb?.customers) ? [...latestDb.customers] : [];
+        let anyUpdated = false;
+
+        for (const upd of sentUpdates) {
+          const custIdx = currentCustomers.findIndex(
+            (c: any) =>
+              c &&
+              ((upd.customerId && c.id === upd.customerId) ||
+                (!upd.customerId && upd.customerName && c.name === upd.customerName))
+          );
+          if (custIdx < 0) continue;
+
+          const existingCust = currentCustomers[custIdx];
+          const updatedCust: any = { ...existingCust };
+          if (upd.custDueDate) {
+            updatedCust.lastTelegramReminderForDate = upd.custDueDate;
+          }
+          if (Array.isArray(existingCust.followUps) && (upd.noteId || upd.noteIndex >= 0)) {
+            updatedCust.followUps = existingCust.followUps.map((fn: any, idx: number) => {
+              const matches = upd.noteId ? fn?.id === upd.noteId : idx === upd.noteIndex;
+              return matches && fn ? { ...fn, telegramReminderSentAt: upd.sentAt } : fn;
+            });
+          }
+          currentCustomers[custIdx] = updatedCust;
+          anyUpdated = true;
+        }
+
+        if (!anyUpdated) return;
+        const nextDb = {
+          ...latestDb,
+          customers: currentCustomers,
+          updatedAt: new Date().toISOString(),
+        };
+        writeDatabase(nextDb, true, true);
+        if (getPostgresStatus().connected) {
+          try {
+            await saveStateToPostgres(nextDb);
+          } catch (pgErr: any) {
+            console.warn('[Postgres Follow-Up Reminder Sync Notice]:', pgErr?.message);
+          }
+        }
+      });
     }
 
     return {
@@ -5991,8 +6077,15 @@ async function checkAndSendServerChequeReminders(overrides?: {
       dueDate: string;
       counterparty: string;
     }> = [];
+    const sentUpdates: Array<{
+      kind: 'invoice' | 'purchase' | 'transaction';
+      recordId?: string;
+      invoiceNumber?: string;
+      chequeNumber: string;
+      dueDate: string;
+      sentAt: string;
+    }> = [];
     const errors: string[] = [];
-    let modified = false;
 
     const store = serverSettings.storeName || 'سامانه حسابداری و انبارداری';
     const currency = serverSettings.currency || 'تومان';
@@ -6056,10 +6149,14 @@ async function checkAndSendServerChequeReminders(overrides?: {
         });
 
         if (ok && data.ok) {
-          const nowIso = new Date().toISOString();
-          item.record.chequeReminderSentAt = nowIso;
-          item.record.chequeReminderSentForDate = item.dueDate;
-          modified = true;
+          sentUpdates.push({
+            kind: item.kind,
+            recordId: item.record?.id,
+            invoiceNumber: item.record?.invoiceNumber,
+            chequeNumber: item.chequeNumber,
+            dueDate: item.dueDate,
+            sentAt: new Date().toISOString(),
+          });
 
           sentCheques.push({
             direction: item.direction,
@@ -6082,27 +6179,75 @@ async function checkAndSendServerChequeReminders(overrides?: {
       }
     }
 
-    if (modified) {
-      recordServerActivityLog(dbData, {
-        actionType: 'cheque_telegram_reminder_sent',
-        actionTitle: 'ارسال خودکار یادآوری سررسید چک به تلگرام',
-        details: `یادآوری یک هفته قبل برای ${toPersianDigitsServer(sentCheques.length)} فقره چک (${sentCheques
-          .map((c) => `${c.direction === 'payable' ? 'پرداختی' : 'دریافتی'} ${c.counterparty} - سررسید ${c.dueDate}`)
-          .join('، ')}) به تلگرام ارسال شد.`,
-        category: 'system',
-        severity: 'info',
-        entityType: 'cheque',
-        entityLabel: `${toPersianDigitsServer(sentCheques.length)} چک`,
-        metadata: {
-          sentCount: sentCheques.length,
-          receivableDueCount,
-          payableDueCount,
-        },
+    if (sentUpdates.length > 0) {
+      await enqueueDbWrite(async () => {
+        const { data: latestDb } = await getLatestConvergedDatabase();
+        const nextDb = {
+          ...latestDb,
+          invoices: Array.isArray(latestDb?.invoices) ? [...latestDb.invoices] : [],
+          purchaseInvoices: Array.isArray(latestDb?.purchaseInvoices) ? [...latestDb.purchaseInvoices] : [],
+          customerTransactions: Array.isArray(latestDb?.customerTransactions) ? [...latestDb.customerTransactions] : [],
+        };
+
+        for (const upd of sentUpdates) {
+          const collectionKey =
+            upd.kind === 'invoice'
+              ? 'invoices'
+              : upd.kind === 'purchase'
+              ? 'purchaseInvoices'
+              : 'customerTransactions';
+          const list = nextDb[collectionKey] as any[];
+          const idx = list.findIndex((rec: any) => {
+            if (!rec || rec.isDeleted || rec.deleted === true) return false;
+            if (upd.recordId) return rec.id === upd.recordId;
+            if (upd.kind === 'transaction') {
+              return (
+                normalizeJalaliDateServer(rec.chequeDueDate) === upd.dueDate &&
+                String(rec.trackingNumber || rec.chequeNumber || '').trim() === upd.chequeNumber
+              );
+            }
+            return (
+              rec.invoiceNumber === upd.invoiceNumber &&
+              normalizeJalaliDateServer(rec.chequeDueDate) === upd.dueDate
+            );
+          });
+
+          if (idx >= 0) {
+            list[idx] = {
+              ...list[idx],
+              chequeReminderSentAt: upd.sentAt,
+              chequeReminderSentForDate: upd.dueDate,
+            };
+          }
+        }
+
+        appendLogToDbObject(nextDb, undefined, {
+          actionType: 'cheque_telegram_reminder_sent',
+          actionTitle: 'ارسال خودکار یادآوری سررسید چک به تلگرام',
+          details: `یادآوری یک هفته قبل برای ${toPersianDigitsServer(sentCheques.length)} فقره چک (${sentCheques
+            .map((c) => `${c.direction === 'payable' ? 'پرداختی' : 'دریافتی'} ${c.counterparty} - سررسید ${c.dueDate}`)
+            .join('، ')}) به تلگرام ارسال شد.`,
+          category: 'system',
+          severity: 'info',
+          entityType: 'cheque',
+          entityLabel: `${toPersianDigitsServer(sentCheques.length)} چک`,
+          metadata: {
+            sentCount: sentCheques.length,
+            receivableDueCount,
+            payableDueCount,
+          },
+        });
+
+        nextDb.updatedAt = new Date().toISOString();
+        writeDatabase(nextDb, true, true);
+        if (getPostgresStatus().connected) {
+          try {
+            await saveStateToPostgres(nextDb);
+          } catch (pgErr: any) {
+            console.warn('[Postgres Cheque Reminder Sync Notice]:', pgErr?.message);
+          }
+        }
       });
-      writeDatabase(dbData, true, true);
-      if (getPostgresStatus().connected) {
-        saveStateToPostgres(dbData).catch(() => {});
-      }
     }
 
     return {

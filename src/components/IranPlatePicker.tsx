@@ -130,6 +130,7 @@ export const COLOR_PRESETS = ['آبی', 'سفید', 'مشکی', 'نقره‌ای
 // Parse an existing vehicle info string into plate segments
 export function parseVehicleInfo(text?: string | null): {
   vehicleType: string;
+  customVehicleType: string;
   part1: string;
   letter: string;
   part2: string;
@@ -141,6 +142,7 @@ export function parseVehicleInfo(text?: string | null): {
   if (!safeText) {
     return {
       vehicleType: 'وانت نیسان',
+      customVehicleType: '',
       part1: '',
       letter: 'ع',
       part2: '',
@@ -157,10 +159,12 @@ export function parseVehicleInfo(text?: string | null): {
   // Attempt pattern 2: ایران 68 - 567 ع 24
   const pattern2 = enText.match(/(?:ایران|iran|-)?\s*(\d{2})\s*[-–\s]*(\d{3})\s*([آ-یa-zA-Zء-ي]{1,3})\s*(\d{2})/i);
 
-  let vehicleType = 'وانت نیسان';
+  let vehicleType = '';
+  let matchedKnownType = false;
   for (const vt of VEHICLE_TYPES) {
     if (vt !== 'سایر / دستی' && safeText.includes(vt)) {
       vehicleType = vt;
+      matchedKnownType = true;
       break;
     }
   }
@@ -173,9 +177,29 @@ export function parseVehicleInfo(text?: string | null): {
     }
   }
 
+  let customVehicleType = '';
+  if (!matchedKnownType) {
+    vehicleType = 'سایر / دستی';
+    const segments = safeText.split(/\s+-\s+/).map((s) => s.trim()).filter(Boolean);
+    if (segments.length > 0) {
+      const firstSeg = segments[0];
+      const firstEn = toEnglishDigits(firstSeg);
+      const isColorSeg = (colorDesc && firstSeg === `(${colorDesc})`) || /^\(.*\)$/.test(firstSeg);
+      const isPlateSeg =
+        firstSeg.startsWith('پلاک:') ||
+        firstSeg.startsWith('پلاک :') ||
+        /\d{2}\s*[آ-یa-zA-Zء-ي]{1,3}\s*\d{3}/.test(firstEn) ||
+        /(?:ایران|iran)\s*\d{2}/i.test(firstEn);
+      if (!isColorSeg && !isPlateSeg) {
+        customVehicleType = firstSeg;
+      }
+    }
+  }
+
   if (pattern1) {
     return {
       vehicleType,
+      customVehicleType,
       part1: pattern1[1],
       letter: pattern1[2].trim(),
       part2: pattern1[3],
@@ -188,6 +212,7 @@ export function parseVehicleInfo(text?: string | null): {
   if (pattern2) {
     return {
       vehicleType,
+      customVehicleType,
       part1: pattern2[4],
       letter: pattern2[3].trim(),
       part2: pattern2[2],
@@ -199,6 +224,7 @@ export function parseVehicleInfo(text?: string | null): {
 
   return {
     vehicleType: 'سایر / دستی',
+    customVehicleType,
     part1: '',
     letter: 'ع',
     part2: '',
@@ -217,7 +243,7 @@ export const IranPlatePicker: React.FC<IranPlatePickerProps> = ({
 
   const [isFreeText, setIsFreeText] = useState<boolean>(parsed.isFreeText);
   const [vehicleType, setVehicleType] = useState<string>(parsed.vehicleType);
-  const [customVehicleType, setCustomVehicleType] = useState<string>('');
+  const [customVehicleType, setCustomVehicleType] = useState<string>(parsed.customVehicleType || '');
   const [part1, setPart1] = useState<string>(parsed.part1);
   const [letter, setLetter] = useState<string>(parsed.letter || 'ع');
   const [part2, setPart2] = useState<string>(parsed.part2);
@@ -238,16 +264,26 @@ export const IranPlatePicker: React.FC<IranPlatePickerProps> = ({
       return;
     }
     lastEmittedValueRef.current = value;
-    const p = parseVehicleInfo(value);
     if (!value || value.trim() === '') {
+      setIsFreeText(false);
+      setVehicleType('وانت نیسان');
+      setCustomVehicleType('');
+      setPart1('');
+      setLetter('ع');
+      setPart2('');
+      setIranCode('68');
+      setColorDesc('');
+      setFreeTextValue('');
       return;
     }
+    const p = parseVehicleInfo(value);
     if (p.isFreeText) {
       setFreeTextValue(value);
       setIsFreeText(true);
     } else {
       setIsFreeText(false);
       setVehicleType(p.vehicleType);
+      setCustomVehicleType(p.customVehicleType || '');
       setPart1(p.part1);
       setLetter(p.letter);
       setPart2(p.part2);
@@ -661,13 +697,14 @@ export const MiniIranPlate: React.FC<{ plateInfo: string; hideType?: boolean }> 
   }
 
   const isYellow = parsed.letter === 'ع' || parsed.letter === 'ت';
+  const displayTypeLabel = parsed.vehicleType === 'سایر / دستی' ? parsed.customVehicleType : parsed.vehicleType;
 
   return (
     <div className="inline-flex items-center gap-1.5 flex-wrap">
-      {!hideType && parsed.vehicleType && (
+      {!hideType && (displayTypeLabel || parsed.colorDesc) && (
         <span className="text-[11px] font-bold text-slate-800">
-          {parsed.vehicleType}
-          {parsed.colorDesc ? ` (${parsed.colorDesc})` : ''}:
+          {displayTypeLabel}
+          {parsed.colorDesc ? `${displayTypeLabel ? ' ' : ''}(${parsed.colorDesc})` : ''}:
         </span>
       )}
       <div 

@@ -47,6 +47,9 @@ export const SimpleInvoiceLayout: React.FC<SimpleInvoiceLayoutProps> = ({
 
   const totalQuantity = invoice.items.reduce((sum, item) => sum + (Number(item.quantity) || 0), 0);
   const hasDiscounts = invoice.items.some((item) => (item.discount || 0) > 0) || (invoice.totalDiscount || 0) > 0;
+  const showCodeCol = settings.printLayout?.showItemCodeCol !== false;
+  const showUnitCol = settings.printLayout?.showItemUnitCol !== false;
+  const showDiscountCol = hasDiscounts && settings.printLayout?.showItemDiscountCol !== false;
   const rawPaidAmount = Math.max(0, Number(invoice.paidAmount) || 0);
   const effectivePaidAmount = invoice.paymentStatus === 'paid' && rawPaidAmount === 0
     ? invoice.finalTotal
@@ -260,16 +263,16 @@ export const SimpleInvoiceLayout: React.FC<SimpleInvoiceLayoutProps> = ({
             <thead>
               <tr className="bg-slate-100 text-slate-900 font-bold border-b border-slate-700 divide-x divide-x-reverse divide-slate-400" style={{ height: `${headerH}px` }}>
                 <th className="text-center align-middle" style={{ width: settings.printLayout?.colWidthIndex ? `${settings.printLayout.colWidthIndex}px` : '32px', minWidth: settings.printLayout?.colWidthIndex ? `${settings.printLayout.colWidthIndex}px` : '32px', paddingTop: `${rowPy}px`, paddingBottom: `${rowPy}px`, paddingLeft: `${cellPx}px`, paddingRight: `${cellPx}px`, height: `${headerH}px` }}>ردیف</th>
-                {settings.printLayout?.showItemCodeCol !== false && (
+                {showCodeCol && (
                   <th className="text-center align-middle" style={{ width: settings.printLayout?.colWidthCode ? `${settings.printLayout.colWidthCode}px` : (isA5 ? '56px' : '80px'), minWidth: settings.printLayout?.colWidthCode ? `${settings.printLayout.colWidthCode}px` : (isA5 ? '56px' : '80px'), paddingTop: `${rowPy}px`, paddingBottom: `${rowPy}px`, paddingLeft: `${cellPx}px`, paddingRight: `${cellPx}px`, height: `${headerH}px` }}>کد کالا</th>
                 )}
                 <th className="text-right align-middle" style={{ paddingTop: `${rowPy}px`, paddingBottom: `${rowPy}px`, paddingLeft: `${cellPx}px`, paddingRight: `${cellPx}px`, height: `${headerH}px` }}>شرح کالا یا خدمات</th>
                 <th className="text-center align-middle" style={{ width: settings.printLayout?.colWidthQty ? `${settings.printLayout.colWidthQty}px` : (isA5 ? '48px' : '64px'), minWidth: settings.printLayout?.colWidthQty ? `${settings.printLayout.colWidthQty}px` : (isA5 ? '48px' : '64px'), paddingTop: `${rowPy}px`, paddingBottom: `${rowPy}px`, paddingLeft: `${cellPx}px`, paddingRight: `${cellPx}px`, height: `${headerH}px` }}>تعداد</th>
-                {settings.printLayout?.showItemUnitCol !== false && (
+                {showUnitCol && (
                   <th className="text-center align-middle" style={{ width: settings.printLayout?.colWidthUnit ? `${settings.printLayout.colWidthUnit}px` : (isA5 ? '40px' : '56px'), minWidth: settings.printLayout?.colWidthUnit ? `${settings.printLayout.colWidthUnit}px` : (isA5 ? '40px' : '56px'), paddingTop: `${rowPy}px`, paddingBottom: `${rowPy}px`, paddingLeft: `${cellPx}px`, paddingRight: `${cellPx}px`, height: `${headerH}px` }}>واحد</th>
                 )}
                 <th className="text-left align-middle" style={{ width: settings.printLayout?.colWidthPrice ? `${settings.printLayout.colWidthPrice}px` : (isA5 ? '88px' : '112px'), minWidth: settings.printLayout?.colWidthPrice ? `${settings.printLayout.colWidthPrice}px` : (isA5 ? '88px' : '112px'), paddingTop: `${rowPy}px`, paddingBottom: `${rowPy}px`, paddingLeft: `${cellPx}px`, paddingRight: `${cellPx}px`, height: `${headerH}px` }}>قیمت واحد ({settings.currency})</th>
-                {hasDiscounts && settings.printLayout?.showItemDiscountCol !== false && (
+                {showDiscountCol && (
                   <th className="text-left align-middle" style={{ width: settings.printLayout?.colWidthDiscount ? `${settings.printLayout.colWidthDiscount}px` : (isA5 ? '64px' : '80px'), minWidth: settings.printLayout?.colWidthDiscount ? `${settings.printLayout.colWidthDiscount}px` : (isA5 ? '64px' : '80px'), paddingTop: `${rowPy}px`, paddingBottom: `${rowPy}px`, paddingLeft: `${cellPx}px`, paddingRight: `${cellPx}px`, height: `${headerH}px` }}>تخفیف</th>
                 )}
                 <th className="text-left align-middle" style={{ width: settings.printLayout?.colWidthTotal ? `${settings.printLayout.colWidthTotal}px` : (isA5 ? '135px' : '165px'), minWidth: isA5 ? '120px' : '150px', paddingTop: `${rowPy}px`, paddingBottom: `${rowPy}px`, paddingLeft: `${cellPx}px`, paddingRight: `${cellPx}px`, height: `${headerH}px` }}>مبلغ کل ({settings.currency})</th>
@@ -287,7 +290,7 @@ export const SimpleInvoiceLayout: React.FC<SimpleInvoiceLayoutProps> = ({
                   <td className="text-center text-slate-700 font-medium font-['Vazirmatn'] align-middle" style={{ height: `${rowMinH}px`, paddingTop: `${rowPy}px`, paddingBottom: `${rowPy}px`, paddingLeft: `${cellPx}px`, paddingRight: `${cellPx}px` }}>
                     {toPersianDigits(idx + 1)}
                   </td>
-                  {settings.printLayout?.showItemCodeCol !== false && (
+                  {showCodeCol && (
                     <td className="text-center text-slate-600 font-mono text-[10px] align-middle" style={{ height: `${rowMinH}px`, paddingTop: `${rowPy}px`, paddingBottom: `${rowPy}px`, paddingLeft: `${cellPx}px`, paddingRight: `${cellPx}px` }}>
                       {toPersianDigits(item.productCode || '---')}
                     </td>
@@ -308,7 +311,7 @@ export const SimpleInvoiceLayout: React.FC<SimpleInvoiceLayoutProps> = ({
                   <td className="text-center font-black text-slate-900 font-['Vazirmatn'] align-middle" style={{ height: `${rowMinH}px`, paddingTop: `${rowPy}px`, paddingBottom: `${rowPy}px`, paddingLeft: `${cellPx}px`, paddingRight: `${cellPx}px` }}>
                     {toPersianDigits(item.quantity)}
                   </td>
-                  {settings.printLayout?.showItemUnitCol !== false && (
+                  {showUnitCol && (
                     <td className="text-center text-slate-700 align-middle" style={{ height: `${rowMinH}px`, paddingTop: `${rowPy}px`, paddingBottom: `${rowPy}px`, paddingLeft: `${cellPx}px`, paddingRight: `${cellPx}px` }}>
                       {item.unit || 'عدد'}
                     </td>
@@ -316,7 +319,7 @@ export const SimpleInvoiceLayout: React.FC<SimpleInvoiceLayoutProps> = ({
                   <td className="text-left font-medium text-slate-800 font-['Vazirmatn'] tabular-nums align-middle" style={{ height: `${rowMinH}px`, paddingTop: `${rowPy}px`, paddingBottom: `${rowPy}px`, paddingLeft: `${cellPx}px`, paddingRight: `${cellPx}px` }}>
                     {formatPersianPrice(item.unitPrice)}
                   </td>
-                  {hasDiscounts && settings.printLayout?.showItemDiscountCol !== false && (
+                  {showDiscountCol && (
                     <td className="text-left text-slate-700 font-['Vazirmatn'] tabular-nums align-middle" style={{ height: `${rowMinH}px`, paddingTop: `${rowPy}px`, paddingBottom: `${rowPy}px`, paddingLeft: `${cellPx}px`, paddingRight: `${cellPx}px` }}>
                       {(item.discount || 0) > 0 ? formatPersianPrice(item.discount || 0) : '۰'}
                     </td>
@@ -330,7 +333,7 @@ export const SimpleInvoiceLayout: React.FC<SimpleInvoiceLayoutProps> = ({
             {/* ردیف جمع جدول */}
             <tfoot>
               <tr className="bg-slate-100/95 font-bold border-t-2 border-slate-700 divide-x divide-x-reverse divide-slate-400 text-slate-900" style={{ height: `${rowMinH}px` }}>
-                <td colSpan={2} className="text-center text-slate-700 align-middle" style={{ paddingTop: `${rowPy}px`, paddingBottom: `${rowPy}px`, paddingLeft: `${cellPx}px`, paddingRight: `${cellPx}px` }}>
+                <td colSpan={showCodeCol ? 2 : 1} className="text-center text-slate-700 align-middle" style={{ paddingTop: `${rowPy}px`, paddingBottom: `${rowPy}px`, paddingLeft: `${cellPx}px`, paddingRight: `${cellPx}px` }}>
                   جمع اقلام:
                 </td>
                 <td className="text-right align-middle" style={{ paddingTop: `${rowPy}px`, paddingBottom: `${rowPy}px`, paddingLeft: `${cellPx}px`, paddingRight: `${cellPx}px` }}>
@@ -339,10 +342,12 @@ export const SimpleInvoiceLayout: React.FC<SimpleInvoiceLayoutProps> = ({
                 <td className="text-center font-black font-['Vazirmatn'] align-middle" style={{ paddingTop: `${rowPy}px`, paddingBottom: `${rowPy}px`, paddingLeft: `${cellPx}px`, paddingRight: `${cellPx}px` }}>
                   {toPersianDigits(totalQuantity)}
                 </td>
-                <td className="text-center text-slate-600 align-middle" style={{ paddingTop: `${rowPy}px`, paddingBottom: `${rowPy}px`, paddingLeft: `${cellPx}px`, paddingRight: `${cellPx}px` }}>
-                  مجموع
-                </td>
-                <td colSpan={hasDiscounts ? 2 : 1} className="text-left text-slate-700 align-middle" style={{ paddingTop: `${rowPy}px`, paddingBottom: `${rowPy}px`, paddingLeft: `${cellPx}px`, paddingRight: `${cellPx}px` }}>
+                {showUnitCol && (
+                  <td className="text-center text-slate-600 align-middle" style={{ paddingTop: `${rowPy}px`, paddingBottom: `${rowPy}px`, paddingLeft: `${cellPx}px`, paddingRight: `${cellPx}px` }}>
+                    مجموع
+                  </td>
+                )}
+                <td colSpan={showDiscountCol ? 2 : 1} className="text-left text-slate-700 align-middle" style={{ paddingTop: `${rowPy}px`, paddingBottom: `${rowPy}px`, paddingLeft: `${cellPx}px`, paddingRight: `${cellPx}px` }}>
                   جمع ناخالص:
                 </td>
                 <td className="text-left font-black text-slate-900 font-['Vazirmatn'] tabular-nums align-middle" style={{ paddingTop: `${rowPy}px`, paddingBottom: `${rowPy}px`, paddingLeft: `${cellPx}px`, paddingRight: `${cellPx}px` }}>

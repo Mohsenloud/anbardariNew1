@@ -79,9 +79,11 @@ export const NumericInput: React.FC<NumericInputProps> = ({
     const inputElement = inputRef.current;
     const oldCursor = inputElement?.selectionStart ?? raw.length;
 
-    // Count how many non-comma/non-whitespace characters were before the cursor
-    const rawBeforeCursor = raw.slice(0, oldCursor);
-    const digitsBeforeCursor = rawBeforeCursor.replace(/[^\d.]/g, '').length;
+    // Count how many numeric characters were before the cursor (normalize Persian/Arabic digits first)
+    const engBeforeCursor = toEnglishDigits(raw.slice(0, oldCursor));
+    const digitsBeforeCursor = (allowDecimals
+      ? engBeforeCursor.replace(/[^\d.]/g, '')
+      : engBeforeCursor.replace(/\D/g, '')).length;
 
     // Convert Persian digits to English
     const engStr = toEnglishDigits(raw);
@@ -126,18 +128,20 @@ export const NumericInput: React.FC<NumericInputProps> = ({
     requestAnimationFrame(() => {
       if (!inputElement) return;
       let newCursor = 0;
-      let seenDigits = 0;
-      for (let i = 0; i < formatted.length; i++) {
-        if (/[\d.]/.test(formatted[i])) {
-          seenDigits++;
+      if (digitsBeforeCursor > 0) {
+        let seenDigits = 0;
+        for (let i = 0; i < formatted.length; i++) {
+          if (/[\d.]/.test(formatted[i])) {
+            seenDigits++;
+          }
+          if (seenDigits >= digitsBeforeCursor) {
+            newCursor = i + 1;
+            break;
+          }
         }
-        if (seenDigits >= digitsBeforeCursor) {
-          newCursor = i + 1;
-          break;
+        if (seenDigits < digitsBeforeCursor) {
+          newCursor = formatted.length;
         }
-      }
-      if (seenDigits < digitsBeforeCursor) {
-        newCursor = formatted.length;
       }
       inputElement.setSelectionRange(newCursor, newCursor);
     });
