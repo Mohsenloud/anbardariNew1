@@ -4,7 +4,7 @@ import { StorageService } from '../utils/storage';
 import { toPersianDigits, getCurrentJalaliDate } from '../utils/jalali';
 import { APP_BRAND_NAME, APP_VERSION_FA } from '../utils/appInfo';
 import { isTabPermitted, getRoleBadgeConfig } from '../utils/permissions';
-import { clearAppCacheAndReload } from '../utils/appUpdater';
+import { clearAppCacheAndReload, checkForAppUpdate, getLastCacheUpdatedTime } from '../utils/appUpdater';
 import {
   LayoutDashboard,
   ReceiptText,
@@ -29,6 +29,8 @@ import {
   ArrowDownRight,
   Wallet,
   MessageSquare,
+  CheckCircle2,
+  AlertCircle,
 } from 'lucide-react';
 
 export type InventorySubTabKey =
@@ -89,7 +91,53 @@ export const Sidebar: React.FC<SidebarProps> = ({
   );
   const [isInventoryFlyoutOpen, setIsInventoryFlyoutOpen] = useState(false);
   const [isUpdatingApp, setIsUpdatingApp] = useState(false);
+  const [isCheckingUpdate, setIsCheckingUpdate] = useState(false);
+  const [hasAvailableUpdate, setHasAvailableUpdate] = useState(false);
+  const [desktopUpdateNotice, setDesktopUpdateNotice] = useState<{
+    type: 'info' | 'success' | 'error';
+    message: string;
+    canForceReload?: boolean;
+  } | null>(null);
+  const lastAutoCheckRef = useRef<number>(0);
   const flyoutRef = useRef<HTMLDivElement>(null);
+
+  // Throttled passive check for new app deployments (initial + window focus >= 10 mins)
+  useEffect(() => {
+    let cancelled = false;
+    const runPassiveCheck = async () => {
+      const now = Date.now();
+      if (now - lastAutoCheckRef.current < 10 * 60 * 1000) return;
+      lastAutoCheckRef.current = now;
+      const res = await checkForAppUpdate().catch(() => null);
+      if (!cancelled && res?.hasUpdate) {
+        setHasAvailableUpdate(true);
+      }
+    };
+
+    const initTimer = window.setTimeout(() => {
+      void runPassiveCheck();
+    }, 4000);
+
+    const onFocus = () => {
+      void runPassiveCheck();
+    };
+    window.addEventListener('focus', onFocus);
+
+    return () => {
+      cancelled = true;
+      window.clearTimeout(initTimer);
+      window.removeEventListener('focus', onFocus);
+    };
+  }, []);
+
+  // Auto-hide informational desktop update notice after 8 seconds
+  useEffect(() => {
+    if (!desktopUpdateNotice || isUpdatingApp) return;
+    const timer = window.setTimeout(() => {
+      setDesktopUpdateNotice(null);
+    }, 8000);
+    return () => window.clearTimeout(timer);
+  }, [desktopUpdateNotice, isUpdatingApp]);
 
   useEffect(() => {
     if (activeTab === 'inventory') {
@@ -325,9 +373,103 @@ export const Sidebar: React.FC<SidebarProps> = ({
   const handleUpdateAppCache = async () => {
     try {
       setIsUpdatingApp(true);
-      await clearAppCacheAndReload();
+      const ok = await clearAppCacheAndReload();
+      if (!ok) {
+        setIsUpdatingApp(false);
+      }
     } catch (err) {
       console.warn('Update app cache error:', err);
+      setIsUpdatingApp(false);
+    }
+  };
+
+  const handleDesktopUpdateClick = async () => {
+    if (isUpdatingApp || isCheckingUpdate) return;
+    setDesktopUpdateNotice(null);
+
+    try {
+      setIsCheckingUpdate(true);
+      const checkResult = await checkForAppUpdate();
+      setIsCheckingUpdate(false);
+
+      if (!checkResult.serverReachable) {
+        setDesktopUpdateNotice({
+          type: 'error',
+          message: 'سرور در دسترس نیست؛ کمی بعد دوباره تلاش کنید.',
+          canForceReload: false,
+        });
+        return;
+      }
+
+      if (checkResult.hasUpdate) {
+        setHasAvailableUpdate(true);
+        setIsUpdatingApp(true);
+        setDesktopUpdateNotice({
+          type: 'info',
+          message: 'نسخه جدید شناسایی شد؛ در حال دریافت...',
+          canForceReload: false,
+        });
+        const started = await clearAppCacheAndReload((prog) => {
+          if (prog.step === 'error') {
+            setDesktopUpdateNotice({
+              type: 'error',
+              message: prog.message,
+              canForceReload: false,
+            });
+          } else {
+            setDesktopUpdateNotice({
+              type: 'info',
+              message: prog.message,
+              canForceReload: false,
+            });
+          }
+        });
+        if (!started) {
+          setIsUpdatingApp(false);
+        }
+        return;
+      }
+
+      setHasAvailableUpdate(false);
+      const lastTime = getLastCacheUpdatedTime();
+      setDesktopUpdateNotice({
+        type: 'success',
+        message: lastTime
+          ? `برنامه به‌روز است (آخرین کش: ${toPersianDigits(lastTime)})`
+          : 'شما در حال استفاده از آخرین نسخه هستید.',
+        canForceReload: true,
+      });
+    } catch (err) {
+      console.warn('Desktop update check error:', err);
+      setIsCheckingUpdate(false);
+      setIsUpdatingApp(false);
+      setDesktopUpdateNotice({
+        type: 'error',
+        message: 'خطا در بررسی نسخه جدید.',
+        canForceReload: true,
+      });
+    }
+  };
+
+  const handleForceDesktopReload = async () => {
+    if (isUpdatingApp) return;
+    setIsUpdatingApp(true);
+    setDesktopUpdateNotice({
+      type: 'info',
+      message: 'در حال نوسازی کامل کش و بارگذاری مجدد...',
+      canForceReload: false,
+    });
+    const started = await clearAppCacheAndReload(
+      (prog) => {
+        setDesktopUpdateNotice({
+          type: prog.step === 'error' ? 'error' : 'info',
+          message: prog.message,
+          canForceReload: false,
+        });
+      },
+      { force: true }
+    );
+    if (!started) {
       setIsUpdatingApp(false);
     }
   };
@@ -684,7 +826,56 @@ export const Sidebar: React.FC<SidebarProps> = ({
         </div>
 
         {/* Consolidated Footer: Quick Tools Row + User Bar */}
-        <div className="p-2.5 border-t border-slate-100 bg-slate-50/50 shrink-0 space-y-2">
+        <div className="p-2.5 border-t border-slate-100 bg-slate-50/50 shrink-0 space-y-2 relative">
+          {/* Compact Update Status Banner */}
+          {desktopUpdateNotice && (
+            <div
+              className={`rounded-xl border p-2 text-[11px] leading-relaxed shadow-xs transition-all ${
+                isCollapsedDesktop
+                  ? 'absolute bottom-full right-2 left-auto w-56 mb-2 z-50 shadow-lg'
+                  : ''
+              } ${
+                desktopUpdateNotice.type === 'error'
+                  ? 'bg-rose-50 border-rose-200 text-rose-800'
+                  : desktopUpdateNotice.type === 'success'
+                  ? 'bg-emerald-50 border-emerald-200 text-emerald-900'
+                  : 'bg-sky-50 border-sky-200 text-sky-900'
+              }`}
+            >
+              <div className="flex items-start justify-between gap-1.5">
+                <div className="flex items-start gap-1.5 min-w-0">
+                  {desktopUpdateNotice.type === 'error' ? (
+                    <AlertCircle className="w-3.5 h-3.5 text-rose-600 shrink-0 mt-0.5" />
+                  ) : desktopUpdateNotice.type === 'success' ? (
+                    <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0 mt-0.5" />
+                  ) : (
+                    <RefreshCw className="w-3.5 h-3.5 text-sky-600 shrink-0 mt-0.5 animate-spin" />
+                  )}
+                  <span className="font-semibold break-words">{desktopUpdateNotice.message}</span>
+                </div>
+                {!isUpdatingApp && (
+                  <button
+                    type="button"
+                    onClick={() => setDesktopUpdateNotice(null)}
+                    className="text-slate-400 hover:text-slate-700 shrink-0 cursor-pointer"
+                    aria-label="بستن پیام بروزرسانی"
+                  >
+                    <X className="w-3.5 h-3.5" />
+                  </button>
+                )}
+              </div>
+              {desktopUpdateNotice.canForceReload && !isUpdatingApp && (
+                <button
+                  type="button"
+                  onClick={handleForceDesktopReload}
+                  className="mt-1.5 w-full py-1 px-2 rounded-lg bg-white/80 hover:bg-white border border-emerald-200/80 text-emerald-800 font-bold text-[10px] transition-colors cursor-pointer"
+                >
+                  نوسازی کامل کش و بارگذاری مجدد
+                </button>
+              )}
+            </div>
+          )}
+
           {/* Compact Utility Row (Settings + Update) */}
           <div
             className={`grid gap-1.5 ${
@@ -709,18 +900,40 @@ export const Sidebar: React.FC<SidebarProps> = ({
             <button
               type="button"
               id="sidebar-btn-update-desktop"
-              onClick={handleUpdateAppCache}
-              disabled={isUpdatingApp}
-              className="flex items-center justify-center gap-1.5 h-8 px-2 rounded-lg bg-sky-50 hover:bg-sky-100 text-sky-800 border border-sky-200/80 text-[11px] font-bold transition-colors cursor-pointer"
-              title="بروزرسانی برنامه و نوسازی کش"
+              onClick={handleDesktopUpdateClick}
+              disabled={isUpdatingApp || isCheckingUpdate}
+              className={`relative flex items-center justify-center gap-1.5 h-8 px-2 rounded-lg border text-[11px] font-bold transition-all cursor-pointer disabled:opacity-75 ${
+                hasAvailableUpdate
+                  ? 'bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border-emerald-300 shadow-xs'
+                  : 'bg-sky-50 hover:bg-sky-100 text-sky-800 border-sky-200/80'
+              }`}
+              title={
+                hasAvailableUpdate
+                  ? 'نسخه جدید آماده است — برای بروزرسانی کلیک کنید'
+                  : 'بررسی بروزرسانی نسخه جدید و نوسازی برنامه'
+              }
             >
+              {hasAvailableUpdate && !isUpdatingApp && (
+                <span aria-hidden="true" className="absolute -top-1 -left-1 flex h-2.5 w-2.5">
+                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
+                  <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500 ring-2 ring-white" />
+                </span>
+              )}
               <RefreshCw
-                className={`w-3.5 h-3.5 text-sky-600 shrink-0 ${
-                  isUpdatingApp ? 'animate-spin' : ''
-                }`}
+                className={`w-3.5 h-3.5 shrink-0 ${
+                  hasAvailableUpdate ? 'text-emerald-600' : 'text-sky-600'
+                } ${isUpdatingApp || isCheckingUpdate ? 'animate-spin' : ''}`}
               />
               {!isCollapsedDesktop && (
-                <span className="truncate">{isUpdatingApp ? 'در حال آپدیت' : 'آپدیت'}</span>
+                <span className="truncate">
+                  {isUpdatingApp
+                    ? 'بروزرسانی...'
+                    : isCheckingUpdate
+                    ? 'بررسی...'
+                    : hasAvailableUpdate
+                    ? 'نسخه جدید'
+                    : 'آپدیت'}
+                </span>
               )}
             </button>
           </div>
