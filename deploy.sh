@@ -158,7 +158,7 @@ ls -1t ./data/backups/pre_deploy_pg_*.sql.gz 2>/dev/null | tail -n +11 | xargs -
 # ۶. اطمینان از همگام‌سازی تنظیمات و آماده بودن PostgreSQL و دریافت ایمیج آماده از گیت‌هاب (یا بیلد محلی در صورت نیاز)
 echo "🐘 در حال بررسی و همگام‌سازی کانتینر پایگاه‌داده PostgreSQL..."
 docker compose up -d postgres
-for i in $(seq 1 30); do
+for i in $(seq 1 45); do
   PG_HEALTH=$(docker inspect --format='{{if .State.Health}}{{.State.Health.Status}}{{else}}{{.State.Status}}{{end}}' mana_postgres_db 2>/dev/null || echo "starting")
   if [ "$PG_HEALTH" = "healthy" ]; then
     break
@@ -215,7 +215,7 @@ docker compose up -d --force-recreate --no-deps app
 # ۷. انتظار سریع تا آماده شدن کانتینر app و سپس ریلود Nginx + پاکسازی کش استاتیک
 echo "⏳ در حال بررسی آماده‌شدن سرویس اپلیکیشن..."
 APP_READY=0
-for i in $(seq 1 40); do
+for i in $(seq 1 45); do
   APP_HEALTH=$(docker inspect --format='{{if .State.Health}}{{.State.Health.Status}}{{else}}{{.State.Status}}{{end}}' mana_factor_app 2>/dev/null || echo "starting")
   if [ "$APP_HEALTH" = "healthy" ]; then
     APP_READY=1
