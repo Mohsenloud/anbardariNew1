@@ -175,9 +175,47 @@ async function initSchema(client: pg.PoolClient) {
       WHEN undefined_table THEN NULL;
       WHEN undefined_object THEN NULL;
     END $$;
+
+    -- Performance indexes for WHERE, JOIN, and ORDER BY queries
+    CREATE INDEX IF NOT EXISTS idx_system_state_updated_at ON system_state (updated_at DESC);
+
+    CREATE INDEX IF NOT EXISTS idx_warehouses_code ON warehouses (code);
+    CREATE INDEX IF NOT EXISTS idx_warehouses_is_default ON warehouses (is_default);
+
+    CREATE INDEX IF NOT EXISTS idx_products_barcode ON products (barcode);
+    CREATE INDEX IF NOT EXISTS idx_products_category ON products (category);
+    CREATE INDEX IF NOT EXISTS idx_products_name ON products (name);
+    CREATE INDEX IF NOT EXISTS idx_products_stock ON products (stock);
+    CREATE INDEX IF NOT EXISTS idx_products_updated_at ON products (updated_at DESC);
+
+    CREATE INDEX IF NOT EXISTS idx_customers_phone ON customers (phone);
+    CREATE INDEX IF NOT EXISTS idx_customers_name ON customers (name);
+    CREATE INDEX IF NOT EXISTS idx_customers_national_id ON customers (national_id);
+
+    CREATE INDEX IF NOT EXISTS idx_invoices_invoice_number ON invoices (invoice_number);
+    CREATE INDEX IF NOT EXISTS idx_invoices_customer_id ON invoices (customer_id);
+    CREATE INDEX IF NOT EXISTS idx_invoices_customer_phone ON invoices (customer_phone);
+    CREATE INDEX IF NOT EXISTS idx_invoices_date ON invoices (date);
+    CREATE INDEX IF NOT EXISTS idx_invoices_status ON invoices (status);
+    CREATE INDEX IF NOT EXISTS idx_invoices_created_at ON invoices (created_at DESC);
+
+    CREATE INDEX IF NOT EXISTS idx_db_backups_trigger_type ON db_backups (trigger_type);
+    CREATE INDEX IF NOT EXISTS idx_db_backups_created_at ON db_backups (created_at DESC);
+
+    CREATE INDEX IF NOT EXISTS idx_deleted_tombstones_deleted_at ON deleted_tombstones (deleted_at DESC);
+
+    DO $$ BEGIN
+      CREATE INDEX IF NOT EXISTS idx_activity_logs_timestamp ON activity_logs (timestamp DESC);
+      CREATE INDEX IF NOT EXISTS idx_activity_logs_jalali_date ON activity_logs (jalali_date);
+      CREATE INDEX IF NOT EXISTS idx_activity_logs_category ON activity_logs (category);
+      CREATE INDEX IF NOT EXISTS idx_activity_logs_action_type ON activity_logs (action_type);
+    EXCEPTION
+      WHEN undefined_table THEN NULL;
+      WHEN undefined_column THEN NULL;
+    END $$;
   `);
 
-  console.log('[PostgreSQL Schema] mana_db tables verified successfully.');
+  console.log('[PostgreSQL Schema] mana_db tables and indexes verified successfully.');
 }
 
 // Track last save error for actionable diagnostics
@@ -299,9 +337,11 @@ export async function saveStateToPostgres(data: any): Promise<boolean> {
     client = await currentPool.connect();
     isConnected = true;
 
-    // Guarantee all tables exist safely before any queries or transactions
-    await initSchema(client);
-    dbInitialized = true;
+    // Guarantee all tables exist once before queries or transactions
+    if (!dbInitialized) {
+      await initSchema(client);
+      dbInitialized = true;
+    }
 
     await client.query('BEGIN');
 
@@ -315,23 +355,30 @@ export async function saveStateToPostgres(data: any): Promise<boolean> {
       ['main_store_data', JSON.stringify(data), rev, data.checksum || '']
     );
 
-    // 2. Persist tombstones to deleted_tombstones table if present
+    // 2. Persist tombstones to deleted_tombstones table in a single batch if present
     if (data.tombstones && typeof data.tombstones === 'object') {
+      const tombstoneTypes: string[] = [];
+      const tombstoneIds: string[] = [];
       for (const [entityType, ids] of Object.entries(data.tombstones)) {
         if (Array.isArray(ids)) {
           for (const entityId of ids) {
             if (typeof entityId === 'string' && entityId.trim()) {
-              try {
-                await client.query(
-                  `INSERT INTO deleted_tombstones (entity_type, entity_id, deleted_at)
-                   VALUES ($1, $2, NOW())
-                   ON CONFLICT (entity_type, entity_id) DO NOTHING`,
-                  [entityType, entityId.trim()]
-                );
-              } catch (_) {}
+              tombstoneTypes.push(entityType);
+              tombstoneIds.push(entityId.trim());
             }
           }
         }
+      }
+      if (tombstoneIds.length > 0) {
+        try {
+          await client.query(
+            `INSERT INTO deleted_tombstones (entity_type, entity_id, deleted_at)
+             SELECT entity_type, entity_id, NOW()
+             FROM UNNEST($1::text[], $2::text[]) AS t(entity_type, entity_id)
+             ON CONFLICT (entity_type, entity_id) DO NOTHING`,
+            [tombstoneTypes, tombstoneIds]
+          );
+        } catch (_) {}
       }
     }
 
@@ -349,101 +396,201 @@ export async function saveStateToPostgres(data: any): Promise<boolean> {
       await client.query(`DELETE FROM customers WHERE id = ANY($1)`, [data.tombstones.customers]);
     }
 
-    // 4. Sync active records to relational tables using savepoint to guarantee zero-crash on edge-case data
+    // 4. Batch-sync changed active records to relational tables using savepoint (minimizes CPU & index churn)
     try {
       await client.query('SAVEPOINT relational_sync');
 
       // Warehouses
-      const warehouses = Array.isArray(data.settings?.warehouses)
+      const rawWarehouses = Array.isArray(data.settings?.warehouses)
         ? data.settings.warehouses
         : (Array.isArray(data.warehouses) ? data.warehouses : []);
+      const warehouses = Array.from(
+        new Map<string, any>(
+          rawWarehouses.filter((w: any) => w && w.id).map((w: any) => [String(w.id), w])
+        ).values()
+      );
       if (warehouses.length > 0) {
-        for (const w of warehouses) {
-          if (!w || !w.id) continue;
-          await client.query(
-            `INSERT INTO warehouses (id, name, code, phone, manager_name, address, is_default, updated_at)
-             VALUES ($1, $2, $3, $4, $5, $6, $7, NOW())
-             ON CONFLICT (id) DO UPDATE
-             SET name = $2, code = $3, phone = $4, manager_name = $5, address = $6, is_default = $7, updated_at = NOW()`,
-            [w.id, w.name || '', w.code || '', w.phone || '', w.managerName || '', w.address || '', !!w.isDefault]
-          );
-        }
+        await client.query(
+          `INSERT INTO warehouses (id, name, code, phone, manager_name, address, is_default, updated_at)
+           SELECT t.id, t.name, t.code, t.phone, t.manager_name, t.address, t.is_default, NOW()
+           FROM UNNEST(
+             $1::text[], $2::text[], $3::text[], $4::text[], $5::text[], $6::text[], $7::boolean[]
+           ) AS t(id, name, code, phone, manager_name, address, is_default)
+           ON CONFLICT (id) DO UPDATE
+           SET name = EXCLUDED.name,
+               code = EXCLUDED.code,
+               phone = EXCLUDED.phone,
+               manager_name = EXCLUDED.manager_name,
+               address = EXCLUDED.address,
+               is_default = EXCLUDED.is_default,
+               updated_at = NOW()
+           WHERE warehouses.name IS DISTINCT FROM EXCLUDED.name
+              OR warehouses.code IS DISTINCT FROM EXCLUDED.code
+              OR warehouses.phone IS DISTINCT FROM EXCLUDED.phone
+              OR warehouses.manager_name IS DISTINCT FROM EXCLUDED.manager_name
+              OR warehouses.address IS DISTINCT FROM EXCLUDED.address
+              OR warehouses.is_default IS DISTINCT FROM EXCLUDED.is_default`,
+          [
+            warehouses.map((w) => String(w.id)),
+            warehouses.map((w) => String(w.name || '')),
+            warehouses.map((w) => String(w.code || '')),
+            warehouses.map((w) => String(w.phone || '')),
+            warehouses.map((w) => String(w.managerName || '')),
+            warehouses.map((w) => String(w.address || '')),
+            warehouses.map((w) => Boolean(w.isDefault)),
+          ]
+        );
       }
 
       // Products
-      if (Array.isArray(data.products) && data.products.length > 0) {
-        for (const p of data.products) {
-          if (!p || !p.id) continue;
-          await client.query(
-            `INSERT INTO products (id, name, barcode, category, unit, stock, min_stock_alert, purchase_price, sell_price, updated_at)
-             VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, NOW())
-             ON CONFLICT (id) DO UPDATE
-             SET name = $2, barcode = $3, category = $4, unit = $5, stock = $6, min_stock_alert = $7, purchase_price = $8, sell_price = $9, updated_at = NOW()`,
-            [
-              p.id,
-              p.name || 'کالای بدون نام',
-              p.barcode || p.code || '',
-              p.category || '',
-              p.unit || 'عدد',
-              Number(p.stock) || 0,
-              Number(p.minStockAlert) || 5,
-              Number(p.buyPrice || p.purchasePrice) || 0,
-              Number(p.sellPrice) || 0,
-            ]
-          );
-        }
+      const rawProducts = Array.isArray(data.products) ? data.products : [];
+      const products = Array.from(
+        new Map<string, any>(
+          rawProducts.filter((p: any) => p && p.id).map((p: any) => [String(p.id), p])
+        ).values()
+      );
+      if (products.length > 0) {
+        await client.query(
+          `INSERT INTO products (id, name, barcode, category, unit, stock, min_stock_alert, purchase_price, sell_price, updated_at)
+           SELECT t.id, t.name, t.barcode, t.category, t.unit, t.stock, t.min_stock_alert, t.purchase_price, t.sell_price, NOW()
+           FROM UNNEST(
+             $1::text[], $2::text[], $3::text[], $4::text[], $5::text[],
+             $6::numeric[], $7::numeric[], $8::numeric[], $9::numeric[]
+           ) AS t(id, name, barcode, category, unit, stock, min_stock_alert, purchase_price, sell_price)
+           ON CONFLICT (id) DO UPDATE
+           SET name = EXCLUDED.name,
+               barcode = EXCLUDED.barcode,
+               category = EXCLUDED.category,
+               unit = EXCLUDED.unit,
+               stock = EXCLUDED.stock,
+               min_stock_alert = EXCLUDED.min_stock_alert,
+               purchase_price = EXCLUDED.purchase_price,
+               sell_price = EXCLUDED.sell_price,
+               updated_at = NOW()
+           WHERE products.name IS DISTINCT FROM EXCLUDED.name
+              OR products.barcode IS DISTINCT FROM EXCLUDED.barcode
+              OR products.category IS DISTINCT FROM EXCLUDED.category
+              OR products.unit IS DISTINCT FROM EXCLUDED.unit
+              OR products.stock IS DISTINCT FROM EXCLUDED.stock
+              OR products.min_stock_alert IS DISTINCT FROM EXCLUDED.min_stock_alert
+              OR products.purchase_price IS DISTINCT FROM EXCLUDED.purchase_price
+              OR products.sell_price IS DISTINCT FROM EXCLUDED.sell_price`,
+          [
+            products.map((p) => String(p.id)),
+            products.map((p) => String(p.name || 'کالای بدون نام')),
+            products.map((p) => String(p.barcode || p.code || '')),
+            products.map((p) => String(p.category || '')),
+            products.map((p) => String(p.unit || 'عدد')),
+            products.map((p) => Number(p.stock) || 0),
+            products.map((p) => Number(p.minStockAlert) || 5),
+            products.map((p) => Number(p.buyPrice || p.purchasePrice) || 0),
+            products.map((p) => Number(p.sellPrice) || 0),
+          ]
+        );
       }
 
       // Customers
-      if (Array.isArray(data.customers) && data.customers.length > 0) {
-        for (const c of data.customers) {
-          if (!c || !c.id) continue;
-          await client.query(
-            `INSERT INTO customers (id, name, phone, address, national_id, economic_code, postal_code, balance, total_invoices, total_spent)
-             VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10)
-             ON CONFLICT (id) DO UPDATE
-             SET name = $2, phone = $3, address = $4, national_id = $5, economic_code = $6, postal_code = $7, balance = $8, total_invoices = $9, total_spent = $10`,
-            [
-              c.id,
-              c.name || 'مشتری',
-              c.phone || '',
-              c.address || '',
-              c.nationalId || '',
-              c.economicCode || '',
-              c.postalCode || '',
-              Number(c.balance) || 0,
-              Number(c.totalInvoices) || 0,
-              Number(c.totalSpent) || 0,
-            ]
-          );
-        }
+      const rawCustomers = Array.isArray(data.customers) ? data.customers : [];
+      const customers = Array.from(
+        new Map<string, any>(
+          rawCustomers.filter((c: any) => c && c.id).map((c: any) => [String(c.id), c])
+        ).values()
+      );
+      if (customers.length > 0) {
+        await client.query(
+          `INSERT INTO customers (id, name, phone, address, national_id, economic_code, postal_code, balance, total_invoices, total_spent)
+           SELECT t.id, t.name, t.phone, t.address, t.national_id, t.economic_code, t.postal_code, t.balance, t.total_invoices, t.total_spent
+           FROM UNNEST(
+             $1::text[], $2::text[], $3::text[], $4::text[], $5::text[], $6::text[], $7::text[],
+             $8::numeric[], $9::int[], $10::numeric[]
+           ) AS t(id, name, phone, address, national_id, economic_code, postal_code, balance, total_invoices, total_spent)
+           ON CONFLICT (id) DO UPDATE
+           SET name = EXCLUDED.name,
+               phone = EXCLUDED.phone,
+               address = EXCLUDED.address,
+               national_id = EXCLUDED.national_id,
+               economic_code = EXCLUDED.economic_code,
+               postal_code = EXCLUDED.postal_code,
+               balance = EXCLUDED.balance,
+               total_invoices = EXCLUDED.total_invoices,
+               total_spent = EXCLUDED.total_spent
+           WHERE customers.name IS DISTINCT FROM EXCLUDED.name
+              OR customers.phone IS DISTINCT FROM EXCLUDED.phone
+              OR customers.address IS DISTINCT FROM EXCLUDED.address
+              OR customers.national_id IS DISTINCT FROM EXCLUDED.national_id
+              OR customers.economic_code IS DISTINCT FROM EXCLUDED.economic_code
+              OR customers.postal_code IS DISTINCT FROM EXCLUDED.postal_code
+              OR customers.balance IS DISTINCT FROM EXCLUDED.balance
+              OR customers.total_invoices IS DISTINCT FROM EXCLUDED.total_invoices
+              OR customers.total_spent IS DISTINCT FROM EXCLUDED.total_spent`,
+          [
+            customers.map((c) => String(c.id)),
+            customers.map((c) => String(c.name || 'مشتری')),
+            customers.map((c) => String(c.phone || '')),
+            customers.map((c) => String(c.address || '')),
+            customers.map((c) => String(c.nationalId || '')),
+            customers.map((c) => String(c.economicCode || '')),
+            customers.map((c) => String(c.postalCode || '')),
+            customers.map((c) => Number(c.balance) || 0),
+            customers.map((c) => Math.trunc(Number(c.totalInvoices) || 0)),
+            customers.map((c) => Number(c.totalSpent) || 0),
+          ]
+        );
       }
 
       // Invoices
-      if (Array.isArray(data.invoices) && data.invoices.length > 0) {
-        for (const inv of data.invoices) {
-          if (!inv || !inv.id) continue;
-          await client.query(
-            `INSERT INTO invoices (id, invoice_number, date, customer_id, customer_name, customer_phone, items, total_amount, discount, tax, final_amount, status)
-             VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12)
-             ON CONFLICT (id) DO UPDATE
-             SET invoice_number = $2, date = $3, customer_id = $4, customer_name = $5, customer_phone = $6, items = $7, total_amount = $8, discount = $9, tax = $10, final_amount = $11, status = $12`,
-            [
-              inv.id,
-              inv.invoiceNumber || inv.id,
-              inv.date || '',
-              inv.customerId || '',
-              inv.customerName || '',
-              inv.customerPhone || '',
-              JSON.stringify(inv.items || []),
-              Number(inv.subtotal || inv.totalAmount || 0),
-              Number(inv.totalDiscount || inv.discount || 0),
-              Number(inv.taxAmount || inv.tax || 0),
-              Number(inv.finalTotal || inv.finalAmount || 0),
-              inv.paymentStatus || inv.status || 'completed',
-            ]
-          );
-        }
+      const rawInvoices = Array.isArray(data.invoices) ? data.invoices : [];
+      const invoices = Array.from(
+        new Map<string, any>(
+          rawInvoices.filter((inv: any) => inv && inv.id).map((inv: any) => [String(inv.id), inv])
+        ).values()
+      );
+      if (invoices.length > 0) {
+        await client.query(
+          `INSERT INTO invoices (id, invoice_number, date, customer_id, customer_name, customer_phone, items, total_amount, discount, tax, final_amount, status)
+           SELECT t.id, t.invoice_number, t.date, t.customer_id, t.customer_name, t.customer_phone, t.items::jsonb, t.total_amount, t.discount, t.tax, t.final_amount, t.status
+           FROM UNNEST(
+             $1::text[], $2::text[], $3::text[], $4::text[], $5::text[], $6::text[], $7::text[],
+             $8::numeric[], $9::numeric[], $10::numeric[], $11::numeric[], $12::text[]
+           ) AS t(id, invoice_number, date, customer_id, customer_name, customer_phone, items, total_amount, discount, tax, final_amount, status)
+           ON CONFLICT (id) DO UPDATE
+           SET invoice_number = EXCLUDED.invoice_number,
+               date = EXCLUDED.date,
+               customer_id = EXCLUDED.customer_id,
+               customer_name = EXCLUDED.customer_name,
+               customer_phone = EXCLUDED.customer_phone,
+               items = EXCLUDED.items,
+               total_amount = EXCLUDED.total_amount,
+               discount = EXCLUDED.discount,
+               tax = EXCLUDED.tax,
+               final_amount = EXCLUDED.final_amount,
+               status = EXCLUDED.status
+           WHERE invoices.invoice_number IS DISTINCT FROM EXCLUDED.invoice_number
+              OR invoices.date IS DISTINCT FROM EXCLUDED.date
+              OR invoices.customer_id IS DISTINCT FROM EXCLUDED.customer_id
+              OR invoices.customer_name IS DISTINCT FROM EXCLUDED.customer_name
+              OR invoices.customer_phone IS DISTINCT FROM EXCLUDED.customer_phone
+              OR invoices.items IS DISTINCT FROM EXCLUDED.items
+              OR invoices.total_amount IS DISTINCT FROM EXCLUDED.total_amount
+              OR invoices.discount IS DISTINCT FROM EXCLUDED.discount
+              OR invoices.tax IS DISTINCT FROM EXCLUDED.tax
+              OR invoices.final_amount IS DISTINCT FROM EXCLUDED.final_amount
+              OR invoices.status IS DISTINCT FROM EXCLUDED.status`,
+          [
+            invoices.map((inv) => String(inv.id)),
+            invoices.map((inv) => String(inv.invoiceNumber || inv.id)),
+            invoices.map((inv) => String(inv.date || '')),
+            invoices.map((inv) => String(inv.customerId || '')),
+            invoices.map((inv) => String(inv.customerName || '')),
+            invoices.map((inv) => String(inv.customerPhone || '')),
+            invoices.map((inv) => JSON.stringify(inv.items || [])),
+            invoices.map((inv) => Number(inv.subtotal || inv.totalAmount || 0)),
+            invoices.map((inv) => Number(inv.totalDiscount || inv.discount || 0)),
+            invoices.map((inv) => Number(inv.taxAmount || inv.tax || 0)),
+            invoices.map((inv) => Number(inv.finalTotal || inv.finalAmount || 0)),
+            invoices.map((inv) => String(inv.paymentStatus || inv.status || 'completed')),
+          ]
+        );
       }
 
       await client.query('RELEASE SAVEPOINT relational_sync');
@@ -696,7 +843,29 @@ DO $$ BEGIN
 EXCEPTION
   WHEN undefined_table THEN NULL;
   WHEN undefined_object THEN NULL;
-END $$;\n`);
+END $$;
+
+-- Performance indexes for WHERE, JOIN, and ORDER BY queries
+CREATE INDEX IF NOT EXISTS idx_system_state_updated_at ON system_state (updated_at DESC);
+CREATE INDEX IF NOT EXISTS idx_warehouses_code ON warehouses (code);
+CREATE INDEX IF NOT EXISTS idx_warehouses_is_default ON warehouses (is_default);
+CREATE INDEX IF NOT EXISTS idx_products_barcode ON products (barcode);
+CREATE INDEX IF NOT EXISTS idx_products_category ON products (category);
+CREATE INDEX IF NOT EXISTS idx_products_name ON products (name);
+CREATE INDEX IF NOT EXISTS idx_products_stock ON products (stock);
+CREATE INDEX IF NOT EXISTS idx_products_updated_at ON products (updated_at DESC);
+CREATE INDEX IF NOT EXISTS idx_customers_phone ON customers (phone);
+CREATE INDEX IF NOT EXISTS idx_customers_name ON customers (name);
+CREATE INDEX IF NOT EXISTS idx_customers_national_id ON customers (national_id);
+CREATE INDEX IF NOT EXISTS idx_invoices_invoice_number ON invoices (invoice_number);
+CREATE INDEX IF NOT EXISTS idx_invoices_customer_id ON invoices (customer_id);
+CREATE INDEX IF NOT EXISTS idx_invoices_customer_phone ON invoices (customer_phone);
+CREATE INDEX IF NOT EXISTS idx_invoices_date ON invoices (date);
+CREATE INDEX IF NOT EXISTS idx_invoices_status ON invoices (status);
+CREATE INDEX IF NOT EXISTS idx_invoices_created_at ON invoices (created_at DESC);
+CREATE INDEX IF NOT EXISTS idx_db_backups_trigger_type ON db_backups (trigger_type);
+CREATE INDEX IF NOT EXISTS idx_db_backups_created_at ON db_backups (created_at DESC);
+CREATE INDEX IF NOT EXISTS idx_deleted_tombstones_deleted_at ON deleted_tombstones (deleted_at DESC);\n`);
 
   // Insert system_state
   lines.push(`-- 2. System State (Primary Json Data)`);
