@@ -155,13 +155,16 @@ fi
 ls -1t ./data/backups/pre_deploy_*.json 2>/dev/null | tail -n +11 | xargs -r rm -f || true
 ls -1t ./data/backups/pre_deploy_pg_*.sql.gz 2>/dev/null | tail -n +11 | xargs -r rm -f || true
 
-# ۶. اطمینان از آماده بودن PostgreSQL و دریافت ایمیج آماده از گیت‌هاب (یا بیلد محلی در صورت نیاز)
-if ! docker ps --format '{{.Names}}' | grep -qx 'mana_postgres_db'; then
-  echo "🐘 در حال راه‌اندازی پایگاه‌داده PostgreSQL..."
-  docker compose up -d postgres
-else
-  echo "🐘 پایگاه‌داده PostgreSQL در حال اجراست (آماده)."
-fi
+# ۶. اطمینان از همگام‌سازی تنظیمات و آماده بودن PostgreSQL و دریافت ایمیج آماده از گیت‌هاب (یا بیلد محلی در صورت نیاز)
+echo "🐘 در حال بررسی و همگام‌سازی کانتینر پایگاه‌داده PostgreSQL..."
+docker compose up -d postgres
+for i in $(seq 1 30); do
+  PG_HEALTH=$(docker inspect --format='{{if .State.Health}}{{.State.Health.Status}}{{else}}{{.State.Status}}{{end}}' mana_postgres_db 2>/dev/null || echo "starting")
+  if [ "$PG_HEALTH" = "healthy" ]; then
+    break
+  fi
+  sleep 1
+done
 
 APP_IMAGE_ENV=$(read_env_var "APP_IMAGE" "")
 TARGET_IMAGE=""
