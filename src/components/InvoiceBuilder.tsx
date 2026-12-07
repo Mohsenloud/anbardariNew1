@@ -349,6 +349,30 @@ export const InvoiceBuilder: React.FC<InvoiceBuilderProps> = ({
   const [isNewCustomerFormOpen, setIsNewCustomerFormOpen] = useState<boolean>(false);
   const [customerSearchQuery, setCustomerSearchQuery] = useState<string>('');
 
+  const sortedFilteredCustomers = useMemo(() => {
+    const normalizeText = (s?: string) =>
+      (s || '').trim().replace(/ي/g, 'ی').replace(/ك/g, 'ک');
+    const rawQ = customerSearchQuery.trim();
+    const normQ = normalizeText(rawQ).toLowerCase();
+    const digitQ = toEnglishDigits(rawQ).replace(/\s+/g, '');
+
+    return customers
+      .filter((c) => {
+        if (!rawQ) return true;
+        const normName = normalizeText(c.name).toLowerCase();
+        const normPhone = c.phone ? toEnglishDigits(c.phone).replace(/\s+/g, '') : '';
+        return normName.includes(normQ) || (digitQ ? normPhone.includes(digitQ) : false);
+      })
+      .slice()
+      .sort((a, b) => {
+        const nameA = normalizeText(a.name);
+        const nameB = normalizeText(b.name);
+        const cmp = nameA.localeCompare(nameB, 'fa', { sensitivity: 'base' });
+        if (cmp !== 0) return cmp;
+        return (a.phone || '').localeCompare(b.phone || '', 'fa');
+      });
+  }, [customers, customerSearchQuery]);
+
   const [isProductCatalogOpen, setIsProductCatalogOpen] = useState<boolean>(false);
   const [productCatalogSearch, setProductCatalogSearch] = useState<string>('');
   const [catalogCategory, setCatalogCategory] = useState<string>('all');
@@ -5138,16 +5162,9 @@ export const InvoiceBuilder: React.FC<InvoiceBuilderProps> = ({
                   {!selectedCustomerId && <Check className="w-4 h-4 text-emerald-600" />}
                 </div>
 
-                {/* Customer List */}
+                {/* Customer List (Sorted Alphabetically in Persian) */}
                 <div className="flex-1 overflow-y-auto space-y-2 pr-1">
-                  {customers
-                    .filter(
-                      (c) =>
-                        !customerSearchQuery.trim() ||
-                        c.name.toLowerCase().includes(customerSearchQuery.toLowerCase()) ||
-                        (c.phone && c.phone.includes(customerSearchQuery))
-                    )
-                    .map((cust) => {
+                  {sortedFilteredCustomers.map((cust) => {
                       const isSelected = selectedCustomerId === cust.id;
                       return (
                         <div
