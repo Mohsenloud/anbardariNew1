@@ -781,14 +781,14 @@ export const CustomerStatementModal: React.FC<CustomerStatementModalProps> = ({
         `📅 تاریخ گزارش: ${toPersianDigits(getCurrentJalaliDate())}`,
         registrarName ? `👨‍💼 ثبت‌کننده / ارسال‌کننده گزارش: <b>${registrarName}</b>` : '',
         `---------------------------------`,
-        `▫️ مجموع کل بدهکاری (فاکتورها و اسناد): <b>${toPersianDigits(formatPrice(fullLedger.totalDebit))} ${settings.currency}</b>`,
-        `▫️ مجموع کل بستانکاری (واریزی و دریافتی‌ها): <b>${toPersianDigits(formatPrice(fullLedger.totalCredit))} ${settings.currency}</b>`,
+        `▫️ مجموع کل بدهکاری (فاکتورها و اسناد): <b>${toPersianDigits(formatPrice(fullLedger.totalDebit, ''))} ${settings.currency}</b>`,
+        `▫️ مجموع کل بستانکاری (واریزی و دریافتی‌ها): <b>${toPersianDigits(formatPrice(fullLedger.totalCredit, ''))} ${settings.currency}</b>`,
         `---------------------------------`,
         `💰 <b>وضعیت نهایی مانده حساب:</b> <b>${
           fullLedger.netBalance > 0
-            ? `${toPersianDigits(formatPrice(fullLedger.netBalance))} ${settings.currency} (بدهکار به فروشگاه)`
+            ? `${toPersianDigits(formatPrice(fullLedger.netBalance, ''))} ${settings.currency} (بدهکار به فروشگاه)`
             : fullLedger.netBalance < 0
-            ? `${toPersianDigits(formatPrice(Math.abs(fullLedger.netBalance)))} ${settings.currency} (بستانکار / طلبکار از ما)`
+            ? `${toPersianDigits(formatPrice(Math.abs(fullLedger.netBalance), ''))} ${settings.currency} (بستانکار / طلبکار از ما)`
             : '✅ تسویه کامل (صفر)'
         }</b>`,
         store ? `🏪 <i>${store}</i>` : '',
@@ -1395,7 +1395,7 @@ export const CustomerStatementModal: React.FC<CustomerStatementModalProps> = ({
 
               {(minAmount !== '' || maxAmount !== '') && (
                 <span className="inline-flex items-center gap-1 px-1.5 py-0.5 bg-amber-50 text-amber-900 border border-amber-200 rounded-md">
-                  <span>مبلغ: {minAmount ? `از ${formatPrice(minAmount)}` : ''} {maxAmount ? `تا ${formatPrice(maxAmount)}` : ''}</span>
+                  <span>مبلغ: {minAmount ? `از ${formatPrice(minAmount, settings.currency)}` : ''} {maxAmount ? `تا ${formatPrice(maxAmount, settings.currency)}` : ''}</span>
                   <button onClick={() => { setMinAmount(''); setMaxAmount(''); }} className="hover:text-rose-600 cursor-pointer"><X className="w-2.5 h-2.5" /></button>
                 </span>
               )}

@@ -523,7 +523,7 @@ export function formatInvoiceTelegramCaption(invoice: Invoice, settings?: StoreS
     lines.push(`📞 <b>شماره تماس:</b> ${toPersianDigits(invoice.customerPhone)}`);
   }
 
-  lines.push(`💰 <b>مبلغ نهایی:</b> ${toPersianDigits(formatPrice(invoice.finalTotal))} ${currency}`);
+  lines.push(`💰 <b>مبلغ نهایی:</b> ${toPersianDigits(formatPrice(invoice.finalTotal, ''))} ${currency}`);
   lines.push(`📅 <b>تاریخ صدور:</b> ${toPersianDigits(invoice.date)}`);
 
   if (invoice.items && invoice.items.length > 0) {
@@ -657,9 +657,9 @@ export function formatInvoiceTextReport(invoice: Invoice, settings?: StoreSettin
       const name = item.productName || item.name || 'کالای بدون عنوان';
       const qty = toPersianDigits(item.quantity);
       const unit = item.unit ? ` ${item.unit}` : '';
-      const unitPrice = toPersianDigits(formatPrice(item.unitPrice || item.price || 0));
+      const unitPrice = toPersianDigits(formatPrice(item.unitPrice || item.price || 0, ''));
       const lineTotal = toPersianDigits(
-        formatPrice(item.total || ((item.quantity || 1) * (item.unitPrice || item.price || 0)))
+        formatPrice(item.total || ((item.quantity || 1) * (item.unitPrice || item.price || 0)), '')
       );
       itemsLines.push(`  ▫️ ${num}. <b>${escapeTelegramHtml(name)}</b>: ${qty}${escapeTelegramHtml(unit)} × ${unitPrice} = <b>${lineTotal} ${currency}</b>`);
     });
@@ -686,11 +686,11 @@ export function formatInvoiceTextReport(invoice: Invoice, settings?: StoreSettin
       ? `▫️ تلفن بخش فروش: <code>${toPersianDigits(creatorInfo.phone)}</code>`
       : '',
     ...(itemsLines.length > 0 ? itemsLines : [`▫️ تعداد اقلام: ${toPersianDigits(invoice.items?.length || 0)} قلم کالا`]),
-    `▫️ مبلغ کل فاکتور: <b>${toPersianDigits(formatPrice(invoice.finalTotal))} ${currency}</b>`,
+    `▫️ مبلغ کل فاکتور: <b>${toPersianDigits(formatPrice(invoice.finalTotal, ''))} ${currency}</b>`,
     (invoice.paidAmount || 0) > 0 && invoice.paymentStatus !== 'unpaid'
-      ? `▫️ مبلغ پرداخت‌شده: <b>${toPersianDigits(formatPrice(invoice.paymentStatus === 'paid' ? invoice.finalTotal : (invoice.paidAmount || 0)))} ${currency}</b>`
+      ? `▫️ مبلغ پرداخت‌شده: <b>${toPersianDigits(formatPrice(invoice.paymentStatus === 'paid' ? invoice.finalTotal : (invoice.paidAmount || 0), ''))} ${currency}</b>`
       : '',
-    `▫️ مبلغ مانده قابل پرداخت: <b>${toPersianDigits(formatPrice(invoice.paymentStatus === 'paid' ? 0 : Math.max(0, invoice.finalTotal - (invoice.paidAmount || 0))))} ${currency}</b>`,
+    `▫️ مبلغ مانده قابل پرداخت: <b>${toPersianDigits(formatPrice(invoice.paymentStatus === 'paid' ? 0 : Math.max(0, invoice.finalTotal - (invoice.paidAmount || 0)), ''))} ${currency}</b>`,
     `▫️ وضعیت پرداخت: ${invoice.paymentStatus === 'paid' ? '✅ تسویه کامل شده' : invoice.paymentStatus === 'partial' ? '⚠️ بیعانه / بخشی' : '⏳ نسیه / حساب دفتری'}`,
     invoice.notes ? `▫️ توضیحات: <i>«${escapeTelegramHtml(invoice.notes)}»</i>` : '',
     store ? `🏪 <i>${escapeTelegramHtml(store)}</i>` : '',
@@ -733,8 +733,8 @@ export function formatPurchaseInvoiceTextReport(purchaseInvoice: PurchaseInvoice
       const name = item.productName || (item.isService ? 'خدمت / هزینه' : 'کالا');
       const qty = toPersianDigits(item.quantity);
       const unit = item.unit ? ` ${item.unit}` : '';
-      const unitPrice = toPersianDigits(formatPrice(item.buyPrice || 0));
-      const lineTotal = toPersianDigits(formatPrice(item.total || ((item.quantity || 1) * (item.buyPrice || 0))));
+      const unitPrice = toPersianDigits(formatPrice(item.buyPrice || 0, ''));
+      const lineTotal = toPersianDigits(formatPrice(item.total || ((item.quantity || 1) * (item.buyPrice || 0)), ''));
       itemsLines.push(`  ▫️ ${num}. <b>${escapeTelegramHtml(name)}</b>: ${qty}${escapeTelegramHtml(unit)} × ${unitPrice} = <b>${lineTotal} ${currency}</b>`);
     });
   }
@@ -757,11 +757,11 @@ export function formatPurchaseInvoiceTextReport(purchaseInvoice: PurchaseInvoice
       ? `▫️ ثبت‌کننده: <b>${escapeTelegramHtml(registrarName)}</b>${purchaseInvoice.createdByRole ? ` (${escapeTelegramHtml(purchaseInvoice.createdByRole)})` : ''}`
       : '',
     ...(itemsLines.length > 0 ? itemsLines : [`▫️ تعداد اقلام: ${toPersianDigits(purchaseInvoice.items?.length || 0)} ردیف`]),
-    `▫️ مبلغ کل فاکتور: <b>${toPersianDigits(formatPrice(purchaseInvoice.finalTotal))} ${currency}</b>`,
+    `▫️ مبلغ کل فاکتور: <b>${toPersianDigits(formatPrice(purchaseInvoice.finalTotal, ''))} ${currency}</b>`,
     paidAmt > 0
-      ? `▫️ مبلغ پرداخت‌شده: <b>${toPersianDigits(formatPrice(paidAmt))} ${currency}</b>`
+      ? `▫️ مبلغ پرداخت‌شده: <b>${toPersianDigits(formatPrice(paidAmt, ''))} ${currency}</b>`
       : '',
-    `▫️ مبلغ مانده قابل پرداخت: <b>${toPersianDigits(formatPrice(remainingAmt))} ${currency}</b>`,
+    `▫️ مبلغ مانده قابل پرداخت: <b>${toPersianDigits(formatPrice(remainingAmt, ''))} ${currency}</b>`,
     `▫️ وضعیت پرداخت: ${paymentLabel}`,
     !isServiceOnly && purchaseInvoice.inboundReceiptId
       ? `▫️ وضعیت انبار: 📦 حواله ورود به انبار صادر شد`
@@ -789,9 +789,9 @@ export function formatProformaTextReport(invoice: Invoice, settings?: StoreSetti
       const name = item.productName || item.name || 'کالای بدون عنوان';
       const qty = toPersianDigits(item.quantity);
       const unit = item.unit ? ` ${item.unit}` : '';
-      const unitPrice = toPersianDigits(formatPrice(item.unitPrice || item.price || 0));
+      const unitPrice = toPersianDigits(formatPrice(item.unitPrice || item.price || 0, ''));
       const lineTotal = toPersianDigits(
-        formatPrice(item.total || ((item.quantity || 1) * (item.unitPrice || item.price || 0)))
+        formatPrice(item.total || ((item.quantity || 1) * (item.unitPrice || item.price || 0)), '')
       );
       itemsLines.push(`  ▫️ ${num}. <b>${escapeTelegramHtml(name)}</b>: ${qty}${escapeTelegramHtml(unit)} × ${unitPrice} = <b>${lineTotal} ${currency}</b>`);
     });
@@ -814,7 +814,7 @@ export function formatProformaTextReport(invoice: Invoice, settings?: StoreSetti
       ? `▫️ تلفن بخش فروش: <code>${toPersianDigits(creatorInfo.phone)}</code>`
       : '',
     ...(itemsLines.length > 0 ? itemsLines : [`▫️ تعداد اقلام: ${toPersianDigits(invoice.items.length)} قلم کالا`]),
-    `▫️ مبلغ برآورد: <b>${toPersianDigits(formatPrice(invoice.finalTotal))} ${currency}</b>`,
+    `▫️ مبلغ برآورد: <b>${toPersianDigits(formatPrice(invoice.finalTotal, ''))} ${currency}</b>`,
     `▫️ وضعیت: ⏳ در انتظار تایید مشتری`,
     invoice.notes ? `▫️ توضیحات: <i>«${escapeTelegramHtml(invoice.notes)}»</i>` : '',
     store ? `🏪 <i>${escapeTelegramHtml(store)}</i>` : '',
@@ -855,7 +855,7 @@ export function formatProformaFollowUpWarningReport(invoice: Invoice, daysPassed
       ? `👨‍💼 <b>ثبت‌کننده پیش‌فاکتور:</b> <b>${escapeTelegramHtml(creatorInfo.name)}</b>`
       : '',
     `📅 <b>تاریخ صدور:</b> ${toPersianDigits(invoice.date)} (<b>${toPersianDigits(daysPassed)} روز گذشته</b>)`,
-    `💰 <b>مبلغ کل:</b> <b>${toPersianDigits(formatPrice(invoice.finalTotal))} ${currency}</b>`,
+    `💰 <b>مبلغ کل:</b> <b>${toPersianDigits(formatPrice(invoice.finalTotal, ''))} ${currency}</b>`,
     ...(itemsSummary.length > 0 ? itemsSummary : [`📦 تعداد اقلام: ${toPersianDigits(invoice.items?.length || 0)} قلم`]),
     `━━━━━━━━━━━━━━━━━━━━`,
     `🔔 <b>اقدام لازم:</b>`,
@@ -1041,7 +1041,7 @@ export function formatCustomerPaymentTelegramReport(
     `💵 <b>رسید دریافت وجه از مشتری</b>`,
     `▫️ نام خریدار: <b>${escapeTelegramHtml(txn.customerName)}</b>`,
     customer?.phone ? `▫️ شماره تماس: <code>${toPersianDigits(customer.phone)}</code>` : '',
-    `▫️ مبلغ دریافتی: <b>${toPersianDigits(formatPrice(txn.amount))} ${currency}</b>`,
+    `▫️ مبلغ دریافتی: <b>${toPersianDigits(formatPrice(txn.amount, ''))} ${currency}</b>`,
     `▫️ روش دریافت: <b>${escapeTelegramHtml(methodLabel)}</b>`,
     txn.title ? `▫️ بابت / عنوان سند: <i>«${escapeTelegramHtml(txn.title)}»</i>` : '',
     txn.invoiceNumber ? `▫️ مربوط به فاکتور: شماره <code>${toPersianDigits(txn.invoiceNumber)}</code>` : '',
@@ -1052,9 +1052,9 @@ export function formatCustomerPaymentTelegramReport(
     balanceAfter !== undefined
       ? `▫️ وضعیت مانده حساب مشتری: <b>${
           balanceAfter > 0
-            ? `${toPersianDigits(formatPrice(balanceAfter))} ${currency} (بدهکار)`
+            ? `${toPersianDigits(formatPrice(balanceAfter, ''))} ${currency} (بدهکار)`
             : balanceAfter < 0
-            ? `${toPersianDigits(formatPrice(Math.abs(balanceAfter)))} ${currency} (بستانکار/طلبکار)`
+            ? `${toPersianDigits(formatPrice(Math.abs(balanceAfter), ''))} ${currency} (بستانکار/طلبکار)`
             : '✅ تسویه حساب کامل (صفر)'
         }</b>`
       : '',
@@ -1096,7 +1096,7 @@ export function formatSupplierPaymentTelegramReport(params: {
     `💳 <b>رسید پرداخت وجه به تامین‌کننده</b>`,
     `▫️ تامین‌کننده / فروشنده: <b>${escapeTelegramHtml(params.supplierName)}</b>`,
     params.supplierPhone ? `▫️ شماره تماس: <code>${toPersianDigits(params.supplierPhone)}</code>` : '',
-    `▫️ مبلغ پرداختی: <b>${toPersianDigits(formatPrice(params.amount))} ${currency}</b>`,
+    `▫️ مبلغ پرداختی: <b>${toPersianDigits(formatPrice(params.amount, ''))} ${currency}</b>`,
     `▫️ روش پرداخت: <b>${escapeTelegramHtml(methodLabel)}</b>`,
     params.title ? `▫️ بابت / عنوان سند: <i>«${escapeTelegramHtml(params.title)}»</i>` : '',
     params.invoiceNumber ? `▫️ مربوط به فاکتور خرید: شماره <code>${toPersianDigits(params.invoiceNumber)}</code>` : '',
@@ -1107,9 +1107,9 @@ export function formatSupplierPaymentTelegramReport(params: {
     params.balanceAfter !== undefined
       ? `▫️ وضعیت مانده با تامین‌کننده: <b>${
           params.balanceAfter < 0
-            ? `${toPersianDigits(formatPrice(Math.abs(params.balanceAfter)))} ${currency} (طلبکار از ما)`
+            ? `${toPersianDigits(formatPrice(Math.abs(params.balanceAfter), ''))} ${currency} (طلبکار از ما)`
             : params.balanceAfter > 0
-            ? `${toPersianDigits(formatPrice(params.balanceAfter))} ${currency} (بدهکار به ما)`
+            ? `${toPersianDigits(formatPrice(params.balanceAfter, ''))} ${currency} (بدهکار به ما)`
             : '✅ تسویه حساب کامل (صفر)'
         }</b>`
       : '',

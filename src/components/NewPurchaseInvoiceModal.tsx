@@ -900,7 +900,7 @@ export const NewPurchaseInvoiceModal: React.FC<NewPurchaseInvoiceModalProps> = (
         return;
       }
       if (paidAmount > finalTotal) {
-        setValidationError(`مبلغ پرداختی (${toPersianDigits(formatPrice(paidAmount))} تومان) نمی‌تواند بیشتر از مبلغ نهایی فاکتور (${toPersianDigits(formatPrice(finalTotal))} تومان) باشد.`);
+        setValidationError(`مبلغ پرداختی (${toPersianDigits(formatPrice(paidAmount, ''))} تومان) نمی‌تواند بیشتر از مبلغ نهایی فاکتور (${toPersianDigits(formatPrice(finalTotal, ''))} تومان) باشد.`);
         return;
       }
     }
@@ -1808,7 +1808,7 @@ export const NewPurchaseInvoiceModal: React.FC<NewPurchaseInvoiceModalProps> = (
                                     موجودی: <strong className="font-mono text-slate-800">{toPersianDigits(getProductEffectiveStock(p))}</strong> {p.unit}
                                   </span>
                                   <span className="font-mono font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200/60">
-                                    خرید: {toPersianDigits(formatPrice(p.purchasePrice || p.buyPrice || 0))} ت
+                                    خرید: {toPersianDigits(formatPrice(p.purchasePrice || p.buyPrice || 0, ''))} ت
                                   </span>
                                 </div>
                               </button>
@@ -2341,7 +2341,7 @@ export const NewPurchaseInvoiceModal: React.FC<NewPurchaseInvoiceModalProps> = (
                     >
                       <span className="text-[11px] font-bold">جمع کل این ردیف:</span>
                       <span className="font-mono font-black text-sm">
-                        {toPersianDigits(formatPrice(item.total))} <span className="text-[10px] font-normal">تومان</span>
+                        {toPersianDigits(formatPrice(item.total, ''))} <span className="text-[10px] font-normal">تومان</span>
                       </span>
                     </div>
                   </div>
@@ -2481,7 +2481,7 @@ export const NewPurchaseInvoiceModal: React.FC<NewPurchaseInvoiceModalProps> = (
                   <div className="flex items-center justify-between pt-1.5 border-t border-amber-200/70 text-[11px]">
                     <span className="text-amber-800 font-medium">مانده بدهی به طرف حساب:</span>
                     <span className="font-mono font-black text-rose-700">
-                      {toPersianDigits(formatPrice(Math.max(0, finalTotal - paidAmount)))} تومان
+                      {toPersianDigits(formatPrice(Math.max(0, finalTotal - paidAmount), ''))} تومان
                     </span>
                   </div>
                 </div>
@@ -2603,7 +2603,7 @@ export const NewPurchaseInvoiceModal: React.FC<NewPurchaseInvoiceModalProps> = (
                       : `جمع اقلام (${toPersianDigits(items.length)} ردیف):`}
                   </span>
                   <span className="font-mono font-bold text-slate-900">
-                    {toPersianDigits(formatPrice(subtotal))} تومان
+                    {toPersianDigits(formatPrice(subtotal, ''))} تومان
                   </span>
                 </div>
 
@@ -2612,13 +2612,13 @@ export const NewPurchaseInvoiceModal: React.FC<NewPurchaseInvoiceModalProps> = (
                     {overallDiscount > 0 && (
                       <div className="flex items-center justify-between text-rose-600">
                         <span>تخفیف کلی:</span>
-                        <span className="font-mono font-bold">-{toPersianDigits(formatPrice(overallDiscount))} تومان</span>
+                        <span className="font-mono font-bold">-{toPersianDigits(formatPrice(overallDiscount, ''))} تومان</span>
                       </div>
                     )}
                     {shippingCost > 0 && (
                       <div className="flex items-center justify-between text-slate-600">
                         <span>{isCurrentlyPureService ? 'هزینه ایاب و ذهاب / جانبی:' : 'کرایه حمل:'}</span>
-                        <span className="font-mono font-bold">+{toPersianDigits(formatPrice(shippingCost))} تومان</span>
+                        <span className="font-mono font-bold">+{toPersianDigits(formatPrice(shippingCost, ''))} تومان</span>
                       </div>
                     )}
                   </div>
@@ -2690,14 +2690,14 @@ export const NewPurchaseInvoiceModal: React.FC<NewPurchaseInvoiceModalProps> = (
                       {paymentStatus === 'paid'
                         ? 'وضعیت: تسویه کامل'
                         : paymentStatus === 'partial'
-                        ? `پرداختی: ${toPersianDigits(formatPrice(paidAmount))} ت`
+                        ? `پرداختی: ${toPersianDigits(formatPrice(paidAmount, ''))} ت`
                         : 'وضعیت: نسیه (بدهکار به طرف حساب)'}
                     </span>
                     <span className="font-mono font-black">
                       {paymentStatus === 'paid'
                         ? 'مانده: ۰ تومان'
                         : `مانده بدهی: ${toPersianDigits(
-                            formatPrice(paymentStatus === 'unpaid' ? finalTotal : Math.max(0, finalTotal - paidAmount))
+                            formatPrice(paymentStatus === 'unpaid' ? finalTotal : Math.max(0, finalTotal - paidAmount), '')
                           )} ت`}
                     </span>
                   </div>
@@ -2713,7 +2713,7 @@ export const NewPurchaseInvoiceModal: React.FC<NewPurchaseInvoiceModalProps> = (
                     {isCurrentlyPureService ? 'مبلغ نهایی هزینه خدمات:' : 'مبلغ نهایی فاکتور:'}
                   </span>
                   <span className="font-black font-mono text-sm sm:text-base">
-                    {toPersianDigits(formatPrice(finalTotal))} تومان
+                    {toPersianDigits(formatPrice(finalTotal, ''))} تومان
                   </span>
                 </div>
               </div>
@@ -2763,7 +2763,7 @@ export const NewPurchaseInvoiceModal: React.FC<NewPurchaseInvoiceModalProps> = (
               </span>
               {finalTotal > 0 && (
                 <span className="sm:hidden font-mono text-[11px] bg-black/20 px-2 py-0.5 rounded-lg mr-1 shrink-0">
-                  {toPersianDigits(formatPrice(finalTotal))} ت
+                  {toPersianDigits(formatPrice(finalTotal, ''))} ت
                 </span>
               )}
             </button>

@@ -1146,7 +1146,7 @@ export const CategoryManagerModal: React.FC<CategoryManagerProps> = ({
         <div className="px-4 py-2.5">
           <div className="text-[11px] text-slate-500 font-medium">ارزش فروش موجودی</div>
           <div className="text-sm font-black font-mono tabular-nums text-emerald-700 truncate mt-0.5">
-            {formatPrice(totalAllValue)} <span className="text-[11px] font-sans font-normal text-slate-500">{currency}</span>
+            {formatPrice(totalAllValue, '')} <span className="text-[11px] font-sans font-normal text-slate-500">{currency}</span>
           </div>
         </div>
       </div>
@@ -1552,7 +1552,7 @@ export const CategoryManagerModal: React.FC<CategoryManagerProps> = ({
                                     <span>
                                       ارزش فروش:{' '}
                                       <strong className="font-mono text-emerald-700">
-                                        {formatPrice(stat.totalInventoryValue)}
+                                        {formatPrice(stat.totalInventoryValue, '')}
                                       </strong>{' '}
                                       {currency}
                                     </span>
@@ -2433,7 +2433,7 @@ export const CategoryManagerModal: React.FC<CategoryManagerProps> = ({
               <div className="p-3.5">
                 <div className="text-[11px] text-slate-500 font-semibold">ارزش کل موجودی (فروش)</div>
                 <div className="text-base font-black text-emerald-700 mt-1 font-mono tabular-nums">
-                  {formatPrice(totalAllValue)}{' '}
+                  {formatPrice(totalAllValue, '')}{' '}
                   <span className="text-[11px] font-sans font-normal text-slate-500">{currency}</span>
                 </div>
               </div>
@@ -2443,7 +2443,7 @@ export const CategoryManagerModal: React.FC<CategoryManagerProps> = ({
                   <div className="p-3.5">
                     <div className="text-[11px] text-slate-500 font-semibold">بهای تمام‌شده (خرید)</div>
                     <div className="text-base font-black text-slate-900 mt-1 font-mono tabular-nums">
-                      {formatPrice(totalAllPurchaseValue)}{' '}
+                      {formatPrice(totalAllPurchaseValue, '')}{' '}
                       <span className="text-[11px] font-sans font-normal text-slate-500">{currency}</span>
                     </div>
                   </div>
@@ -2451,7 +2451,7 @@ export const CategoryManagerModal: React.FC<CategoryManagerProps> = ({
                   <div className="p-3.5">
                     <div className="text-[11px] text-slate-500 font-semibold">سود ناخالص نهفته</div>
                     <div className="text-base font-black text-indigo-700 mt-1 font-mono tabular-nums">
-                      {formatPrice(Math.max(0, totalAllValue - totalAllPurchaseValue))}{' '}
+                      {formatPrice(Math.max(0, totalAllValue - totalAllPurchaseValue), '')}{' '}
                       <span className="text-[11px] font-sans font-normal text-slate-500">{currency}</span>
                     </div>
                   </div>

@@ -2245,7 +2245,7 @@ export const InvoiceBuilder: React.FC<InvoiceBuilderProps> = ({
                           <div className="font-bold text-[13px] text-slate-900 truncate">{prod.name}</div>
                           <div className="flex items-center gap-1.5 text-[11px] text-slate-500 mt-0.5">
                             <span className="font-mono tabular-nums font-bold text-slate-800">
-                              {formatPrice(effectivePrice)} {settings.currency}
+                              {formatPrice(effectivePrice, '')} {settings.currency}
                             </span>
                             <span className="text-slate-300">·</span>
                             <span className={`font-mono tabular-nums ${isOutOfStock ? 'text-rose-600 font-semibold' : 'text-slate-500'}`}>
@@ -4120,7 +4120,7 @@ export const InvoiceBuilder: React.FC<InvoiceBuilderProps> = ({
                               </span>
                               <span className="text-slate-300">·</span>
                               <span className="font-mono tabular-nums font-semibold text-slate-800">
-                                {formatPrice(effectivePrice)} {settings.currency}
+                                {formatPrice(effectivePrice, '')} {settings.currency}
                               </span>
                             </div>
                           </div>
@@ -4220,7 +4220,7 @@ export const InvoiceBuilder: React.FC<InvoiceBuilderProps> = ({
                   {toPersianDigits(items.length)} ردیف · {toPersianDigits(items.reduce((s, it) => s + it.quantity, 0))} قلم
                 </div>
                 <div className="text-sm font-bold font-mono tabular-nums text-slate-900 truncate">
-                  {formatPrice(finalTotal)} <span className="text-[11px] font-sans font-medium text-slate-500">{settings.currency}</span>
+                  {formatPrice(finalTotal, '')} <span className="text-[11px] font-sans font-medium text-slate-500">{settings.currency}</span>
                 </div>
               </div>
 
@@ -4239,7 +4239,7 @@ export const InvoiceBuilder: React.FC<InvoiceBuilderProps> = ({
                 <span className="font-semibold">
                   جمع:{' '}
                   <strong className="font-mono tabular-nums text-slate-900">
-                    {formatPrice(finalTotal)}
+                    {formatPrice(finalTotal, '')}
                   </strong>{' '}
                   <span className="text-slate-500">{settings.currency}</span>
                 </span>
@@ -4354,7 +4354,7 @@ export const InvoiceBuilder: React.FC<InvoiceBuilderProps> = ({
                     قیمت فروش:
                   </span>
                   <div className="text-xs sm:text-base font-black text-emerald-700 font-mono">
-                    {formatPrice(viewingCatalogProduct.sellPrice)} <span className="text-[11px] font-bold text-emerald-800/80">{settings.currency}</span>
+                    {formatPrice(viewingCatalogProduct.sellPrice, '')} <span className="text-[11px] font-bold text-emerald-800/80">{settings.currency}</span>
                   </div>
                 </div>
 
@@ -4367,7 +4367,7 @@ export const InvoiceBuilder: React.FC<InvoiceBuilderProps> = ({
                   <div className="text-xs sm:text-base font-black text-indigo-900 font-mono">
                     {viewingCatalogProduct.wholesalePrice ? (
                       <>
-                        {formatPrice(viewingCatalogProduct.wholesalePrice)}{' '}
+                        {formatPrice(viewingCatalogProduct.wholesalePrice, '')}{' '}
                         <span className="text-[11px] font-medium text-indigo-600">{settings.currency}</span>
                       </>
                     ) : (
@@ -4391,7 +4391,7 @@ export const InvoiceBuilder: React.FC<InvoiceBuilderProps> = ({
                       )}
                     </span>
                     <div className="text-xs sm:text-base font-black text-slate-800 font-mono">
-                      {viewingCatalogProduct.buyPrice ? formatPrice(viewingCatalogProduct.buyPrice) : '۰'} <span className="text-[11px] font-medium text-slate-500">{settings.currency}</span>
+                      {viewingCatalogProduct.buyPrice ? formatPrice(viewingCatalogProduct.buyPrice, '') : '۰'} <span className="text-[11px] font-medium text-slate-500">{settings.currency}</span>
                     </div>
                   </div>
                 )}
@@ -4472,7 +4472,7 @@ export const InvoiceBuilder: React.FC<InvoiceBuilderProps> = ({
                             موجودی: <strong className="text-slate-800 font-mono">{toPersianDigits(v.stock)}</strong>
                           </span>
                           <span className="text-[11px] font-black text-emerald-700 font-mono">
-                            {formatPrice(getEffectiveProductPrice(viewingCatalogProduct, v, pricingTier))} {settings.currency}
+                            {formatPrice(getEffectiveProductPrice(viewingCatalogProduct, v, pricingTier), '')} {settings.currency}
                           </span>
                         </div>
                       </div>
@@ -4502,7 +4502,7 @@ export const InvoiceBuilder: React.FC<InvoiceBuilderProps> = ({
                           </span>
                         </div>
                         <span className="font-mono font-black text-slate-900 text-xs">
-                          {formatPrice(ph.buyPrice)} {settings.currency}
+                          {formatPrice(ph.buyPrice, '')} {settings.currency}
                         </span>
                       </div>
                     ))}
@@ -4924,7 +4924,7 @@ export const InvoiceBuilder: React.FC<InvoiceBuilderProps> = ({
                         </span>
                         <span className="text-slate-300">|</span>
                         <span className="font-extrabold text-emerald-700 font-mono">
-                          {formatPrice(price)} {settings.currency}
+                          {formatPrice(price, '')} {settings.currency}
                         </span>
                       </div>
                     </div>
