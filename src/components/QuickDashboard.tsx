@@ -1,4 +1,4 @@
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useEffect, useRef } from 'react';
 import { 
   Product, 
   Invoice, 
@@ -93,6 +93,7 @@ interface QuickDashboardProps {
   customers: Customer[];
   purchaseInvoices: PurchaseInvoice[];
   inboundReceipts: InboundReceipt[];
+  transactions?: CustomerTransaction[];
   settings: StoreSettings;
   currentUser?: AppUser | null;
   onNavigate: (tab: string) => void;
@@ -111,6 +112,7 @@ export const QuickDashboard: React.FC<QuickDashboardProps> = ({
   customers,
   purchaseInvoices,
   inboundReceipts,
+  transactions,
   settings,
   currentUser,
   onNavigate,
@@ -130,6 +132,13 @@ export const QuickDashboard: React.FC<QuickDashboardProps> = ({
   const [depositSelectedCustomer, setDepositSelectedCustomer] = useState<Customer | null>(null);
   const [depositSearchQuery, setDepositSearchQuery] = useState('');
   const [depositFilterOnlyDebtors, setDepositFilterOnlyDebtors] = useState(false);
+  const auditTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (auditTimerRef.current) clearTimeout(auditTimerRef.current);
+    };
+  }, []);
 
   // User Permissions derived from currentUser (configured by manager)
   const userPerms = useMemo(() => {
@@ -233,8 +242,14 @@ export const QuickDashboard: React.FC<QuickDashboardProps> = ({
   }, [invoices]);
 
   // 3. لغو شده (Cancelled invoices)
+  const isCancelledInvoiceNote = (notes?: string): boolean => {
+    if (!notes) return false;
+    if (/عدم\s+لغو|بدون\s+لغو|لغو\s+نشد/.test(notes)) return false;
+    return /(^|\s|\[|\()(لغو|ابطال|باطل)(\s|$|\]|\)|:|؛|،|شد|شده)/.test(notes);
+  };
+
   const cancelledInvoices = useMemo(() => {
-    return invoices.filter((inv) => inv.notes && inv.notes.includes('لغو'));
+    return invoices.filter((inv) => isCancelledInvoiceNote(inv.notes));
   }, [invoices]);
 
   // Financial Metrics for Charts tab
@@ -264,13 +279,13 @@ export const QuickDashboard: React.FC<QuickDashboardProps> = ({
     if (recentInvoicesFilter === 'all') return recentInvoices.slice(0, 5);
     if (recentInvoicesFilter === 'confirmed') return invoices.filter(inv => !inv.isProforma).reverse().slice(0, 5);
     if (recentInvoicesFilter === 'draft') return invoices.filter(inv => inv.isProforma).reverse().slice(0, 5);
-    if (recentInvoicesFilter === 'cancelled') return invoices.filter(inv => inv.notes?.includes('لغو')).reverse().slice(0, 5);
+    if (recentInvoicesFilter === 'cancelled') return invoices.filter(inv => isCancelledInvoiceNote(inv.notes)).reverse().slice(0, 5);
     return recentInvoices.slice(0, 5);
   }, [invoices, recentInvoices, recentInvoicesFilter]);
 
   // Customer Receivables (مطالبات و بدهی مشتریان)
   const { totalCustomerReceivables, debtorCustomersCount, topDebtors } = useMemo(() => {
-    const allTxns = StorageService.getCustomerTransactions();
+    const allTxns = transactions ?? StorageService.getCustomerTransactions();
     let totalReceivables = 0;
     let debtorCount = 0;
     const debtorList: Array<{ customer: Customer; balance: number }> = [];
@@ -291,7 +306,7 @@ export const QuickDashboard: React.FC<QuickDashboardProps> = ({
       debtorCustomersCount: debtorCount,
       topDebtors: debtorList.slice(0, 5),
     };
-  }, [customers, invoices]);
+  }, [customers, invoices, transactions]);
 
   // Warehouse inventory valuation (ارزش ریالی انبار با محاسبه دقیق تنوع‌ها)
   const totalInventoryValuation = useMemo(() => {
@@ -310,7 +325,7 @@ export const QuickDashboard: React.FC<QuickDashboardProps> = ({
   // Filter customers for Deposit Picker Modal
   const filteredDepositCustomers = useMemo(() => {
     const q = depositSearchQuery.trim().toLowerCase();
-    const allTxns = StorageService.getCustomerTransactions();
+    const allTxns = transactions ?? StorageService.getCustomerTransactions();
 
     return customers
       .filter((c) => {
@@ -329,7 +344,7 @@ export const QuickDashboard: React.FC<QuickDashboardProps> = ({
         return true;
       })
       .sort((a, b) => a.name.localeCompare(b.name));
-  }, [customers, invoices, depositSearchQuery, depositFilterOnlyDebtors]);
+  }, [customers, invoices, transactions, depositSearchQuery, depositFilterOnlyDebtors]);
 
   // Operations permitted for the active user
   const permittedOperations = useMemo(() => {
@@ -741,8 +756,9 @@ export const QuickDashboard: React.FC<QuickDashboardProps> = ({
       matchedVariant?.id
     );
     const label = matchedVariant ? `${prod.name} (${matchedVariant.name})` : prod.name;
+    if (auditTimerRef.current) clearTimeout(auditTimerRef.current);
     setAuditSuccessMsg(`موجودی «${label}» به ${toPersianDigits(count)} اصلاح شد.`);
-    setTimeout(() => setAuditSuccessMsg(''), 3000);
+    auditTimerRef.current = setTimeout(() => setAuditSuccessMsg(''), 3000);
   };
 
   return (

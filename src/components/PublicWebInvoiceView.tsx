@@ -96,6 +96,13 @@ export const PublicWebInvoiceView: React.FC<PublicWebInvoiceViewProps> = ({ toke
 
   const fetchedTokenRef = useRef<string | null>(null);
   const verifiedPinRef = useRef<string | undefined>(undefined);
+  const toastTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (toastTimerRef.current) clearTimeout(toastTimerRef.current);
+    };
+  }, []);
 
   // Filters for Invoices Tab
   const [searchInvoices, setSearchInvoices] = useState('');
@@ -116,8 +123,9 @@ export const PublicWebInvoiceView: React.FC<PublicWebInvoiceViewProps> = ({ toke
   const [statementViewMode, setStatementViewMode] = useState<'table' | 'cards'>('table');
 
   const showToast = (msg: string) => {
+    if (toastTimerRef.current) clearTimeout(toastTimerRef.current);
     setToastMsg(msg);
-    setTimeout(() => setToastMsg(null), 3500);
+    toastTimerRef.current = setTimeout(() => setToastMsg(null), 3500);
   };
 
   const loadInvoice = async (pin?: string, options?: { silentRefresh?: boolean }) => {

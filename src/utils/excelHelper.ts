@@ -1106,7 +1106,13 @@ export interface ProductImportResult {
   totalVariantsCount: number;
 }
 
+const MAX_EXCEL_IMPORT_BYTES = 10 * 1024 * 1024; // 10 MB
+const MAX_EXCEL_IMPORT_ROWS = 25000;
+
 export async function parseProductsExcel(file: File): Promise<ProductImportResult> {
+  if (file.size > MAX_EXCEL_IMPORT_BYTES) {
+    throw new Error('حجم فایل اکسل نباید بیشتر از ۱۰ مگابایت باشد.');
+  }
   const data = await file.arrayBuffer();
   const workbook = XLSX.read(data, { type: 'array' });
 
@@ -1133,6 +1139,9 @@ export async function parseProductsExcel(file: File): Promise<ProductImportResul
   }
 
   const rawRows: any[] = XLSX.utils.sheet_to_json(worksheet, { header: 1 });
+  if (rawRows.length > MAX_EXCEL_IMPORT_ROWS) {
+    throw new Error('تعداد ردیف‌های فایل اکسل بیش از حد مجاز (۲۵٬۰۰۰ ردیف) است.');
+  }
   if (rawRows.length < 2) {
     throw new Error('فایل اکسل باید حداقل دارای یک سطر عنوان و یک سطر داده باشد.');
   }
@@ -1289,6 +1298,9 @@ export interface CustomerImportResult {
 }
 
 export async function parseCustomersExcel(file: File): Promise<CustomerImportResult> {
+  if (file.size > MAX_EXCEL_IMPORT_BYTES) {
+    throw new Error('حجم فایل اکسل نباید بیشتر از ۱۰ مگابایت باشد.');
+  }
   const data = await file.arrayBuffer();
   const workbook = XLSX.read(data, { type: 'array' });
 
@@ -1315,6 +1327,9 @@ export async function parseCustomersExcel(file: File): Promise<CustomerImportRes
   }
 
   const rawRows: any[] = XLSX.utils.sheet_to_json(worksheet, { header: 1 });
+  if (rawRows.length > MAX_EXCEL_IMPORT_ROWS) {
+    throw new Error('تعداد ردیف‌های فایل اکسل بیش از حد مجاز (۲۵٬۰۰۰ ردیف) است.');
+  }
   if (rawRows.length < 2) {
     throw new Error('فایل اکسل باید حداقل دارای یک سطر عنوان و یک سطر داده باشد.');
   }

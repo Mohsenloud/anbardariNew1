@@ -24,6 +24,7 @@ import {
   AppUser,
 } from '../types';
 import { formatPrice, toPersianDigits, toEnglishDigits, getCurrentJalaliDate } from '../utils/jalali';
+import { canUserViewBuyPrices } from '../utils/storage';
 import { canUserModifyCustomers, canUserSettleInvoice, isReadOnlyUser } from '../utils/permissions';
 import { confirmAction } from '../utils/confirmDialog';
 import { SmartPagination, paginateArray } from './SmartPagination';
@@ -552,7 +553,12 @@ export const CustomerPaymentsLedger: React.FC<CustomerPaymentsLedgerProps> = ({
     if (filteredEntries.length === 0) return;
 
     const escapeCell = (val?: string | number) => {
-      const str = val === undefined || val === null ? '' : String(val);
+      if (val === undefined || val === null) return '""';
+      let str = String(val);
+      const isNegativeNumeric = /^-\d+(\.\d+)?$/.test(str.trim());
+      if (!isNegativeNumeric && /^[\t\r\n ]*[=+\-@]/.test(str)) {
+        str = `'${str}`;
+      }
       return `"${str.replace(/"/g, '""')}"`;
     };
 
@@ -604,8 +610,15 @@ export const CustomerPaymentsLedger: React.FC<CustomerPaymentsLedgerProps> = ({
     URL.revokeObjectURL(url);
   };
 
+  const canViewBuyPrices = !currentUser || canUserViewBuyPrices(currentUser);
+
   return (
     <div className="space-y-4 sm:space-y-5 text-right pb-8" dir="rtl">
+      {!canViewBuyPrices && purchaseInvoices.length > 0 && (
+        <div className="px-3.5 py-2 rounded-xl bg-amber-50 border border-amber-200 text-amber-800 text-[11px] font-medium">
+          توجه: پرداختی‌های مستقیم فاکتورهای خرید به دلیل محدودیت دسترسی «مشاهده قیمت خرید» در این فهرست نمایش داده نمی‌شوند.
+        </div>
+      )}
       {/* TOP BAR */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div className="min-w-0">

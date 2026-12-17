@@ -30,6 +30,7 @@ interface ExcelImportModalProps {
   mode?: 'products' | 'customers';
   isOpen: boolean;
   currency?: string;
+  canViewBuyPrices?: boolean;
   onClose: () => void;
   existingProducts?: Product[];
   existingCustomers?: Customer[];
@@ -42,6 +43,7 @@ export const ExcelImportModal: React.FC<ExcelImportModalProps> = ({
   mode: propMode,
   isOpen,
   currency = 'تومان',
+  canViewBuyPrices = true,
   onClose,
   existingProducts,
   existingCustomers,
@@ -51,6 +53,7 @@ export const ExcelImportModal: React.FC<ExcelImportModalProps> = ({
   // Normalize target type: seamlessly support either `type` or `mode` prop
   const targetType: 'products' | 'customers' =
     type || (propMode === 'customers' ? 'customers' : 'products');
+  const replaceAllowed = targetType !== 'products' || canViewBuyPrices;
 
   const [file, setFile] = useState<File | null>(null);
   const [isDragging, setIsDragging] = useState(false);
@@ -132,11 +135,12 @@ export const ExcelImportModal: React.FC<ExcelImportModalProps> = ({
   };
 
   const handleConfirmImport = () => {
+    const effectiveMode = replaceAllowed ? importMode : 'merge';
     if (targetType === 'products' && productResult && productResult.products.length > 0 && onImportProducts) {
-      onImportProducts(productResult.products, importMode);
+      onImportProducts(productResult.products, effectiveMode);
       onClose();
     } else if (targetType === 'customers' && customerResult && customerResult.customers.length > 0 && onImportCustomers) {
-      onImportCustomers(customerResult.customers, importMode);
+      onImportCustomers(customerResult.customers, effectiveMode);
       onClose();
     }
   };
@@ -345,24 +349,31 @@ export const ExcelImportModal: React.FC<ExcelImportModalProps> = ({
                   </label>
 
                   <label
-                    className={`flex items-center gap-2 p-2.5 rounded-xl border cursor-pointer transition-all ${
-                      importMode === 'replace'
-                        ? 'bg-amber-50 border-amber-500 text-amber-950 font-bold'
-                        : 'bg-white border-slate-200 text-slate-700'
+                    className={`flex items-center gap-2 p-2.5 rounded-xl border transition-all ${
+                      !replaceAllowed
+                        ? 'bg-slate-100 border-slate-200 text-slate-400 cursor-not-allowed opacity-70'
+                        : importMode === 'replace'
+                          ? 'bg-amber-50 border-amber-500 text-amber-950 font-bold cursor-pointer'
+                          : 'bg-white border-slate-200 text-slate-700 cursor-pointer'
                     }`}
                   >
                     <input
                       type="radio"
                       name="importMode"
                       value="replace"
-                      checked={importMode === 'replace'}
-                      onChange={() => setImportMode('replace')}
+                      disabled={!replaceAllowed}
+                      checked={replaceAllowed && importMode === 'replace'}
+                      onChange={() => {
+                        if (replaceAllowed) setImportMode('replace');
+                      }}
                       className="text-amber-600 focus:ring-amber-500"
                     />
                     <div>
                       <div>جایگزینی کامل (Replace)</div>
                       <div className="text-[10px] text-slate-500 font-normal">
-                        فهرست قبلی پاک شده و فقط ردیف‌های این فایل قرار می‌گیرند.
+                        {replaceAllowed
+                          ? 'فهرست قبلی پاک شده و فقط ردیف‌های این فایل قرار می‌گیرند.'
+                          : 'برای حفظ قیمت‌های خرید محرمانه، جایگزینی کامل برای این نقش غیرفعال است.'}
                       </div>
                     </div>
                   </label>

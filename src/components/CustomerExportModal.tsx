@@ -1,4 +1,4 @@
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useEffect, useRef } from 'react';
 import {
   X,
   FileSpreadsheet,
@@ -107,6 +107,19 @@ export const CustomerExportModal: React.FC<CustomerExportModalProps> = ({
   const [isGeneratingPdf, setIsGeneratingPdf] = useState(false);
   const [downloadSuccessMessage, setDownloadSuccessMessage] = useState<string | null>(null);
   const [isPdfPreviewOpen, setIsPdfPreviewOpen] = useState(false);
+  const downloadNoticeTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (downloadNoticeTimerRef.current) clearTimeout(downloadNoticeTimerRef.current);
+    };
+  }, []);
+
+  const showDownloadNotice = (msg: string, durationMs = 5000) => {
+    if (downloadNoticeTimerRef.current) clearTimeout(downloadNoticeTimerRef.current);
+    setDownloadSuccessMessage(msg);
+    downloadNoticeTimerRef.current = setTimeout(() => setDownloadSuccessMessage(null), durationMs);
+  };
 
   // Persist export modal preferences whenever they change (only when modal is actively open)
   React.useEffect(() => {
@@ -477,10 +490,7 @@ export const CustomerExportModal: React.FC<CustomerExportModalProps> = ({
     });
 
     if (result.success) {
-      setDownloadSuccessMessage(`فایل اکسل جامع چند شیته با ${toPersianDigits(result.exportedInvoicesCount)} فاکتور، ${toPersianDigits(result.exportedItemsCount)} ردیف کالا و ${toPersianDigits(result.exportedSlipsCount)} حواله خروج با موفقیت دریافت شد.`);
-      setTimeout(() => {
-        setDownloadSuccessMessage(null);
-      }, 6000);
+      showDownloadNotice(`فایل اکسل جامع چند شیته با ${toPersianDigits(result.exportedInvoicesCount)} فاکتور، ${toPersianDigits(result.exportedItemsCount)} ردیف کالا و ${toPersianDigits(result.exportedSlipsCount)} حواله خروج با موفقیت دریافت شد.`, 6000);
     }
   };
 
@@ -507,16 +517,13 @@ export const CustomerExportModal: React.FC<CustomerExportModalProps> = ({
 
       if (res.success) {
         const typeLabel = reportType === 'exit_slips' ? 'حواله‌های خروج انبار' : 'فاکتورهای فروش (همراه با ستون قیمت)';
-        setDownloadSuccessMessage(`فایل PDF رسمی ${typeLabel} با موفقیت دانلود شد (${toPersianDigits(detailedReportItems.length)} ردیف کالایی).`);
-        setTimeout(() => setDownloadSuccessMessage(null), 6000);
+        showDownloadNotice(`فایل PDF رسمی ${typeLabel} با موفقیت دانلود شد (${toPersianDigits(detailedReportItems.length)} ردیف کالایی).`, 6000);
       } else {
-        setDownloadSuccessMessage(res.error || 'خطا در تولید فایل PDF');
-        setTimeout(() => setDownloadSuccessMessage(null), 5000);
+        showDownloadNotice(res.error || 'خطا در تولید فایل PDF', 5000);
       }
     } catch (err: any) {
       console.error('PDF export error:', err);
-      setDownloadSuccessMessage('خطا در صدور فایل PDF');
-      setTimeout(() => setDownloadSuccessMessage(null), 5000);
+      showDownloadNotice('خطا در صدور فایل PDF', 5000);
     } finally {
       setIsGeneratingPdf(false);
     }

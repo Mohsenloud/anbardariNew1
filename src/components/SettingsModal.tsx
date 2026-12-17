@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { StoreSettings } from '../types';
 import { StorageService } from '../utils/storage';
 import {
@@ -125,6 +125,13 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
   const [formData, setFormData] = useState<StoreSettings>({ ...settings });
   const [savedNotice, setSavedNotice] = useState(false);
   const [logoError, setLogoError] = useState('');
+  const saveTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (saveTimerRef.current) clearTimeout(saveTimerRef.current);
+    };
+  }, []);
 
   useEffect(() => {
     if (isOpen && settings) {
@@ -197,7 +204,8 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
     onSaveSettings(formData);
     StorageService.saveSettings(formData);
     setSavedNotice(true);
-    setTimeout(() => {
+    if (saveTimerRef.current) clearTimeout(saveTimerRef.current);
+    saveTimerRef.current = setTimeout(() => {
       setSavedNotice(false);
       onClose();
     }, 650);

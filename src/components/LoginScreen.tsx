@@ -146,41 +146,9 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({
       return;
     }
 
-    // Offline fallback ONLY when server is genuinely unreachable
-    const foundUser = users.find(
-      (u) => u.username.trim().toLowerCase() === cleanUsername
-    );
-
-    if (!foundUser || !foundUser.isActive) {
-      const nextAttempts = failedAttempts + 1;
-      setFailedAttempts(nextAttempts);
-      if (nextAttempts >= 5) {
-        setLockoutSeconds(60);
-        setErrorMessage('به دلیل ۵ تلاش ناموفق پیاپی، دسترسی ورود موقتاً به مدت ۶۰ ثانیه مسدود گردید.');
-      } else {
-        setErrorMessage('ارتباط با سرور برقرار نیست. لطفاً اتصال شبکه را بررسی کنید.');
-      }
-      setIsLoading(false);
-      return;
-    }
-
-    const expectedPass = (foundUser.password || foundUser.pin || '').trim();
-    if (!expectedPass || cleanPassword !== expectedPass) {
-      const nextAttempts = failedAttempts + 1;
-      setFailedAttempts(nextAttempts);
-      if (nextAttempts >= 5) {
-        setLockoutSeconds(60);
-        setErrorMessage('به دلیل ۵ تلاش ناموفق پیاپی، دسترسی ورود موقتاً به مدت ۶۰ ثانیه مسدود گردید.');
-      } else {
-        setErrorMessage(`رمز عبور وارد شده نادرست است. (${toPersianDigits(5 - nextAttempts)} تلاش باقی‌مانده)`);
-      }
-      setIsLoading(false);
-      return;
-    }
-
-    setFailedAttempts(0);
+    // Server unreachable: do not authenticate against client-side cached password fields
+    setErrorMessage('ارتباط با سرور برقرار نیست. لطفاً اتصال شبکه و وضعیت سرور را بررسی کنید.');
     setIsLoading(false);
-    onLoginSuccess(foundUser);
   };
 
   const openRecoveryModal = useCallback(() => {

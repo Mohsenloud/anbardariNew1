@@ -1,4 +1,4 @@
-import React, { useState, useMemo, useEffect } from 'react';
+import React, { useState, useMemo, useEffect, useRef } from 'react';
 import { 
   X, 
   ReceiptText, 
@@ -61,7 +61,7 @@ import { exportElementToPdf } from '../utils/pdfHelper';
 import { CustomerTransactionModal } from './CustomerTransactionModal';
 import { NumericInput } from './NumericInput';
 import { SmartPagination, paginateArray } from './SmartPagination';
-import { sendTelegramTextMessage } from '../utils/telegramService';
+import { sendTelegramTextMessage, escapeTelegramHtml } from '../utils/telegramService';
 import { isReadOnlyUser } from '../utils/permissions';
 
 interface CustomerStatementModalProps {
@@ -215,6 +215,21 @@ export const CustomerStatementModal: React.FC<CustomerStatementModalProps> = ({
   const [showSuppliers, setShowSuppliers] = useState<boolean>(true);
   // Compact brief invoice details modal state when clicking a ledger row
   const [briefInvoiceEntry, setBriefInvoiceEntry] = useState<CustomerLedgerEntry | null>(null);
+  const copyTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const pdfNoticeTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (copyTimerRef.current) clearTimeout(copyTimerRef.current);
+      if (pdfNoticeTimerRef.current) clearTimeout(pdfNoticeTimerRef.current);
+    };
+  }, []);
+
+  const showPdfNotice = (msg: string) => {
+    if (pdfNoticeTimerRef.current) clearTimeout(pdfNoticeTimerRef.current);
+    setPdfSuccessMessage(msg);
+    pdfNoticeTimerRef.current = setTimeout(() => setPdfSuccessMessage(null), 5000);
+  };
 
   // Helper to check if an invoice item is a service
   const isServiceItem = (it: InvoiceItem) =>
@@ -678,8 +693,9 @@ export const CustomerStatementModal: React.FC<CustomerStatementModalProps> = ({
   // Copy helper
   const handleCopy = (text: string, label: string) => {
     navigator.clipboard?.writeText(text);
+    if (copyTimerRef.current) clearTimeout(copyTimerRef.current);
     setCopiedText(label);
-    setTimeout(() => setCopiedText(null), 2000);
+    copyTimerRef.current = setTimeout(() => setCopiedText(null), 2000);
   };
 
   // Print Trigger
@@ -728,16 +744,13 @@ export const CustomerStatementModal: React.FC<CustomerStatementModalProps> = ({
       });
 
       if (result.success) {
-        setPdfSuccessMessage('فایل PDF رسمی صورتحساب با موفقیت دانلود شد.');
-        setTimeout(() => setPdfSuccessMessage(null), 5000);
+        showPdfNotice('فایل PDF رسمی صورتحساب با موفقیت دانلود شد.');
       } else {
-        setPdfSuccessMessage(result.error || 'خطا در صدور فایل PDF صورتحساب');
-        setTimeout(() => setPdfSuccessMessage(null), 5000);
+        showPdfNotice(result.error || 'خطا در صدور فایل PDF صورتحساب');
       }
     } catch (err: any) {
       console.error('PDF export error:', err);
-      setPdfSuccessMessage('خطا در تولید فایل PDF صورتحساب');
-      setTimeout(() => setPdfSuccessMessage(null), 5000);
+      showPdfNotice('خطا در تولید فایل PDF صورتحساب');
     } finally {
       setIsExportingPdf(false);
     }
@@ -749,8 +762,7 @@ export const CustomerStatementModal: React.FC<CustomerStatementModalProps> = ({
     if (isReadOnly) return;
     if (!customer) return;
     if (!settings?.telegramBotEnabled) {
-      setPdfSuccessMessage('ربات تلگرام در تنظیمات سیستم فعال نیست.');
-      setTimeout(() => setPdfSuccessMessage(null), 5000);
+      showPdfNotice('ربات تلگرام در تنظیمات سیستم فعال نیست.');
       return;
     }
     const botToken = settings.telegramBotToken?.trim() || '';
@@ -764,8 +776,7 @@ export const CustomerStatementModal: React.FC<CustomerStatementModalProps> = ({
       : primaryChatId;
 
     if (!hasBotToken || !targetChatId) {
-      setPdfSuccessMessage('توکن ربات یا شناسه چت تلگرام در تنظیمات ثبت نشده است.');
-      setTimeout(() => setPdfSuccessMessage(null), 5000);
+      showPdfNotice('توکن ربات یا شناسه چت تلگرام در تنظیمات ثبت نشده است.');
       return;
     }
 
@@ -774,24 +785,25 @@ export const CustomerStatementModal: React.FC<CustomerStatementModalProps> = ({
       const store = settings.storeName || 'سامانه حسابداری و فروشگاه';
       const activeActor = currentUser || StorageService.getLoggedInUser();
       const registrarName = (activeActor?.fullName || activeActor?.name || activeActor?.username || '').trim();
+      const safeCurrency = escapeTelegramHtml(settings.currency);
       const lines = [
         `📊 <b>گزارش صورتحساب و مانده حساب طرف‌حساب</b>`,
-        `👤 طرف‌حساب: <b>${customer.name}</b>`,
-        customer.phone ? `📞 شماره تماس: <code>${toPersianDigits(customer.phone)}</code>` : '',
-        `📅 تاریخ گزارش: ${toPersianDigits(getCurrentJalaliDate())}`,
-        registrarName ? `👨‍💼 ثبت‌کننده / ارسال‌کننده گزارش: <b>${registrarName}</b>` : '',
+        `👤 طرف‌حساب: <b>${escapeTelegramHtml(customer.name)}</b>`,
+        customer.phone ? `📞 شماره تماس: <code>${escapeTelegramHtml(toPersianDigits(customer.phone))}</code>` : '',
+        `📅 تاریخ گزارش: ${escapeTelegramHtml(toPersianDigits(getCurrentJalaliDate()))}`,
+        registrarName ? `👨‍💼 ثبت‌کننده / ارسال‌کننده گزارش: <b>${escapeTelegramHtml(registrarName)}</b>` : '',
         `---------------------------------`,
-        `▫️ مجموع کل بدهکاری (فاکتورها و اسناد): <b>${toPersianDigits(formatPrice(fullLedger.totalDebit, ''))} ${settings.currency}</b>`,
-        `▫️ مجموع کل بستانکاری (واریزی و دریافتی‌ها): <b>${toPersianDigits(formatPrice(fullLedger.totalCredit, ''))} ${settings.currency}</b>`,
+        `▫️ مجموع کل بدهکاری (فاکتورها و اسناد): <b>${toPersianDigits(formatPrice(fullLedger.totalDebit, ''))} ${safeCurrency}</b>`,
+        `▫️ مجموع کل بستانکاری (واریزی و دریافتی‌ها): <b>${toPersianDigits(formatPrice(fullLedger.totalCredit, ''))} ${safeCurrency}</b>`,
         `---------------------------------`,
         `💰 <b>وضعیت نهایی مانده حساب:</b> <b>${
           fullLedger.netBalance > 0
-            ? `${toPersianDigits(formatPrice(fullLedger.netBalance, ''))} ${settings.currency} (بدهکار به فروشگاه)`
+            ? `${toPersianDigits(formatPrice(fullLedger.netBalance, ''))} ${safeCurrency} (بدهکار به فروشگاه)`
             : fullLedger.netBalance < 0
-            ? `${toPersianDigits(formatPrice(Math.abs(fullLedger.netBalance), ''))} ${settings.currency} (بستانکار / طلبکار از ما)`
+            ? `${toPersianDigits(formatPrice(Math.abs(fullLedger.netBalance), ''))} ${safeCurrency} (بستانکار / طلبکار از ما)`
             : '✅ تسویه کامل (صفر)'
         }</b>`,
-        store ? `🏪 <i>${store}</i>` : '',
+        store ? `🏪 <i>${escapeTelegramHtml(store)}</i>` : '',
       ].filter(Boolean);
 
       const res = await sendTelegramTextMessage({
@@ -801,15 +813,12 @@ export const CustomerStatementModal: React.FC<CustomerStatementModalProps> = ({
       });
 
       if (res.success) {
-        setPdfSuccessMessage('گزارش وضعیت حساب طرف‌حساب با موفقیت به تلگرام ارسال گردید.');
-        setTimeout(() => setPdfSuccessMessage(null), 5000);
+        showPdfNotice('گزارش وضعیت حساب طرف‌حساب با موفقیت به تلگرام ارسال گردید.');
       } else {
-        setPdfSuccessMessage(res.error || 'خطا در ارسال به تلگرام');
-        setTimeout(() => setPdfSuccessMessage(null), 5000);
+        showPdfNotice(res.error || 'خطا در ارسال به تلگرام');
       }
     } catch (err: any) {
-      setPdfSuccessMessage('خطا در ارسال: ' + (err?.message || ''));
-      setTimeout(() => setPdfSuccessMessage(null), 5000);
+      showPdfNotice('خطا در ارسال: ' + (err?.message || ''));
     } finally {
       setIsSendingTelegram(false);
     }

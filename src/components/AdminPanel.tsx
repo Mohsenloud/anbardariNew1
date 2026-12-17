@@ -154,6 +154,18 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
   });
 
   const [adminCategories, setAdminCategories] = useState<string[]>(() => StorageService.getCategories());
+  const copyLinkTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const saveSuccessTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const importStatusTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (copyLinkTimerRef.current) clearTimeout(copyLinkTimerRef.current);
+      if (saveSuccessTimerRef.current) clearTimeout(saveSuccessTimerRef.current);
+      if (importStatusTimerRef.current) clearTimeout(importStatusTimerRef.current);
+    };
+  }, []);
+
   useEffect(() => {
     const unsub = StorageService.subscribe(() => {
       setAdminCategories(StorageService.getCategories());
@@ -394,8 +406,9 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
     const url = StorageService.buildInvoicePublicUrl(token, formData.webInvoiceCustomDomain);
     if (!url) return;
     navigator.clipboard.writeText(url).then(() => {
+      if (copyLinkTimerRef.current) clearTimeout(copyLinkTimerRef.current);
       setCopiedLinkToken(token);
-      setTimeout(() => setCopiedLinkToken((prev) => (prev === token ? null : prev)), 2200);
+      copyLinkTimerRef.current = setTimeout(() => setCopiedLinkToken((prev) => (prev === token ? null : prev)), 2200);
     });
   };
 
@@ -1042,7 +1055,8 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
     if (e) e.preventDefault();
     onSaveSettings(formData);
     setSaveSuccess(true);
-    setTimeout(() => setSaveSuccess(false), 2500);
+    if (saveSuccessTimerRef.current) clearTimeout(saveSuccessTimerRef.current);
+    saveSuccessTimerRef.current = setTimeout(() => setSaveSuccess(false), 2500);
   };
 
   // Export JSON backup file
@@ -1087,7 +1101,8 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
           const importedSettings = StorageService.getSettings();
           lastSyncedSettingsJsonRef.current = JSON.stringify(importedSettings);
           setFormData(importedSettings);
-          setTimeout(() => setImportStatus(''), 3000);
+          if (importStatusTimerRef.current) clearTimeout(importStatusTimerRef.current);
+          importStatusTimerRef.current = setTimeout(() => setImportStatus(''), 3000);
         } else {
           setImportStatus('خطا: قالب فایل پشتیبان معتبر نیست.');
         }
@@ -1108,7 +1123,8 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
       StorageService.clearInvoices();
       onReloadData();
       setImportStatus('تمامی فاکتورها پاک شدند.');
-      setTimeout(() => setImportStatus(''), 2500);
+      if (importStatusTimerRef.current) clearTimeout(importStatusTimerRef.current);
+      importStatusTimerRef.current = setTimeout(() => setImportStatus(''), 2500);
     }
   };
 
@@ -1125,7 +1141,8 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
       lastSyncedSettingsJsonRef.current = JSON.stringify(resetSettings);
       setFormData(resetSettings);
       setImportStatus('سامانه با داده‌های پیش‌فرض بارگذاری شد.');
-      setTimeout(() => setImportStatus(''), 2500);
+      if (importStatusTimerRef.current) clearTimeout(importStatusTimerRef.current);
+      importStatusTimerRef.current = setTimeout(() => setImportStatus(''), 2500);
     }
   };
 
@@ -1142,7 +1159,8 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
       setFormData(defaultSettings);
       onReloadData();
       setImportStatus('تنظیمات کارخانه اعمال شد و کلیه اطلاعات پاک گردید.');
-      setTimeout(() => setImportStatus(''), 2500);
+      if (importStatusTimerRef.current) clearTimeout(importStatusTimerRef.current);
+      importStatusTimerRef.current = setTimeout(() => setImportStatus(''), 2500);
     }
   };
 
@@ -2119,7 +2137,8 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                 setFormData(newSettings);
                 onSaveSettings(newSettings);
                 setSaveSuccess(true);
-                setTimeout(() => setSaveSuccess(false), 2500);
+                if (saveSuccessTimerRef.current) clearTimeout(saveSuccessTimerRef.current);
+                saveSuccessTimerRef.current = setTimeout(() => setSaveSuccess(false), 2500);
               }}
               onNavigateToTab={onNavigateToTab}
             />

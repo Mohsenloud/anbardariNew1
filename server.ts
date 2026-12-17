@@ -3622,7 +3622,7 @@ app.post('/api/db', dbWriteLimiter, async (req, res) => {
 
       const canFullWritePurchases = callerIsAdmin || canCreatePurch;
       const canSyncPurchaseStatusOnly = !canFullWritePurchases && canManageInv;
-      const canSettlePurchasesOnly = !canFullWritePurchases && canSettleInv && canViewPurch;
+      const canSettlePurchasesOnly = !canFullWritePurchases && canSettleInv && canViewPurch && callerCanViewBuyPrices;
 
       const canWriteInboundReceipts = callerIsAdmin || canManageInv || canCreatePurch;
       const canWriteVehicles = callerIsAdmin || canManageInv || canCreatePurch || canCreateSalesInv;
@@ -3838,28 +3838,54 @@ app.post('/api/db', dbWriteLimiter, async (req, res) => {
               if (!pi || typeof pi !== 'object') return pi;
               const prevPi = pi.id ? currentPurchasesById.get(pi.id) : null;
               if (!prevPi) return pi;
+              const prevPiItems = Array.isArray(prevPi.items) ? prevPi.items : [];
               const prevPiItemsById = new Map<string, any>();
-              if (Array.isArray(prevPi.items)) {
-                prevPi.items.forEach((it: any) => {
-                  if (it?.id) prevPiItemsById.set(it.id, it);
-                });
-              }
+              prevPiItems.forEach((it: any) => {
+                if (it?.id) prevPiItemsById.set(it.id, it);
+              });
+              let itemsChanged = !Array.isArray(pi.items) || pi.items.length !== prevPiItems.length;
+              const nextItems = Array.isArray(pi.items)
+                ? pi.items.map((it: any) => {
+                    if (!it || typeof it !== 'object') return it;
+                    const prevIt = it?.id ? prevPiItemsById.get(it.id) : null;
+                    if (prevIt) {
+                      const nextQty = Number(it.quantity) || 0;
+                      const prevQty = Number(prevIt.quantity) || 0;
+                      const unitBuy = Number(prevIt.buyPrice) || 0;
+                      const disc = Number(prevIt.discount) || 0;
+                      if (nextQty !== prevQty) itemsChanged = true;
+                      const lineTotal =
+                        nextQty === prevQty
+                          ? (prevIt.total ?? Math.max(0, nextQty * unitBuy - disc))
+                          : Math.max(0, nextQty * unitBuy - disc);
+                      return { ...it, buyPrice: prevIt.buyPrice, discount: prevIt.discount, total: lineTotal };
+                    }
+                    itemsChanged = true;
+                    const serverBuy = it.isService ? 0 : lookupServerBuyPrice(it.productId, it.variantId);
+                    const nextQty = Number(it.quantity) || 0;
+                    const lineTotal = Math.max(0, nextQty * serverBuy);
+                    return { ...it, buyPrice: serverBuy, discount: 0, total: lineTotal };
+                  })
+                : pi.items;
+              const recomputedSubtotal = itemsChanged && Array.isArray(nextItems)
+                ? nextItems.reduce((sum: number, it: any) => sum + (Number(it?.total) || 0), 0)
+                : (prevPi.subtotal ?? pi.subtotal);
+              const totalDiscount = prevPi.totalDiscount ?? pi.totalDiscount ?? 0;
+              const taxAmount = prevPi.taxAmount ?? pi.taxAmount ?? 0;
+              const shippingCost = prevPi.shippingCost ?? pi.shippingCost ?? 0;
+              const recomputedFinalTotal = itemsChanged
+                ? Math.max(0, recomputedSubtotal - Number(totalDiscount || 0) + Number(taxAmount || 0) + Number(shippingCost || 0))
+                : (prevPi.finalTotal ?? pi.finalTotal);
               return {
                 ...pi,
-                subtotal: prevPi.subtotal ?? pi.subtotal,
-                totalDiscount: prevPi.totalDiscount ?? pi.totalDiscount,
-                taxAmount: prevPi.taxAmount ?? pi.taxAmount,
-                shippingCost: prevPi.shippingCost ?? pi.shippingCost,
-                finalTotal: prevPi.finalTotal ?? pi.finalTotal,
+                subtotal: recomputedSubtotal,
+                totalDiscount,
+                taxAmount,
+                shippingCost,
+                finalTotal: recomputedFinalTotal,
                 paidAmount: prevPi.paidAmount ?? pi.paidAmount,
-                items: Array.isArray(pi.items)
-                  ? pi.items.map((it: any) => {
-                      const prevIt = it?.id ? prevPiItemsById.get(it.id) : null;
-                      return prevIt
-                        ? { ...it, buyPrice: prevIt.buyPrice, discount: prevIt.discount, total: prevIt.total }
-                        : it;
-                    })
-                  : pi.items,
+                paymentStatus: prevPi.paymentStatus ?? pi.paymentStatus,
+                items: nextItems,
               };
             });
       } else if ((canSyncPurchaseStatusOnly || canSettlePurchasesOnly) && Array.isArray(incomingData.purchaseInvoices)) {
@@ -7252,7 +7278,19 @@ app.post('/api/telegram/send-backup', requireAdmin, async (req, res) => {
       ''
     ).trim();
 
-    const specificFilename = req.body?.filename ? path.basename(req.body.filename) : null;
+    const rawRequestedFilename = req.body?.filename;
+    const hasSpecificFilename = rawRequestedFilename !== undefined && rawRequestedFilename !== null && rawRequestedFilename !== '';
+    let specificTarget: { safeFilename: string; filePath: string } | null = null;
+
+    if (hasSpecificFilename) {
+      specificTarget = resolveSafeBackupPath(rawRequestedFilename);
+      if (!specificTarget) {
+        return res.status(400).json({
+          success: false,
+          error: 'نام فایل پشتیبان نامعتبر است.',
+        });
+      }
+    }
 
     if (!botToken) {
       return res.status(400).json({
@@ -7270,23 +7308,30 @@ app.post('/api/telegram/send-backup', requireAdmin, async (req, res) => {
     // 1. Get authoritative data from specific backup file, or converged database / PostgreSQL
     let dbPayload: any = null;
 
-    if (specificFilename) {
-      const specificPath = path.join(BACKUPS_DIR, specificFilename);
-      if (fs.existsSync(specificPath)) {
-        try {
-          const raw = fs.readFileSync(specificPath, 'utf-8');
-          const parsed = JSON.parse(raw);
-          if (parsed && typeof parsed === 'object') {
-            dbPayload = parsed;
-          }
-        } catch (e) {
-          console.warn('[Telegram Backup] Failed reading archive file:', e);
+    if (specificTarget) {
+      if (!fs.existsSync(specificTarget.filePath)) {
+        return res.status(404).json({
+          success: false,
+          error: 'فایل پشتیبان مورد نظر یافت نشد.',
+        });
+      }
+      try {
+        const raw = fs.readFileSync(specificTarget.filePath, 'utf-8');
+        const parsed = JSON.parse(raw);
+        if (parsed && typeof parsed === 'object') {
+          dbPayload = parsed;
         }
+      } catch (e) {
+        console.warn('[Telegram Backup] Failed reading archive file:', e);
+        return res.status(500).json({
+          success: false,
+          error: 'خطا در خواندن فایل پشتیبان انتخاب‌شده.',
+        });
       }
     }
 
     let sqlScript = '';
-    if (!specificFilename) {
+    if (!specificTarget) {
       try {
         const liveDump = await exportLiveDatabaseDump();
         if (liveDump?.sql) {
@@ -9108,7 +9153,7 @@ const handlePublicInvoiceRequest: express.RequestHandler = async (req, res) => {
       });
     }
 
-    // Check PIN protection (prefer POST body or X-Invoice-Pin header; keep query fallback for compatibility)
+    // Check PIN protection (accept POST body or X-Invoice-Pin header only; never query strings)
     const hasConfiguredPin = Boolean(
       shareLink.pinHash ||
       shareLink.pinCodeEncrypted ||
@@ -9117,8 +9162,7 @@ const handlePublicInvoiceRequest: express.RequestHandler = async (req, res) => {
     if (shareLink.pinRequired && hasConfiguredPin) {
       const bodyPin = typeof req.body?.pin === 'string' ? req.body.pin : '';
       const headerPin = typeof req.headers['x-invoice-pin'] === 'string' ? req.headers['x-invoice-pin'] : '';
-      const queryPin = typeof req.query.pin === 'string' ? req.query.pin : '';
-      const clientPin = (bodyPin || headerPin || queryPin).trim();
+      const clientPin = (bodyPin || headerPin).trim();
       const plainPin =
         decryptSharePinServer(shareLink.pinCodeEncrypted) ||
         (typeof shareLink.pinCode === 'string' ? shareLink.pinCode.trim() : '');
@@ -9147,19 +9191,59 @@ const handlePublicInvoiceRequest: express.RequestHandler = async (req, res) => {
       }
     }
 
-    // Update view statistics (with short-window deduplication)
+    // Update view statistics (strict atomic consume for one-time links; short-window deduplication for standard links)
     const clientIp = req.ip || 'unknown';
-    const shouldCount = shouldIncrementPublicView(`${clientIp}:${token}`, !!shareLink.isOneTime, isSilentRefresh);
-    const newViewCount = shouldCount ? currentViewCount + 1 : currentViewCount;
+    const shouldCount = shareLink.isOneTime
+      ? true
+      : shouldIncrementPublicView(`${clientIp}:${token}`, false, isSilentRefresh);
     const nowIso = new Date().toISOString();
+    let newViewCount = currentViewCount;
 
-    if (shouldCount) {
+    if (shareLink.isOneTime) {
+      let oneTimeRejected = false;
+      await enqueueDbWrite(async () => {
+        const { data: current } = await getLatestConvergedDatabase(true);
+        const targetObj =
+          invoiceIndex !== -1 && Array.isArray(current.invoices)
+            ? current.invoices.find((i: any) => i.id === invoice.id)
+            : customerIndex !== -1 && Array.isArray(current.customers)
+              ? current.customers.find((c: any) => c.id === matchedCustomer.id)
+              : null;
+        const latestShareLink = targetObj?.shareLink;
+        const latestViews = Number(latestShareLink?.viewCount) || 0;
+        if (!latestShareLink || latestShareLink.enabled === false || (latestShareLink.isOneTime && latestViews >= 1)) {
+          oneTimeRejected = true;
+          return;
+        }
+        const consumedShareLink = {
+          ...latestShareLink,
+          viewCount: latestViews + 1,
+          lastViewedAt: nowIso,
+          enabled: false,
+        };
+        newViewCount = consumedShareLink.viewCount;
+        targetObj.shareLink = consumedShareLink;
+        invoice.shareLink = consumedShareLink;
+        writeDatabase(current, false, true);
+        if (getPostgresStatus().connected) {
+          await saveStateToPostgres(current).catch((e: any) => console.warn('[Postgres Public View Sync]:', e?.message));
+        }
+      });
+
+      if (oneTimeRejected) {
+        return res.status(410).json({
+          success: false,
+          code: 'ONE_TIME_EXHAUSTED',
+          message: 'این فاکتور دارای پیوند یکبارمصرف امن بوده و پیش‌تر مشاهده شده است.',
+        });
+      }
+    } else if (shouldCount) {
+      newViewCount = currentViewCount + 1;
       invoice.shareLink = {
         ...shareLink,
         viewCount: newViewCount,
         lastViewedAt: nowIso,
-        // If one-time, disable for subsequent loads
-        enabled: shareLink.isOneTime ? false : shareLink.enabled,
+        enabled: shareLink.enabled,
       };
 
       if (invoiceIndex !== -1) {
@@ -9886,9 +9970,13 @@ app.post('/api/invoices/:id/share-link', async (req, res) => {
       }
     });
 
-    const host = req.get('host') || 'localhost:3000';
-    const protocol = req.protocol || 'http';
-    const fullUrl = `${protocol}://${host}/v/${token}`;
+    const configuredAppUrl = (process.env.APP_URL || '').trim().replace(/\/+$/, '');
+    const forwardedProto = String(req.get('x-forwarded-proto') || '').split(',')[0].trim();
+    const forwardedHost = String(req.get('x-forwarded-host') || '').split(',')[0].trim();
+    const host = forwardedHost || req.get('host') || 'localhost:3000';
+    const protocol = forwardedProto || req.protocol || 'http';
+    const baseOrigin = configuredAppUrl || `${protocol}://${host}`;
+    const fullUrl = `${baseOrigin}/v/${token}`;
 
     return res.json({
       success: true,

@@ -3260,9 +3260,12 @@ export const InventoryManager: React.FC<InventoryManagerProps> = ({
           onClose={() => setIsImportModalOpen(false)}
           mode="products"
           currency={settings.currency}
+          canViewBuyPrices={canUserViewBuyPrices(currentUser)}
           existingProducts={products}
           onImportProducts={(imported, importMode) => {
             if (!canMutateInventory) return;
+            const actorCanViewBuy = !currentUser || canUserViewBuyPrices(currentUser);
+            if (!actorCanViewBuy && importMode === 'replace') return;
             if (onImportProducts) {
               onImportProducts(imported, importMode);
             } else {
@@ -3271,7 +3274,33 @@ export const InventoryManager: React.FC<InventoryManagerProps> = ({
                 updated = imported;
               } else {
                 const map = new Map<string, Product>(products.map((p) => [p.code, p]));
-                imported.forEach((p) => map.set(p.code, p));
+                imported.forEach((p) => {
+                  const existing = map.get(p.code);
+                  if (existing && !actorCanViewBuy) {
+                    const existingVariants = existing.variants || [];
+                    map.set(p.code, {
+                      ...p,
+                      id: existing.id,
+                      buyPrice: existing.buyPrice,
+                      variants: p.variants?.map((nv) => {
+                        const prevVar = existingVariants.find(
+                          (ov) => (nv.code && ov.code === nv.code) || ov.name.trim() === nv.name.trim()
+                        );
+                        return prevVar
+                          ? { ...nv, id: prevVar.id, buyPrice: prevVar.buyPrice }
+                          : { ...nv, buyPrice: 0 };
+                      }),
+                    });
+                  } else if (!actorCanViewBuy) {
+                    map.set(p.code, {
+                      ...p,
+                      buyPrice: 0,
+                      variants: p.variants?.map((nv) => ({ ...nv, buyPrice: 0 })),
+                    });
+                  } else {
+                    map.set(p.code, existing ? { ...p, id: existing.id } : p);
+                  }
+                });
                 updated = Array.from(map.values()) as Product[];
               }
               StorageService.saveProducts(updated);

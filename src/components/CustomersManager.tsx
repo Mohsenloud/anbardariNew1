@@ -1,7 +1,7 @@
 import React, { useState, useMemo, useEffect, useRef } from 'react';
 import { Customer, Invoice, PurchaseInvoice, StoreSettings, AppUser, CustomerTransaction, CustomerFollowUpNote } from '../types';
 import { formatPrice, toPersianDigits, getCurrentJalaliDate, addDaysToJalali } from '../utils/jalali';
-import { StorageService } from '../utils/storage';
+import { StorageService, canUserViewBuyPrices } from '../utils/storage';
 import { isReadOnlyUser } from '../utils/permissions';
 import { sendCustomerFollowUpReminderToTelegram, checkDueFollowUpRemindersOnTelegram, isTelegramConfigured } from '../utils/telegramService';
 import { exportCustomersToExcel, exportPersonInvoicesAndExitSlipsToExcel } from '../utils/excelHelper';
@@ -109,6 +109,7 @@ export const CustomersManager: React.FC<CustomersManagerProps> = ({
   onUpdatePurchaseInvoice,
 }) => {
   const isReadOnly = isReadOnlyUser(currentUser);
+  const canViewBuyPrices = !currentUser || canUserViewBuyPrices(currentUser);
   const [activeSubSection, setActiveSubSection] = useState<'customers' | 'suppliers' | 'followups'>('customers');
   const [searchQuery, setSearchQuery] = useState('');
   const [supplierSearchQuery, setSupplierSearchQuery] = useState('');
@@ -497,7 +498,7 @@ export const CustomersManager: React.FC<CustomersManagerProps> = ({
 
   const handleSaveSupplierPayment = (e: React.FormEvent) => {
     e.preventDefault();
-    if (isReadOnly) return;
+    if (isReadOnly || !canViewBuyPrices) return;
     if (!payingPurchaseInvoice) return;
     const newPaid = Math.min(
       payingPurchaseInvoice.finalTotal,
@@ -890,10 +891,12 @@ export const CustomersManager: React.FC<CustomersManagerProps> = ({
                 <Truck className="w-4 h-4 text-indigo-600" />
               </div>
               <div className="text-lg font-black font-mono text-slate-900">
-                {formatPrice(suppliersTotals.totalPurchased, settings.currency)}
+                {canViewBuyPrices ? formatPrice(suppliersTotals.totalPurchased, settings.currency) : 'محرمانه'}
               </div>
               <div className="text-[11px] text-slate-400">
-                مجموع ارزش فاکتورهای خرید ثبت‌شده از {toPersianDigits(suppliersList.length)} تامین‌کننده
+                {canViewBuyPrices
+                  ? `مجموع ارزش فاکتورهای خرید ثبت‌شده از ${toPersianDigits(suppliersList.length)} تامین‌کننده`
+                  : 'مشاهده مبالغ خرید نیازمند دسترسی قیمت خرید است'}
               </div>
             </div>
 
@@ -903,7 +906,7 @@ export const CustomersManager: React.FC<CustomersManagerProps> = ({
                 <CheckCircle2 className="w-4 h-4 text-emerald-600" />
               </div>
               <div className="text-lg font-black font-mono text-emerald-700">
-                {formatPrice(suppliersTotals.totalPaid, settings.currency)}
+                {canViewBuyPrices ? formatPrice(suppliersTotals.totalPaid, settings.currency) : 'محرمانه'}
               </div>
               <div className="text-[11px] text-slate-400">
                 مجموع تسویه‌ها و پرداخت‌های انجام‌شده به تامین‌کنندگان
@@ -916,10 +919,12 @@ export const CustomersManager: React.FC<CustomersManagerProps> = ({
                 <Wallet className="w-4 h-4 text-rose-600" />
               </div>
               <div className="text-lg font-black font-mono text-rose-700">
-                {formatPrice(suppliersTotals.remainingDebt, settings.currency)}
+                {canViewBuyPrices ? formatPrice(suppliersTotals.remainingDebt, settings.currency) : 'محرمانه'}
               </div>
               <div className="text-[11px] text-rose-600/80 font-medium">
-                {suppliersTotals.creditorSuppliersCount > 0
+                {!canViewBuyPrices
+                  ? 'محدودشده بر اساس سطح دسترسی'
+                  : suppliersTotals.creditorSuppliersCount > 0
                   ? `بدهکار به ${toPersianDigits(suppliersTotals.creditorSuppliersCount)} تامین‌کننده`
                   : 'تمامی حساب‌های تامین‌کنندگان تسویه کامل است'}
               </div>
@@ -985,13 +990,17 @@ export const CustomersManager: React.FC<CustomersManagerProps> = ({
                           {toPersianDigits(sup.invoices.length)} فاکتور
                         </td>
                         <td className="py-3 px-3 text-left font-mono font-bold text-slate-900">
-                          {formatPrice(sup.totalPurchased, settings.currency)}
+                          {canViewBuyPrices ? formatPrice(sup.totalPurchased, settings.currency) : <span className="text-slate-400 text-[11px]">محرمانه</span>}
                         </td>
                         <td className="py-3 px-3 text-left font-mono font-bold text-emerald-700">
-                          {formatPrice(sup.totalPaid, settings.currency)}
+                          {canViewBuyPrices ? formatPrice(sup.totalPaid, settings.currency) : <span className="text-slate-400 text-[11px]">محرمانه</span>}
                         </td>
                         <td className="py-3 px-3 text-left whitespace-nowrap">
-                          {sup.remainingDebt > 0 ? (
+                          {!canViewBuyPrices ? (
+                            <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-xl bg-slate-100 text-slate-500 border border-slate-200 font-bold text-[11px]">
+                              محرمانه
+                            </span>
+                          ) : sup.remainingDebt > 0 ? (
                             <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-xl bg-rose-50 text-rose-700 border border-rose-200 font-mono font-black text-xs">
                               <span>بدهکاریم:</span>
                               <span>{formatPrice(sup.remainingDebt, settings.currency)}</span>
@@ -1010,7 +1019,7 @@ export const CustomersManager: React.FC<CustomersManagerProps> = ({
                             className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-800 border border-indigo-200 text-xs font-bold transition-colors cursor-pointer"
                           >
                             <ReceiptText className="w-3.5 h-3.5 text-indigo-600" />
-                            <span>{isReadOnly ? 'مشاهده ریز حساب' : 'ریز حساب و ثبت پرداخت'}</span>
+                            <span>{isReadOnly || !canViewBuyPrices ? 'مشاهده ریز حساب' : 'ریز حساب و ثبت پرداخت'}</span>
                           </button>
                         </td>
                       </tr>
@@ -2919,19 +2928,21 @@ export const CustomersManager: React.FC<CustomersManagerProps> = ({
                 <div className="bg-slate-50 border border-slate-200 rounded-2xl p-3">
                   <span className="text-[11px] text-slate-500 block mb-1">کل خرید ما از این تامین‌کننده:</span>
                   <span className="font-mono font-black text-sm text-slate-900">
-                    {formatPrice(selectedSupplier.totalPurchased, settings.currency)}
+                    {canViewBuyPrices ? formatPrice(selectedSupplier.totalPurchased, settings.currency) : 'محرمانه'}
                   </span>
                 </div>
                 <div className="bg-emerald-50/60 border border-emerald-200 rounded-2xl p-3">
                   <span className="text-[11px] text-emerald-700 block mb-1">کل پرداختی ما:</span>
                   <span className="font-mono font-black text-sm text-emerald-800">
-                    {formatPrice(selectedSupplier.totalPaid, settings.currency)}
+                    {canViewBuyPrices ? formatPrice(selectedSupplier.totalPaid, settings.currency) : 'محرمانه'}
                   </span>
                 </div>
                 <div className="bg-rose-50/70 border border-rose-200 rounded-2xl p-3">
                   <span className="text-[11px] text-rose-700 block mb-1">مانده بدهی ما به تامین‌کننده:</span>
                   <span className="font-mono font-black text-sm text-rose-800">
-                    {selectedSupplier.remainingDebt > 0
+                    {!canViewBuyPrices
+                      ? 'محرمانه'
+                      : selectedSupplier.remainingDebt > 0
                       ? formatPrice(selectedSupplier.remainingDebt, settings.currency)
                       : 'تسویه کامل (۰)'}
                   </span>
@@ -2939,7 +2950,7 @@ export const CustomersManager: React.FC<CustomersManagerProps> = ({
               </div>
 
               {/* Payment Adjustment Form for Selected Purchase Invoice */}
-              {!isReadOnly && payingPurchaseInvoice && (
+              {!isReadOnly && canViewBuyPrices && payingPurchaseInvoice && (
                 <form
                   onSubmit={handleSaveSupplierPayment}
                   className="bg-indigo-50/70 border border-indigo-200 rounded-2xl p-3.5 space-y-3 animate-in fade-in"
@@ -3001,7 +3012,7 @@ export const CustomersManager: React.FC<CustomersManagerProps> = ({
                       <th className="p-2.5 font-bold text-left">مبلغ کل</th>
                       <th className="p-2.5 font-bold text-left">پرداخت‌شده</th>
                       <th className="p-2.5 font-bold text-left">مانده بدهی</th>
-                      {!isReadOnly && <th className="p-2.5 font-bold text-center">تسویه / پرداخت</th>}
+                      {!isReadOnly && canViewBuyPrices && <th className="p-2.5 font-bold text-center">تسویه / پرداخت</th>}
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-slate-100">
@@ -3023,15 +3034,21 @@ export const CustomersManager: React.FC<CustomersManagerProps> = ({
                             {(pi.items || []).map((it) => `${it.productName} (${toPersianDigits(it.quantity)})`).join('، ')}
                           </td>
                           <td className="p-2.5 text-left font-mono font-bold text-slate-900">
-                            {formatPrice(pi.finalTotal, settings.currency)}
+                            {canViewBuyPrices ? formatPrice(pi.finalTotal, settings.currency) : <span className="text-slate-400">محرمانه</span>}
                           </td>
                           <td className="p-2.5 text-left font-mono font-bold text-emerald-700">
-                            {formatPrice(paid, settings.currency)}
+                            {canViewBuyPrices ? formatPrice(paid, settings.currency) : <span className="text-slate-400">محرمانه</span>}
                           </td>
                           <td className="p-2.5 text-left font-mono font-black text-rose-700">
-                            {rem > 0 ? formatPrice(rem, settings.currency) : '۰ (تسویه)'}
+                            {!canViewBuyPrices ? (
+                              <span className="text-slate-400 font-normal">محرمانه</span>
+                            ) : rem > 0 ? (
+                              formatPrice(rem, settings.currency)
+                            ) : (
+                              '۰ (تسویه)'
+                            )}
                           </td>
-                          {!isReadOnly && (
+                          {!isReadOnly && canViewBuyPrices && (
                             <td className="p-2.5 text-center">
                               <button
                                 type="button"

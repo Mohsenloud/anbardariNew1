@@ -22,7 +22,7 @@ import {
 } from '../utils/jalali';
 import { NumericInput } from './NumericInput';
 import { JalaliDatePicker } from './JalaliDatePicker';
-import { StorageService } from '../utils/storage';
+import { StorageService, canUserViewBuyPrices } from '../utils/storage';
 import { generateNextProductCode } from '../utils/codeGenerator';
 import { 
   Plus, 
@@ -81,6 +81,8 @@ export const NewPurchaseInvoiceModal: React.FC<NewPurchaseInvoiceModalProps> = (
   onSavePurchase,
 }) => {
   const isEditing = !!editingInvoice;
+  const canViewBuyPrices = !currentUser || canUserViewBuyPrices(currentUser);
+  const currencyLabel = settings?.currency || 'تومان';
 
   const [invoiceNumber, setInvoiceNumber] = useState(() => 
     editingInvoice?.invoiceNumber || StorageService.getNextPurchaseInvoiceNumber()
@@ -900,7 +902,7 @@ export const NewPurchaseInvoiceModal: React.FC<NewPurchaseInvoiceModalProps> = (
         return;
       }
       if (paidAmount > finalTotal) {
-        setValidationError(`مبلغ پرداختی (${toPersianDigits(formatPrice(paidAmount, ''))} تومان) نمی‌تواند بیشتر از مبلغ نهایی فاکتور (${toPersianDigits(formatPrice(finalTotal, ''))} تومان) باشد.`);
+        setValidationError(`مبلغ پرداختی (${toPersianDigits(formatPrice(paidAmount, ''))} ${currencyLabel}) نمی‌تواند بیشتر از مبلغ نهایی فاکتور (${toPersianDigits(formatPrice(finalTotal, ''))} ${currencyLabel}) باشد.`);
         return;
       }
     }
@@ -1807,9 +1809,11 @@ export const NewPurchaseInvoiceModal: React.FC<NewPurchaseInvoiceModalProps> = (
                                   <span className="text-slate-500">
                                     موجودی: <strong className="font-mono text-slate-800">{toPersianDigits(getProductEffectiveStock(p))}</strong> {p.unit}
                                   </span>
-                                  <span className="font-mono font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200/60">
-                                    خرید: {toPersianDigits(formatPrice(p.purchasePrice || p.buyPrice || 0, ''))} ت
-                                  </span>
+                                  {canViewBuyPrices && (
+                                    <span className="font-mono font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200/60">
+                                      خرید: {toPersianDigits(formatPrice(p.purchasePrice || p.buyPrice || 0, ''))} {currencyLabel}
+                                    </span>
+                                  )}
                                 </div>
                               </button>
                             );
@@ -1837,7 +1841,7 @@ export const NewPurchaseInvoiceModal: React.FC<NewPurchaseInvoiceModalProps> = (
                       {isCurrentlyPureService ? 'واحد خدمت' : 'واحد'}
                     </th>
                     <th className="py-2 px-2 text-center w-36">
-                      {isCurrentlyPureService ? 'مبلغ واحد / اجرت (تومان)' : 'قیمت واحد / هزینه (تومان)'}
+                      {isCurrentlyPureService ? `مبلغ واحد / اجرت (${currencyLabel})` : `قیمت واحد / هزینه (${currencyLabel})`}
                     </th>
                     <th className="py-2 px-2 text-center w-32">جمع ردیف</th>
                     <th className="py-2 px-2 text-center w-9">{items.length <= 1 ? 'پاک' : 'حذف'}</th>
@@ -2312,7 +2316,7 @@ export const NewPurchaseInvoiceModal: React.FC<NewPurchaseInvoiceModalProps> = (
 
                       <div className="col-span-7">
                         <span className="text-[10px] font-bold text-slate-600 block mb-1">
-                          {rowIsService ? 'مبلغ واحد / اجرت (تومان):' : 'قیمت خرید واحد (تومان):'}
+                          {rowIsService ? `مبلغ واحد / اجرت (${currencyLabel}):` : `قیمت خرید واحد (${currencyLabel}):`}
                         </span>
                         <NumericInput
                           min={0}
@@ -2341,7 +2345,7 @@ export const NewPurchaseInvoiceModal: React.FC<NewPurchaseInvoiceModalProps> = (
                     >
                       <span className="text-[11px] font-bold">جمع کل این ردیف:</span>
                       <span className="font-mono font-black text-sm">
-                        {toPersianDigits(formatPrice(item.total, ''))} <span className="text-[10px] font-normal">تومان</span>
+                        {toPersianDigits(formatPrice(item.total, ''))} <span className="text-[10px] font-normal">{currencyLabel}</span>
                       </span>
                     </div>
                   </div>
@@ -2465,7 +2469,7 @@ export const NewPurchaseInvoiceModal: React.FC<NewPurchaseInvoiceModalProps> = (
               {paymentStatus === 'partial' && (
                 <div className="p-2.5 bg-amber-50 rounded-xl border border-amber-200 text-xs space-y-2">
                   <div className="flex items-center justify-between gap-2 flex-wrap">
-                    <span className="font-bold text-amber-900">مبلغ پرداختی فعلی (تومان):</span>
+                    <span className="font-bold text-amber-900">مبلغ پرداختی فعلی ({currencyLabel}):</span>
                     <NumericInput
                       min={0}
                       max={finalTotal}
@@ -2481,7 +2485,7 @@ export const NewPurchaseInvoiceModal: React.FC<NewPurchaseInvoiceModalProps> = (
                   <div className="flex items-center justify-between pt-1.5 border-t border-amber-200/70 text-[11px]">
                     <span className="text-amber-800 font-medium">مانده بدهی به طرف حساب:</span>
                     <span className="font-mono font-black text-rose-700">
-                      {toPersianDigits(formatPrice(Math.max(0, finalTotal - paidAmount), ''))} تومان
+                      {toPersianDigits(formatPrice(Math.max(0, finalTotal - paidAmount), ''))} {currencyLabel}
                     </span>
                   </div>
                 </div>
@@ -2603,7 +2607,7 @@ export const NewPurchaseInvoiceModal: React.FC<NewPurchaseInvoiceModalProps> = (
                       : `جمع اقلام (${toPersianDigits(items.length)} ردیف):`}
                   </span>
                   <span className="font-mono font-bold text-slate-900">
-                    {toPersianDigits(formatPrice(subtotal, ''))} تومان
+                    {toPersianDigits(formatPrice(subtotal, ''))} {currencyLabel}
                   </span>
                 </div>
 
@@ -2612,13 +2616,13 @@ export const NewPurchaseInvoiceModal: React.FC<NewPurchaseInvoiceModalProps> = (
                     {overallDiscount > 0 && (
                       <div className="flex items-center justify-between text-rose-600">
                         <span>تخفیف کلی:</span>
-                        <span className="font-mono font-bold">-{toPersianDigits(formatPrice(overallDiscount, ''))} تومان</span>
+                        <span className="font-mono font-bold">-{toPersianDigits(formatPrice(overallDiscount, ''))} {currencyLabel}</span>
                       </div>
                     )}
                     {shippingCost > 0 && (
                       <div className="flex items-center justify-between text-slate-600">
                         <span>{isCurrentlyPureService ? 'هزینه ایاب و ذهاب / جانبی:' : 'کرایه حمل:'}</span>
-                        <span className="font-mono font-bold">+{toPersianDigits(formatPrice(shippingCost, ''))} تومان</span>
+                        <span className="font-mono font-bold">+{toPersianDigits(formatPrice(shippingCost, ''))} {currencyLabel}</span>
                       </div>
                     )}
                   </div>
@@ -2647,7 +2651,7 @@ export const NewPurchaseInvoiceModal: React.FC<NewPurchaseInvoiceModalProps> = (
                   {showExtraFinancials && (
                     <div className="space-y-1.5 pt-2 animate-in fade-in">
                       <div className="flex items-center justify-between">
-                        <span className="text-slate-600 text-[11px]">تخفیف کلی (تومان):</span>
+                        <span className="text-slate-600 text-[11px]">تخفیف کلی ({currencyLabel}):</span>
                         <NumericInput
                           min={0}
                           value={overallDiscount}
@@ -2659,7 +2663,7 @@ export const NewPurchaseInvoiceModal: React.FC<NewPurchaseInvoiceModalProps> = (
 
                       <div className="flex items-center justify-between">
                         <span className="text-slate-600 text-[11px]">
-                          {isCurrentlyPureService ? 'ایاب و ذهاب / حمل (تومان):' : 'کرایه حمل (تومان):'}
+                          {isCurrentlyPureService ? `ایاب و ذهاب / حمل (${currencyLabel}):` : `کرایه حمل (${currencyLabel}):`}
                         </span>
                         <NumericInput
                           min={0}
@@ -2690,15 +2694,15 @@ export const NewPurchaseInvoiceModal: React.FC<NewPurchaseInvoiceModalProps> = (
                       {paymentStatus === 'paid'
                         ? 'وضعیت: تسویه کامل'
                         : paymentStatus === 'partial'
-                        ? `پرداختی: ${toPersianDigits(formatPrice(paidAmount, ''))} ت`
+                        ? `پرداختی: ${toPersianDigits(formatPrice(paidAmount, ''))} ${currencyLabel}`
                         : 'وضعیت: نسیه (بدهکار به طرف حساب)'}
                     </span>
                     <span className="font-mono font-black">
                       {paymentStatus === 'paid'
-                        ? 'مانده: ۰ تومان'
+                        ? `مانده: ۰ ${currencyLabel}`
                         : `مانده بدهی: ${toPersianDigits(
                             formatPrice(paymentStatus === 'unpaid' ? finalTotal : Math.max(0, finalTotal - paidAmount), '')
-                          )} ت`}
+                          )} ${currencyLabel}`}
                     </span>
                   </div>
                 )}
@@ -2713,7 +2717,7 @@ export const NewPurchaseInvoiceModal: React.FC<NewPurchaseInvoiceModalProps> = (
                     {isCurrentlyPureService ? 'مبلغ نهایی هزینه خدمات:' : 'مبلغ نهایی فاکتور:'}
                   </span>
                   <span className="font-black font-mono text-sm sm:text-base">
-                    {toPersianDigits(formatPrice(finalTotal, ''))} تومان
+                    {toPersianDigits(formatPrice(finalTotal, ''))} {currencyLabel}
                   </span>
                 </div>
               </div>
@@ -2763,7 +2767,7 @@ export const NewPurchaseInvoiceModal: React.FC<NewPurchaseInvoiceModalProps> = (
               </span>
               {finalTotal > 0 && (
                 <span className="sm:hidden font-mono text-[11px] bg-black/20 px-2 py-0.5 rounded-lg mr-1 shrink-0">
-                  {toPersianDigits(formatPrice(finalTotal, ''))} ت
+                  {toPersianDigits(formatPrice(finalTotal, ''))} {currencyLabel}
                 </span>
               )}
             </button>
@@ -2827,7 +2831,7 @@ export const NewPurchaseInvoiceModal: React.FC<NewPurchaseInvoiceModalProps> = (
 
                 <div className="grid grid-cols-2 gap-2.5">
                   <div>
-                    <label className="block font-bold text-slate-700 mb-1">قیمت خرید (تومان):</label>
+                    <label className="block font-bold text-slate-700 mb-1">قیمت خرید ({currencyLabel}):</label>
                     <NumericInput
                       min={0}
                       value={newProductBuyPrice}
@@ -2836,7 +2840,7 @@ export const NewPurchaseInvoiceModal: React.FC<NewPurchaseInvoiceModalProps> = (
                     />
                   </div>
                   <div>
-                    <label className="block font-bold text-slate-700 mb-1">قیمت فروش (تومان):</label>
+                    <label className="block font-bold text-slate-700 mb-1">قیمت فروش ({currencyLabel}):</label>
                     <NumericInput
                       min={0}
                       value={newProductSellPrice}

@@ -66,11 +66,13 @@ export const PurchaseInvoiceViewModal: React.FC<PurchaseInvoiceViewModalProps> =
   const currencyLabel = settings.currency || 'تومان';
   const toastTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const copyTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const printTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   useEffect(() => {
     return () => {
       if (toastTimerRef.current) clearTimeout(toastTimerRef.current);
       if (copyTimerRef.current) clearTimeout(copyTimerRef.current);
+      if (printTimerRef.current) clearTimeout(printTimerRef.current);
     };
   }, []);
 
@@ -87,7 +89,8 @@ export const PurchaseInvoiceViewModal: React.FC<PurchaseInvoiceViewModalProps> =
     if (mobileDisplayMode !== 'print') {
       setMobileDisplayMode('print');
     }
-    setTimeout(() => {
+    if (printTimerRef.current) clearTimeout(printTimerRef.current);
+    printTimerRef.current = setTimeout(() => {
       const success = printElementDirectly('printable-purchase-invoice', {
         pageSize,
         orientation,
@@ -132,6 +135,10 @@ export const PurchaseInvoiceViewModal: React.FC<PurchaseInvoiceViewModalProps> =
   // Telegram Send Handler
   const [isSendingTelegram, setIsSendingTelegram] = useState(false);
   const handleSendTelegram = async () => {
+    if (!canViewBuyPrices) {
+      showToast('ارسال گزارش مالی فاکتور خرید نیازمند دسترسی مشاهده قیمت خرید است.');
+      return;
+    }
     if (!settings.telegramBotEnabled) {
       showToast('ربات تلگرام در تنظیمات سیستم فعال نشده است.');
       return;

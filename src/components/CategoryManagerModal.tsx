@@ -1,4 +1,4 @@
-import React, { useState, useMemo, useEffect, useCallback } from 'react';
+import React, { useState, useMemo, useEffect, useCallback, useRef } from 'react';
 import { Product, AppUser } from '../types';
 import { toPersianDigits, formatPrice } from '../utils/jalali';
 import {
@@ -302,10 +302,18 @@ export const CategoryManagerModal: React.FC<CategoryManagerProps> = ({
     onClose,
   ]);
 
+  const toastTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  useEffect(() => {
+    return () => {
+      if (toastTimerRef.current) clearTimeout(toastTimerRef.current);
+    };
+  }, []);
+
   const showToastSuccess = useCallback((msg: string) => {
+    if (toastTimerRef.current) clearTimeout(toastTimerRef.current);
     setErrorMessage(null);
     setSuccessMessage(msg);
-    setTimeout(() => {
+    toastTimerRef.current = setTimeout(() => {
       setSuccessMessage((curr) => (curr === msg ? null : curr));
     }, 4000);
   }, []);
@@ -316,11 +324,19 @@ export const CategoryManagerModal: React.FC<CategoryManagerProps> = ({
     if (onReloadProducts) onReloadProducts();
   }, [onReloadProducts]);
 
-  // CSV export helper with proper Blob URL revocation
+  // CSV export helper with proper Blob URL revocation & formula-injection neutralization
   const downloadCsv = (filename: string, headers: string[], rows: (string | number)[][]) => {
+    const escapeCell = (cell: string | number) => {
+      let str = String(cell ?? '');
+      const isNegativeNumeric = /^-\d+(\.\d+)?$/.test(str.trim());
+      if (!isNegativeNumeric && /^[\t\r\n ]*[=+\-@]/.test(str)) {
+        str = `'${str}`;
+      }
+      return `"${str.replace(/"/g, '""')}"`;
+    };
     const csvContent =
       '\uFEFF' +
-      [headers.join(','), ...rows.map((row) => row.map((cell) => `"${String(cell).replace(/"/g, '""')}"`).join(','))].join(
+      [headers.map(escapeCell).join(','), ...rows.map((row) => row.map(escapeCell).join(','))].join(
         '\n'
       );
     const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });

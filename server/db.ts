@@ -156,6 +156,20 @@ async function initSchema(client: pg.PoolClient) {
       created_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP
     );
 
+    CREATE TABLE IF NOT EXISTS activity_logs (
+      id VARCHAR(100) PRIMARY KEY,
+      timestamp TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP,
+      jalali_date VARCHAR(50),
+      jalali_time VARCHAR(50),
+      user_name VARCHAR(150),
+      user_role VARCHAR(50),
+      category VARCHAR(100),
+      action_type VARCHAR(100),
+      action_title VARCHAR(250),
+      details TEXT,
+      metadata JSONB
+    );
+
     CREATE TABLE IF NOT EXISTS deleted_tombstones (
       entity_type VARCHAR(100) NOT NULL,
       entity_id VARCHAR(150) NOT NULL,

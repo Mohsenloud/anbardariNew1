@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { AppUser, UserRole, UserPermissions } from '../types';
 import { DEFAULT_ROLE_PERMISSIONS, ROLE_LABELS } from '../utils/storage';
 import {
@@ -158,15 +158,26 @@ export const UsersManager: React.FC<UsersManagerProps> = ({
   });
 
   const [formErrors, setFormErrors] = useState<{ [key: string]: string }>({});
+  const successTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const errorTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (successTimerRef.current) clearTimeout(successTimerRef.current);
+      if (errorTimerRef.current) clearTimeout(errorTimerRef.current);
+    };
+  }, []);
 
   const showSuccess = (msg: string) => {
+    if (successTimerRef.current) clearTimeout(successTimerRef.current);
     setActionSuccess(msg);
-    setTimeout(() => setActionSuccess(''), 3000);
+    successTimerRef.current = setTimeout(() => setActionSuccess(''), 3000);
   };
 
   const showError = (msg: string) => {
+    if (errorTimerRef.current) clearTimeout(errorTimerRef.current);
     setActionError(msg);
-    setTimeout(() => setActionError(''), 4000);
+    errorTimerRef.current = setTimeout(() => setActionError(''), 4000);
   };
 
   const callerIsFullAdmin = currentUser.role === 'admin' || Boolean(currentUser.permissions?.canAccessAdmin);

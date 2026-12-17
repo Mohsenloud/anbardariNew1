@@ -1,4 +1,4 @@
-import React, { useState, useMemo, useEffect, useCallback } from 'react';
+import React, { useState, useMemo, useEffect, useCallback, useRef } from 'react';
 import {
   ActivityLog,
   ActivityActionCategory,
@@ -259,6 +259,13 @@ export const ActivityLogsViewer: React.FC<ActivityLogsViewerProps> = ({ currentU
   const [banner, setBanner] = useState<{ type: 'success' | 'error' | 'info'; message: string } | null>(null);
   const [currentPage, setCurrentPage] = useState(1);
   const [itemsPerPage, setItemsPerPage] = useState(20);
+  const copyTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (copyTimerRef.current) clearTimeout(copyTimerRef.current);
+    };
+  }, []);
 
   const showBanner = useCallback((type: 'success' | 'error' | 'info', message: string) => {
     setBanner({ type, message });
@@ -740,8 +747,9 @@ export const ActivityLogsViewer: React.FC<ActivityLogsViewerProps> = ({ currentU
 
     try {
       await navigator.clipboard.writeText(report);
+      if (copyTimerRef.current) clearTimeout(copyTimerRef.current);
       setCopiedId(log.id);
-      setTimeout(() => setCopiedId(null), 2000);
+      copyTimerRef.current = setTimeout(() => setCopiedId(null), 2000);
     } catch {
       showBanner('error', 'دسترسی به کلیپ‌بورد در مرورگر مسدود است.');
     }

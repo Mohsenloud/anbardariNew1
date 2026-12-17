@@ -748,6 +748,7 @@ export const ReportsDashboard: React.FC<ReportsDashboardProps> = ({
     matrixProductSearch,
     matrixCustomerSearch,
     matrixSortMode,
+    canViewBuyPrices,
   ]);
 
   // Physical Inventory Valuation & Health Analysis (Excludes non-physical Services & handles Variants)
@@ -1813,7 +1814,7 @@ export const ReportsDashboard: React.FC<ReportsDashboardProps> = ({
               <div>
                 <div className="text-[11px] text-slate-500 font-medium">فاکتورهای خرید تامین‌کنندگان</div>
                 <div className="text-xs font-bold text-slate-800 mt-1 tabular-nums">
-                  {formatPrice(financialAnalytics.totalPurchaseSpend, settings.currency)}
+                  {canViewBuyPrices ? formatPrice(financialAnalytics.totalPurchaseSpend, settings.currency) : 'محرمانه'}
                 </div>
                 <div className="text-[11px] text-slate-500 mt-0.5 tabular-nums">
                   ثبت‌شده: {toPersianDigits(periodPurchaseInvoices.length)} فاکتور خرید
@@ -4135,9 +4136,13 @@ export const ReportsDashboard: React.FC<ReportsDashboardProps> = ({
                         </div>
                       </div>
                       <div className="text-left">
-                        <div className="font-bold text-purple-700">
-                          سرمایه: {formatPrice(item.tiedCapital, settings.currency)}
-                        </div>
+                        {canViewBuyPrices ? (
+                          <div className="font-bold text-purple-700">
+                            سرمایه: {formatPrice(item.tiedCapital, settings.currency)}
+                          </div>
+                        ) : (
+                          <div className="text-slate-400 font-medium">محرمانه</div>
+                        )}
                       </div>
                     </div>
                   ))}

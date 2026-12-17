@@ -5,7 +5,7 @@
 
 import React, { useState, useEffect, useRef, useMemo } from 'react';
 import { Product, Customer, Invoice, ExitSlipData, StockMovement, StoreSettings, AppUser, PurchaseInvoice, InboundReceipt, InboundReceiptItem, InboundReceiptStatus, CustomerTransaction, PaymentMethod, UserMessage, MessageRecipientOption } from './types';
-import { StorageService } from './utils/storage';
+import { StorageService, canUserViewBuyPrices } from './utils/storage';
 import {
   canCurrentUserSendMessages,
   fetchUserMessages,
@@ -1821,12 +1821,48 @@ export default function App() {
       showToast('دسترسی غیرمجاز: سمت کاربری شما مجوز ایمپورت دسته‌جمعی کالاها را ندارد.');
       return;
     }
+    const actorCanViewBuyPrices = !currentUser || canUserViewBuyPrices(currentUser);
+    if (!actorCanViewBuyPrices && mode === 'replace') {
+      showToast('دسترسی غیرمجاز: بدون مجوز مشاهده قیمت خرید، امکان جایگزینی کامل فهرست کالاها وجود ندارد.');
+      return;
+    }
+
     let updated: Product[];
     if (mode === 'replace') {
       updated = importedProducts;
     } else {
       const map = new Map<string, Product>(products.map((p) => [p.code, p]));
-      importedProducts.forEach((p) => map.set(p.code, p));
+      importedProducts.forEach((p) => {
+        const existing = map.get(p.code);
+        if (existing) {
+          const existingVariants = existing.variants || [];
+          const mergedVariants = p.variants?.map((nv) => {
+            const prevVar = existingVariants.find(
+              (ov) => (nv.code && ov.code === nv.code) || ov.name.trim() === nv.name.trim()
+            );
+            if (!actorCanViewBuyPrices) {
+              return prevVar
+                ? { ...nv, id: prevVar.id, buyPrice: prevVar.buyPrice }
+                : { ...nv, buyPrice: 0 };
+            }
+            return prevVar ? { ...nv, id: prevVar.id } : nv;
+          });
+          map.set(p.code, {
+            ...p,
+            id: existing.id,
+            buyPrice: actorCanViewBuyPrices ? p.buyPrice : existing.buyPrice,
+            variants: mergedVariants,
+          });
+        } else if (!actorCanViewBuyPrices) {
+          map.set(p.code, {
+            ...p,
+            buyPrice: 0,
+            variants: p.variants?.map((nv) => ({ ...nv, buyPrice: 0 })),
+          });
+        } else {
+          map.set(p.code, p);
+        }
+      });
       updated = Array.from(map.values()) as Product[];
     }
     setProducts(updated);
@@ -2219,9 +2255,10 @@ export default function App() {
 
     // ارسال خودکار گزارش فاکتور خرید و حواله ورود کالا به تلگرام
     const liveSettings = StorageService.getSettings() || settings;
+    const actorCanViewBuyPrices = !activeUser || canUserViewBuyPrices(activeUser);
     if (liveSettings.telegramBotEnabled) {
       if (!isEdit) {
-        if (liveSettings.telegramAutoSendPurchaseInvoice) {
+        if (liveSettings.telegramAutoSendPurchaseInvoice && actorCanViewBuyPrices) {
           autoSendPurchaseInvoiceReportToTelegram(enrichedPurchaseInvoice, liveSettings, {
             onStart: () => showToast('در حال ارسال گزارش فاکتور خرید به تلگرام...'),
             onSuccess: (msg) => showToast(msg || '✈️ گزارش فاکتور خرید به تلگرام ارسال گردید.'),
@@ -2238,7 +2275,7 @@ export default function App() {
             onError: (err) => showToast('⚠️ خطا در ارسال گزارش حواله ورود به تلگرام: ' + err),
           });
         }
-        if (enrichedPurchaseInvoice.paidAmount > 0 && liveSettings.telegramAutoSendSupplierPayment !== false) {
+        if (actorCanViewBuyPrices && enrichedPurchaseInvoice.paidAmount > 0 && liveSettings.telegramAutoSendSupplierPayment !== false) {
           autoSendSupplierPaymentReportToTelegram(
             {
               supplierName: enrichedPurchaseInvoice.supplierName,
@@ -2261,7 +2298,7 @@ export default function App() {
             }
           ).catch((err) => console.warn('[Telegram Auto-Send] Purchase invoice payment report error:', err));
         }
-      } else if (existingPurchase && liveSettings.telegramAutoSendSupplierPayment !== false) {
+      } else if (actorCanViewBuyPrices && existingPurchase && liveSettings.telegramAutoSendSupplierPayment !== false) {
         const oldPaid =
           existingPurchase.paymentStatus === 'paid'
             ? existingPurchase.finalTotal
@@ -2313,7 +2350,27 @@ export default function App() {
       return;
     }
     const inv = purchaseInvoices.find((p) => p.id === invoiceId);
+    let reversedConfirmedStock = false;
     if (inv?.inboundReceiptId) {
+      const receipt =
+        StorageService.getInboundReceipts().find((r) => r.id === inv.inboundReceiptId) ||
+        inboundReceipts.find((r) => r.id === inv.inboundReceiptId);
+      if (receipt && receipt.status !== 'pending_verification' && Array.isArray(receipt.items)) {
+        receipt.items.forEach((it) => {
+          const qty = Math.max(0, Number(it.receivedQuantity) || 0);
+          if (it.productId && qty > 0) {
+            StorageService.adjustStock(
+              it.productId,
+              'adjustment',
+              -qty,
+              `برگشت موجودی بابت حذف فاکتور خرید ${inv.invoiceNumber}${it.variantName ? ` [تنوع: ${it.variantName}]` : ''} (حواله ورود ${receipt.receiptNumber})`,
+              inv.invoiceNumber,
+              it.variantId
+            );
+            reversedConfirmedStock = true;
+          }
+        });
+      }
       StorageService.deleteInboundReceipt(inv.inboundReceiptId);
     }
     StorageService.deletePurchaseInvoice(invoiceId);
@@ -2323,7 +2380,7 @@ export default function App() {
       category: 'purchase',
       actionType: 'delete_purchase_invoice',
       actionTitle: 'حذف فاکتور خرید',
-      details: `حذف فاکتور خرید شماره ${inv?.invoiceNumber || invoiceId} تامین‌کننده «${inv?.supplierName || '-'}» به مبلغ ${(inv?.finalTotal || 0).toLocaleString('fa-IR')} ${settings.currency}`,
+      details: `حذف فاکتور خرید شماره ${inv?.invoiceNumber || invoiceId} تامین‌کننده «${inv?.supplierName || '-'}» به مبلغ ${(inv?.finalTotal || 0).toLocaleString('fa-IR')} ${settings.currency}${reversedConfirmedStock ? ' (همراه با برگشت موجودی حواله تاییدشده)' : ''}`,
       severity: 'critical',
       entityType: 'purchase',
       entityId: invoiceId,
@@ -2332,10 +2389,15 @@ export default function App() {
         invoiceNumber: inv?.invoiceNumber || null,
         supplierName: inv?.supplierName || null,
         finalTotal: inv?.finalTotal ?? null,
+        reversedConfirmedStock,
       },
     });
 
-    showToast('فاکتور خرید حذف گردید.');
+    showToast(
+      reversedConfirmedStock
+        ? 'فاکتور خرید حذف و موجودی حواله تاییدشده از انبار کسر (برگشت) شد.'
+        : 'فاکتور خرید حذف گردید.'
+    );
   };
 
   const handleConfirmInboundReceipt = (
@@ -2989,6 +3051,7 @@ export default function App() {
             customers={customers}
             purchaseInvoices={purchaseInvoices}
             inboundReceipts={inboundReceipts}
+            transactions={customerTransactions}
             settings={settings}
             currentUser={currentUser}
             onNavigate={(tab) => {

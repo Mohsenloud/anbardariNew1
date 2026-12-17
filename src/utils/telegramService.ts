@@ -214,7 +214,7 @@ export function isTelegramConfigured(settings?: StoreSettings): boolean {
   );
 }
 
-function escapeTelegramHtml(text?: string | null): string {
+export function escapeTelegramHtml(text?: string | null): string {
   if (!text) return '';
   return String(text)
     .replace(/&/g, '&amp;')
@@ -1754,7 +1754,7 @@ export async function autoSendCustomerPaymentReportToTelegram(
         category: 'customer',
         actionType: 'telegram_auto_sent',
         actionTitle: 'ارسال رسید دریافت وجه مشتری به تلگرام',
-        details: `رسید دریافت وجه به مبلغ ${txn.amount.toLocaleString('fa-IR')} تومان از «${txn.customerName}» به تلگرام ارسال شد.`,
+        details: `رسید دریافت وجه به مبلغ ${txn.amount.toLocaleString('fa-IR')} ${settings.currency || 'تومان'} از «${txn.customerName}» به تلگرام ارسال شد.`,
       });
       return true;
     } else {
@@ -1831,7 +1831,7 @@ export async function autoSendSupplierPaymentReportToTelegram(
         category: 'purchase',
         actionType: 'telegram_auto_sent',
         actionTitle: 'ارسال رسید پرداخت به تامین‌کننده به تلگرام',
-        details: `رسید پرداخت وجه به مبلغ ${params.amount.toLocaleString('fa-IR')} تومان به «${params.supplierName}» به تلگرام ارسال شد.`,
+        details: `رسید پرداخت وجه به مبلغ ${params.amount.toLocaleString('fa-IR')} ${settings.currency || 'تومان'} به «${params.supplierName}» به تلگرام ارسال شد.`,
       });
       return true;
     } else {

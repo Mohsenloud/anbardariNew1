@@ -92,9 +92,9 @@ export const PurchaseInvoiceManager: React.FC<PurchaseInvoiceManagerProps> = ({
 
   // Permission flags
   const canCreatePurchase = !currentUser || canUserCreatePurchase(currentUser);
-  const canSettlePurchase = !currentUser || canUserSettleInvoice(currentUser);
-  const canDeletePurchase = !currentUser || canUserDeleteInvoice(currentUser);
   const canViewBuyPrices = !currentUser || canUserViewBuyPrices(currentUser);
+  const canSettlePurchase = canViewBuyPrices && (!currentUser || canUserSettleInvoice(currentUser));
+  const canDeletePurchase = !currentUser || canUserDeleteInvoice(currentUser);
   const currencyLabel = settings.currency || 'تومان';
 
   // Quick Payment / Service Cost Settlement Modal State
@@ -113,7 +113,7 @@ export const PurchaseInvoiceManager: React.FC<PurchaseInvoiceManagerProps> = ({
   }, [customers, invoices, transactions]);
 
   const handleOpenSettleModal = (inv: PurchaseInvoice) => {
-    if (!canSettlePurchase) return;
+    if (!canSettlePurchase || !canViewBuyPrices) return;
     const debtInfo = getInvoiceDebtInfo(inv);
     const currentRem = debtInfo.remainingDebt;
     const maxDirectForFull = Math.max(0, (inv.finalTotal || 0) - debtInfo.ledgerAllocated);
@@ -136,7 +136,7 @@ export const PurchaseInvoiceManager: React.FC<PurchaseInvoiceManagerProps> = ({
 
   const handleSaveQuickSettlement = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!settlingInvoice) return;
+    if (!settlingInvoice || !canSettlePurchase || !canViewBuyPrices) return;
     const debtInfo = getInvoiceDebtInfo(settlingInvoice);
     const ledgerAllocated = debtInfo.ledgerAllocated;
     const directNeededForFull = Math.max(0, (settlingInvoice.finalTotal || 0) - ledgerAllocated);

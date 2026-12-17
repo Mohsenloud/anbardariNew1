@@ -1,4 +1,4 @@
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useEffect, useRef } from 'react';
 import { InboundReceipt, InboundReceiptItem, StoreSettings, AppUser } from '../types';
 import { toPersianDigits } from '../utils/jalali';
 import { compareInboundReceiptsDesc } from '../utils/voucherSort';
@@ -47,6 +47,22 @@ export const InboundReceiptsList: React.FC<InboundReceiptsListProps> = ({
     }
     return null;
   });
+  const lastAppliedInitialIdRef = useRef<string | null>(initialSelectedReceiptId || null);
+
+  useEffect(() => {
+    if (!initialSelectedReceiptId) {
+      lastAppliedInitialIdRef.current = null;
+      return;
+    }
+    if (lastAppliedInitialIdRef.current !== initialSelectedReceiptId) {
+      const found = inboundReceipts.find((r) => r.id === initialSelectedReceiptId);
+      if (found) {
+        setVerifyingReceipt(found);
+        lastAppliedInitialIdRef.current = initialSelectedReceiptId;
+      }
+    }
+  }, [initialSelectedReceiptId, inboundReceipts]);
+
   const [printingReceipt, setPrintingReceipt] = useState<InboundReceipt | null>(null);
 
   const filteredReceipts = useMemo(() => {
