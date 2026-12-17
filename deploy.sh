@@ -83,33 +83,109 @@ fi
 # ۲. اطمینان از وجود پوشه دیتابیس و بکاپ روی هاست
 mkdir -p ./data/backups
 
-# ۳. راه‌اندازی هوشمند فایل .env فقط در نصب کاملاً جدید (بدون شکستن دیتابیس‌های قبلی)
+# ۳. راه‌اندازی هوشمند فایل .env (ساخت در نصب جدید یا بازیابی ایمن از کانتینر قبلی در آپدیت)
+set_env_var_in_file() {
+  local file="$1"
+  local key="$2"
+  local val="$3"
+  local tmp_file="${file}.tmp.$$"
+  local found=0
+  : > "$tmp_file"
+  while IFS= read -r line || [ -n "$line" ]; do
+    if printf '%s' "$line" | grep -qE "^${key}="; then
+      if [ "$found" -eq 0 ]; then
+        printf '%s="%s"\n' "$key" "$val" >> "$tmp_file"
+        found=1
+      fi
+    else
+      printf '%s\n' "$line" >> "$tmp_file"
+    fi
+  done < "$file"
+  if [ "$found" -eq 0 ]; then
+    printf '%s="%s"\n' "$key" "$val" >> "$tmp_file"
+  fi
+  mv "$tmp_file" "$file"
+}
+
+get_container_env_var() {
+  local container="$1"
+  local key="$2"
+  docker inspect -f '{{range .Config.Env}}{{println .}}{{end}}' "$container" 2>/dev/null \
+    | grep -E "^${key}=" | head -n1 | cut -d'=' -f2- | tr -d '\r' || true
+}
+
+generate_random_hex() {
+  local bytes="$1"
+  if command -v openssl >/dev/null 2>&1; then
+    openssl rand -hex "$bytes"
+  else
+    tr -dc 'A-Za-z0-9' </dev/urandom | head -c "$((bytes * 2))" || echo "Secret_$(date +%s)"
+  fi
+}
+
 if [ ! -f ".env" ] && [ -f ".env.example" ]; then
   EXISTING_PG=$(docker ps -a --format '{{.Names}}' | grep -x 'mana_postgres_db' || true)
+  EXISTING_APP=$(docker ps -a --format '{{.Names}}' | grep -x 'mana_factor_app' || true)
   EXISTING_VOL=$(docker volume ls --format '{{.Name}}' | grep 'postgres_data$' || true)
 
   if [ -z "$EXISTING_PG" ] && [ -z "$EXISTING_VOL" ]; then
     echo "🔐 نصب اولیه شناسایی شد: ساخت خودکار فایل .env با رمزهای تصادفی امن..."
     cp .env.example .env
 
-    if command -v openssl >/dev/null 2>&1; then
-      RAND_DB_PASS=$(openssl rand -hex 20)
-      RAND_SESSION_SECRET=$(openssl rand -hex 32)
-    else
-      RAND_DB_PASS=$(tr -dc 'A-Za-z0-9' </dev/urandom | head -c 28 || echo "ChangeMe_$(date +%s)")
-      RAND_SESSION_SECRET=$(tr -dc 'A-Za-z0-9' </dev/urandom | head -c 48 || echo "Session_$(date +%s)")
-    fi
+    RAND_DB_PASS=$(generate_random_hex 20)
+    RAND_SESSION_SECRET=$(generate_random_hex 32)
 
-    sed -i "s|CHANGE_ME_STRONG_DB_PASSWORD|${RAND_DB_PASS}|g" .env
-    sed -i "s|^SESSION_SECRET=\"\"|SESSION_SECRET=\"${RAND_SESSION_SECRET}\"|g" .env
+    set_env_var_in_file ".env" "POSTGRES_PASSWORD" "$RAND_DB_PASS"
+    set_env_var_in_file ".env" "DATABASE_URL" "postgresql://mana_user:${RAND_DB_PASS}@localhost:5432/mana_db"
+    set_env_var_in_file ".env" "SESSION_SECRET" "$RAND_SESSION_SECRET"
     chmod 600 .env
     echo "✅ فایل .env امن ساخته شد (مجوز 600). در صورت نیاز APP_URL و BIND_IP را در .env ویرایش کنید."
   else
-    echo "⚠️ توجه: دیتابیس PostgreSQL قبلی بدون فایل .env شناسایی شد؛ برای جلوگیری از خطای رمز، .env به‌صورت خودکار تغییر داده نشد."
+    RECOVERED_PG_PASS=""
+    RECOVERED_PG_USER=""
+    RECOVERED_PG_DB=""
+    RECOVERED_SESSION_SECRET=""
+
+    if [ -n "$EXISTING_PG" ]; then
+      RECOVERED_PG_PASS=$(get_container_env_var "mana_postgres_db" "POSTGRES_PASSWORD")
+      RECOVERED_PG_USER=$(get_container_env_var "mana_postgres_db" "POSTGRES_USER")
+      RECOVERED_PG_DB=$(get_container_env_var "mana_postgres_db" "POSTGRES_DB")
+    fi
+    if [ -z "$RECOVERED_PG_PASS" ] && [ -n "$EXISTING_APP" ]; then
+      RECOVERED_PG_PASS=$(get_container_env_var "mana_factor_app" "PGPASSWORD")
+      RECOVERED_PG_USER=$(get_container_env_var "mana_factor_app" "PGUSER")
+      RECOVERED_PG_DB=$(get_container_env_var "mana_factor_app" "PGDATABASE")
+    fi
+    if [ -n "$EXISTING_APP" ]; then
+      RECOVERED_SESSION_SECRET=$(get_container_env_var "mana_factor_app" "SESSION_SECRET")
+    fi
+
+    if [ -n "$RECOVERED_PG_PASS" ]; then
+      echo "🔐 بازیابی ایمن اطلاعات دیتابیس قبلی و ساخت خودکار فایل .env (بدون تغییر رمز دیتابیس)..."
+      cp .env.example .env
+      FINAL_PG_USER="${RECOVERED_PG_USER:-mana_user}"
+      FINAL_PG_DB="${RECOVERED_PG_DB:-mana_db}"
+      FINAL_SESSION_SECRET="${RECOVERED_SESSION_SECRET:-$(generate_random_hex 32)}"
+
+      set_env_var_in_file ".env" "POSTGRES_USER" "$FINAL_PG_USER"
+      set_env_var_in_file ".env" "POSTGRES_DB" "$FINAL_PG_DB"
+      set_env_var_in_file ".env" "POSTGRES_PASSWORD" "$RECOVERED_PG_PASS"
+      set_env_var_in_file ".env" "DATABASE_URL" "postgresql://${FINAL_PG_USER}:${RECOVERED_PG_PASS}@localhost:5432/${FINAL_PG_DB}"
+      set_env_var_in_file ".env" "SESSION_SECRET" "$FINAL_SESSION_SECRET"
+      chmod 600 .env
+      echo "✅ فایل .env با مشخصات دیتابیس فعلی شما ساخته شد (مجوز 600)."
+    else
+      echo "⚠️ توجه: دیتابیس PostgreSQL قبلی بدون فایل .env شناسایی شد و استخراج خودکار رمز ممکن نبود."
+      if [ -z "${POSTGRES_PASSWORD:-}" ]; then
+        echo "❌ لطفاً فایل .env را ایجاد کرده و مقدار POSTGRES_PASSWORD قبلی را در آن قرار دهید:"
+        echo "   cp .env.example .env && nano .env"
+        exit 1
+      fi
+    fi
   fi
 fi
 
-# ۴. بارگذاری ایمن متغیرهای .env برای بررسی پورت، آدرس و نام دیتابیس
+# ۴. بارگذاری ایمن متغیرهای .env برای بررسی پورت، آدرس، رمز دیتابیس و نام دیتابیس
 read_env_var() {
   local key="$1"
   local fallback="$2"
@@ -128,6 +204,14 @@ APP_PORT_VAL=$(read_env_var "APP_PORT" "3000")
 BIND_IP_VAL=$(read_env_var "BIND_IP" "0.0.0.0")
 PG_USER_VAL=$(read_env_var "POSTGRES_USER" "mana_user")
 PG_DB_VAL=$(read_env_var "POSTGRES_DB" "mana_db")
+PG_PASS_VAL=$(read_env_var "POSTGRES_PASSWORD" "${POSTGRES_PASSWORD:-}")
+
+if [ -z "$PG_PASS_VAL" ]; then
+  echo "❌ خطا: مقدار POSTGRES_PASSWORD در فایل .env تنظیم نشده است."
+  echo "💡 دستور زیر رمز فعلی دیتابیس را در .env قرار می‌دهد یا خودتان فایل .env را ویرایش کنید:"
+  echo "   cp -n .env.example .env && nano .env"
+  exit 1
+fi
 
 CHECK_HOST="127.0.0.1"
 if [ "$BIND_IP_VAL" != "0.0.0.0" ] && [ "$BIND_IP_VAL" != "::" ] && [ -n "$BIND_IP_VAL" ]; then
