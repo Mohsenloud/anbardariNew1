@@ -164,7 +164,7 @@ export const InvoiceDateModal: React.FC<InvoiceDateModalProps> = ({
   return (
     <div className="fixed inset-0 z-[100] flex items-center justify-center p-3 sm:p-4 bg-slate-900/60 backdrop-blur-xs animate-in fade-in duration-150">
       <div 
-        className="bg-white rounded-3xl shadow-2xl border border-slate-200/90 w-full max-w-md overflow-hidden text-right select-none animate-in zoom-in-95 duration-200"
+        className="bg-white dark:bg-slate-900 rounded-3xl shadow-2xl border border-slate-200/90 dark:border-slate-700/80 w-full max-w-md overflow-hidden text-right select-none animate-in zoom-in-95 duration-200"
         onClick={(e) => e.stopPropagation()}
         dir="rtl"
       >
@@ -203,13 +203,13 @@ export const InvoiceDateModal: React.FC<InvoiceDateModalProps> = ({
 
 
           {/* Interactive Jalali Calendar Card */}
-          <div className="bg-slate-50/80 rounded-2xl p-3 border border-slate-200">
+          <div className="bg-slate-50/80 dark:bg-slate-800/70 rounded-2xl p-3 border border-slate-200 dark:border-slate-700/80">
             {/* Calendar Month & Year Bar */}
             <div className="flex items-center justify-between mb-3 px-1">
               <button
                 type="button"
                 onClick={handlePrevMonth}
-                className="w-8 h-8 rounded-xl bg-white hover:bg-slate-100 active:scale-95 text-slate-700 flex items-center justify-center transition-all border border-slate-200 cursor-pointer shadow-2xs"
+                className="w-8 h-8 rounded-xl bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 active:scale-95 text-slate-700 dark:text-slate-200 flex items-center justify-center transition-all border border-slate-200 dark:border-slate-700/80 cursor-pointer shadow-2xs"
                 title="ماه قبل"
               >
                 <ChevronRight className="w-4 h-4" />
@@ -220,7 +220,7 @@ export const InvoiceDateModal: React.FC<InvoiceDateModalProps> = ({
                 <select
                   value={viewMonth}
                   onChange={(e) => setViewMonth(Number(e.target.value))}
-                  className="bg-white border border-slate-300 rounded-xl px-3 py-1.5 text-xs font-bold text-slate-800 cursor-pointer focus:outline-none focus:ring-2 focus:ring-emerald-500 shadow-2xs"
+                  className="bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-600 rounded-xl px-3 py-1.5 text-xs font-bold text-slate-800 dark:text-slate-100 cursor-pointer focus:outline-none focus:ring-2 focus:ring-emerald-500 shadow-2xs"
                 >
                   {JALALI_MONTH_NAMES.map((name, idx) => (
                     <option key={idx} value={idx + 1}>
@@ -233,7 +233,7 @@ export const InvoiceDateModal: React.FC<InvoiceDateModalProps> = ({
                 <select
                   value={viewYear}
                   onChange={(e) => setViewYear(Number(e.target.value))}
-                  className="bg-white border border-slate-300 rounded-xl px-3 py-1.5 text-xs font-bold font-mono text-slate-800 cursor-pointer focus:outline-none focus:ring-2 focus:ring-emerald-500 shadow-2xs"
+                  className="bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-600 rounded-xl px-3 py-1.5 text-xs font-bold font-mono text-slate-800 dark:text-slate-100 cursor-pointer focus:outline-none focus:ring-2 focus:ring-emerald-500 shadow-2xs"
                 >
                   {availableYears.map((y) => (
                     <option key={y} value={y}>
@@ -246,7 +246,7 @@ export const InvoiceDateModal: React.FC<InvoiceDateModalProps> = ({
               <button
                 type="button"
                 onClick={handleNextMonth}
-                className="w-8 h-8 rounded-xl bg-white hover:bg-slate-100 active:scale-95 text-slate-700 flex items-center justify-center transition-all border border-slate-200 cursor-pointer shadow-2xs"
+                className="w-8 h-8 rounded-xl bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 active:scale-95 text-slate-700 dark:text-slate-200 flex items-center justify-center transition-all border border-slate-200 dark:border-slate-700/80 cursor-pointer shadow-2xs"
                 title="ماه بعد"
               >
                 <ChevronLeft className="w-4 h-4" />
@@ -254,11 +254,11 @@ export const InvoiceDateModal: React.FC<InvoiceDateModalProps> = ({
             </div>
 
             {/* Weekdays Header */}
-            <div className="grid grid-cols-7 gap-1 text-center font-bold text-xs mb-1.5 text-slate-500">
+            <div className="grid grid-cols-7 gap-1 text-center font-bold text-xs mb-1.5 text-slate-500 dark:text-slate-400">
               {WEEKDAYS.map((wd, idx) => (
                 <div 
                   key={idx} 
-                  className={`py-1 text-[11px] ${wd.isWeekend ? 'text-rose-600 font-black' : ''}`}
+                  className={`py-1 text-[11px] ${wd.isWeekend ? 'text-rose-600 dark:text-rose-400 font-black' : ''}`}
                   title={wd.name}
                 >
                   {wd.short}
@@ -291,10 +291,10 @@ export const InvoiceDateModal: React.FC<InvoiceDateModalProps> = ({
                       isSelected
                         ? 'bg-emerald-600 text-white font-black shadow-md scale-105 z-10'
                         : isToday
-                        ? 'bg-emerald-100 text-emerald-900 border border-emerald-400 font-black hover:bg-emerald-200'
+                        ? 'bg-emerald-100 dark:bg-emerald-950/70 text-emerald-900 dark:text-emerald-200 border border-emerald-400 font-black hover:bg-emerald-200 dark:hover:bg-emerald-900/70'
                         : isFriday
-                        ? 'bg-white text-rose-600 hover:bg-rose-50 border border-slate-100'
-                        : 'bg-white text-slate-700 hover:bg-slate-100 border border-slate-100'
+                        ? 'bg-white dark:bg-slate-900 text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/60 border border-slate-100 dark:border-slate-800'
+                        : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 border border-slate-100 dark:border-slate-800'
                     }`}
                   >
                     {toPersianDigits(day)}
@@ -308,17 +308,17 @@ export const InvoiceDateModal: React.FC<InvoiceDateModalProps> = ({
           </div>
 
           {/* Selected Date Summary & Manual Input */}
-          <div className="bg-emerald-50/70 border border-emerald-200 rounded-2xl p-3 flex flex-col sm:flex-row items-center justify-between gap-2.5">
+          <div className="bg-emerald-50/70 dark:bg-emerald-950/45 border border-emerald-200 dark:border-emerald-800/70 rounded-2xl p-3 flex flex-col sm:flex-row items-center justify-between gap-2.5">
             <div className="text-right w-full sm:w-auto">
-              <span className="text-[10px] font-bold text-emerald-800 block">تاریخ انتخابی برای ثبت سند:</span>
-              <span className="text-xs sm:text-sm font-black text-emerald-950 flex items-center gap-1.5 mt-0.5">
-                <Clock className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
+              <span className="text-[10px] font-bold text-emerald-800 dark:text-emerald-300 block">تاریخ انتخابی برای ثبت سند:</span>
+              <span className="text-xs sm:text-sm font-black text-emerald-950 dark:text-emerald-200 flex items-center gap-1.5 mt-0.5">
+                <Clock className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400 shrink-0" />
                 <span>{selectedDatePersianDetails}</span>
               </span>
             </div>
 
             <div className="w-full sm:w-36 shrink-0">
-              <label className="text-[10px] text-slate-500 font-bold block mb-0.5 sm:text-left">
+              <label className="text-[10px] text-slate-500 dark:text-slate-400 font-bold block mb-0.5 sm:text-left">
                 ورود دستی:
               </label>
               <input
@@ -327,18 +327,18 @@ export const InvoiceDateModal: React.FC<InvoiceDateModalProps> = ({
                 onChange={(e) => handleInputChange(e.target.value)}
                 placeholder="۱۴۰۳/۰۷/۲۱"
                 dir="ltr"
-                className="w-full h-8 px-2.5 rounded-xl border border-slate-300 bg-white font-mono font-bold text-center text-xs text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                className="w-full h-8 px-2.5 rounded-xl border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 font-mono font-bold text-center text-xs text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-emerald-500"
               />
             </div>
           </div>
         </div>
 
         {/* Footer Actions */}
-        <div className="bg-slate-50 p-4 border-t border-slate-200 flex items-center justify-end gap-2">
+        <div className="bg-slate-50 dark:bg-slate-800/70 p-4 border-t border-slate-200 dark:border-slate-700/80 flex items-center justify-end gap-2">
           <button
             type="button"
             onClick={onClose}
-            className="px-4 py-2.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-100 active:scale-95 text-slate-700 font-bold text-xs transition-all cursor-pointer"
+            className="px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 active:scale-95 text-slate-700 dark:text-slate-200 font-bold text-xs transition-all cursor-pointer"
           >
             انصراف
           </button>

@@ -11,6 +11,7 @@ import {
 import { formatPrice, toPersianDigits, numberToPersianWords, getCurrentJalaliDate, cleanInvoiceNotes } from '../utils/jalali';
 import { StorageService } from '../utils/storage';
 import { printElementDirectly, printElementInNewWindow, generatePdfBlob, getInvoicePdfFilename, exportElementToPdf } from '../utils/pdfHelper';
+import { ThemeToggle } from './ThemeToggle';
 import { 
   Receipt, 
   Printer, 
@@ -764,7 +765,7 @@ export const PublicWebInvoiceView: React.FC<PublicWebInvoiceViewProps> = ({ toke
   // 1. Loading State (Clean Skeleton Loader)
   if (loading) {
     return (
-      <div className="min-h-screen bg-slate-100 font-['Vazirmatn']" dir="rtl">
+      <div className="min-h-screen bg-slate-100 dark:bg-slate-800 font-['Vazirmatn']" dir="rtl">
         <div className="bg-slate-900 border-b border-slate-800 px-4 py-3.5">
           <div className="max-w-5xl mx-auto flex items-center justify-between gap-4">
             <div className="flex items-center gap-3">
@@ -781,35 +782,35 @@ export const PublicWebInvoiceView: React.FC<PublicWebInvoiceViewProps> = ({ toke
           </div>
         </div>
         <div className="max-w-5xl mx-auto px-3 sm:px-6 py-6 space-y-4">
-          <div className="bg-white rounded-2xl border border-slate-200 p-4 flex items-center justify-between gap-4">
+          <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-700/80 p-4 flex items-center justify-between gap-4">
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-xl bg-slate-200 animate-pulse" />
+              <div className="w-10 h-10 rounded-xl bg-slate-200 dark:bg-slate-700 animate-pulse" />
               <div className="space-y-2">
-                <div className="h-4 w-44 rounded bg-slate-200 animate-pulse" />
-                <div className="h-3 w-32 rounded bg-slate-100 animate-pulse" />
+                <div className="h-4 w-44 rounded bg-slate-200 dark:bg-slate-700 animate-pulse" />
+                <div className="h-3 w-32 rounded bg-slate-100 dark:bg-slate-800 animate-pulse" />
               </div>
             </div>
-            <div className="h-9 w-28 rounded-xl bg-slate-200 animate-pulse" />
+            <div className="h-9 w-28 rounded-xl bg-slate-200 dark:bg-slate-700 animate-pulse" />
           </div>
-          <div className="bg-white rounded-3xl border border-slate-200 p-6 sm:p-8 space-y-6">
-            <div className="flex justify-between pb-6 border-b border-slate-100">
+          <div className="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-700/80 p-6 sm:p-8 space-y-6">
+            <div className="flex justify-between pb-6 border-b border-slate-100 dark:border-slate-800">
               <div className="space-y-2.5">
-                <div className="h-5 w-48 rounded bg-slate-200 animate-pulse" />
-                <div className="h-3.5 w-32 rounded bg-slate-100 animate-pulse" />
+                <div className="h-5 w-48 rounded bg-slate-200 dark:bg-slate-700 animate-pulse" />
+                <div className="h-3.5 w-32 rounded bg-slate-100 dark:bg-slate-800 animate-pulse" />
               </div>
               <div className="space-y-2.5 flex flex-col items-end">
-                <div className="h-6 w-28 rounded-lg bg-slate-200 animate-pulse" />
-                <div className="h-3.5 w-24 rounded bg-slate-100 animate-pulse" />
+                <div className="h-6 w-28 rounded-lg bg-slate-200 dark:bg-slate-700 animate-pulse" />
+                <div className="h-3.5 w-24 rounded bg-slate-100 dark:bg-slate-800 animate-pulse" />
               </div>
             </div>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              <div className="h-28 rounded-2xl bg-slate-100 animate-pulse" />
-              <div className="h-28 rounded-2xl bg-slate-100 animate-pulse" />
+              <div className="h-28 rounded-2xl bg-slate-100 dark:bg-slate-800 animate-pulse" />
+              <div className="h-28 rounded-2xl bg-slate-100 dark:bg-slate-800 animate-pulse" />
             </div>
             <div className="space-y-2.5">
-              <div className="h-10 w-full rounded-xl bg-slate-200/80 animate-pulse" />
-              <div className="h-10 w-full rounded-xl bg-slate-100 animate-pulse" />
-              <div className="h-10 w-full rounded-xl bg-slate-100 animate-pulse" />
+              <div className="h-10 w-full rounded-xl bg-slate-200/80 dark:bg-slate-700/80 animate-pulse" />
+              <div className="h-10 w-full rounded-xl bg-slate-100 dark:bg-slate-800 animate-pulse" />
+              <div className="h-10 w-full rounded-xl bg-slate-100 dark:bg-slate-800 animate-pulse" />
             </div>
           </div>
         </div>
@@ -820,39 +821,42 @@ export const PublicWebInvoiceView: React.FC<PublicWebInvoiceViewProps> = ({ toke
   // 2. PIN Password Entry State
   if (pinRequired) {
     return (
-      <div className="min-h-screen bg-gradient-to-b from-slate-950 via-slate-900 to-slate-950 flex flex-col items-center justify-center p-4 font-['Vazirmatn']" dir="rtl">
-        <div className="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl border border-slate-200 text-center animate-in fade-in zoom-in-95 duration-200">
-          <div className="w-16 h-16 rounded-3xl bg-indigo-50 text-indigo-600 border border-indigo-200 flex items-center justify-center mx-auto mb-4 shadow-sm">
+      <div className="min-h-screen bg-gradient-to-b from-slate-100 via-slate-50 to-slate-200 dark:from-slate-950 dark:via-slate-900 dark:to-slate-950 flex flex-col items-center justify-center p-4 font-['Vazirmatn'] relative transition-colors duration-200" dir="rtl">
+        <div className="absolute top-4 left-4">
+          <ThemeToggle variant="icon" />
+        </div>
+        <div className="bg-white dark:bg-slate-900 rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl border border-slate-200 dark:border-slate-800 text-center animate-in fade-in zoom-in-95 duration-200">
+          <div className="w-16 h-16 rounded-3xl bg-indigo-50 dark:bg-indigo-950/50 text-indigo-600 dark:text-indigo-400 border border-indigo-200 dark:border-indigo-800/70 flex items-center justify-center mx-auto mb-4 shadow-sm">
             <Lock className="w-8 h-8" />
           </div>
 
-          <span className="text-[11px] font-bold text-indigo-700 bg-indigo-50 px-3 py-1 rounded-full border border-indigo-200 inline-block mb-3">
+          <span className="text-[11px] font-bold text-indigo-700 dark:text-indigo-300 bg-indigo-50 dark:bg-indigo-950/50 px-3 py-1 rounded-full border border-indigo-200 dark:border-indigo-800/70 inline-block mb-3">
             حفاظت شده با رمز عبور
           </span>
 
-          <h2 className="text-lg sm:text-xl font-black text-slate-900 mb-1.5">
+          <h2 className="text-lg sm:text-xl font-black text-slate-900 dark:text-slate-100 mb-1.5">
             ورود به نسخه تحت وب فاکتور
           </h2>
 
           {storeMeta.storeName && (
-            <p className="text-xs font-bold text-slate-700 mb-1">
+            <p className="text-xs font-bold text-slate-700 dark:text-slate-200 mb-1">
               {storeMeta.storeName}
             </p>
           )}
 
           {storeMeta.invoiceNumber && (
-            <p className="text-xs text-slate-500 mb-5">
-              شماره فاکتور: <span className="font-mono font-bold text-indigo-700 bg-slate-100 px-2 py-0.5 rounded">{toPersianDigits(storeMeta.invoiceNumber)}</span>
+            <p className="text-xs text-slate-500 dark:text-slate-400 mb-5">
+              شماره فاکتور: <span className="font-mono font-bold text-indigo-700 dark:text-indigo-300 bg-slate-100 dark:bg-slate-800 px-2 py-0.5 rounded">{toPersianDigits(storeMeta.invoiceNumber)}</span>
             </p>
           )}
 
-          <p className="text-xs text-slate-600 leading-relaxed mb-5 bg-slate-50 p-3 rounded-2xl border border-slate-200">
+          <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed mb-5 bg-slate-50 dark:bg-slate-800/70 p-3 rounded-2xl border border-slate-200 dark:border-slate-700/80">
             جهت حفظ محرمانگی مالی، این فاکتور با پین‌کد امنیتی محافظت شده است. لطفاً رمز عبور اعلام‌شده توسط فروشگاه را وارد نمایید.
           </p>
 
           <form onSubmit={handlePinSubmit} className="space-y-4">
             <div className="space-y-1.5 text-right">
-              <label className="text-xs font-bold text-slate-700 block text-center">
+              <label className="text-xs font-bold text-slate-700 dark:text-slate-200 block text-center">
                 رمز عبور / پین کد فاکتور:
               </label>
               <input
@@ -865,12 +869,12 @@ export const PublicWebInvoiceView: React.FC<PublicWebInvoiceViewProps> = ({ toke
                   setPinInput(e.target.value);
                   setPinError('');
                 }}
-                className="w-full text-center text-xl tracking-widest font-mono font-bold py-3 px-4 border border-slate-300 rounded-2xl focus:ring-4 focus:ring-indigo-500/20 focus:border-indigo-500 outline-none transition-all shadow-inner"
+                className="w-full text-center text-xl tracking-widest font-mono font-bold py-3 px-4 border border-slate-300 dark:border-slate-600 rounded-2xl focus:ring-4 focus:ring-indigo-500/20 focus:border-indigo-500 outline-none transition-all shadow-inner"
               />
             </div>
 
             {pinError && (
-              <div className="p-2.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs font-bold flex items-center justify-center gap-1.5">
+              <div className="p-2.5 rounded-xl bg-rose-50 dark:bg-rose-950/50 border border-rose-200 dark:border-rose-800/70 text-rose-700 dark:text-rose-300 text-xs font-bold flex items-center justify-center gap-1.5">
                 <AlertCircle className="w-4 h-4 shrink-0" />
                 <span>{pinError}</span>
               </div>
@@ -902,17 +906,20 @@ export const PublicWebInvoiceView: React.FC<PublicWebInvoiceViewProps> = ({ toke
   // 3. Error / Expired State
   if (errorMessage || !invoice) {
     return (
-      <div className="min-h-screen bg-slate-950 flex flex-col items-center justify-center p-4 font-['Vazirmatn']" dir="rtl">
-        <div className="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl border border-slate-200 text-center animate-in fade-in zoom-in-95 duration-200">
-          <div className="w-16 h-16 rounded-3xl bg-amber-50 text-amber-600 border border-amber-200 flex items-center justify-center mx-auto mb-4 shadow-sm">
+      <div className="min-h-screen bg-slate-100 dark:bg-slate-950 flex flex-col items-center justify-center p-4 font-['Vazirmatn'] relative transition-colors duration-200" dir="rtl">
+        <div className="absolute top-4 left-4">
+          <ThemeToggle variant="icon" />
+        </div>
+        <div className="bg-white dark:bg-slate-900 rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl border border-slate-200 dark:border-slate-800 text-center animate-in fade-in zoom-in-95 duration-200">
+          <div className="w-16 h-16 rounded-3xl bg-amber-50 dark:bg-amber-950/50 text-amber-600 dark:text-amber-400 border border-amber-200 dark:border-amber-800/70 flex items-center justify-center mx-auto mb-4 shadow-sm">
             <ShieldAlert className="w-8 h-8" />
           </div>
 
-          <h2 className="text-base sm:text-lg font-black text-slate-900 mb-2">
+          <h2 className="text-base sm:text-lg font-black text-slate-900 dark:text-slate-100 mb-2">
             عدم دسترسی به فاکتور آنلاین
           </h2>
 
-          <p className="text-xs sm:text-sm text-slate-600 leading-relaxed mb-6 bg-amber-50/70 p-3.5 rounded-2xl border border-amber-200/80">
+          <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-6 bg-amber-50/70 dark:bg-amber-950/45 p-3.5 rounded-2xl border border-amber-200/80 dark:border-amber-800/70">
             {errorMessage || 'این پیوند نامعتبر است، منقضی شده یا دسترسی به آن توسط صادرکننده باطل شده است.'}
           </p>
 
@@ -942,9 +949,9 @@ export const PublicWebInvoiceView: React.FC<PublicWebInvoiceViewProps> = ({ toke
   const allowPdf = shareLink?.allowPdfDownload !== false;
 
   return (
-    <div className="min-h-screen bg-slate-100 text-slate-900 pb-16 font-['Vazirmatn'] selection:bg-emerald-500 selection:text-white" dir="rtl">
+    <div className="min-h-screen bg-slate-100 dark:bg-slate-800 text-slate-900 dark:text-slate-100 pb-16 font-['Vazirmatn'] selection:bg-emerald-500 selection:text-white" dir="rtl">
       {/* Top Header Bar */}
-      <header className="no-print bg-slate-900 text-white sticky top-0 z-40 shadow-lg border-b border-slate-800">
+      <header className="no-print bg-slate-900 dark:bg-slate-800 text-white sticky top-0 z-40 shadow-lg border-b border-slate-800">
         <div className="max-w-5xl mx-auto px-3 sm:px-6 py-2.5 flex items-center justify-between gap-3">
           {/* Brand & Store Name */}
           <div className="flex items-center gap-2.5 min-w-0">
@@ -976,6 +983,7 @@ export const PublicWebInvoiceView: React.FC<PublicWebInvoiceViewProps> = ({ toke
 
           {/* Quick Header Actions */}
           <div className="flex items-center gap-1.5 shrink-0">
+            <ThemeToggle variant="icon" className="bg-slate-800/90 hover:bg-slate-700 text-slate-200 border-slate-700 dark:bg-slate-800 dark:border-slate-700" />
             <button
               type="button"
               onClick={handleRefreshData}
@@ -1126,31 +1134,31 @@ export const PublicWebInvoiceView: React.FC<PublicWebInvoiceViewProps> = ({ toke
         {activeTab === 'current' && hasDisplayableInvoice && (
           <div className="space-y-4">
             {/* Quick Status Bar for Active Invoice */}
-            <div className="no-print bg-white rounded-2xl p-3.5 sm:p-4 border border-slate-200/90 shadow-2xs flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div className="no-print bg-white dark:bg-slate-900 rounded-2xl p-3.5 sm:p-4 border border-slate-200/90 dark:border-slate-700/80 shadow-2xs flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div className="flex items-center gap-3">
                 <div className={`w-10 h-10 rounded-2xl flex items-center justify-center shrink-0 ${
-                  isPaid ? 'bg-emerald-100 text-emerald-700' :
-                  isPartial ? 'bg-amber-100 text-amber-700' : 'bg-rose-100 text-rose-700'
+                  isPaid ? 'bg-emerald-100 dark:bg-emerald-950/70 text-emerald-700 dark:text-emerald-300' :
+                  isPartial ? 'bg-amber-100 dark:bg-amber-950/70 text-amber-700 dark:text-amber-300' : 'bg-rose-100 dark:bg-rose-950/70 text-rose-700 dark:text-rose-300'
                 }`}>
                   {isPaid ? <CheckCircle2 className="w-5 h-5" /> :
                    isPartial ? <Clock className="w-5 h-5" /> : <AlertCircle className="w-5 h-5" />}
                 </div>
                 <div>
                   <div className="flex items-center gap-2 flex-wrap">
-                    <span className="font-bold text-sm text-slate-900 tabular-nums">
+                    <span className="font-bold text-sm text-slate-900 dark:text-slate-100 tabular-nums">
                       {currInv.isProforma ? 'پیش‌فاکتور شماره' : 'فاکتور فروش شماره'} {toPersianDigits(currInv.invoiceNumber)}
                     </span>
                     <span className={`text-[11px] font-bold px-2 py-0.5 rounded-md ${
-                      isPaid ? 'bg-emerald-50 text-emerald-700 border border-emerald-200' :
-                      isPartial ? 'bg-amber-50 text-amber-700 border border-amber-200' :
-                      'bg-rose-50 text-rose-700 border border-rose-200'
+                      isPaid ? 'bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800/70' :
+                      isPartial ? 'bg-amber-50 dark:bg-amber-950/50 text-amber-700 dark:text-amber-300 border border-amber-200 dark:border-amber-800/70' :
+                      'bg-rose-50 dark:bg-rose-950/50 text-rose-700 dark:text-rose-300 border border-rose-200 dark:border-rose-800/70'
                     }`}>
                       {isPaid ? 'کاملاً پرداخت و تسویه شده' :
                        isPartial ? `پرداخت بخشی (${formatPrice(currInv.paidAmount, settings?.currency || 'تومان')} دریافت شد)` :
                        'پرداخت نشده / نسیه'}
                     </span>
                   </div>
-                  <p className="text-xs text-slate-500 mt-0.5 tabular-nums">
+                  <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5 tabular-nums">
                     تاریخ صدور: {toPersianDigits(currInv.date)}
                     {currInv.dueDate && ` • سررسید: ${toPersianDigits(currInv.dueDate)}`}
                   </p>
@@ -1164,17 +1172,17 @@ export const PublicWebInvoiceView: React.FC<PublicWebInvoiceViewProps> = ({ toke
                     type="button"
                     onClick={handleDownloadPdf}
                     disabled={isExportingPdf}
-                    className="min-h-[44px] px-3.5 py-2 bg-emerald-50 hover:bg-emerald-100 disabled:opacity-50 text-emerald-800 rounded-xl text-xs font-bold flex items-center gap-1.5 transition-colors cursor-pointer border border-emerald-200"
+                    className="min-h-[44px] px-3.5 py-2 bg-emerald-50 dark:bg-emerald-950/50 hover:bg-emerald-100 dark:hover:bg-emerald-900/60 disabled:opacity-50 text-emerald-800 dark:text-emerald-300 rounded-xl text-xs font-bold flex items-center gap-1.5 transition-colors cursor-pointer border border-emerald-200 dark:border-emerald-800/70"
                   >
-                    <Download className="w-4 h-4 text-emerald-600" />
+                    <Download className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
                     <span>دانلود PDF</span>
                   </button>
                   <button
                     type="button"
                     onClick={handlePrint}
-                    className="min-h-[44px] px-3.5 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl text-xs font-bold flex items-center gap-1.5 transition-colors cursor-pointer border border-slate-200"
+                    className="min-h-[44px] px-3.5 py-2 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 rounded-xl text-xs font-bold flex items-center gap-1.5 transition-colors cursor-pointer border border-slate-200 dark:border-slate-700/80"
                   >
-                    <Printer className="w-4 h-4 text-slate-600" />
+                    <Printer className="w-4 h-4 text-slate-600 dark:text-slate-300" />
                     <span>چاپ</span>
                   </button>
                 </div>
@@ -1578,22 +1586,22 @@ export const PublicWebInvoiceView: React.FC<PublicWebInvoiceViewProps> = ({ toke
 
             {/* Customer Statement Summary Banner & Direct Link on Invoice View */}
             {showCustomerStatement && (
-              <div className="no-print bg-white rounded-3xl p-4 sm:p-5 border border-emerald-200 shadow-xs flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-4">
+              <div className="no-print bg-white dark:bg-slate-900 rounded-3xl p-4 sm:p-5 border border-emerald-200 dark:border-emerald-800/70 shadow-xs flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-4">
                 <div className="flex items-start sm:items-center gap-3">
-                  <div className="w-11 h-11 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-600 flex items-center justify-center shrink-0">
+                  <div className="w-11 h-11 rounded-2xl bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200 dark:border-emerald-800/70 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0">
                     <ReceiptText className="w-5 h-5" />
                   </div>
                   <div>
                     <div className="flex items-center gap-2 flex-wrap">
-                      <h3 className="text-xs sm:text-sm font-black text-slate-900">
+                      <h3 className="text-xs sm:text-sm font-black text-slate-900 dark:text-slate-100">
                         صورتحساب کامل و وضعیت کل حساب شما
                       </h3>
                       <span className={`px-2 py-0.5 rounded-lg text-[10px] font-bold border ${
                         (customerLedger?.balance || 0) > 0
-                          ? 'bg-rose-50 text-rose-700 border-rose-200'
+                          ? 'bg-rose-50 dark:bg-rose-950/50 text-rose-700 dark:text-rose-300 border-rose-200 dark:border-rose-800/70'
                           : (customerLedger?.balance || 0) < 0
-                          ? 'bg-blue-50 text-blue-700 border-blue-200'
-                          : 'bg-emerald-50 text-emerald-700 border-emerald-200'
+                          ? 'bg-blue-50 dark:bg-blue-950/50 text-blue-700 dark:text-blue-300 border-blue-200 dark:border-blue-800/70'
+                          : 'bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-300 border-emerald-200 dark:border-emerald-800/70'
                       }`}>
                         {(customerLedger?.balance || 0) > 0
                           ? `بدهکار: ${formatPrice(customerLedger?.balance || 0, settings?.currency || 'تومان')}`
@@ -1602,12 +1610,12 @@ export const PublicWebInvoiceView: React.FC<PublicWebInvoiceViewProps> = ({ toke
                           : 'تسویه کامل (۰)'}
                       </span>
                     </div>
-                    <p className="text-[11px] text-slate-500 mt-1">
-                      مجموع کل خریدها: <strong className="font-mono text-slate-800">{formatPrice(customerLedger?.totalDebit ?? customerLedger?.totalPurchases ?? 0, settings?.currency || 'تومان')}</strong>
+                    <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-1">
+                      مجموع کل خریدها: <strong className="font-mono text-slate-800 dark:text-slate-100">{formatPrice(customerLedger?.totalDebit ?? customerLedger?.totalPurchases ?? 0, settings?.currency || 'تومان')}</strong>
                       {' • '}
-                      مجموع پرداختی‌ها: <strong className="font-mono text-emerald-700">{formatPrice(customerLedger?.totalCredit ?? customerLedger?.totalPaid ?? 0, settings?.currency || 'تومان')}</strong>
+                      مجموع پرداختی‌ها: <strong className="font-mono text-emerald-700 dark:text-emerald-300">{formatPrice(customerLedger?.totalCredit ?? customerLedger?.totalPaid ?? 0, settings?.currency || 'تومان')}</strong>
                       {' • '}
-                      تعداد کل تراکنش‌ها: <strong className="font-mono text-slate-800">{toPersianDigits(fullStatementEntries.length)} ردیف</strong>
+                      تعداد کل تراکنش‌ها: <strong className="font-mono text-slate-800 dark:text-slate-100">{toPersianDigits(fullStatementEntries.length)} ردیف</strong>
                     </p>
                   </div>
                 </div>
@@ -1645,9 +1653,9 @@ export const PublicWebInvoiceView: React.FC<PublicWebInvoiceViewProps> = ({ toke
                   type="button"
                   onClick={handleDownloadPdf}
                   disabled={isExportingPdf}
-                  className="min-h-[44px] flex items-center justify-center gap-2 bg-white hover:bg-slate-50 active:scale-98 text-slate-800 border border-slate-300 py-3 px-4 rounded-2xl font-bold text-xs sm:text-sm shadow-2xs transition-all cursor-pointer"
+                  className="min-h-[44px] flex items-center justify-center gap-2 bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800/70 active:scale-98 text-slate-800 dark:text-slate-100 border border-slate-300 dark:border-slate-600 py-3 px-4 rounded-2xl font-bold text-xs sm:text-sm shadow-2xs transition-all cursor-pointer"
                 >
-                  <Download className="w-4 h-4 text-slate-600" />
+                  <Download className="w-4 h-4 text-slate-600 dark:text-slate-300" />
                   <span>دانلود فایل PDF فاکتور</span>
                 </button>
               )}
@@ -1668,14 +1676,14 @@ export const PublicWebInvoiceView: React.FC<PublicWebInvoiceViewProps> = ({ toke
         {activeTab === 'invoices' && (
           <div className="space-y-4">
             {/* Header & Filters */}
-            <div className="bg-white rounded-2xl p-4 border border-slate-200 shadow-2xs space-y-3">
+            <div className="bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-200 dark:border-slate-700/80 shadow-2xs space-y-3">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <div>
-                  <h2 className="text-base font-bold text-slate-900 flex items-center gap-2">
-                    <FileSpreadsheet className="w-5 h-5 text-emerald-600" />
+                  <h2 className="text-base font-bold text-slate-900 dark:text-slate-100 flex items-center gap-2">
+                    <FileSpreadsheet className="w-5 h-5 text-emerald-600 dark:text-emerald-400" />
                     <span>آرشیو تمام فاکتورهای شما ({toPersianDigits(customerInvoices.length)} فاکتور)</span>
                   </h2>
-                  <p className="text-xs text-slate-500 mt-0.5">
+                  <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
                     شما می‌توانید با لمس هر فاکتور، متن کامل و جزئیات آن را فوراً مشاهده نمایید.
                   </p>
                 </div>
@@ -1688,13 +1696,13 @@ export const PublicWebInvoiceView: React.FC<PublicWebInvoiceViewProps> = ({ toke
                     placeholder="جستجو در فاکتورها..."
                     value={searchInvoices}
                     onChange={(e) => setSearchInvoices(e.target.value)}
-                    className="w-full pl-3 pr-9 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs outline-none focus:border-emerald-500 focus:bg-white transition-colors"
+                    className="w-full pl-3 pr-9 py-2 bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700/80 rounded-xl text-xs outline-none focus:border-emerald-500 focus:bg-white dark:focus:bg-slate-900 transition-colors"
                   />
                   {searchInvoices && (
                     <button
                       type="button"
                       onClick={() => setSearchInvoices('')}
-                      className="absolute left-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 cursor-pointer"
+                      className="absolute left-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 cursor-pointer"
                     >
                       <X className="w-3.5 h-3.5" />
                     </button>
@@ -1703,14 +1711,14 @@ export const PublicWebInvoiceView: React.FC<PublicWebInvoiceViewProps> = ({ toke
               </div>
 
               {/* Status Tabs */}
-              <div className="flex items-center gap-1.5 flex-wrap pt-2 border-t border-slate-100 text-xs">
+              <div className="flex items-center gap-1.5 flex-wrap pt-2 border-t border-slate-100 dark:border-slate-800 text-xs">
                 <button
                   type="button"
                   onClick={() => setFilterInvoiceStatus('all')}
                   className={`px-3 py-1.5 rounded-lg font-bold transition-all cursor-pointer ${
                     filterInvoiceStatus === 'all'
-                      ? 'bg-slate-900 text-white shadow-xs'
-                      : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
+                      ? 'bg-slate-900 dark:bg-slate-800 text-white shadow-xs'
+                      : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700'
                   }`}
                 >
                   همه ({toPersianDigits(customerInvoices.length)})
@@ -1721,7 +1729,7 @@ export const PublicWebInvoiceView: React.FC<PublicWebInvoiceViewProps> = ({ toke
                   className={`px-3 py-1.5 rounded-lg font-bold transition-all cursor-pointer ${
                     filterInvoiceStatus === 'paid'
                       ? 'bg-emerald-600 text-white shadow-xs'
-                      : 'bg-emerald-50 text-emerald-700 hover:bg-emerald-100'
+                      : 'bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-300 hover:bg-emerald-100 dark:hover:bg-emerald-900/60'
                   }`}
                 >
                   تسویه شده
@@ -1732,7 +1740,7 @@ export const PublicWebInvoiceView: React.FC<PublicWebInvoiceViewProps> = ({ toke
                   className={`px-3 py-1.5 rounded-lg font-bold transition-all cursor-pointer ${
                     filterInvoiceStatus === 'unpaid'
                       ? 'bg-rose-600 text-white shadow-xs'
-                      : 'bg-rose-50 text-rose-700 hover:bg-rose-100'
+                      : 'bg-rose-50 dark:bg-rose-950/50 text-rose-700 dark:text-rose-300 hover:bg-rose-100 dark:hover:bg-rose-900/60'
                   }`}
                 >
                   پرداخت نشده / نسیه
@@ -1743,7 +1751,7 @@ export const PublicWebInvoiceView: React.FC<PublicWebInvoiceViewProps> = ({ toke
                   className={`px-3 py-1.5 rounded-lg font-bold transition-all cursor-pointer ${
                     filterInvoiceStatus === 'partial'
                       ? 'bg-amber-600 text-white shadow-xs'
-                      : 'bg-amber-50 text-amber-700 hover:bg-amber-100'
+                      : 'bg-amber-50 dark:bg-amber-950/50 text-amber-700 dark:text-amber-300 hover:bg-amber-100 dark:hover:bg-amber-900/60'
                   }`}
                 >
                   پرداخت بخشی
@@ -1754,7 +1762,7 @@ export const PublicWebInvoiceView: React.FC<PublicWebInvoiceViewProps> = ({ toke
                   className={`px-3 py-1.5 rounded-lg font-bold transition-all cursor-pointer ${
                     filterInvoiceStatus === 'proforma'
                       ? 'bg-indigo-600 text-white shadow-xs'
-                      : 'bg-indigo-50 text-indigo-700 hover:bg-indigo-100'
+                      : 'bg-indigo-50 dark:bg-indigo-950/50 text-indigo-700 dark:text-indigo-300 hover:bg-indigo-100 dark:hover:bg-indigo-900/60'
                   }`}
                 >
                   پیش‌فاکتورها
@@ -1764,9 +1772,9 @@ export const PublicWebInvoiceView: React.FC<PublicWebInvoiceViewProps> = ({ toke
 
             {/* Invoices List Grid */}
             {filteredInvoices.length === 0 ? (
-              <div className="bg-white rounded-2xl p-12 text-center border border-slate-200">
+              <div className="bg-white dark:bg-slate-900 rounded-2xl p-12 text-center border border-slate-200 dark:border-slate-700/80">
                 <Inbox className="w-12 h-12 text-slate-300 mx-auto mb-3" />
-                <h3 className="text-sm font-bold text-slate-700 mb-1">فاکتوری با این مشخصات یافت نشد</h3>
+                <h3 className="text-sm font-bold text-slate-700 dark:text-slate-200 mb-1">فاکتوری با این مشخصات یافت نشد</h3>
                 <p className="text-xs text-slate-400">عبارت جستجو یا فیلتر وضعیت را بررسی فرمایید.</p>
               </div>
             ) : (
@@ -1785,18 +1793,18 @@ export const PublicWebInvoiceView: React.FC<PublicWebInvoiceViewProps> = ({ toke
                         setActiveTab('current');
                         window.scrollTo({ top: 0, behavior: 'smooth' });
                       }}
-                      className={`bg-white rounded-2xl p-4 border transition-all cursor-pointer hover:shadow-md hover:border-emerald-400/80 relative space-y-3 ${
-                        isCurrent ? 'ring-2 ring-emerald-500 border-emerald-500' : 'border-slate-200'
+                      className={`bg-white dark:bg-slate-900 rounded-2xl p-4 border transition-all cursor-pointer hover:shadow-md hover:border-emerald-400/80 relative space-y-3 ${
+                        isCurrent ? 'ring-2 ring-emerald-500 border-emerald-500' : 'border-slate-200 dark:border-slate-700/80'
                       }`}
                     >
                       <div className="flex items-start justify-between gap-2">
                         <div className="min-w-0">
                           <div className="flex items-center gap-2 flex-wrap">
-                            <span className="font-black text-slate-900 text-sm">
+                            <span className="font-black text-slate-900 dark:text-slate-100 text-sm">
                               {inv.isProforma ? 'پیش‌فاکتور' : 'فاکتور فروش'} {toPersianDigits(inv.invoiceNumber)}
                             </span>
                             {isCurrent && (
-                              <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800">
+                              <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-950/70 text-emerald-800 dark:text-emerald-300">
                                 در حال مشاهده
                               </span>
                             )}
@@ -1807,10 +1815,10 @@ export const PublicWebInvoiceView: React.FC<PublicWebInvoiceViewProps> = ({ toke
                         </div>
 
                         <span className={`text-[11px] font-bold px-2.5 py-1 rounded-xl shrink-0 ${
-                          isInvPaid ? 'bg-emerald-50 text-emerald-700 border border-emerald-200' :
-                          isInvPartial ? 'bg-amber-50 text-amber-700 border border-amber-200' :
-                          inv.isProforma ? 'bg-indigo-50 text-indigo-700 border border-indigo-200' :
-                          'bg-rose-50 text-rose-700 border border-rose-200'
+                          isInvPaid ? 'bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800/70' :
+                          isInvPartial ? 'bg-amber-50 dark:bg-amber-950/50 text-amber-700 dark:text-amber-300 border border-amber-200 dark:border-amber-800/70' :
+                          inv.isProforma ? 'bg-indigo-50 dark:bg-indigo-950/50 text-indigo-700 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800/70' :
+                          'bg-rose-50 dark:bg-rose-950/50 text-rose-700 dark:text-rose-300 border border-rose-200 dark:border-rose-800/70'
                         }`}>
                           {isInvPaid ? 'تسویه شده' :
                            isInvPartial ? 'بخشی پرداخت‌شده' :
@@ -1819,15 +1827,15 @@ export const PublicWebInvoiceView: React.FC<PublicWebInvoiceViewProps> = ({ toke
                       </div>
 
                       {/* Items Preview */}
-                      <div className="bg-slate-50 p-2.5 rounded-xl border border-slate-100 text-xs text-slate-600 line-clamp-1">
+                      <div className="bg-slate-50 dark:bg-slate-800/70 p-2.5 rounded-xl border border-slate-100 dark:border-slate-800 text-xs text-slate-600 dark:text-slate-300 line-clamp-1">
                         {(inv.items || []).map((it) => it.productName).join(' ، ') || 'اقلام کالا'}
                       </div>
 
                       {/* Financial Figures & Action */}
-                      <div className="pt-2 border-t border-slate-100 flex items-center justify-between text-xs">
+                      <div className="pt-2 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs">
                         <div>
                           <span className="text-[11px] text-slate-400 block">مبلغ نهایی:</span>
-                          <span className="font-bold font-mono text-slate-900 text-sm">
+                          <span className="font-bold font-mono text-slate-900 dark:text-slate-100 text-sm">
                             {formatPrice(inv.finalTotal, settings?.currency || 'تومان')}
                           </span>
                         </div>
@@ -1835,13 +1843,13 @@ export const PublicWebInvoiceView: React.FC<PublicWebInvoiceViewProps> = ({ toke
                         {invRemDebt > 0 && !inv.isProforma && (
                           <div className="text-left">
                             <span className="text-[11px] text-rose-500 block">مانده بدهی:</span>
-                            <span className="font-bold font-mono text-rose-700 text-xs">
+                            <span className="font-bold font-mono text-rose-700 dark:text-rose-300 text-xs">
                               {formatPrice(invRemDebt, settings?.currency || 'تومان')}
                             </span>
                           </div>
                         )}
 
-                        <span className="inline-flex items-center gap-1 text-emerald-700 font-bold text-xs bg-emerald-50 hover:bg-emerald-100 px-3 py-1.5 rounded-xl transition-colors">
+                        <span className="inline-flex items-center gap-1 text-emerald-700 dark:text-emerald-300 font-bold text-xs bg-emerald-50 dark:bg-emerald-950/50 hover:bg-emerald-100 dark:hover:bg-emerald-900/60 px-3 py-1.5 rounded-xl transition-colors">
                           <Eye className="w-3.5 h-3.5" />
                           <span>مشاهده</span>
                         </span>
@@ -1886,7 +1894,7 @@ export const PublicWebInvoiceView: React.FC<PublicWebInvoiceViewProps> = ({ toke
 
             {/* Search & Payment Method Filter Bar */}
             {onlyDeposits.length > 0 && (
-              <div className="bg-white rounded-2xl p-3.5 border border-slate-200 space-y-3">
+              <div className="bg-white dark:bg-slate-900 rounded-2xl p-3.5 border border-slate-200 dark:border-slate-700/80 space-y-3">
                 <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2.5">
                   <div className="relative flex-1">
                     <Search className="w-4 h-4 text-slate-400 absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none" />
@@ -1895,13 +1903,13 @@ export const PublicWebInvoiceView: React.FC<PublicWebInvoiceViewProps> = ({ toke
                       placeholder="جستجو در واریزی‌ها (شماره فاکتور، کد پیگیری، نام بانک، تاریخ یا مبلغ)..."
                       value={depositSearch}
                       onChange={(e) => setDepositSearch(e.target.value)}
-                      className="w-full pr-9 pl-8 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs outline-none focus:border-emerald-500 focus:bg-white transition-colors"
+                      className="w-full pr-9 pl-8 py-2 bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700/80 rounded-xl text-xs outline-none focus:border-emerald-500 focus:bg-white dark:focus:bg-slate-900 transition-colors"
                     />
                     {depositSearch && (
                       <button
                         type="button"
                         onClick={() => setDepositSearch('')}
-                        className="absolute left-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 cursor-pointer"
+                        className="absolute left-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 cursor-pointer"
                       >
                         <X className="w-3.5 h-3.5" />
                       </button>
@@ -1923,7 +1931,7 @@ export const PublicWebInvoiceView: React.FC<PublicWebInvoiceViewProps> = ({ toke
                         className={`px-3 py-1.5 rounded-xl text-[11px] font-bold transition-colors cursor-pointer border ${
                           depositMethodFilter === item.id
                             ? 'bg-emerald-600 text-white border-emerald-600'
-                            : 'bg-slate-50 text-slate-600 border-slate-200 hover:bg-slate-100'
+                            : 'bg-slate-50 dark:bg-slate-800/70 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700/80 hover:bg-slate-100 dark:hover:bg-slate-800'
                         }`}
                       >
                         {item.label}
@@ -1936,15 +1944,15 @@ export const PublicWebInvoiceView: React.FC<PublicWebInvoiceViewProps> = ({ toke
 
             {/* Deposits List */}
             {onlyDeposits.length === 0 ? (
-              <div className="bg-white rounded-2xl p-12 text-center border border-slate-200">
+              <div className="bg-white dark:bg-slate-900 rounded-2xl p-12 text-center border border-slate-200 dark:border-slate-700/80">
                 <DollarSign className="w-12 h-12 text-slate-300 mx-auto mb-3" />
-                <h3 className="text-sm font-bold text-slate-700 mb-1">هیچ واریزی یا پرداختی ثبت نشده است</h3>
+                <h3 className="text-sm font-bold text-slate-700 dark:text-slate-200 mb-1">هیچ واریزی یا پرداختی ثبت نشده است</h3>
                 <p className="text-xs text-slate-400">به محض ثبت واریز وجه یا چک، سوابق در این قسمت نمایش داده خواهد شد.</p>
               </div>
             ) : filteredDeposits.length === 0 ? (
-              <div className="bg-white rounded-2xl p-10 text-center border border-slate-200 space-y-2">
+              <div className="bg-white dark:bg-slate-900 rounded-2xl p-10 text-center border border-slate-200 dark:border-slate-700/80 space-y-2">
                 <Inbox className="w-10 h-10 text-slate-300 mx-auto" />
-                <h3 className="text-sm font-bold text-slate-700">پرداختی با این فیلتر یافت نشد</h3>
+                <h3 className="text-sm font-bold text-slate-700 dark:text-slate-200">پرداختی با این فیلتر یافت نشد</h3>
                 <button
                   type="button"
                   onClick={() => {
@@ -1957,53 +1965,53 @@ export const PublicWebInvoiceView: React.FC<PublicWebInvoiceViewProps> = ({ toke
                 </button>
               </div>
             ) : (
-              <div className="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-2xs">
-                <div className="p-4 border-b border-slate-100 font-bold text-xs text-slate-700 flex items-center justify-between">
+              <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-700/80 overflow-hidden shadow-2xs">
+                <div className="p-4 border-b border-slate-100 dark:border-slate-800 font-bold text-xs text-slate-700 dark:text-slate-200 flex items-center justify-between">
                   <span>ریز واریزها و فیش‌های بانکی تاییدشده</span>
                   <span className="text-slate-400 font-normal tabular-nums">{toPersianDigits(filteredDeposits.length)} ردیف</span>
                 </div>
 
-                <div className="divide-y divide-slate-100">
+                <div className="divide-y divide-slate-100 dark:divide-slate-800">
                   {filteredDeposits.map((dep, idx) => {
                     const methodLabel = dep.paymentMethod
                       ? depositMethodLabels[String(dep.paymentMethod).toLowerCase()] || dep.paymentMethod
                       : null;
                     return (
-                      <div key={dep.id || idx} className="p-4 hover:bg-slate-50/70 transition-colors flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
+                      <div key={dep.id || idx} className="p-4 hover:bg-slate-50/70 dark:hover:bg-slate-800/60 transition-colors flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
                         <div className="flex items-start gap-3">
-                          <div className="w-9 h-9 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center shrink-0 mt-0.5 border border-emerald-200">
+                          <div className="w-9 h-9 rounded-xl bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-300 flex items-center justify-center shrink-0 mt-0.5 border border-emerald-200 dark:border-emerald-800/70">
                             <CheckCheck className="w-4 h-4" />
                           </div>
                           <div className="space-y-1">
                             <div className="flex items-center gap-2 flex-wrap">
-                              <span className="font-bold text-slate-900 text-sm">
+                              <span className="font-bold text-slate-900 dark:text-slate-100 text-sm">
                                 {dep.title || 'واریز به حساب'}
                               </span>
                               {methodLabel && (
-                                <span className="text-[10px] font-bold bg-emerald-50 text-emerald-800 border border-emerald-200 px-2 py-0.5 rounded-md">
+                                <span className="text-[10px] font-bold bg-emerald-50 dark:bg-emerald-950/50 text-emerald-800 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800/70 px-2 py-0.5 rounded-md">
                                   {methodLabel}
                                 </span>
                               )}
                               {dep.invoiceNumber && (
-                                <span className="text-[10px] bg-slate-100 text-slate-600 px-2 py-0.5 rounded-md font-mono tabular-nums">
+                                <span className="text-[10px] bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 px-2 py-0.5 rounded-md font-mono tabular-nums">
                                   بابت فاکتور: {toPersianDigits(dep.invoiceNumber)}
                                 </span>
                               )}
                             </div>
-                            <div className="text-slate-500 text-[11px] flex items-center gap-3 flex-wrap tabular-nums">
+                            <div className="text-slate-500 dark:text-slate-400 text-[11px] flex items-center gap-3 flex-wrap tabular-nums">
                               <span>تاریخ: {toPersianDigits(dep.date)}</span>
                               {dep.trackingNumber && (
-                                <span>شماره پیگیری/چک: <strong className="font-mono text-slate-700">{toPersianDigits(dep.trackingNumber)}</strong></span>
+                                <span>شماره پیگیری/چک: <strong className="font-mono text-slate-700 dark:text-slate-200">{toPersianDigits(dep.trackingNumber)}</strong></span>
                               )}
                               {dep.bankName && (
                                 <span>بانک: {dep.bankName}</span>
                               )}
                               {dep.chequeDueDate && (
-                                <span className="text-amber-800 font-medium">سررسید چک: {toPersianDigits(dep.chequeDueDate)}</span>
+                                <span className="text-amber-800 dark:text-amber-300 font-medium">سررسید چک: {toPersianDigits(dep.chequeDueDate)}</span>
                               )}
                             </div>
                             {dep.notes && (
-                              <p className="text-[11px] text-slate-600 bg-slate-50 p-1.5 rounded-lg border border-slate-100">
+                              <p className="text-[11px] text-slate-600 dark:text-slate-300 bg-slate-50 dark:bg-slate-800/70 p-1.5 rounded-lg border border-slate-100 dark:border-slate-800">
                                 توضیحات: {dep.notes}
                               </p>
                             )}
@@ -2012,7 +2020,7 @@ export const PublicWebInvoiceView: React.FC<PublicWebInvoiceViewProps> = ({ toke
 
                         <div className="text-right sm:text-left self-end sm:self-auto shrink-0">
                           <span className="text-[11px] text-slate-400 block">مبلغ واریزی:</span>
-                          <span className="font-black font-mono tabular-nums text-emerald-700 text-sm sm:text-base">
+                          <span className="font-black font-mono tabular-nums text-emerald-700 dark:text-emerald-300 text-sm sm:text-base">
                             +{formatPrice(dep.amount, settings?.currency || 'تومان')}
                           </span>
                         </div>
@@ -2024,14 +2032,14 @@ export const PublicWebInvoiceView: React.FC<PublicWebInvoiceViewProps> = ({ toke
             )}
 
             {manualDebtsCount > 0 && showCustomerStatement && (
-              <div className="bg-slate-50 border border-slate-200 rounded-2xl p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-slate-600">
+              <div className="bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700/80 rounded-2xl p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-slate-600 dark:text-slate-300">
                 <span>
-                  تعداد <strong className="font-mono text-slate-900">{toPersianDigits(manualDebtsCount)}</strong> سند بدهی دستی در گردش حساب شما ثبت شده که در تب صورتحساب کامل قابل مشاهده است.
+                  تعداد <strong className="font-mono text-slate-900 dark:text-slate-100">{toPersianDigits(manualDebtsCount)}</strong> سند بدهی دستی در گردش حساب شما ثبت شده که در تب صورتحساب کامل قابل مشاهده است.
                 </span>
                 <button
                   type="button"
                   onClick={() => setActiveTab('ledger')}
-                  className="text-emerald-700 hover:text-emerald-800 font-bold underline cursor-pointer self-start sm:self-auto"
+                  className="text-emerald-700 dark:text-emerald-300 hover:text-emerald-800 dark:hover:text-emerald-200 font-bold underline cursor-pointer self-start sm:self-auto"
                 >
                   مشاهده صورتحساب کامل
                 </button>
@@ -2043,20 +2051,20 @@ export const PublicWebInvoiceView: React.FC<PublicWebInvoiceViewProps> = ({ toke
         {/* TAB 4: REMITTANCES & DELIVERY SLIPS */}
         {activeTab === 'remittances' && (
           <div className="space-y-4">
-            <div className="bg-white rounded-2xl p-4 border border-slate-200 shadow-2xs">
-              <h2 className="text-base font-bold text-slate-900 flex items-center gap-2">
-                <Truck className="w-5 h-5 text-indigo-600" />
+            <div className="bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-200 dark:border-slate-700/80 shadow-2xs">
+              <h2 className="text-base font-bold text-slate-900 dark:text-slate-100 flex items-center gap-2">
+                <Truck className="w-5 h-5 text-indigo-600 dark:text-indigo-400" />
                 <span>حواله‌های خروج انبار و بارگیری ({toPersianDigits(remittances.length)} حواله)</span>
               </h2>
-              <p className="text-xs text-slate-500 mt-0.5">
+              <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
                 مشخصات کامل ارسال محموله‌ها، رانندگان حامل بار، پلاک خودرو و وضعیت تحویل فیزیکی اقلام.
               </p>
             </div>
 
             {remittances.length === 0 ? (
-              <div className="bg-white rounded-2xl p-12 text-center border border-slate-200">
+              <div className="bg-white dark:bg-slate-900 rounded-2xl p-12 text-center border border-slate-200 dark:border-slate-700/80">
                 <Truck className="w-12 h-12 text-slate-300 mx-auto mb-3" />
-                <h3 className="text-sm font-bold text-slate-700 mb-1">هیچ حواله خروجی برای شما صادر نشده است</h3>
+                <h3 className="text-sm font-bold text-slate-700 dark:text-slate-200 mb-1">هیچ حواله خروجی برای شما صادر نشده است</h3>
                 <p className="text-xs text-slate-400">به محض بارگیری اقلام فاکتور در انبار، حواله خروج رسمی در این بخش درج می‌گردد.</p>
               </div>
             ) : (
@@ -2066,16 +2074,16 @@ export const PublicWebInvoiceView: React.FC<PublicWebInvoiceViewProps> = ({ toke
                   return (
                     <div
                       key={rem.id}
-                      className="bg-white rounded-2xl p-4 border border-slate-200 shadow-2xs space-y-3 hover:border-indigo-300 transition-colors"
+                      className="bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-200 dark:border-slate-700/80 shadow-2xs space-y-3 hover:border-indigo-300 dark:hover:border-indigo-700 transition-colors"
                     >
                       <div className="flex items-start justify-between gap-2">
                         <div>
                           <div className="flex items-center gap-2 flex-wrap">
-                            <span className="font-bold text-slate-900 text-sm">
+                            <span className="font-bold text-slate-900 dark:text-slate-100 text-sm">
                               {rem.remittanceNumber}
                             </span>
                             {rem.invoiceNumber && (
-                              <span className="text-[10px] bg-slate-100 text-slate-700 font-mono px-2 py-0.5 rounded">
+                              <span className="text-[10px] bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 font-mono px-2 py-0.5 rounded">
                                 فاکتور {toPersianDigits(rem.invoiceNumber)}
                               </span>
                             )}
@@ -2087,27 +2095,27 @@ export const PublicWebInvoiceView: React.FC<PublicWebInvoiceViewProps> = ({ toke
 
                         <span className={`text-[11px] font-bold px-2.5 py-1 rounded-xl ${
                           isDelivered
-                            ? 'bg-emerald-50 text-emerald-700 border border-emerald-200'
-                            : 'bg-blue-50 text-blue-700 border border-blue-200'
+                            ? 'bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800/70'
+                            : 'bg-blue-50 dark:bg-blue-950/50 text-blue-700 dark:text-blue-300 border border-blue-200 dark:border-blue-800/70'
                         }`}>
                           {rem.statusTitle}
                         </span>
                       </div>
 
                       {/* Carrier & Receiver Info */}
-                      <div className="bg-slate-50 p-3 rounded-xl border border-slate-100 space-y-1.5 text-xs text-slate-600">
+                      <div className="bg-slate-50 dark:bg-slate-800/70 p-3 rounded-xl border border-slate-100 dark:border-slate-800 space-y-1.5 text-xs text-slate-600 dark:text-slate-300">
                         {rem.vehicleInfo && (
                           <div className="flex items-center gap-1.5">
                             <Truck className="w-3.5 h-3.5 text-slate-400 shrink-0" />
-                            <span>مشخصات خودرو و پلاک: <strong className="text-slate-800">{rem.vehicleInfo}</strong></span>
+                            <span>مشخصات خودرو و پلاک: <strong className="text-slate-800 dark:text-slate-100">{rem.vehicleInfo}</strong></span>
                           </div>
                         )}
                         {rem.receiverName && (
                           <div className="flex items-center gap-1.5">
                             <User className="w-3.5 h-3.5 text-slate-400 shrink-0" />
-                            <span>تحویل‌گیرنده / راننده: <strong className="text-slate-800">{rem.receiverName}</strong></span>
+                            <span>تحویل‌گیرنده / راننده: <strong className="text-slate-800 dark:text-slate-100">{rem.receiverName}</strong></span>
                             {rem.receiverPhone && (
-                              <span className="text-slate-500 font-mono">({toPersianDigits(rem.receiverPhone)})</span>
+                              <span className="text-slate-500 dark:text-slate-400 font-mono">({toPersianDigits(rem.receiverPhone)})</span>
                             )}
                           </div>
                         )}
@@ -2121,12 +2129,12 @@ export const PublicWebInvoiceView: React.FC<PublicWebInvoiceViewProps> = ({ toke
                       {/* Items Summary in Remittance */}
                       {rem.items && rem.items.length > 0 && (
                         <div className="space-y-1 pt-1">
-                          <span className="text-[11px] font-bold text-slate-500 block">اقلام تحویلی در این حواله:</span>
-                          <div className="divide-y divide-slate-100 text-xs">
+                          <span className="text-[11px] font-bold text-slate-500 dark:text-slate-400 block">اقلام تحویلی در این حواله:</span>
+                          <div className="divide-y divide-slate-100 dark:divide-slate-800 text-xs">
                             {rem.items.map((it, iIdx) => (
-                              <div key={iIdx} className="py-1 flex items-center justify-between text-slate-700">
+                              <div key={iIdx} className="py-1 flex items-center justify-between text-slate-700 dark:text-slate-200">
                                 <span>{it.productName}</span>
-                                <span className="font-bold font-mono text-slate-900">
+                                <span className="font-bold font-mono text-slate-900 dark:text-slate-100">
                                   {toPersianDigits(it.quantity)} {it.unit}
                                 </span>
                               </div>
@@ -2146,23 +2154,23 @@ export const PublicWebInvoiceView: React.FC<PublicWebInvoiceViewProps> = ({ toke
         {activeTab === 'ledger' && (
           <div className="space-y-4">
             {/* Header & Statement Export Actions */}
-            <div className="bg-white rounded-3xl p-4 sm:p-6 border border-slate-200 shadow-2xs space-y-5">
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-4">
+            <div className="bg-white dark:bg-slate-900 rounded-3xl p-4 sm:p-6 border border-slate-200 dark:border-slate-700/80 shadow-2xs space-y-5">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 dark:border-slate-800 pb-4">
                 <div>
                   <div className="flex items-center gap-2 flex-wrap">
-                    <h2 className="text-base sm:text-lg font-black text-slate-900 flex items-center gap-2">
-                      <ReceiptText className="w-5 h-5 text-emerald-600" />
+                    <h2 className="text-base sm:text-lg font-black text-slate-900 dark:text-slate-100 flex items-center gap-2">
+                      <ReceiptText className="w-5 h-5 text-emerald-600 dark:text-emerald-400" />
                       <span>صورتحساب کامل و ریز گردش حساب مشتری</span>
                     </h2>
                     {isStatementFiltered && (
-                      <span className="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-50 text-amber-800 border border-amber-200 flex items-center gap-1">
-                        <Sparkles className="w-3 h-3 text-amber-600" />
+                      <span className="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-50 dark:bg-amber-950/50 text-amber-800 dark:text-amber-300 border border-amber-200 dark:border-amber-800/70 flex items-center gap-1">
+                        <Sparkles className="w-3 h-3 text-amber-600 dark:text-amber-400" />
                         <span>محاسبه بر اساس نتایج فیلتر و جستجو</span>
                       </span>
                     )}
                   </div>
-                  <p className="text-xs text-slate-500 mt-1">
-                    ریز کامل فاکتورها، واریزی‌ها و مانده لحظه‌ای حساب <strong className="text-slate-700">{invoice.customerName}</strong> نزد {settings?.storeName || 'فروشگاه سپهر'}
+                  <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
+                    ریز کامل فاکتورها، واریزی‌ها و مانده لحظه‌ای حساب <strong className="text-slate-700 dark:text-slate-200">{invoice.customerName}</strong> نزد {settings?.storeName || 'فروشگاه سپهر'}
                   </p>
                 </div>
 
@@ -2171,9 +2179,9 @@ export const PublicWebInvoiceView: React.FC<PublicWebInvoiceViewProps> = ({ toke
                     <button
                       type="button"
                       onClick={handlePrintStatement}
-                      className="min-h-[38px] px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs flex items-center gap-1.5 border border-slate-200 transition-colors cursor-pointer"
+                      className="min-h-[38px] px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 font-bold text-xs flex items-center gap-1.5 border border-slate-200 dark:border-slate-700/80 transition-colors cursor-pointer"
                     >
-                      <Printer className="w-4 h-4 text-slate-600" />
+                      <Printer className="w-4 h-4 text-slate-600 dark:text-slate-300" />
                       <span>چاپ صورتحساب</span>
                     </button>
                     <button
@@ -2191,36 +2199,36 @@ export const PublicWebInvoiceView: React.FC<PublicWebInvoiceViewProps> = ({ toke
 
               {/* 4 Dynamic KPI Cards (Recalculated on Search/Filter) */}
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-                <div className="bg-rose-50/60 p-3.5 rounded-2xl border border-rose-200/80">
-                  <span className="text-[11px] font-bold text-rose-800 block mb-1">
+                <div className="bg-rose-50/60 dark:bg-rose-950/40 p-3.5 rounded-2xl border border-rose-200/80 dark:border-rose-800/70">
+                  <span className="text-[11px] font-bold text-rose-800 dark:text-rose-300 block mb-1">
                     {isStatementFiltered ? 'جمع بدهکار (فیلتر شده):' : 'مجموع کل بدهکار (خریدها):'}
                   </span>
-                  <div className="text-base sm:text-lg font-black font-mono text-rose-900">
+                  <div className="text-base sm:text-lg font-black font-mono text-rose-900 dark:text-rose-200">
                     {formatPrice(activeStatementTotals.totalDebit, settings?.currency || 'تومان')}
                   </div>
-                  <span className="text-[10px] text-rose-600 mt-1 block">
+                  <span className="text-[10px] text-rose-600 dark:text-rose-400 mt-1 block">
                     فاکتورهای فروش، خدمات و بدهی‌ها
                   </span>
                 </div>
 
-                <div className="bg-emerald-50/70 p-3.5 rounded-2xl border border-emerald-200/80">
-                  <span className="text-[11px] font-bold text-emerald-800 block mb-1">
+                <div className="bg-emerald-50/70 dark:bg-emerald-950/45 p-3.5 rounded-2xl border border-emerald-200/80 dark:border-emerald-800/70">
+                  <span className="text-[11px] font-bold text-emerald-800 dark:text-emerald-300 block mb-1">
                     {isStatementFiltered ? 'جمع بستانکار (فیلتر شده):' : 'مجموع کل بستانکار (پرداختی‌ها):'}
                   </span>
-                  <div className="text-base sm:text-lg font-black font-mono text-emerald-900">
+                  <div className="text-base sm:text-lg font-black font-mono text-emerald-900 dark:text-emerald-200">
                     {formatPrice(activeStatementTotals.totalCredit, settings?.currency || 'تومان')}
                   </div>
-                  <span className="text-[10px] text-emerald-700 mt-1 block">
+                  <span className="text-[10px] text-emerald-700 dark:text-emerald-300 mt-1 block">
                     واریزی‌ها، نقد، کارتخوان و چک‌ها
                   </span>
                 </div>
 
                 <div className={`p-3.5 rounded-2xl border ${
                   activeStatementTotals.netBalance > 0
-                    ? 'bg-rose-100/70 border-rose-300 text-rose-950'
+                    ? 'bg-rose-100/70 dark:bg-rose-950/60 border-rose-300 dark:border-rose-700/80 text-rose-950 dark:text-rose-200'
                     : activeStatementTotals.netBalance < 0
-                    ? 'bg-blue-50/80 border-blue-200 text-blue-900'
-                    : 'bg-slate-100 border-slate-200 text-slate-800'
+                    ? 'bg-blue-50/80 dark:bg-blue-950/50 border-blue-200 dark:border-blue-800/70 text-blue-900 dark:text-blue-200'
+                    : 'bg-slate-100 dark:bg-slate-800 border-slate-200 dark:border-slate-700/80 text-slate-800 dark:text-slate-100'
                 }`}>
                   <span className="text-[11px] font-bold block mb-1">
                     {isStatementFiltered ? 'تراز خالص نتایج فیلتر:' : 'مانده نهایی حساب:'}
@@ -2239,24 +2247,24 @@ export const PublicWebInvoiceView: React.FC<PublicWebInvoiceViewProps> = ({ toke
                   </span>
                 </div>
 
-                <div className="bg-slate-50 p-3.5 rounded-2xl border border-slate-200">
-                  <span className="text-[11px] font-bold text-slate-600 block mb-1">
+                <div className="bg-slate-50 dark:bg-slate-800/70 p-3.5 rounded-2xl border border-slate-200 dark:border-slate-700/80">
+                  <span className="text-[11px] font-bold text-slate-600 dark:text-slate-300 block mb-1">
                     تعداد ردیف‌های صورتحساب:
                   </span>
-                  <div className="text-base sm:text-lg font-black font-mono text-slate-900">
+                  <div className="text-base sm:text-lg font-black font-mono text-slate-900 dark:text-slate-100">
                     {toPersianDigits(activeStatementTotals.entriesCount)}
-                    <span className="text-xs font-normal text-slate-500 mr-1">
+                    <span className="text-xs font-normal text-slate-500 dark:text-slate-400 mr-1">
                       از {toPersianDigits(activeStatementTotals.totalAllCount)} تراکنش
                     </span>
                   </div>
-                  <span className="text-[10px] text-slate-500 mt-1 block">
+                  <span className="text-[10px] text-slate-500 dark:text-slate-400 mt-1 block">
                     شامل کلیه اسناد مالی ثبت‌شده
                   </span>
                 </div>
               </div>
 
               {/* Search & Multi-Filter Control Panel */}
-              <div className="bg-slate-50/90 rounded-2xl p-3.5 sm:p-4 border border-slate-200/90 space-y-3">
+              <div className="bg-slate-50/90 dark:bg-slate-800/70 rounded-2xl p-3.5 sm:p-4 border border-slate-200/90 dark:border-slate-700/80 space-y-3">
                 {/* Row 1: Search Input + Sort + View Mode */}
                 <div className="flex flex-col md:flex-row items-stretch md:items-center gap-2.5">
                   <div className="relative flex-1">
@@ -2266,13 +2274,13 @@ export const PublicWebInvoiceView: React.FC<PublicWebInvoiceViewProps> = ({ toke
                       value={statementSearch}
                       onChange={(e) => setStatementSearch(e.target.value)}
                       placeholder="جستجو در صورتحساب (شماره سند، نام کالا/خدمات، کد رهگیری، نام بانک، مبلغ، تاریخ یا توضیحات)..."
-                      className="w-full pr-10 pl-9 py-2.5 bg-white border border-slate-300 rounded-xl text-xs text-slate-800 placeholder:text-slate-400 focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/15 transition-all"
+                      className="w-full pr-10 pl-9 py-2.5 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-600 rounded-xl text-xs text-slate-800 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/15 transition-all"
                     />
                     {statementSearch && (
                       <button
                         type="button"
                         onClick={() => setStatementSearch('')}
-                        className="absolute left-2.5 top-1/2 -translate-y-1/2 p-1 rounded-lg text-slate-400 hover:text-slate-600 hover:bg-slate-100 cursor-pointer"
+                        className="absolute left-2.5 top-1/2 -translate-y-1/2 p-1 rounded-lg text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer"
                         title="پاک کردن جستجو"
                       >
                         <X className="w-3.5 h-3.5" />
@@ -2285,22 +2293,22 @@ export const PublicWebInvoiceView: React.FC<PublicWebInvoiceViewProps> = ({ toke
                     <button
                       type="button"
                       onClick={() => setStatementSortOrder((prev) => (prev === 'desc' ? 'asc' : 'desc'))}
-                      className="min-h-[38px] px-3 py-2 rounded-xl bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 text-xs font-bold flex items-center gap-1.5 transition-colors cursor-pointer"
+                      className="min-h-[38px] px-3 py-2 rounded-xl bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-300 dark:border-slate-600 text-xs font-bold flex items-center gap-1.5 transition-colors cursor-pointer"
                       title="تغییر ترتیب نمایش تاریخ"
                     >
-                      <ArrowUpDown className="w-3.5 h-3.5 text-emerald-600" />
+                      <ArrowUpDown className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
                       <span>{statementSortOrder === 'desc' ? 'جدیدترین به قدیمی‌ترین' : 'قدیمی‌ترین به جدیدترین'}</span>
                     </button>
 
                     {/* View Mode Switcher */}
-                    <div className="flex items-center bg-white border border-slate-300 rounded-xl p-0.5">
+                    <div className="flex items-center bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-600 rounded-xl p-0.5">
                       <button
                         type="button"
                         onClick={() => setStatementViewMode('table')}
                         className={`px-2.5 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1 transition-all cursor-pointer ${
                           statementViewMode === 'table'
                             ? 'bg-emerald-600 text-white shadow-2xs'
-                            : 'text-slate-500 hover:text-slate-800'
+                            : 'text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-100'
                         }`}
                         title="نمای جدولی"
                       >
@@ -2313,7 +2321,7 @@ export const PublicWebInvoiceView: React.FC<PublicWebInvoiceViewProps> = ({ toke
                         className={`px-2.5 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1 transition-all cursor-pointer ${
                           statementViewMode === 'cards'
                             ? 'bg-emerald-600 text-white shadow-2xs'
-                            : 'text-slate-500 hover:text-slate-800'
+                            : 'text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-100'
                         }`}
                         title="نمای کارتی"
                       >
@@ -2328,7 +2336,7 @@ export const PublicWebInvoiceView: React.FC<PublicWebInvoiceViewProps> = ({ toke
                 <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-2.5 pt-1">
                   {/* Type Filter Chips */}
                   <div className="flex items-center gap-1.5 flex-wrap">
-                    <span className="text-[11px] font-bold text-slate-500 flex items-center gap-1 ml-1">
+                    <span className="text-[11px] font-bold text-slate-500 dark:text-slate-400 flex items-center gap-1 ml-1">
                       <Filter className="w-3.5 h-3.5 text-slate-400" />
                       <span>نوع تراکنش:</span>
                     </span>
@@ -2346,7 +2354,7 @@ export const PublicWebInvoiceView: React.FC<PublicWebInvoiceViewProps> = ({ toke
                         className={`px-2.5 py-1.5 rounded-xl text-[11px] font-bold transition-all cursor-pointer border ${
                           statementTypeFilter === tab.id
                             ? 'bg-emerald-600 text-white border-emerald-600 shadow-2xs'
-                            : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-100'
+                            : 'bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700/80 hover:bg-slate-100 dark:hover:bg-slate-800'
                         }`}
                       >
                         {tab.label}
@@ -2359,7 +2367,7 @@ export const PublicWebInvoiceView: React.FC<PublicWebInvoiceViewProps> = ({ toke
                     <select
                       value={statementPaymentFilter}
                       onChange={(e) => setStatementPaymentFilter(e.target.value as any)}
-                      className="bg-white border border-slate-300 rounded-xl px-2.5 py-1.5 text-xs font-bold text-slate-700 focus:outline-none focus:border-emerald-500"
+                      className="bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-600 rounded-xl px-2.5 py-1.5 text-xs font-bold text-slate-700 dark:text-slate-200 focus:outline-none focus:border-emerald-500"
                     >
                       <option value="all">همه روش‌های پرداخت</option>
                       <option value="cash">نقدی</option>
@@ -2371,7 +2379,7 @@ export const PublicWebInvoiceView: React.FC<PublicWebInvoiceViewProps> = ({ toke
                     <select
                       value={statementDateFilter}
                       onChange={(e) => setStatementDateFilter(e.target.value as any)}
-                      className="bg-white border border-slate-300 rounded-xl px-2.5 py-1.5 text-xs font-bold text-slate-700 focus:outline-none focus:border-emerald-500"
+                      className="bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-600 rounded-xl px-2.5 py-1.5 text-xs font-bold text-slate-700 dark:text-slate-200 focus:outline-none focus:border-emerald-500"
                     >
                       <option value="all">همه زمان‌ها</option>
                       <option value="this_month">ماه جاری</option>
@@ -2384,7 +2392,7 @@ export const PublicWebInvoiceView: React.FC<PublicWebInvoiceViewProps> = ({ toke
                       <button
                         type="button"
                         onClick={resetStatementFilters}
-                        className="px-2.5 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-bold flex items-center gap-1 transition-colors cursor-pointer"
+                        className="px-2.5 py-1.5 rounded-xl bg-rose-50 dark:bg-rose-950/50 hover:bg-rose-100 dark:hover:bg-rose-900/60 text-rose-700 dark:text-rose-300 border border-rose-200 dark:border-rose-800/70 text-xs font-bold flex items-center gap-1 transition-colors cursor-pointer"
                       >
                         <X className="w-3.5 h-3.5" />
                         <span>حذف فیلترها</span>
@@ -2395,31 +2403,31 @@ export const PublicWebInvoiceView: React.FC<PublicWebInvoiceViewProps> = ({ toke
 
                 {/* Optional Custom Date Range Inputs */}
                 {statementDateFilter === 'custom' && (
-                  <div className="flex flex-wrap items-center gap-2 pt-2 border-t border-slate-200/80 text-xs">
-                    <span className="font-bold text-slate-600 flex items-center gap-1">
-                      <Calendar className="w-3.5 h-3.5 text-emerald-600" />
+                  <div className="flex flex-wrap items-center gap-2 pt-2 border-t border-slate-200/80 dark:border-slate-700/80 text-xs">
+                    <span className="font-bold text-slate-600 dark:text-slate-300 flex items-center gap-1">
+                      <Calendar className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
                       <span>بازه تاریخ شمسی:</span>
                     </span>
                     <div className="flex items-center gap-1.5">
-                      <span className="text-slate-500">از:</span>
+                      <span className="text-slate-500 dark:text-slate-400">از:</span>
                       <input
                         type="text"
                         dir="ltr"
                         value={statementDateFrom}
                         onChange={(e) => setStatementDateFrom(e.target.value)}
                         placeholder="1403/01/01"
-                        className="w-28 px-2.5 py-1 bg-white border border-slate-300 rounded-lg font-mono text-xs text-center focus:outline-none focus:border-emerald-500"
+                        className="w-28 px-2.5 py-1 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-600 rounded-lg font-mono text-xs text-center focus:outline-none focus:border-emerald-500"
                       />
                     </div>
                     <div className="flex items-center gap-1.5">
-                      <span className="text-slate-500">تا:</span>
+                      <span className="text-slate-500 dark:text-slate-400">تا:</span>
                       <input
                         type="text"
                         dir="ltr"
                         value={statementDateTo}
                         onChange={(e) => setStatementDateTo(e.target.value)}
                         placeholder="1403/12/29"
-                        className="w-28 px-2.5 py-1 bg-white border border-slate-300 rounded-lg font-mono text-xs text-center focus:outline-none focus:border-emerald-500"
+                        className="w-28 px-2.5 py-1 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-600 rounded-lg font-mono text-xs text-center focus:outline-none focus:border-emerald-500"
                       />
                     </div>
                   </div>
@@ -2428,9 +2436,9 @@ export const PublicWebInvoiceView: React.FC<PublicWebInvoiceViewProps> = ({ toke
 
               {/* Statement Entries Display (Table or Cards) */}
               {filteredStatementEntries.length === 0 ? (
-                <div className="bg-slate-50 rounded-2xl p-8 text-center border border-slate-200/80">
+                <div className="bg-slate-50 dark:bg-slate-800/70 rounded-2xl p-8 text-center border border-slate-200/80 dark:border-slate-700/80">
                   <Inbox className="w-10 h-10 text-slate-300 mx-auto mb-2" />
-                  <p className="text-sm font-bold text-slate-700">هیچ تراکنشی مطابق با جستجو یا فیلتر شما یافت نشد.</p>
+                  <p className="text-sm font-bold text-slate-700 dark:text-slate-200">هیچ تراکنشی مطابق با جستجو یا فیلتر شما یافت نشد.</p>
                   {isStatementFiltered && (
                     <button
                       type="button"
@@ -2442,10 +2450,10 @@ export const PublicWebInvoiceView: React.FC<PublicWebInvoiceViewProps> = ({ toke
                   )}
                 </div>
               ) : statementViewMode === 'table' ? (
-                <div className="overflow-x-auto border border-slate-200 rounded-2xl">
+                <div className="overflow-x-auto border border-slate-200 dark:border-slate-700/80 rounded-2xl">
                   <table className="w-full text-right border-collapse">
                     <thead>
-                      <tr className="bg-slate-900 text-white text-[11px] font-bold">
+                      <tr className="bg-slate-900 dark:bg-slate-800 text-white text-[11px] font-bold">
                         <th className="py-3 px-2.5 border-l border-slate-700 text-center w-10">#</th>
                         <th className="py-3 px-3 border-l border-slate-700 whitespace-nowrap">تاریخ</th>
                         <th className="py-3 px-3 border-l border-slate-700 whitespace-nowrap">نوع و شماره سند</th>
@@ -2455,7 +2463,7 @@ export const PublicWebInvoiceView: React.FC<PublicWebInvoiceViewProps> = ({ toke
                         <th className="py-3 px-3 text-left whitespace-nowrap">مانده پس از ردیف</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-slate-200 text-xs">
+                    <tbody className="divide-y divide-slate-200 dark:divide-slate-700/80 text-xs">
                       {filteredStatementEntries.map((entry, idx) => {
                         const matchedInvoice = entry.invoiceId
                           ? customerInvoices.find((inv) => inv.id === entry.invoiceId)
@@ -2466,65 +2474,65 @@ export const PublicWebInvoiceView: React.FC<PublicWebInvoiceViewProps> = ({ toke
                         return (
                           <tr
                             key={entry.id || idx}
-                            className="hover:bg-slate-50/90 transition-colors"
+                            className="hover:bg-slate-50/90 dark:hover:bg-slate-800/70 transition-colors"
                           >
-                            <td className="py-3 px-2.5 text-center font-mono text-slate-400 border-l border-slate-100">
+                            <td className="py-3 px-2.5 text-center font-mono text-slate-400 border-l border-slate-100 dark:border-slate-800">
                               {toPersianDigits(idx + 1)}
                             </td>
-                            <td className="py-3 px-3 font-mono font-bold text-slate-700 whitespace-nowrap border-l border-slate-100">
+                            <td className="py-3 px-3 font-mono font-bold text-slate-700 dark:text-slate-200 whitespace-nowrap border-l border-slate-100 dark:border-slate-800">
                               {toPersianDigits(entry.date)}
                             </td>
-                            <td className="py-3 px-3 border-l border-slate-100 whitespace-nowrap">
+                            <td className="py-3 px-3 border-l border-slate-100 dark:border-slate-800 whitespace-nowrap">
                               <div className="flex flex-col gap-1">
                                 <span className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[10px] font-bold w-fit ${
                                   entry.debit > 0
-                                    ? 'bg-rose-50 text-rose-700 border border-rose-200'
-                                    : 'bg-emerald-50 text-emerald-700 border border-emerald-200'
+                                    ? 'bg-rose-50 dark:bg-rose-950/50 text-rose-700 dark:text-rose-300 border border-rose-200 dark:border-rose-800/70'
+                                    : 'bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800/70'
                                 }`}>
                                   {entry.documentTypeLabel}
                                 </span>
-                                <span className="font-mono text-[11px] font-bold text-slate-800">
+                                <span className="font-mono text-[11px] font-bold text-slate-800 dark:text-slate-100">
                                   سند: {toPersianDigits(entry.documentNumber)}
                                 </span>
                               </div>
                             </td>
-                            <td className="py-3 px-3 border-l border-slate-100">
+                            <td className="py-3 px-3 border-l border-slate-100 dark:border-slate-800">
                               <div className="space-y-1">
-                                <div className="font-bold text-slate-800 leading-relaxed">
+                                <div className="font-bold text-slate-800 dark:text-slate-100 leading-relaxed">
                                   {entry.description}
                                 </div>
                                 {entry.itemsSummary && (
-                                  <div className="text-[11px] text-slate-500 bg-slate-50 px-2 py-1 rounded-lg border border-slate-200/70">
-                                    <span className="font-semibold text-slate-600">اقلام: </span>
+                                  <div className="text-[11px] text-slate-500 dark:text-slate-400 bg-slate-50 dark:bg-slate-800/70 px-2 py-1 rounded-lg border border-slate-200/70 dark:border-slate-700/70">
+                                    <span className="font-semibold text-slate-600 dark:text-slate-300">اقلام: </span>
                                     {toPersianDigits(entry.itemsSummary)}
                                   </div>
                                 )}
                                 {(entry.paymentMethod || entry.trackingNumber || entry.bankName || entry.chequeDueDate) && (
-                                  <div className="flex items-center gap-2 flex-wrap text-[11px] text-slate-600">
+                                  <div className="flex items-center gap-2 flex-wrap text-[11px] text-slate-600 dark:text-slate-300">
                                     {entry.paymentMethod && (
-                                      <span className="px-2 py-0.5 rounded-md bg-slate-100 text-slate-700 font-medium">
+                                      <span className="px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 font-medium">
                                         روش: {entry.paymentMethod}
                                       </span>
                                     )}
                                     {entry.trackingNumber && (
-                                      <span className="font-mono bg-slate-100 px-2 py-0.5 rounded-md">
+                                      <span className="font-mono bg-slate-100 dark:bg-slate-800 px-2 py-0.5 rounded-md">
                                         رهگیری/چک: {toPersianDigits(entry.trackingNumber)}
                                       </span>
                                     )}
                                     {entry.bankName && (
-                                      <span className="bg-slate-100 px-2 py-0.5 rounded-md">
+                                      <span className="bg-slate-100 dark:bg-slate-800 px-2 py-0.5 rounded-md">
                                         بانک: {entry.bankName}
                                       </span>
                                     )}
                                     {entry.chequeDueDate && (
-                                      <span className="font-mono bg-amber-50 text-amber-800 border border-amber-200 px-2 py-0.5 rounded-md">
+                                      <span className="font-mono bg-amber-50 dark:bg-amber-950/50 text-amber-800 dark:text-amber-300 border border-amber-200 dark:border-amber-800/70 px-2 py-0.5 rounded-md">
                                         سررسید: {toPersianDigits(entry.chequeDueDate)}
                                       </span>
                                     )}
                                   </div>
                                 )}
                                 {entry.notes && (
-                                  <p className="text-[11px] text-slate-500 italic">
+                                  <p className="text-[11px] text-slate-500 dark:text-slate-400 italic">
                                     توضیحات: {entry.notes}
                                   </p>
                                 )}
@@ -2532,7 +2540,7 @@ export const PublicWebInvoiceView: React.FC<PublicWebInvoiceViewProps> = ({ toke
                                   <button
                                     type="button"
                                     onClick={() => handleSwitchInvoice(matchedInvoice)}
-                                    className="mt-1 inline-flex items-center gap-1 text-[11px] font-bold text-emerald-600 hover:text-emerald-700 bg-emerald-50 hover:bg-emerald-100 px-2.5 py-1 rounded-lg border border-emerald-200 transition-colors cursor-pointer"
+                                    className="mt-1 inline-flex items-center gap-1 text-[11px] font-bold text-emerald-600 dark:text-emerald-400 hover:text-emerald-700 dark:hover:text-emerald-300 bg-emerald-50 dark:bg-emerald-950/50 hover:bg-emerald-100 dark:hover:bg-emerald-900/60 px-2.5 py-1 rounded-lg border border-emerald-200 dark:border-emerald-800/70 transition-colors cursor-pointer"
                                   >
                                     <Eye className="w-3.5 h-3.5" />
                                     <span>مشاهده کامل این فاکتور</span>
@@ -2540,29 +2548,29 @@ export const PublicWebInvoiceView: React.FC<PublicWebInvoiceViewProps> = ({ toke
                                 )}
                               </div>
                             </td>
-                            <td className="py-3 px-3 font-mono font-bold text-left whitespace-nowrap border-l border-slate-100 bg-rose-50/20 text-rose-700">
+                            <td className="py-3 px-3 font-mono font-bold text-left whitespace-nowrap border-l border-slate-100 dark:border-slate-800 bg-rose-50/20 dark:bg-rose-950/20 text-rose-700 dark:text-rose-300">
                               {entry.debit > 0 ? toPersianDigits(entry.debit.toLocaleString()) : '—'}
                             </td>
-                            <td className="py-3 px-3 font-mono font-bold text-left whitespace-nowrap border-l border-slate-100 bg-emerald-50/20 text-emerald-700">
+                            <td className="py-3 px-3 font-mono font-bold text-left whitespace-nowrap border-l border-slate-100 dark:border-slate-800 bg-emerald-50/20 dark:bg-emerald-950/20 text-emerald-700 dark:text-emerald-300">
                               {entry.credit > 0 ? toPersianDigits(entry.credit.toLocaleString()) : '—'}
                             </td>
                             <td className="py-3 px-3 font-mono font-black text-left whitespace-nowrap">
                               <div className="flex flex-col items-end gap-0.5">
                                 <span className={
                                   entry.balance > 0
-                                    ? 'text-rose-700'
+                                    ? 'text-rose-700 dark:text-rose-300'
                                     : entry.balance < 0
-                                    ? 'text-blue-700'
-                                    : 'text-emerald-700'
+                                    ? 'text-blue-700 dark:text-blue-300'
+                                    : 'text-emerald-700 dark:text-emerald-300'
                                 }>
                                   {toPersianDigits(Math.abs(entry.balance).toLocaleString())}
                                 </span>
                                 <span className={`text-[10px] px-1.5 py-0.2 rounded font-bold ${
                                   entry.balance > 0
-                                    ? 'bg-rose-100 text-rose-800'
+                                    ? 'bg-rose-100 dark:bg-rose-950/70 text-rose-800 dark:text-rose-300'
                                     : entry.balance < 0
-                                    ? 'bg-blue-100 text-blue-800'
-                                    : 'bg-emerald-100 text-emerald-800'
+                                    ? 'bg-blue-100 dark:bg-blue-950/70 text-blue-800 dark:text-blue-300'
+                                    : 'bg-emerald-100 dark:bg-emerald-950/70 text-emerald-800 dark:text-emerald-300'
                                 }`}>
                                   {entry.balance > 0 ? 'بدهکار' : entry.balance < 0 ? 'بستانکار' : 'تسویه'}
                                 </span>
@@ -2573,7 +2581,7 @@ export const PublicWebInvoiceView: React.FC<PublicWebInvoiceViewProps> = ({ toke
                       })}
                     </tbody>
                     <tfoot>
-                      <tr className="bg-slate-900 text-white font-black text-xs">
+                      <tr className="bg-slate-900 dark:bg-slate-800 text-white font-black text-xs">
                         <td colSpan={4} className="py-3.5 px-4 text-left border-l border-slate-700">
                           {isStatementFiltered
                             ? `جمع کل ردیف‌های فیلتر شده (${toPersianDigits(filteredStatementEntries.length)} ردیف):`
@@ -2614,70 +2622,70 @@ export const PublicWebInvoiceView: React.FC<PublicWebInvoiceViewProps> = ({ toke
                     return (
                       <div
                         key={entry.id || idx}
-                        className="bg-white rounded-2xl p-4 border border-slate-200 shadow-2xs space-y-3 flex flex-col justify-between"
+                        className="bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-200 dark:border-slate-700/80 shadow-2xs space-y-3 flex flex-col justify-between"
                       >
                         <div className="space-y-2">
-                          <div className="flex items-center justify-between gap-2 border-b border-slate-100 pb-2">
+                          <div className="flex items-center justify-between gap-2 border-b border-slate-100 dark:border-slate-800 pb-2">
                             <div className="flex items-center gap-1.5">
-                              <span className="w-6 h-6 rounded-lg bg-slate-100 text-slate-600 font-mono text-[11px] font-bold flex items-center justify-center">
+                              <span className="w-6 h-6 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 font-mono text-[11px] font-bold flex items-center justify-center">
                                 {toPersianDigits(idx + 1)}
                               </span>
                               <span className={`px-2 py-0.5 rounded-lg text-[10px] font-bold border ${
                                 entry.debit > 0
-                                  ? 'bg-rose-50 text-rose-700 border-rose-200'
-                                  : 'bg-emerald-50 text-emerald-700 border-emerald-200'
+                                  ? 'bg-rose-50 dark:bg-rose-950/50 text-rose-700 dark:text-rose-300 border-rose-200 dark:border-rose-800/70'
+                                  : 'bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-300 border-emerald-200 dark:border-emerald-800/70'
                               }`}>
                                 {entry.documentTypeLabel}
                               </span>
-                              <span className="font-mono text-xs font-bold text-slate-800">
+                              <span className="font-mono text-xs font-bold text-slate-800 dark:text-slate-100">
                                 #{toPersianDigits(entry.documentNumber)}
                               </span>
                             </div>
-                            <span className="font-mono text-xs font-bold text-slate-600">
+                            <span className="font-mono text-xs font-bold text-slate-600 dark:text-slate-300">
                               {toPersianDigits(entry.date)}
                             </span>
                           </div>
 
-                          <p className="text-xs font-bold text-slate-800 leading-relaxed">
+                          <p className="text-xs font-bold text-slate-800 dark:text-slate-100 leading-relaxed">
                             {entry.description}
                           </p>
 
                           {entry.itemsSummary && (
-                            <p className="text-[11px] text-slate-500 bg-slate-50 p-2 rounded-xl border border-slate-200/60">
-                              <strong className="text-slate-700">اقلام: </strong>
+                            <p className="text-[11px] text-slate-500 dark:text-slate-400 bg-slate-50 dark:bg-slate-800/70 p-2 rounded-xl border border-slate-200/60 dark:border-slate-700/60">
+                              <strong className="text-slate-700 dark:text-slate-200">اقلام: </strong>
                               {toPersianDigits(entry.itemsSummary)}
                             </p>
                           )}
 
                           {(entry.paymentMethod || entry.trackingNumber || entry.bankName) && (
-                            <div className="flex items-center gap-1.5 flex-wrap text-[11px] text-slate-600">
+                            <div className="flex items-center gap-1.5 flex-wrap text-[11px] text-slate-600 dark:text-slate-300">
                               {entry.paymentMethod && (
-                                <span className="bg-slate-100 px-2 py-0.5 rounded-md">روش: {entry.paymentMethod}</span>
+                                <span className="bg-slate-100 dark:bg-slate-800 px-2 py-0.5 rounded-md">روش: {entry.paymentMethod}</span>
                               )}
                               {entry.trackingNumber && (
-                                <span className="bg-slate-100 px-2 py-0.5 rounded-md font-mono">رهگیری: {toPersianDigits(entry.trackingNumber)}</span>
+                                <span className="bg-slate-100 dark:bg-slate-800 px-2 py-0.5 rounded-md font-mono">رهگیری: {toPersianDigits(entry.trackingNumber)}</span>
                               )}
                               {entry.bankName && (
-                                <span className="bg-slate-100 px-2 py-0.5 rounded-md">بانک: {entry.bankName}</span>
+                                <span className="bg-slate-100 dark:bg-slate-800 px-2 py-0.5 rounded-md">بانک: {entry.bankName}</span>
                               )}
                             </div>
                           )}
                         </div>
 
-                        <div className="pt-2 border-t border-slate-100 flex items-center justify-between gap-2">
+                        <div className="pt-2 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between gap-2">
                           <div>
                             {entry.debit > 0 ? (
-                              <div className="text-xs font-black font-mono text-rose-700">
+                              <div className="text-xs font-black font-mono text-rose-700 dark:text-rose-300">
                                 بدهکار: {formatPrice(entry.debit, settings?.currency || 'تومان')}
                               </div>
                             ) : (
-                              <div className="text-xs font-black font-mono text-emerald-700">
+                              <div className="text-xs font-black font-mono text-emerald-700 dark:text-emerald-300">
                                 بستانکار: {formatPrice(entry.credit, settings?.currency || 'تومان')}
                               </div>
                             )}
-                            <div className="text-[11px] text-slate-500 font-mono mt-0.5">
+                            <div className="text-[11px] text-slate-500 dark:text-slate-400 font-mono mt-0.5">
                               مانده پس از تراکنش:{' '}
-                              <strong className={entry.balance > 0 ? 'text-rose-700' : entry.balance < 0 ? 'text-blue-700' : 'text-emerald-700'}>
+                              <strong className={entry.balance > 0 ? 'text-rose-700 dark:text-rose-300' : entry.balance < 0 ? 'text-blue-700 dark:text-blue-300' : 'text-emerald-700 dark:text-emerald-300'}>
                                 {formatPrice(Math.abs(entry.balance), settings?.currency || 'تومان')} ({entry.balance > 0 ? 'بدهکار' : entry.balance < 0 ? 'بستانکار' : 'تسویه'})
                               </strong>
                             </div>
@@ -2687,7 +2695,7 @@ export const PublicWebInvoiceView: React.FC<PublicWebInvoiceViewProps> = ({ toke
                             <button
                               type="button"
                               onClick={() => handleSwitchInvoice(matchedInvoice)}
-                              className="px-3 py-1.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 text-[11px] font-bold flex items-center gap-1 shrink-0 cursor-pointer"
+                              className="px-3 py-1.5 rounded-xl bg-emerald-50 dark:bg-emerald-950/50 hover:bg-emerald-100 dark:hover:bg-emerald-900/60 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800/70 text-[11px] font-bold flex items-center gap-1 shrink-0 cursor-pointer"
                             >
                               <Eye className="w-3.5 h-3.5" />
                               <span>مشاهده فاکتور</span>
@@ -2702,11 +2710,11 @@ export const PublicWebInvoiceView: React.FC<PublicWebInvoiceViewProps> = ({ toke
 
               {/* Amount in Persian Words + Customer Profile Summary */}
               <div className="grid grid-cols-1 lg:grid-cols-2 gap-3 pt-2">
-                <div className="bg-emerald-50/60 p-4 rounded-2xl border border-emerald-200 flex flex-col justify-center space-y-1">
-                  <span className="text-[11px] font-bold text-emerald-800">
+                <div className="bg-emerald-50/60 dark:bg-emerald-950/40 p-4 rounded-2xl border border-emerald-200 dark:border-emerald-800/70 flex flex-col justify-center space-y-1">
+                  <span className="text-[11px] font-bold text-emerald-800 dark:text-emerald-300">
                     {isStatementFiltered ? 'مانده خالص نتایج فیلتر شده به حروف:' : 'مانده نهایی حساب به حروف:'}
                   </span>
-                  <p className="text-xs sm:text-sm font-black text-emerald-950">
+                  <p className="text-xs sm:text-sm font-black text-emerald-950 dark:text-emerald-200">
                     {activeStatementTotals.netBalance === 0
                       ? 'صفر — حساب کاملاً تسویه می‌باشد'
                       : `${numberToPersianWords(Math.abs(activeStatementTotals.netBalance))} ${settings?.currency || 'تومان'} (${
@@ -2715,12 +2723,12 @@ export const PublicWebInvoiceView: React.FC<PublicWebInvoiceViewProps> = ({ toke
                   </p>
                 </div>
 
-                <div className="bg-slate-50/70 p-4 rounded-2xl border border-slate-200 space-y-1.5 text-xs">
-                  <h4 className="font-bold text-slate-800 flex items-center gap-1.5">
-                    <User className="w-4 h-4 text-slate-600" />
+                <div className="bg-slate-50/70 dark:bg-slate-800/60 p-4 rounded-2xl border border-slate-200 dark:border-slate-700/80 space-y-1.5 text-xs">
+                  <h4 className="font-bold text-slate-800 dark:text-slate-100 flex items-center gap-1.5">
+                    <User className="w-4 h-4 text-slate-600 dark:text-slate-300" />
                     <span>مشخصات صاحب حساب</span>
                   </h4>
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5 text-slate-600">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5 text-slate-600 dark:text-slate-300">
                     <p><strong>نام مشتری:</strong> {invoice.customerName}</p>
                     {invoice.customerPhone && <p><strong>شماره تماس:</strong> <span className="font-mono">{toPersianDigits(invoice.customerPhone)}</span></p>}
                     {invoice.customerNationalId && <p><strong>شناسه / کدملی:</strong> <span className="font-mono">{toPersianDigits(invoice.customerNationalId)}</span></p>}
@@ -2838,7 +2846,7 @@ export const PublicWebInvoiceView: React.FC<PublicWebInvoiceViewProps> = ({ toke
       </main>
 
       {/* Floating Bottom Quick Action for Mobile Devices */}
-      <div className="no-print sm:hidden fixed bottom-0 left-0 right-0 z-30 bg-white/95 backdrop-blur-md border-t border-slate-200 p-2.5 flex items-center justify-around gap-2 shadow-lg">
+      <div className="no-print sm:hidden fixed bottom-0 left-0 right-0 z-30 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-t border-slate-200 dark:border-slate-700/80 p-2.5 flex items-center justify-around gap-2 shadow-lg">
         {storePhone && (
           <a
             href={`tel:${cleanPhone}`}
@@ -2854,7 +2862,7 @@ export const PublicWebInvoiceView: React.FC<PublicWebInvoiceViewProps> = ({ toke
             type="button"
             onClick={handleDownloadPdf}
             disabled={isExportingPdf}
-            className="flex-1 min-h-[44px] bg-slate-900 hover:bg-slate-800 disabled:opacity-50 text-white rounded-xl font-bold text-xs flex items-center justify-center gap-1.5 cursor-pointer"
+            className="flex-1 min-h-[44px] bg-slate-900 dark:bg-slate-800 hover:bg-slate-800 disabled:opacity-50 text-white rounded-xl font-bold text-xs flex items-center justify-center gap-1.5 cursor-pointer"
           >
             <Download className="w-4 h-4 text-emerald-400" />
             <span>دانلود PDF</span>
@@ -2864,7 +2872,7 @@ export const PublicWebInvoiceView: React.FC<PublicWebInvoiceViewProps> = ({ toke
         <button
           type="button"
           onClick={handleShareNative}
-          className={`${allowPdf || storePhone ? 'w-12' : 'flex-1'} min-h-[44px] bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl font-bold text-xs flex items-center justify-center gap-1.5 cursor-pointer`}
+          className={`${allowPdf || storePhone ? 'w-12' : 'flex-1'} min-h-[44px] bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 rounded-xl font-bold text-xs flex items-center justify-center gap-1.5 cursor-pointer`}
           title="اشتراک‌گذاری"
         >
           <Share2 className="w-4 h-4" />
@@ -2874,7 +2882,7 @@ export const PublicWebInvoiceView: React.FC<PublicWebInvoiceViewProps> = ({ toke
 
       {/* Toast Notification */}
       {toastMsg && (
-        <div className="fixed bottom-16 sm:bottom-4 left-1/2 -translate-x-1/2 z-50 bg-slate-900 text-white px-4 py-2.5 rounded-2xl text-xs font-bold shadow-xl border border-slate-800 flex items-center gap-2 animate-in fade-in slide-in-from-bottom-3 duration-200">
+        <div className="fixed bottom-16 sm:bottom-4 left-1/2 -translate-x-1/2 z-50 bg-slate-900 dark:bg-slate-800 text-white px-4 py-2.5 rounded-2xl text-xs font-bold shadow-xl border border-slate-800 flex items-center gap-2 animate-in fade-in slide-in-from-bottom-3 duration-200">
           <CheckCircle2 className="w-4 h-4 text-emerald-400" />
           <span>{toastMsg}</span>
         </div>

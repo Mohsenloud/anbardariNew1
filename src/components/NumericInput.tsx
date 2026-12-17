@@ -194,14 +194,14 @@ export const NumericInput: React.FC<NumericInputProps> = ({
           className={`${className} ${currency ? 'pl-14' : ''}`}
         />
         {currency && (
-          <span className="absolute left-2.5 top-1/2 -translate-y-1/2 text-[10px] font-bold text-slate-400 pointer-events-none select-none bg-slate-100/90 px-1.5 py-0.5 rounded-md border border-slate-200/60">
+          <span className="absolute left-2.5 top-1/2 -translate-y-1/2 text-[10px] font-bold text-slate-400 dark:text-slate-300 pointer-events-none select-none bg-slate-100/90 dark:bg-slate-800/90 px-1.5 py-0.5 rounded-md border border-slate-200/60 dark:border-slate-700">
             {currency}
           </span>
         )}
       </div>
 
       {showWords && currentNumericValue > 0 && (
-        <div className="text-[10px] text-purple-700 font-bold mt-1 px-1 flex items-center gap-1 animate-in fade-in duration-100">
+        <div className="text-[10px] text-purple-700 dark:text-purple-300 font-bold mt-1 px-1 flex items-center gap-1 animate-in fade-in duration-100">
           <span>به حروف:</span>
           <span>{numberToPersianWords(currentNumericValue)} {currency || ''}</span>
         </div>

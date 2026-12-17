@@ -925,19 +925,19 @@ export const InventoryManager: React.FC<InventoryManagerProps> = ({
         <div className="fixed top-5 left-1/2 -translate-x-1/2 z-70 pointer-events-none animate-fadeIn">
           <div className={`px-4 py-2.5 rounded-xl shadow-xl border text-xs font-bold flex items-center gap-2 ${
             internalToast.type === 'error'
-              ? 'bg-rose-50 text-rose-800 border-rose-300'
+              ? 'bg-rose-50 dark:bg-rose-950/50 text-rose-800 dark:text-rose-300 border-rose-300 dark:border-rose-700/80'
               : internalToast.type === 'success'
-              ? 'bg-emerald-50 text-emerald-800 border-emerald-300'
-              : 'bg-blue-50 text-blue-800 border-blue-300'
+              ? 'bg-emerald-50 dark:bg-emerald-950/50 text-emerald-800 dark:text-emerald-300 border-emerald-300 dark:border-emerald-700/80'
+              : 'bg-blue-50 dark:bg-blue-950/50 text-blue-800 dark:text-blue-300 border-blue-300 dark:border-blue-700/80'
           }`}>
             <span>{internalToast.message}</span>
           </div>
         </div>
       )}
       {/* MOBILE-FIRST DEDICATED WAREHOUSE NAVIGATION BAR (STICKY BELOW MAIN HEADER) */}
-      <div className="sm:hidden sticky top-16 z-20 bg-slate-100/95 backdrop-blur-xs pb-2 pt-1.5 -mx-3 px-3 border-b border-slate-200/90 shadow-2xs">
+      <div className="sm:hidden sticky top-16 z-20 bg-slate-100/95 backdrop-blur-xs pb-2 pt-1.5 -mx-3 px-3 border-b border-slate-200/90 dark:border-slate-700/80 shadow-2xs">
         {/* 5 Ergonomic Mobile Touch Tabs */}
-        <div className={`grid gap-1 p-1 bg-white rounded-2xl border border-slate-200/90 shadow-xs ${settings?.enableDirectTransfers !== false ? 'grid-cols-5' : 'grid-cols-4'}`}>
+        <div className={`grid gap-1 p-1 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/90 dark:border-slate-700/80 shadow-xs ${settings?.enableDirectTransfers !== false ? 'grid-cols-5' : 'grid-cols-4'}`}>
           {/* Tab 1: کالاها و موجودی */}
           <button
             type="button"
@@ -946,7 +946,7 @@ export const InventoryManager: React.FC<InventoryManagerProps> = ({
             className={`flex flex-col items-center justify-center py-2 px-0.5 rounded-xl transition-all duration-200 active:scale-95 cursor-pointer relative ${
               activeSubTab === 'items'
                 ? 'bg-gradient-to-b from-blue-600 to-blue-700 text-white shadow-xs font-black ring-1 ring-blue-500/30'
-                : 'text-slate-600 hover:bg-slate-50 hover:text-slate-900 font-semibold'
+                : 'text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800/70 hover:text-slate-900 dark:hover:text-white font-semibold'
             }`}
           >
             <Boxes className="w-4 h-4" />
@@ -965,7 +965,7 @@ export const InventoryManager: React.FC<InventoryManagerProps> = ({
             className={`flex flex-col items-center justify-center py-2 px-0.5 rounded-xl transition-all duration-200 active:scale-95 cursor-pointer relative ${
               activeSubTab === 'inbound-receipts'
                 ? 'bg-gradient-to-b from-emerald-600 to-emerald-700 text-white shadow-xs font-black ring-1 ring-emerald-500/30'
-                : 'text-slate-600 hover:bg-slate-50 hover:text-slate-900 font-semibold'
+                : 'text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800/70 hover:text-slate-900 dark:hover:text-white font-semibold'
             }`}
           >
             <ArrowDownRight className="w-4 h-4" />
@@ -973,8 +973,8 @@ export const InventoryManager: React.FC<InventoryManagerProps> = ({
             {pendingInboundCount > 0 ? (
               <span className={`mt-0.5 text-[9px] font-mono font-black tabular-nums px-1.5 py-0.5 rounded-md border leading-none ${
                 activeSubTab === 'inbound-receipts'
-                  ? 'bg-amber-300 text-amber-950 border-amber-200'
-                  : 'bg-amber-100 text-amber-900 border-amber-300'
+                  ? 'bg-amber-300 text-amber-950 dark:text-amber-200 border-amber-200 dark:border-amber-800/70'
+                  : 'bg-amber-100 dark:bg-amber-950/70 text-amber-900 dark:text-amber-200 border-amber-300 dark:border-amber-700/80'
               }`}>
                 {toPersianDigits(pendingInboundCount)}
               </span>
@@ -994,7 +994,7 @@ export const InventoryManager: React.FC<InventoryManagerProps> = ({
             className={`flex flex-col items-center justify-center py-2 px-0.5 rounded-xl transition-all duration-200 active:scale-95 cursor-pointer relative ${
               activeSubTab === 'exit-slips'
                 ? 'bg-gradient-to-b from-indigo-600 to-indigo-700 text-white shadow-xs font-black ring-1 ring-indigo-500/30'
-                : 'text-slate-600 hover:bg-slate-50 hover:text-slate-900 font-semibold'
+                : 'text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800/70 hover:text-slate-900 dark:hover:text-white font-semibold'
             }`}
           >
             <Truck className="w-4 h-4" />
@@ -1002,8 +1002,8 @@ export const InventoryManager: React.FC<InventoryManagerProps> = ({
             {pendingDeliverySlipsCount > 0 ? (
               <span className={`mt-0.5 text-[9px] font-mono font-black tabular-nums px-1.5 py-0.5 rounded-md border leading-none ${
                 activeSubTab === 'exit-slips'
-                  ? 'bg-amber-300 text-amber-950 border-amber-200'
-                  : 'bg-amber-100 text-amber-900 border-amber-300'
+                  ? 'bg-amber-300 text-amber-950 dark:text-amber-200 border-amber-200 dark:border-amber-800/70'
+                  : 'bg-amber-100 dark:bg-amber-950/70 text-amber-900 dark:text-amber-200 border-amber-300 dark:border-amber-700/80'
               }`}>
                 {toPersianDigits(pendingDeliverySlipsCount)}
               </span>
@@ -1023,7 +1023,7 @@ export const InventoryManager: React.FC<InventoryManagerProps> = ({
               className={`flex flex-col items-center justify-center py-2 px-0.5 rounded-xl transition-all duration-200 active:scale-95 cursor-pointer relative ${
                 activeSubTab === 'direct-transfers'
                   ? 'bg-gradient-to-b from-amber-600 to-amber-700 text-white shadow-xs font-black ring-1 ring-amber-500/30'
-                  : 'text-slate-600 hover:bg-slate-50 hover:text-slate-900 font-semibold'
+                  : 'text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800/70 hover:text-slate-900 dark:hover:text-white font-semibold'
               }`}
             >
               <ArrowLeftRight className="w-4 h-4" />
@@ -1042,7 +1042,7 @@ export const InventoryManager: React.FC<InventoryManagerProps> = ({
             className={`flex flex-col items-center justify-center py-2 px-0.5 rounded-xl transition-all duration-200 active:scale-95 cursor-pointer relative ${
               activeSubTab === 'movements'
                 ? 'bg-gradient-to-b from-slate-800 to-slate-900 text-white shadow-xs font-black ring-1 ring-slate-700/40'
-                : 'text-slate-600 hover:bg-slate-50 hover:text-slate-900 font-semibold'
+                : 'text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800/70 hover:text-slate-900 dark:hover:text-white font-semibold'
             }`}
           >
             <History className="w-4 h-4" />
@@ -1056,8 +1056,8 @@ export const InventoryManager: React.FC<InventoryManagerProps> = ({
 
       {/* Read-only notice banner for warehouse / accountant users */}
       {isReadOnly && (
-        <div className="bg-amber-50 border border-amber-200 text-amber-900 px-3.5 py-2.5 rounded-2xl text-xs font-bold flex items-center gap-2 shadow-2xs">
-          <Eye className="w-4 h-4 text-amber-600 shrink-0" />
+        <div className="bg-amber-50 dark:bg-amber-950/50 border border-amber-200 dark:border-amber-800/70 text-amber-900 dark:text-amber-200 px-3.5 py-2.5 rounded-2xl text-xs font-bold flex items-center gap-2 shadow-2xs">
+          <Eye className="w-4 h-4 text-amber-600 dark:text-amber-400 shrink-0" />
           <span>
             حالت مشاهده (فقط خواندنی): حساب کاربری شما با سطح دسترسی «{currentUser?.role === 'warehouse' ? 'انباردار' : 'حسابدار'}» فقط مجاز به مشاهده موجودی، حواله‌ها و دریافت خروجی اکسل/PDF است و امکان ثبت، تغییر یا حذف ندارد.
           </span>
@@ -1065,18 +1065,18 @@ export const InventoryManager: React.FC<InventoryManagerProps> = ({
       )}
 
       {/* Top Header Card (Mobile & Desktop) */}
-      <div className="bg-white p-3 sm:p-4 rounded-2xl border border-slate-200/80 shadow-xs">
+      <div className="bg-white dark:bg-slate-900 p-3 sm:p-4 rounded-2xl border border-slate-200/80 dark:border-slate-700/80 shadow-xs">
         {/* Top Tier: Title, Quick Add Product & Actions Dropdown */}
         <div className="flex items-center justify-between gap-3 flex-wrap sm:flex-nowrap">
           <div className="flex items-center gap-2 sm:gap-2.5 min-w-0">
-            <span className="p-1.5 sm:p-2 rounded-xl bg-blue-50 text-blue-700 shrink-0 shadow-2xs border border-blue-200/60">
+            <span className="p-1.5 sm:p-2 rounded-xl bg-blue-50 dark:bg-blue-950/50 text-blue-700 dark:text-blue-300 shrink-0 shadow-2xs border border-blue-200/60">
               <PackageCheck className="w-4 h-4 sm:w-5 sm:h-5" />
             </span>
             <div>
-              <h2 className="text-sm sm:text-base font-black text-slate-900 truncate">
+              <h2 className="text-sm sm:text-base font-black text-slate-900 dark:text-slate-100 truncate">
                 مدیریت انبار و موجودی کالاها
               </h2>
-              <p className="text-[11px] text-slate-500 hidden md:block">
+              <p className="text-[11px] text-slate-500 dark:text-slate-400 hidden md:block">
                 کنترل موجودی، حواله‌های ورود و خروج، امانی و گردش انبار
               </p>
             </div>
@@ -1102,20 +1102,20 @@ export const InventoryManager: React.FC<InventoryManagerProps> = ({
                 type="button"
                 id="inventory-actions-dropdown-btn"
                 onClick={() => setIsActionsDropdownOpen(!isActionsDropdownOpen)}
-                className="flex items-center gap-1.5 bg-slate-100 hover:bg-slate-200/80 active:scale-95 text-slate-700 border border-slate-200/90 px-3 py-2 rounded-xl text-xs font-bold transition-all shadow-2xs cursor-pointer"
+                className="flex items-center gap-1.5 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200/80 active:scale-95 text-slate-700 dark:text-slate-200 border border-slate-200/90 dark:border-slate-700/80 px-3 py-2 rounded-xl text-xs font-bold transition-all shadow-2xs cursor-pointer"
                 title="عملیات و ابزارهای انبار"
               >
-                <SlidersHorizontal className="w-3.5 h-3.5 text-slate-600" />
+                <SlidersHorizontal className="w-3.5 h-3.5 text-slate-600 dark:text-slate-300" />
                 <span>عملیات</span>
                 {lowStockCount > 0 && (
                   <span className="w-2 h-2 rounded-full bg-amber-500 animate-pulse" />
                 )}
-                <ChevronDown className={`w-3.5 h-3.5 text-slate-500 transition-transform duration-200 ${isActionsDropdownOpen ? 'rotate-180' : ''}`} />
+                <ChevronDown className={`w-3.5 h-3.5 text-slate-500 dark:text-slate-400 transition-transform duration-200 ${isActionsDropdownOpen ? 'rotate-180' : ''}`} />
               </button>
 
               {/* Dropdown Menu */}
               {isActionsDropdownOpen && (
-                <div className="absolute left-0 top-full mt-1.5 w-56 sm:w-60 bg-white rounded-2xl border border-slate-200/90 shadow-xl z-50 p-1.5 space-y-1 animate-in fade-in zoom-in-95 duration-100">
+                <div className="absolute left-0 top-full mt-1.5 w-56 sm:w-60 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/90 dark:border-slate-700/80 shadow-xl z-50 p-1.5 space-y-1 animate-in fade-in zoom-in-95 duration-100">
                   {/* 1. خلاصه آمار انبار */}
                   <button
                     type="button"
@@ -1124,10 +1124,10 @@ export const InventoryManager: React.FC<InventoryManagerProps> = ({
                       setIsActionsDropdownOpen(false);
                       setIsStatsModalOpen(true);
                     }}
-                    className="w-full flex items-center justify-between px-3 py-2 text-xs font-bold rounded-xl text-blue-800 bg-blue-50 hover:bg-blue-100 transition-colors cursor-pointer text-right"
+                    className="w-full flex items-center justify-between px-3 py-2 text-xs font-bold rounded-xl text-blue-800 dark:text-blue-300 bg-blue-50 dark:bg-blue-950/50 hover:bg-blue-100 dark:hover:bg-blue-900/60 transition-colors cursor-pointer text-right"
                   >
                     <div className="flex items-center gap-2">
-                      <BarChart3 className="w-4 h-4 text-blue-600 shrink-0" />
+                      <BarChart3 className="w-4 h-4 text-blue-600 dark:text-blue-400 shrink-0" />
                       <span>خلاصه آمار انبار</span>
                     </div>
                     {lowStockCount > 0 && (
@@ -1145,18 +1145,18 @@ export const InventoryManager: React.FC<InventoryManagerProps> = ({
                       setIsActionsDropdownOpen(false);
                       setIsCategoryModalOpen(true);
                     }}
-                    className="w-full flex items-center justify-between px-3 py-2 text-xs font-bold rounded-xl text-slate-700 hover:text-indigo-900 hover:bg-indigo-50 transition-colors cursor-pointer text-right"
+                    className="w-full flex items-center justify-between px-3 py-2 text-xs font-bold rounded-xl text-slate-700 dark:text-slate-200 hover:text-indigo-900 dark:hover:text-indigo-200 hover:bg-indigo-50 dark:hover:bg-indigo-950/60 transition-colors cursor-pointer text-right"
                   >
                     <div className="flex items-center gap-2">
-                      <FolderTree className="w-4 h-4 text-indigo-600 shrink-0" />
+                      <FolderTree className="w-4 h-4 text-indigo-600 dark:text-indigo-400 shrink-0" />
                       <span>دسته‌بندی‌ها</span>
                     </div>
-                    <span className="bg-indigo-100 text-indigo-900 text-[10px] px-1.5 py-0.2 rounded-full font-bold">
+                    <span className="bg-indigo-100 dark:bg-indigo-950/70 text-indigo-900 dark:text-indigo-200 text-[10px] px-1.5 py-0.2 rounded-full font-bold">
                       {toPersianDigits(categories.length)}
                     </span>
                   </button>
 
-                  <div className="my-1 border-t border-slate-100" />
+                  <div className="my-1 border-t border-slate-100 dark:border-slate-800" />
 
                   {/* 3. خروجی اکسل */}
                   <button
@@ -1166,9 +1166,9 @@ export const InventoryManager: React.FC<InventoryManagerProps> = ({
                       setIsActionsDropdownOpen(false);
                       exportProductsToExcel(products, canUserViewBuyPrices(currentUser), settings.currency);
                     }}
-                    className="w-full flex items-center gap-2 px-3 py-2 text-xs font-bold rounded-xl text-slate-700 hover:bg-slate-100 transition-colors cursor-pointer text-right"
+                    className="w-full flex items-center gap-2 px-3 py-2 text-xs font-bold rounded-xl text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer text-right"
                   >
-                    <Download className="w-4 h-4 text-slate-500 shrink-0" />
+                    <Download className="w-4 h-4 text-slate-500 dark:text-slate-400 shrink-0" />
                     <span>خروجی اکسل کالاها</span>
                   </button>
 
@@ -1181,9 +1181,9 @@ export const InventoryManager: React.FC<InventoryManagerProps> = ({
                         setIsActionsDropdownOpen(false);
                         setIsImportModalOpen(true);
                       }}
-                      className="w-full flex items-center gap-2 px-3 py-2 text-xs font-bold rounded-xl text-emerald-800 bg-emerald-50 hover:bg-emerald-100 transition-colors cursor-pointer text-right"
+                      className="w-full flex items-center gap-2 px-3 py-2 text-xs font-bold rounded-xl text-emerald-800 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-950/50 hover:bg-emerald-100 dark:hover:bg-emerald-900/60 transition-colors cursor-pointer text-right"
                     >
-                      <FileSpreadsheet className="w-4 h-4 text-emerald-600 shrink-0" />
+                      <FileSpreadsheet className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0" />
                       <span>ورود کالاها از اکسل</span>
                     </button>
                   )}
@@ -1195,7 +1195,7 @@ export const InventoryManager: React.FC<InventoryManagerProps> = ({
 
         {/* Bottom Tier: Modern 5-Segment Grid (Desktop & Tablet) */}
         <div className="hidden sm:block border-t border-slate-100/90 pt-3 mt-3">
-          <div className={`grid gap-1.5 p-1.5 bg-slate-100/80 rounded-2xl border border-slate-200/80 shadow-2xs w-full ${settings?.enableDirectTransfers !== false ? 'grid-cols-5' : 'grid-cols-4'}`}>
+          <div className={`grid gap-1.5 p-1.5 bg-slate-100/80 dark:bg-slate-800/80 rounded-2xl border border-slate-200/80 dark:border-slate-700/80 shadow-2xs w-full ${settings?.enableDirectTransfers !== false ? 'grid-cols-5' : 'grid-cols-4'}`}>
             {/* Tab 1: کالاها و موجودی */}
             <button
               type="button"
@@ -1204,14 +1204,14 @@ export const InventoryManager: React.FC<InventoryManagerProps> = ({
               title={`کل کالاها: ${toPersianDigits(products.length)} • رو به اتمام: ${toPersianDigits(lowStockCount)} • ناموجود: ${toPersianDigits(outOfStockCount)}`}
               className={`flex items-center justify-center gap-1.5 lg:gap-2 py-2 px-2 rounded-xl text-xs transition-all duration-150 cursor-pointer select-none active:scale-98 ${
                 activeSubTab === 'items'
-                  ? 'bg-white text-slate-900 shadow-xs border border-slate-200/90 font-black ring-1 ring-blue-500/20'
-                  : 'text-slate-600 hover:text-slate-900 hover:bg-white/60 font-bold border border-transparent'
+                  ? 'bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 shadow-xs border border-slate-200/90 dark:border-slate-700/80 font-black ring-1 ring-blue-500/20'
+                  : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-white/60 font-bold border border-transparent'
               }`}
             >
-              <Boxes className={`w-4 h-4 shrink-0 transition-colors ${activeSubTab === 'items' ? 'text-blue-600' : 'text-slate-400'}`} />
+              <Boxes className={`w-4 h-4 shrink-0 transition-colors ${activeSubTab === 'items' ? 'text-blue-600 dark:text-blue-400' : 'text-slate-400'}`} />
               <span className="truncate">کالاها و موجودی</span>
               <span className={`text-[11px] font-mono tabular-nums px-2 py-0.5 rounded-lg font-bold transition-colors shrink-0 ${
-                activeSubTab === 'items' ? 'bg-blue-50 text-blue-700 border border-blue-200/70' : 'bg-slate-200/80 text-slate-700'
+                activeSubTab === 'items' ? 'bg-blue-50 dark:bg-blue-950/50 text-blue-700 dark:text-blue-300 border border-blue-200/70 dark:border-blue-800/60' : 'bg-slate-200/80 dark:bg-slate-700/80 text-slate-700 dark:text-slate-200'
               }`}>
                 {toPersianDigits(products.length)}
               </span>
@@ -1225,20 +1225,20 @@ export const InventoryManager: React.FC<InventoryManagerProps> = ({
               title={`کل حواله‌های ورود: ${toPersianDigits(inboundReceipts.length)}${pendingInboundCount > 0 ? ` • تاییدنشده (منتظر شمارش): ${toPersianDigits(pendingInboundCount)}` : ''}`}
               className={`flex items-center justify-center gap-1.5 lg:gap-2 py-2 px-2 rounded-xl text-xs transition-all duration-150 cursor-pointer select-none active:scale-[0.98] ${
                 activeSubTab === 'inbound-receipts'
-                  ? 'bg-white text-slate-900 shadow-xs border border-slate-200/90 font-black ring-1 ring-emerald-500/20'
-                  : 'text-slate-600 hover:text-slate-900 hover:bg-white/60 font-bold border border-transparent'
+                  ? 'bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 shadow-xs border border-slate-200/90 dark:border-slate-700/80 font-black ring-1 ring-emerald-500/20'
+                  : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-white/60 font-bold border border-transparent'
               }`}
             >
-              <ArrowDownRight className={`w-4 h-4 shrink-0 transition-colors ${activeSubTab === 'inbound-receipts' ? 'text-emerald-600' : 'text-slate-400'}`} />
+              <ArrowDownRight className={`w-4 h-4 shrink-0 transition-colors ${activeSubTab === 'inbound-receipts' ? 'text-emerald-600 dark:text-emerald-400' : 'text-slate-400'}`} />
               <span className="truncate">حواله‌های ورود</span>
               {pendingInboundCount > 0 ? (
-                <span className="text-[11px] font-mono tabular-nums px-2 py-0.5 rounded-lg font-black shrink-0 bg-amber-100 text-amber-900 border border-amber-300 shadow-2xs flex items-center gap-1">
+                <span className="text-[11px] font-mono tabular-nums px-2 py-0.5 rounded-lg font-black shrink-0 bg-amber-100 dark:bg-amber-950/70 text-amber-900 dark:text-amber-200 border border-amber-300 dark:border-amber-700/80 shadow-2xs flex items-center gap-1">
                   <span>{toPersianDigits(pendingInboundCount)}</span>
                   <span className="hidden xl:inline font-sans font-bold text-[10px]">تاییدنشده</span>
                 </span>
               ) : (
                 <span className={`text-[11px] font-mono tabular-nums px-2 py-0.5 rounded-lg font-bold transition-colors shrink-0 ${
-                  activeSubTab === 'inbound-receipts' ? 'bg-emerald-50 text-emerald-700 border border-emerald-200/70' : 'bg-slate-200/80 text-slate-700'
+                  activeSubTab === 'inbound-receipts' ? 'bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-300 border border-emerald-200/70 dark:border-emerald-800/60' : 'bg-slate-200/80 dark:bg-slate-700/80 text-slate-700 dark:text-slate-200'
                 }`}>
                   {toPersianDigits(inboundReceipts.length)}
                 </span>
@@ -1253,20 +1253,20 @@ export const InventoryManager: React.FC<InventoryManagerProps> = ({
               title={`کل برگه‌های خروج: ${toPersianDigits(regularInvoices.length)}${pendingDeliverySlipsCount > 0 ? ` • تاییدنشده (منتظر تحویل): ${toPersianDigits(pendingDeliverySlipsCount)}` : ''}`}
               className={`flex items-center justify-center gap-1.5 lg:gap-2 py-2 px-2 rounded-xl text-xs transition-all duration-150 cursor-pointer select-none active:scale-[0.98] ${
                 activeSubTab === 'exit-slips'
-                  ? 'bg-white text-slate-900 shadow-xs border border-slate-200/90 font-black ring-1 ring-indigo-500/20'
-                  : 'text-slate-600 hover:text-slate-900 hover:bg-white/60 font-bold border border-transparent'
+                  ? 'bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 shadow-xs border border-slate-200/90 dark:border-slate-700/80 font-black ring-1 ring-indigo-500/20'
+                  : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-white/60 font-bold border border-transparent'
               }`}
             >
-              <Truck className={`w-4 h-4 shrink-0 transition-colors ${activeSubTab === 'exit-slips' ? 'text-indigo-600' : 'text-slate-400'}`} />
+              <Truck className={`w-4 h-4 shrink-0 transition-colors ${activeSubTab === 'exit-slips' ? 'text-indigo-600 dark:text-indigo-400' : 'text-slate-400'}`} />
               <span className="truncate">برگه‌های خروج</span>
               {pendingDeliverySlipsCount > 0 ? (
-                <span className="text-[11px] font-mono tabular-nums px-2 py-0.5 rounded-lg font-black shrink-0 bg-amber-100 text-amber-900 border border-amber-300 shadow-2xs flex items-center gap-1">
+                <span className="text-[11px] font-mono tabular-nums px-2 py-0.5 rounded-lg font-black shrink-0 bg-amber-100 dark:bg-amber-950/70 text-amber-900 dark:text-amber-200 border border-amber-300 dark:border-amber-700/80 shadow-2xs flex items-center gap-1">
                   <span>{toPersianDigits(pendingDeliverySlipsCount)}</span>
                   <span className="hidden xl:inline font-sans font-bold text-[10px]">تاییدنشده</span>
                 </span>
               ) : (
                 <span className={`text-[11px] font-mono tabular-nums px-2 py-0.5 rounded-lg font-bold transition-colors shrink-0 ${
-                  activeSubTab === 'exit-slips' ? 'bg-indigo-50 text-indigo-700 border border-indigo-200/70' : 'bg-slate-200/80 text-slate-700'
+                  activeSubTab === 'exit-slips' ? 'bg-indigo-50 dark:bg-indigo-950/50 text-indigo-700 dark:text-indigo-300 border border-indigo-200/70 dark:border-indigo-800/60' : 'bg-slate-200/80 dark:bg-slate-700/80 text-slate-700 dark:text-slate-200'
                 }`}>
                   {toPersianDigits(regularInvoices.length)}
                 </span>
@@ -1282,14 +1282,14 @@ export const InventoryManager: React.FC<InventoryManagerProps> = ({
                 title={`کل برگه‌های امانی/تعمیرات: ${toPersianDigits(directTransfers.length)}${activeDirectCount > 0 ? ` • بیرون از انبار: ${toPersianDigits(activeDirectCount)}` : ''}`}
                 className={`flex items-center justify-center gap-1.5 lg:gap-2 py-2 px-2 rounded-xl text-xs transition-all duration-150 cursor-pointer select-none active:scale-98 ${
                   activeSubTab === 'direct-transfers'
-                    ? 'bg-white text-slate-900 shadow-xs border border-slate-200/90 font-black ring-1 ring-amber-500/20'
-                    : 'text-slate-600 hover:text-slate-900 hover:bg-white/60 font-bold border border-transparent'
+                    ? 'bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 shadow-xs border border-slate-200/90 dark:border-slate-700/80 font-black ring-1 ring-amber-500/20'
+                    : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-white/60 font-bold border border-transparent'
                 }`}
               >
-                <ArrowLeftRight className={`w-4 h-4 shrink-0 transition-colors ${activeSubTab === 'direct-transfers' ? 'text-amber-600' : 'text-slate-400'}`} />
+                <ArrowLeftRight className={`w-4 h-4 shrink-0 transition-colors ${activeSubTab === 'direct-transfers' ? 'text-amber-600 dark:text-amber-400' : 'text-slate-400'}`} />
                 <span className="truncate">امانی و تعمیرات</span>
                 <span className={`text-[11px] font-mono tabular-nums px-2 py-0.5 rounded-lg font-bold transition-colors shrink-0 ${
-                  activeSubTab === 'direct-transfers' ? 'bg-amber-50 text-amber-700 border border-amber-200/70' : 'bg-slate-200/80 text-slate-700'
+                  activeSubTab === 'direct-transfers' ? 'bg-amber-50 dark:bg-amber-950/50 text-amber-700 dark:text-amber-300 border border-amber-200/70 dark:border-amber-800/60' : 'bg-slate-200/80 dark:bg-slate-700/80 text-slate-700 dark:text-slate-200'
                 }`}>
                   {toPersianDigits(directTransfers.length)}
                 </span>
@@ -1304,14 +1304,14 @@ export const InventoryManager: React.FC<InventoryManagerProps> = ({
               title={`کل تراکنش‌های گردش انبار: ${toPersianDigits(movements.length)}`}
               className={`flex items-center justify-center gap-1.5 lg:gap-2 py-2 px-2 rounded-xl text-xs transition-all duration-150 cursor-pointer select-none active:scale-98 ${
                 activeSubTab === 'movements'
-                  ? 'bg-white text-slate-900 shadow-xs border border-slate-200/90 font-black ring-1 ring-slate-800/20'
-                  : 'text-slate-600 hover:text-slate-900 hover:bg-white/60 font-bold border border-transparent'
+                  ? 'bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 shadow-xs border border-slate-200/90 dark:border-slate-700/80 font-black ring-1 ring-slate-800/20'
+                  : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-white/60 font-bold border border-transparent'
               }`}
             >
-              <History className={`w-4 h-4 shrink-0 transition-colors ${activeSubTab === 'movements' ? 'text-slate-800' : 'text-slate-400'}`} />
+              <History className={`w-4 h-4 shrink-0 transition-colors ${activeSubTab === 'movements' ? 'text-slate-800 dark:text-slate-100' : 'text-slate-400'}`} />
               <span className="truncate">گردش و کاردکس</span>
               <span className={`text-[11px] font-mono tabular-nums px-2 py-0.5 rounded-lg font-bold transition-colors shrink-0 ${
-                activeSubTab === 'movements' ? 'bg-slate-100 text-slate-800 border border-slate-200' : 'bg-slate-200/80 text-slate-700'
+                activeSubTab === 'movements' ? 'bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-100 border border-slate-200 dark:border-slate-700/80' : 'bg-slate-200/80 dark:bg-slate-700/80 text-slate-700 dark:text-slate-200'
               }`}>
                 {toPersianDigits(movements.length)}
               </span>
@@ -1322,9 +1322,9 @@ export const InventoryManager: React.FC<InventoryManagerProps> = ({
 
       {/* SUBTAB 1: PRODUCTS LIST */}
       {activeSubTab === 'items' && (
-        <div className="bg-white rounded-2xl border border-slate-200/80 shadow-xs overflow-hidden">
+        <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-700/80 shadow-xs overflow-hidden">
           {/* Filters Bar */}
-          <div className="p-2.5 sm:p-3.5 border-b border-slate-200/80 bg-slate-50/70 flex flex-col md:flex-row gap-2 sm:gap-2.5 md:gap-3 items-stretch md:items-center justify-between">
+          <div className="p-2.5 sm:p-3.5 border-b border-slate-200/80 dark:border-slate-700/80 bg-slate-50/70 dark:bg-slate-800/60 flex flex-col md:flex-row gap-2 sm:gap-2.5 md:gap-3 items-stretch md:items-center justify-between">
             {/* Search */}
             <div className="flex items-center gap-2 flex-1 max-w-sm">
               <div className="relative flex-1 min-w-0">
@@ -1335,13 +1335,13 @@ export const InventoryManager: React.FC<InventoryManagerProps> = ({
                   placeholder="جستجو در کالاها (نام یا کد)..."
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  className="w-full bg-white border border-slate-200/90 rounded-xl pr-9 pl-8 py-1.5 text-xs text-slate-800 placeholder:text-slate-400 focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 outline-none transition-all shadow-2xs"
+                  className="w-full bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-700/80 rounded-xl pr-9 pl-8 py-1.5 text-xs text-slate-800 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 outline-none transition-all shadow-2xs"
                 />
                 {searchQuery && (
                   <button
                     type="button"
                     onClick={() => setSearchQuery('')}
-                    className="absolute left-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 text-xs p-0.5 rounded-full hover:bg-slate-100 transition-colors cursor-pointer"
+                    className="absolute left-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 text-xs p-0.5 rounded-full hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer"
                     title="پاک کردن جستجو"
                   >
                     <X className="w-3.5 h-3.5" />
@@ -1354,13 +1354,13 @@ export const InventoryManager: React.FC<InventoryManagerProps> = ({
             {/* Desktop Controls (hidden on mobile, visible on sm/md and up) */}
             <div className="hidden sm:flex flex-wrap items-center gap-1.5 sm:gap-2">
               {/* Category Dropdown (Compact) */}
-              <div className="flex items-center gap-1 text-xs text-slate-600 bg-white border border-slate-200/90 rounded-xl px-2 py-1.5 shadow-2xs">
+              <div className="flex items-center gap-1 text-xs text-slate-600 dark:text-slate-300 bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-700/80 rounded-xl px-2 py-1.5 shadow-2xs">
                 <Filter className="w-3.5 h-3.5 text-slate-400 shrink-0" />
                 <select
                   id="inventory-category-select"
                   value={selectedCategory}
                   onChange={(e) => setSelectedCategory(e.target.value)}
-                  className="bg-transparent font-medium text-slate-700 outline-none cursor-pointer text-xs max-w-[130px] sm:max-w-none truncate"
+                  className="bg-transparent font-medium text-slate-700 dark:text-slate-200 outline-none cursor-pointer text-xs max-w-[130px] sm:max-w-none truncate"
                 >
                   <option value="all">همه دسته‌ها ({toPersianDigits(products.length)})</option>
                   {categories.map((c) => (
@@ -1372,12 +1372,12 @@ export const InventoryManager: React.FC<InventoryManagerProps> = ({
               </div>
 
               {/* Status Pills (Compact Segmented) */}
-              <div className="flex bg-slate-200/60 border border-slate-200/80 rounded-xl p-0.5 text-xs shadow-2xs overflow-x-auto no-scrollbar">
+              <div className="flex bg-slate-200/60 dark:bg-slate-700/60 border border-slate-200/80 dark:border-slate-700/80 rounded-xl p-0.5 text-xs shadow-2xs overflow-x-auto no-scrollbar">
                 <button
                   id="filter-stock-all"
                   onClick={() => setStockStatusFilter('all')}
                   className={`px-2 py-1 rounded-lg transition-all cursor-pointer font-medium whitespace-nowrap ${
-                    stockStatusFilter === 'all' ? 'bg-white text-slate-900 shadow-2xs font-bold' : 'text-slate-600 hover:text-slate-900'
+                    stockStatusFilter === 'all' ? 'bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 shadow-2xs font-bold' : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
                   }`}
                 >
                   همه
@@ -1386,7 +1386,7 @@ export const InventoryManager: React.FC<InventoryManagerProps> = ({
                   id="filter-stock-in"
                   onClick={() => setStockStatusFilter('in_stock')}
                   className={`px-2 py-1 rounded-lg transition-all cursor-pointer font-medium whitespace-nowrap ${
-                    stockStatusFilter === 'in_stock' ? 'bg-emerald-600 text-white shadow-2xs font-bold' : 'text-slate-600 hover:text-slate-900'
+                    stockStatusFilter === 'in_stock' ? 'bg-emerald-600 text-white shadow-2xs font-bold' : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
                   }`}
                 >
                   موجود
@@ -1395,7 +1395,7 @@ export const InventoryManager: React.FC<InventoryManagerProps> = ({
                   id="filter-stock-low"
                   onClick={() => setStockStatusFilter('low_stock')}
                   className={`px-2 py-1 rounded-lg transition-all cursor-pointer font-medium whitespace-nowrap ${
-                    stockStatusFilter === 'low_stock' ? 'bg-amber-500 text-white shadow-2xs font-bold' : 'text-slate-600 hover:text-slate-900'
+                    stockStatusFilter === 'low_stock' ? 'bg-amber-500 text-white shadow-2xs font-bold' : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
                   }`}
                 >
                   رو به اتمام ({toPersianDigits(lowStockCount)})
@@ -1404,7 +1404,7 @@ export const InventoryManager: React.FC<InventoryManagerProps> = ({
                   id="filter-stock-out"
                   onClick={() => setStockStatusFilter('out_of_stock')}
                   className={`px-2 py-1 rounded-lg transition-all cursor-pointer font-medium whitespace-nowrap ${
-                    stockStatusFilter === 'out_of_stock' ? 'bg-rose-600 text-white shadow-2xs font-bold' : 'text-slate-600 hover:text-slate-900'
+                    stockStatusFilter === 'out_of_stock' ? 'bg-rose-600 text-white shadow-2xs font-bold' : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
                   }`}
                 >
                   ناموجود ({toPersianDigits(outOfStockCount)})
@@ -1412,15 +1412,15 @@ export const InventoryManager: React.FC<InventoryManagerProps> = ({
               </div>
 
               {/* Layout Mode Switcher (Clean & Compact) */}
-              <div className="flex bg-slate-200/60 border border-slate-200/80 rounded-xl p-0.5 text-xs shadow-2xs shrink-0">
+              <div className="flex bg-slate-200/60 dark:bg-slate-700/60 border border-slate-200/80 dark:border-slate-700/80 rounded-xl p-0.5 text-xs shadow-2xs shrink-0">
                 <button
                   type="button"
                   id="view-mode-single-row"
                   onClick={() => handleSetProductTableView('single_row')}
                   className={`px-2 py-1 rounded-lg transition-all font-medium cursor-pointer flex items-center gap-1 ${
                     productTableView === 'single_row'
-                      ? 'bg-white text-indigo-700 shadow-2xs font-bold'
-                      : 'text-slate-600 hover:text-slate-900'
+                      ? 'bg-white dark:bg-slate-900 text-indigo-700 dark:text-indigo-300 shadow-2xs font-bold'
+                      : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
                   }`}
                   title="جدول تک‌ردیفه (نام و دسته‌بندی)"
                 >
@@ -1433,8 +1433,8 @@ export const InventoryManager: React.FC<InventoryManagerProps> = ({
                   onClick={() => handleSetProductTableView('double_row')}
                   className={`px-2 py-1 rounded-lg transition-all font-medium cursor-pointer flex items-center gap-1 ${
                     productTableView === 'double_row'
-                      ? 'bg-white text-indigo-700 shadow-2xs font-bold'
-                      : 'text-slate-600 hover:text-slate-900'
+                      ? 'bg-white dark:bg-slate-900 text-indigo-700 dark:text-indigo-300 shadow-2xs font-bold'
+                      : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
                   }`}
                   title="نمای دو ردیفه فشرده"
                 >
@@ -1452,12 +1452,12 @@ export const InventoryManager: React.FC<InventoryManagerProps> = ({
                 onClick={() => setIsMobileFilterDropdownOpen(!isMobileFilterDropdownOpen)}
                 className={`w-full flex items-center justify-between gap-2 px-3 py-2 rounded-xl text-xs font-bold transition-all border cursor-pointer ${
                   stockStatusFilter !== 'all' || selectedCategory !== 'all'
-                    ? 'bg-indigo-50 border-indigo-300 text-indigo-800 shadow-2xs'
-                    : 'bg-white border-slate-200/90 text-slate-700 shadow-2xs hover:bg-slate-50'
+                    ? 'bg-indigo-50 dark:bg-indigo-950/50 border-indigo-300 dark:border-indigo-700/80 text-indigo-800 dark:text-indigo-300 shadow-2xs'
+                    : 'bg-white dark:bg-slate-900 border-slate-200/90 dark:border-slate-700/80 text-slate-700 dark:text-slate-200 shadow-2xs hover:bg-slate-50 dark:hover:bg-slate-800/70'
                 }`}
               >
                 <div className="flex items-center gap-1.5 truncate">
-                  <SlidersHorizontal className="w-3.5 h-3.5 text-indigo-600 shrink-0" />
+                  <SlidersHorizontal className="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400 shrink-0" />
                   <span className="truncate">
                     فیلتر و چیدمان: {
                       stockStatusFilter === 'all' ? 'همه' :
@@ -1470,20 +1470,20 @@ export const InventoryManager: React.FC<InventoryManagerProps> = ({
                   {(stockStatusFilter !== 'all' || selectedCategory !== 'all') && (
                     <span className="w-2 h-2 rounded-full bg-indigo-600 ring-2 ring-indigo-200"></span>
                   )}
-                  <ChevronDown className={`w-3.5 h-3.5 text-slate-400 transition-transform duration-200 ${isMobileFilterDropdownOpen ? 'rotate-180 text-indigo-600' : ''}`} />
+                  <ChevronDown className={`w-3.5 h-3.5 text-slate-400 transition-transform duration-200 ${isMobileFilterDropdownOpen ? 'rotate-180 text-indigo-600 dark:text-indigo-400' : ''}`} />
                 </div>
               </button>
 
               {/* Dropdown Menu Modal/Popover */}
               {isMobileFilterDropdownOpen && (
-                <div className="absolute top-full left-0 right-0 mt-1.5 bg-white border border-slate-200 rounded-2xl shadow-xl z-50 p-3 space-y-3.5 animate-in fade-in slide-in-from-top-2">
+                <div className="absolute top-full left-0 right-0 mt-1.5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700/80 rounded-2xl shadow-xl z-50 p-3 space-y-3.5 animate-in fade-in slide-in-from-top-2">
                   {/* Section 1: Stock Status Filter */}
                   <div>
-                    <div className="text-[11px] font-bold text-slate-500 mb-1.5 flex items-center gap-1">
+                    <div className="text-[11px] font-bold text-slate-500 dark:text-slate-400 mb-1.5 flex items-center gap-1">
                       <Filter className="w-3 h-3 text-slate-400" />
                       <span>وضعیت موجودی کالا:</span>
                     </div>
-                    <div className="grid grid-cols-4 gap-1 bg-slate-100 p-1 rounded-xl">
+                    <div className="grid grid-cols-4 gap-1 bg-slate-100 dark:bg-slate-800 p-1 rounded-xl">
                       <button
                         type="button"
                         onClick={() => {
@@ -1491,8 +1491,8 @@ export const InventoryManager: React.FC<InventoryManagerProps> = ({
                         }}
                         className={`py-1.5 text-center text-xs font-bold rounded-lg transition-all cursor-pointer ${
                           stockStatusFilter === 'all'
-                            ? 'bg-white text-slate-900 shadow-xs'
-                            : 'text-slate-600 hover:text-slate-900'
+                            ? 'bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 shadow-xs'
+                            : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
                         }`}
                       >
                         همه
@@ -1505,7 +1505,7 @@ export const InventoryManager: React.FC<InventoryManagerProps> = ({
                         className={`py-1.5 text-center text-xs font-bold rounded-lg transition-all cursor-pointer ${
                           stockStatusFilter === 'in_stock'
                             ? 'bg-emerald-600 text-white shadow-xs'
-                            : 'text-slate-600 hover:text-slate-900'
+                            : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
                         }`}
                       >
                         موجود
@@ -1518,7 +1518,7 @@ export const InventoryManager: React.FC<InventoryManagerProps> = ({
                         className={`py-1.5 text-center text-xs font-bold rounded-lg transition-all cursor-pointer ${
                           stockStatusFilter === 'low_stock'
                             ? 'bg-amber-500 text-white shadow-xs'
-                            : 'text-slate-600 hover:text-slate-900'
+                            : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
                         }`}
                       >
                         رو به اتمام
@@ -1531,7 +1531,7 @@ export const InventoryManager: React.FC<InventoryManagerProps> = ({
                         className={`py-1.5 text-center text-xs font-bold rounded-lg transition-all cursor-pointer ${
                           stockStatusFilter === 'out_of_stock'
                             ? 'bg-rose-600 text-white shadow-xs'
-                            : 'text-slate-600 hover:text-slate-900'
+                            : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
                         }`}
                       >
                         ناموجود
@@ -1541,11 +1541,11 @@ export const InventoryManager: React.FC<InventoryManagerProps> = ({
 
                   {/* Section 2: Layout Table View Mode */}
                   <div>
-                    <div className="text-[11px] font-bold text-slate-500 mb-1.5 flex items-center gap-1">
+                    <div className="text-[11px] font-bold text-slate-500 dark:text-slate-400 mb-1.5 flex items-center gap-1">
                       <Layers className="w-3 h-3 text-slate-400" />
                       <span>نوع نمایش جدول:</span>
                     </div>
-                    <div className="grid grid-cols-2 gap-1.5 bg-slate-100 p-1 rounded-xl">
+                    <div className="grid grid-cols-2 gap-1.5 bg-slate-100 dark:bg-slate-800 p-1 rounded-xl">
                       <button
                         type="button"
                         onClick={() => {
@@ -1553,8 +1553,8 @@ export const InventoryManager: React.FC<InventoryManagerProps> = ({
                         }}
                         className={`py-1.5 px-2 flex items-center justify-center gap-1.5 text-xs font-bold rounded-lg transition-all cursor-pointer ${
                           productTableView === 'single_row'
-                            ? 'bg-white text-indigo-700 shadow-xs'
-                            : 'text-slate-600 hover:text-slate-900'
+                            ? 'bg-white dark:bg-slate-900 text-indigo-700 dark:text-indigo-300 shadow-xs'
+                            : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
                         }`}
                       >
                         <FileText className="w-3.5 h-3.5" />
@@ -1567,8 +1567,8 @@ export const InventoryManager: React.FC<InventoryManagerProps> = ({
                         }}
                         className={`py-1.5 px-2 flex items-center justify-center gap-1.5 text-xs font-bold rounded-lg transition-all cursor-pointer ${
                           productTableView === 'double_row'
-                            ? 'bg-white text-indigo-700 shadow-xs'
-                            : 'text-slate-600 hover:text-slate-900'
+                            ? 'bg-white dark:bg-slate-900 text-indigo-700 dark:text-indigo-300 shadow-xs'
+                            : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
                         }`}
                       >
                         <Layers className="w-3.5 h-3.5" />
@@ -1579,16 +1579,16 @@ export const InventoryManager: React.FC<InventoryManagerProps> = ({
 
                   {/* Section 3: Categories Selection */}
                   <div>
-                    <div className="text-[11px] font-bold text-slate-500 mb-1.5 flex items-center justify-between">
+                    <div className="text-[11px] font-bold text-slate-500 dark:text-slate-400 mb-1.5 flex items-center justify-between">
                       <div className="flex items-center gap-1">
-                        <FolderTree className="w-3 h-3 text-indigo-600" />
+                        <FolderTree className="w-3 h-3 text-indigo-600 dark:text-indigo-400" />
                         <span>دسته‌ها:</span>
                       </div>
                       <span className="text-[10px] text-slate-400 font-mono">
                         {toPersianDigits(categories.length)} دسته
                       </span>
                     </div>
-                    <div className="max-h-40 overflow-y-auto space-y-1 p-1 bg-slate-50 rounded-xl border border-slate-100">
+                    <div className="max-h-40 overflow-y-auto space-y-1 p-1 bg-slate-50 dark:bg-slate-800/70 rounded-xl border border-slate-100 dark:border-slate-800">
                       <button
                         type="button"
                         onClick={() => {
@@ -1596,13 +1596,13 @@ export const InventoryManager: React.FC<InventoryManagerProps> = ({
                         }}
                         className={`w-full flex items-center justify-between px-2.5 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${
                           selectedCategory === 'all'
-                            ? 'bg-slate-900 text-white shadow-xs'
-                            : 'bg-white hover:bg-slate-100 text-slate-700 border border-slate-200/80'
+                            ? 'bg-slate-900 dark:bg-slate-800 text-white shadow-xs'
+                            : 'bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200/80 dark:border-slate-700/80'
                         }`}
                       >
                         <span>همه کالاها</span>
                         <span className={`text-[10px] px-1.5 py-0.2 rounded-full font-mono ${
-                          selectedCategory === 'all' ? 'bg-white/20 text-white' : 'bg-slate-100 text-slate-600'
+                          selectedCategory === 'all' ? 'bg-white/20 text-white' : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300'
                         }`}>
                           {toPersianDigits(products.length)}
                         </span>
@@ -1621,12 +1621,12 @@ export const InventoryManager: React.FC<InventoryManagerProps> = ({
                             className={`w-full flex items-center justify-between px-2.5 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${
                               isSelected
                                 ? 'bg-indigo-600 text-white shadow-xs'
-                                : 'bg-white hover:bg-indigo-50 text-slate-700 border border-slate-200/80'
+                                : 'bg-white dark:bg-slate-900 hover:bg-indigo-50 dark:hover:bg-indigo-950/60 text-slate-700 dark:text-slate-200 border border-slate-200/80 dark:border-slate-700/80'
                             }`}
                           >
                             <span>{cat}</span>
                             <span className={`text-[10px] px-1.5 py-0.2 rounded-full font-mono tabular-nums font-bold ${
-                              isSelected ? 'bg-indigo-700 text-white' : 'bg-slate-100 text-slate-600'
+                              isSelected ? 'bg-indigo-700 text-white' : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300'
                             }`}>
                               {toPersianDigits(catCount)}
                             </span>
@@ -1637,14 +1637,14 @@ export const InventoryManager: React.FC<InventoryManagerProps> = ({
                   </div>
 
                   {/* Close & Action Buttons */}
-                  <div className="pt-2 border-t border-slate-100 flex items-center justify-between gap-2">
+                  <div className="pt-2 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between gap-2">
                     <button
                       type="button"
                       onClick={() => {
                         setStockStatusFilter('all');
                         setSelectedCategory('all');
                       }}
-                      className="text-[11px] font-bold text-slate-500 hover:text-rose-600 transition-colors cursor-pointer py-1 px-1.5"
+                      className="text-[11px] font-bold text-slate-500 dark:text-slate-400 hover:text-rose-600 transition-colors cursor-pointer py-1 px-1.5"
                     >
                       تنظیم مجدد به همه
                     </button>
@@ -1662,9 +1662,9 @@ export const InventoryManager: React.FC<InventoryManagerProps> = ({
           </div>
 
           {/* Visual Category Quick-Filter Bar with Horizontal Scroll (hidden on mobile, visible on sm and up) */}
-          <div className="hidden sm:flex px-4 py-2.5 bg-slate-100/70 border-b border-slate-200/80 items-center gap-2 overflow-x-auto no-scrollbar">
-            <span className="text-[11px] font-bold text-slate-500 shrink-0 flex items-center gap-1">
-              <FolderTree className="w-3.5 h-3.5 text-indigo-600" />
+          <div className="hidden sm:flex px-4 py-2.5 bg-slate-100/70 dark:bg-slate-800/70 border-b border-slate-200/80 dark:border-slate-700/80 items-center gap-2 overflow-x-auto no-scrollbar">
+            <span className="text-[11px] font-bold text-slate-500 dark:text-slate-400 shrink-0 flex items-center gap-1">
+              <FolderTree className="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400" />
               <span>دسته‌ها:</span>
             </span>
 
@@ -1673,13 +1673,13 @@ export const InventoryManager: React.FC<InventoryManagerProps> = ({
               onClick={() => setSelectedCategory('all')}
               className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all shrink-0 cursor-pointer flex items-center gap-1.5 ${
                 selectedCategory === 'all'
-                  ? 'bg-slate-900 text-white shadow-xs'
-                  : 'bg-white hover:bg-slate-100 text-slate-700 border border-slate-200/90'
+                  ? 'bg-slate-900 dark:bg-slate-800 text-white shadow-xs'
+                  : 'bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200/90 dark:border-slate-700/80'
               }`}
             >
               <span>همه کالاها</span>
               <span className={`text-[10px] px-1.5 py-0.2 rounded-full font-mono ${
-                selectedCategory === 'all' ? 'bg-white/20 text-white' : 'bg-slate-100 text-slate-600'
+                selectedCategory === 'all' ? 'bg-white/20 text-white' : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300'
               }`}>
                 {toPersianDigits(products.length)}
               </span>
@@ -1696,12 +1696,12 @@ export const InventoryManager: React.FC<InventoryManagerProps> = ({
                   className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all shrink-0 cursor-pointer flex items-center gap-1.5 ${
                     isSelected
                       ? 'bg-indigo-600 text-white shadow-xs ring-2 ring-indigo-500/20'
-                      : 'bg-white hover:bg-indigo-50 text-slate-700 hover:text-indigo-900 border border-slate-200/90 hover:border-indigo-300'
+                      : 'bg-white dark:bg-slate-900 hover:bg-indigo-50 dark:hover:bg-indigo-950/60 text-slate-700 dark:text-slate-200 hover:text-indigo-900 dark:hover:text-indigo-200 border border-slate-200/90 dark:border-slate-700/80 hover:border-indigo-300 dark:hover:border-indigo-700'
                   }`}
                 >
                   <span>{cat}</span>
                   <span className={`text-[10px] px-1.5 py-0.2 rounded-full font-mono tabular-nums font-bold ${
-                    isSelected ? 'bg-indigo-700 text-white' : 'bg-slate-100 text-slate-600'
+                    isSelected ? 'bg-indigo-700 text-white' : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300'
                   }`}>
                     {toPersianDigits(catCount)}
                   </span>
@@ -1713,10 +1713,10 @@ export const InventoryManager: React.FC<InventoryManagerProps> = ({
               <button
                 type="button"
                 onClick={() => setIsCategoryModalOpen(true)}
-                className="px-2.5 py-1.5 rounded-xl text-xs font-bold text-indigo-700 hover:bg-indigo-100 bg-indigo-50 border border-indigo-200/90 transition-all shrink-0 cursor-pointer flex items-center gap-1 shadow-2xs"
+                className="px-2.5 py-1.5 rounded-xl text-xs font-bold text-indigo-700 dark:text-indigo-300 hover:bg-indigo-100 dark:hover:bg-indigo-900/60 bg-indigo-50 dark:bg-indigo-950/50 border border-indigo-200/90 transition-all shrink-0 cursor-pointer flex items-center gap-1 shadow-2xs"
                 title="مدیریت و تعریف دسته‌بندی جدید"
               >
-                <Plus className="w-3.5 h-3.5 text-indigo-600" />
+                <Plus className="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400" />
                 <span>تعریف دسته جدید</span>
               </button>
             )}
@@ -1730,19 +1730,19 @@ export const InventoryManager: React.FC<InventoryManagerProps> = ({
                   <FolderTree className="w-4 h-4" />
                 </div>
                 <div>
-                  <div className="font-extrabold text-slate-900 flex items-center gap-2">
-                    <span className="text-slate-500 font-normal">دسته‌بندی فیلتر شده:</span>
-                    <span className="text-indigo-900 bg-white px-2.5 py-0.5 rounded-lg border border-indigo-200 font-black shadow-2xs">
+                  <div className="font-extrabold text-slate-900 dark:text-slate-100 flex items-center gap-2">
+                    <span className="text-slate-500 dark:text-slate-400 font-normal">دسته‌بندی فیلتر شده:</span>
+                    <span className="text-indigo-900 dark:text-indigo-200 bg-white dark:bg-slate-900 px-2.5 py-0.5 rounded-lg border border-indigo-200 dark:border-indigo-800/70 font-black shadow-2xs">
                       {selectedCategory}
                     </span>
                   </div>
-                  <div className="text-[11px] text-slate-600 mt-1 flex flex-wrap items-center gap-2">
+                  <div className="text-[11px] text-slate-600 dark:text-slate-300 mt-1 flex flex-wrap items-center gap-2">
                     <span>
                       <strong>{toPersianDigits(filteredProducts.length)}</strong> قلم کالا
                     </span>
                     <span>•</span>
                     <span>
-                      مجموع موجودی فیزیکی این دسته: <strong className="font-mono font-bold text-indigo-950">{formatNumber(filteredProducts.reduce((s, p) => s + (Number(p.stock) || 0), 0))}</strong> عدد
+                      مجموع موجودی فیزیکی این دسته: <strong className="font-mono font-bold text-indigo-950 dark:text-indigo-200">{formatNumber(filteredProducts.reduce((s, p) => s + (Number(p.stock) || 0), 0))}</strong> عدد
                     </span>
                   </div>
                 </div>
@@ -1753,16 +1753,16 @@ export const InventoryManager: React.FC<InventoryManagerProps> = ({
                   <button
                     type="button"
                     onClick={() => setIsCategoryModalOpen(true)}
-                    className="px-2.5 py-1.5 bg-white hover:bg-indigo-50 text-indigo-700 border border-indigo-200 rounded-xl font-bold text-xs transition-colors cursor-pointer flex items-center gap-1 shadow-2xs"
+                    className="px-2.5 py-1.5 bg-white dark:bg-slate-900 hover:bg-indigo-50 dark:hover:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800/70 rounded-xl font-bold text-xs transition-colors cursor-pointer flex items-center gap-1 shadow-2xs"
                   >
-                    <Edit3 className="w-3.5 h-3.5 text-indigo-600" />
+                    <Edit3 className="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400" />
                     <span>مدیریت این دسته</span>
                   </button>
                 )}
                 <button
                   type="button"
                   onClick={() => setSelectedCategory('all')}
-                  className="px-3 py-1.5 bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 rounded-xl font-bold text-xs transition-colors cursor-pointer flex items-center gap-1 shadow-2xs"
+                  className="px-3 py-1.5 bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-300 dark:border-slate-600 rounded-xl font-bold text-xs transition-colors cursor-pointer flex items-center gap-1 shadow-2xs"
                 >
                   <X className="w-3.5 h-3.5 text-slate-400" />
                   <span>نمایش همه کالاها</span>
@@ -1777,14 +1777,14 @@ export const InventoryManager: React.FC<InventoryManagerProps> = ({
             <div className="overflow-x-auto">
               <table className="w-full text-right border-collapse text-xs">
                 <thead>
-                  <tr className="bg-slate-100/80 text-slate-700 border-b border-slate-200">
+                  <tr className="bg-slate-100/80 dark:bg-slate-800/80 text-slate-700 dark:text-slate-200 border-b border-slate-200 dark:border-slate-700/80">
                     <th className="p-3.5 font-bold w-16 text-center">ردیف</th>
                     <th className="p-3.5 font-bold">نام کالا</th>
                     <th className="p-3.5 font-bold w-56">دسته‌بندی</th>
                     <th className="p-3.5 font-bold text-center w-48">اطلاعات کالا</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-100">
+                <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
                   {filteredProducts.length === 0 ? (
                     <tr>
                       <td colSpan={4} className="text-center py-12 text-slate-400">
@@ -1799,7 +1799,7 @@ export const InventoryManager: React.FC<InventoryManagerProps> = ({
                         key={prod.id}
                         onClick={() => setDetailProduct(prod)}
                         className={`cursor-pointer transition-colors ${
-                          globalIndex % 2 === 1 ? 'bg-slate-50/60' : 'bg-white'
+                          globalIndex % 2 === 1 ? 'bg-slate-50/60 dark:bg-slate-800/50' : 'bg-white dark:bg-slate-900'
                         } hover:bg-emerald-50/40`}
                         title="جهت مشاهده تمام اطلاعات این کالا کلیک کنید"
                       >
@@ -1810,10 +1810,10 @@ export const InventoryManager: React.FC<InventoryManagerProps> = ({
 
                         {/* 2. Product Name */}
                         <td className="p-3.5">
-                          <div className="font-extrabold text-slate-900 text-xs sm:text-sm flex items-center gap-2">
+                          <div className="font-extrabold text-slate-900 dark:text-slate-100 text-xs sm:text-sm flex items-center gap-2">
                             <span>{prod.name}</span>
                             {prod.hasVariants && prod.variants && prod.variants.length > 0 && (
-                              <span className="text-[10px] font-bold text-purple-700 bg-purple-50 border border-purple-200 px-2 py-0.5 rounded-md">
+                              <span className="text-[10px] font-bold text-purple-700 dark:text-purple-300 bg-purple-50 dark:bg-purple-950/50 border border-purple-200 dark:border-purple-800/70 px-2 py-0.5 rounded-md">
                                 {toPersianDigits(prod.variants.length)} تنوع
                               </span>
                             )}
@@ -1828,7 +1828,7 @@ export const InventoryManager: React.FC<InventoryManagerProps> = ({
                               e.stopPropagation();
                               setSelectedCategory(prod.category);
                             }}
-                            className="bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200/80 px-3 py-1 rounded-lg font-bold text-xs transition-colors cursor-pointer"
+                            className="bg-indigo-50 dark:bg-indigo-950/50 hover:bg-indigo-100 dark:hover:bg-indigo-900/60 text-indigo-700 dark:text-indigo-300 border border-indigo-200/80 dark:border-indigo-800/70 px-3 py-1 rounded-lg font-bold text-xs transition-colors cursor-pointer"
                             title={`فیلتر بر اساس دسته «${prod.category}»`}
                           >
                             {prod.category}
@@ -1843,9 +1843,9 @@ export const InventoryManager: React.FC<InventoryManagerProps> = ({
                               e.stopPropagation();
                               setDetailProduct(prod);
                             }}
-                            className="px-3.5 py-1.5 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 rounded-xl text-xs font-bold inline-flex items-center gap-1.5 transition-colors cursor-pointer shadow-2xs"
+                            className="px-3.5 py-1.5 bg-emerald-50 dark:bg-emerald-950/50 hover:bg-emerald-100 dark:hover:bg-emerald-900/60 text-emerald-800 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800/70 rounded-xl text-xs font-bold inline-flex items-center gap-1.5 transition-colors cursor-pointer shadow-2xs"
                           >
-                            <Eye className="w-3.5 h-3.5 text-emerald-600" />
+                            <Eye className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
                             <span>مشاهده صفحه کالا</span>
                           </button>
                         </td>
@@ -1858,7 +1858,7 @@ export const InventoryManager: React.FC<InventoryManagerProps> = ({
             </div>
           ) : (
             /* 2. DOUBLE-ROW STREAMLINED VIEW (جدول / نمای دو ردیفه) */
-            <div className="divide-y divide-slate-100">
+            <div className="divide-y divide-slate-100 dark:divide-slate-800">
               {filteredProducts.length === 0 ? (
                 <div className="text-center py-12 text-slate-400">
                   هیچ کالایی با معیارهای جستجو یافت نشد.
@@ -1870,8 +1870,8 @@ export const InventoryManager: React.FC<InventoryManagerProps> = ({
                   <div
                     key={prod.id}
                     onClick={() => setDetailProduct(prod)}
-                    className={`p-3.5 space-y-2 cursor-pointer transition-colors hover:bg-emerald-50/40 active:bg-slate-100 ${
-                      globalIndex % 2 === 1 ? 'bg-slate-50/60' : 'bg-white'
+                    className={`p-3.5 space-y-2 cursor-pointer transition-colors hover:bg-emerald-50/40 dark:hover:bg-emerald-950/30 active:bg-slate-100 dark:active:bg-slate-800 ${
+                      globalIndex % 2 === 1 ? 'bg-slate-50/60 dark:bg-slate-800/50' : 'bg-white dark:bg-slate-900'
                     }`}
                     title="جهت مشاهده تمام اطلاعات این کالا کلیک کنید"
                   >
@@ -1881,17 +1881,17 @@ export const InventoryManager: React.FC<InventoryManagerProps> = ({
                         <span className="font-mono text-slate-400 text-xs w-6 text-center shrink-0">
                           {toPersianDigits(globalIndex + 1)}.
                         </span>
-                        <span className="font-extrabold text-slate-900 text-xs sm:text-sm truncate">
+                        <span className="font-extrabold text-slate-900 dark:text-slate-100 text-xs sm:text-sm truncate">
                           {prod.name}
                         </span>
                         {prod.hasVariants && prod.variants && prod.variants.length > 0 && (
-                          <span className="text-[10px] font-bold text-purple-700 bg-purple-50 border border-purple-200 px-1.5 py-0.2 rounded shrink-0">
+                          <span className="text-[10px] font-bold text-purple-700 dark:text-purple-300 bg-purple-50 dark:bg-purple-950/50 border border-purple-200 dark:border-purple-800/70 px-1.5 py-0.2 rounded shrink-0">
                             {toPersianDigits(prod.variants.length)} تنوع
                           </span>
                         )}
                       </div>
 
-                      <span className="font-mono text-[10px] text-slate-500 bg-slate-100 px-2 py-0.5 rounded border border-slate-200 shrink-0">
+                      <span className="font-mono text-[10px] text-slate-500 dark:text-slate-400 bg-slate-100 dark:bg-slate-800 px-2 py-0.5 rounded border border-slate-200 dark:border-slate-700/80 shrink-0">
                         کد: {toPersianDigits(prod.code)}
                       </span>
                     </div>
@@ -1900,7 +1900,7 @@ export const InventoryManager: React.FC<InventoryManagerProps> = ({
                     <div className="flex items-center justify-between gap-3 pt-1 border-t border-slate-100/90 text-xs">
                       <div className="flex items-center gap-2 min-w-0">
                         <span className="text-slate-400 text-[11px]">دسته‌بندی:</span>
-                        <span className="bg-indigo-50 text-indigo-700 border border-indigo-200/80 px-2.5 py-0.5 rounded-lg font-bold text-xs truncate">
+                        <span className="bg-indigo-50 dark:bg-indigo-950/50 text-indigo-700 dark:text-indigo-300 border border-indigo-200/80 dark:border-indigo-800/70 px-2.5 py-0.5 rounded-lg font-bold text-xs truncate">
                           {prod.category}
                         </span>
                       </div>
@@ -1911,9 +1911,9 @@ export const InventoryManager: React.FC<InventoryManagerProps> = ({
                           e.stopPropagation();
                           setDetailProduct(prod);
                         }}
-                        className="px-3.5 py-1.5 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 rounded-xl text-xs font-bold inline-flex items-center gap-1.5 transition-colors cursor-pointer shadow-2xs shrink-0"
+                        className="px-3.5 py-1.5 bg-emerald-50 dark:bg-emerald-950/50 hover:bg-emerald-100 dark:hover:bg-emerald-900/60 text-emerald-800 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800/70 rounded-xl text-xs font-bold inline-flex items-center gap-1.5 transition-colors cursor-pointer shadow-2xs shrink-0"
                       >
-                        <Eye className="w-3.5 h-3.5 text-emerald-600" />
+                        <Eye className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
                         <span>مشاهده صفحه جزئیات کالا</span>
                       </button>
                     </div>
@@ -1925,7 +1925,7 @@ export const InventoryManager: React.FC<InventoryManagerProps> = ({
           )}
 
           {filteredProducts.length > 0 && (
-            <div className="p-3 border-t border-slate-200/80 bg-slate-50/40">
+            <div className="p-3 border-t border-slate-200/80 dark:border-slate-700/80 bg-slate-50/40 dark:bg-slate-800/40">
               <SmartPagination
                 currentPage={itemsPage}
                 totalItems={filteredProducts.length}
@@ -1941,16 +1941,16 @@ export const InventoryManager: React.FC<InventoryManagerProps> = ({
 
       {/* SUBTAB 2: STOCK MOVEMENTS (KARDEX LOG) */}
       {activeSubTab === 'movements' && (
-        <div className="bg-white rounded-2xl border border-slate-200/80 shadow-xs overflow-hidden">
-          <div className="p-4 border-b border-slate-200/80 bg-slate-50/60 flex items-center justify-between">
+        <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-700/80 shadow-xs overflow-hidden">
+          <div className="p-4 border-b border-slate-200/80 dark:border-slate-700/80 bg-slate-50/60 dark:bg-slate-800/50 flex items-center justify-between">
             <div>
-              <h3 className="font-bold text-slate-800 text-sm">کاردکس و لاگ گردش انبار</h3>
-              <p className="text-xs text-slate-500">تمامی ورود، خروج و کسر خودکار انبار توسط فاکتورها</p>
+              <h3 className="font-bold text-slate-800 dark:text-slate-100 text-sm">کاردکس و لاگ گردش انبار</h3>
+              <p className="text-xs text-slate-500 dark:text-slate-400">تمامی ورود، خروج و کسر خودکار انبار توسط فاکتورها</p>
             </div>
           </div>
 
           {/* Mobile View: Movements Cards (Hidden on Desktop) */}
-          <div className="block sm:hidden divide-y divide-slate-100">
+          <div className="block sm:hidden divide-y divide-slate-100 dark:divide-slate-800">
             {movements.length === 0 ? (
               <div className="text-center py-8 text-slate-400 p-4">
                 هیچ تراکنشی در انبار ثبت نشده است.
@@ -1959,18 +1959,18 @@ export const InventoryManager: React.FC<InventoryManagerProps> = ({
               paginateArray(sortedMovements, movementsPage, movementsPageSize).map((mov, index) => {
                 const isPositive = mov.quantity > 0;
                 return (
-                  <div key={mov.id} className={`p-3.5 space-y-2 ${index % 2 === 1 ? 'bg-slate-50/85' : 'bg-white'} hover:bg-slate-100/60 transition-colors`}>
+                  <div key={mov.id} className={`p-3.5 space-y-2 ${index % 2 === 1 ? 'bg-slate-50/85' : 'bg-white dark:bg-slate-900'} hover:bg-slate-100/60 transition-colors`}>
                     <div className="flex items-center justify-between">
-                      <span className="font-bold text-slate-900 text-xs">{mov.productName}</span>
+                      <span className="font-bold text-slate-900 dark:text-slate-100 text-xs">{mov.productName}</span>
                       <span
                         className={`px-2 py-0.5 rounded-md font-semibold text-[10px] ${
                           mov.type === 'sale'
-                            ? 'bg-purple-100 text-purple-800'
+                            ? 'bg-purple-100 dark:bg-purple-950/70 text-purple-800 dark:text-purple-300'
                             : mov.type === 'purchase'
-                            ? 'bg-emerald-100 text-emerald-800'
+                            ? 'bg-emerald-100 dark:bg-emerald-950/70 text-emerald-800 dark:text-emerald-300'
                             : mov.type === 'return'
-                            ? 'bg-blue-100 text-blue-800'
-                            : 'bg-slate-100 text-slate-800'
+                            ? 'bg-blue-100 dark:bg-blue-950/70 text-blue-800 dark:text-blue-300'
+                            : 'bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-100'
                         }`}
                       >
                         {mov.type === 'sale'
@@ -1983,31 +1983,31 @@ export const InventoryManager: React.FC<InventoryManagerProps> = ({
                       </span>
                     </div>
 
-                    <div className="flex items-center justify-between text-xs bg-slate-50 p-2 rounded-lg border border-slate-100">
+                    <div className="flex items-center justify-between text-xs bg-slate-50 dark:bg-slate-800/70 p-2 rounded-lg border border-slate-100 dark:border-slate-800">
                       <div>
                         <span className="text-[10px] text-slate-400 block">تغییر موجودی:</span>
-                        <span className={`font-black font-mono ${isPositive ? 'text-emerald-600' : 'text-rose-600'}`}>
+                        <span className={`font-black font-mono ${isPositive ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400'}`}>
                           {isPositive ? `+${toPersianDigits(mov.quantity)}` : toPersianDigits(mov.quantity)}
                         </span>
                       </div>
                       <div>
                         <span className="text-[10px] text-slate-400 block">مانده انبار:</span>
-                        <span className="font-bold font-mono text-slate-800">
+                        <span className="font-bold font-mono text-slate-800 dark:text-slate-100">
                           {toPersianDigits(mov.remainingStock)}
                         </span>
                       </div>
                       <div className="text-left">
                         <span className="text-[10px] text-slate-400 block">تاریخ:</span>
-                        <span className="font-mono text-slate-600 text-[11px]">
+                        <span className="font-mono text-slate-600 dark:text-slate-300 text-[11px]">
                           {mov.date}
                         </span>
                       </div>
                     </div>
 
                     {(mov.invoiceNumber || mov.note) && (
-                      <div className="text-[11px] text-slate-500 flex items-center justify-between pt-0.5">
+                      <div className="text-[11px] text-slate-500 dark:text-slate-400 flex items-center justify-between pt-0.5">
                         {mov.invoiceNumber && (
-                          <span className="font-semibold text-slate-700">
+                          <span className="font-semibold text-slate-700 dark:text-slate-200">
                             فاکتور شماره: {toPersianDigits(mov.invoiceNumber)}
                           </span>
                         )}
@@ -2024,7 +2024,7 @@ export const InventoryManager: React.FC<InventoryManagerProps> = ({
           <div className="hidden sm:block overflow-x-auto">
             <table className="w-full text-right border-collapse text-xs">
               <thead>
-                <tr className="bg-slate-100/70 text-slate-700 border-b border-slate-200">
+                <tr className="bg-slate-100/70 dark:bg-slate-800/70 text-slate-700 dark:text-slate-200 border-b border-slate-200 dark:border-slate-700/80">
                   <th className="p-3.5 font-bold">تاریخ</th>
                   <th className="p-3.5 font-bold">نام کالا</th>
                   <th className="p-3.5 font-bold">نوع تراکنش</th>
@@ -2034,7 +2034,7 @@ export const InventoryManager: React.FC<InventoryManagerProps> = ({
                   <th className="p-3.5 font-bold">توضیحات</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100">
+              <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
                 {movements.length === 0 ? (
                   <tr>
                     <td colSpan={7} className="text-center py-8 text-slate-400">
@@ -2045,19 +2045,19 @@ export const InventoryManager: React.FC<InventoryManagerProps> = ({
                   paginateArray(sortedMovements, movementsPage, movementsPageSize).map((mov, index) => {
                     const isPositive = mov.quantity > 0;
                     return (
-                      <tr key={mov.id} className={`${index % 2 === 1 ? 'bg-slate-50/80' : 'bg-white'} hover:bg-slate-100/70 transition-colors`}>
-                        <td className="p-3.5 text-slate-600 font-mono">{mov.date}</td>
-                        <td className="p-3.5 font-bold text-slate-900">{mov.productName}</td>
+                      <tr key={mov.id} className={`${index % 2 === 1 ? 'bg-slate-50/80 dark:bg-slate-800/70' : 'bg-white dark:bg-slate-900'} hover:bg-slate-100/70 transition-colors`}>
+                        <td className="p-3.5 text-slate-600 dark:text-slate-300 font-mono">{mov.date}</td>
+                        <td className="p-3.5 font-bold text-slate-900 dark:text-slate-100">{mov.productName}</td>
                         <td className="p-3.5">
                           <span
                             className={`px-2.5 py-0.5 rounded-md font-semibold text-[11px] ${
                               mov.type === 'sale'
-                                ? 'bg-purple-100 text-purple-800'
+                                ? 'bg-purple-100 dark:bg-purple-950/70 text-purple-800 dark:text-purple-300'
                                 : mov.type === 'purchase'
-                                ? 'bg-emerald-100 text-emerald-800'
+                                ? 'bg-emerald-100 dark:bg-emerald-950/70 text-emerald-800 dark:text-emerald-300'
                                 : mov.type === 'return'
-                                ? 'bg-blue-100 text-blue-800'
-                                : 'bg-slate-100 text-slate-800'
+                                ? 'bg-blue-100 dark:bg-blue-950/70 text-blue-800 dark:text-blue-300'
+                                : 'bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-100'
                             }`}
                           >
                             {mov.type === 'sale'
@@ -2070,23 +2070,23 @@ export const InventoryManager: React.FC<InventoryManagerProps> = ({
                           </span>
                         </td>
                         <td className="p-3.5 text-center font-bold font-mono">
-                          <span className={isPositive ? 'text-emerald-600' : 'text-rose-600'}>
+                          <span className={isPositive ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400'}>
                             {isPositive ? `+${toPersianDigits(mov.quantity)}` : toPersianDigits(mov.quantity)}
                           </span>
                         </td>
-                        <td className="p-3.5 text-center font-bold text-slate-800 font-mono">
+                        <td className="p-3.5 text-center font-bold text-slate-800 dark:text-slate-100 font-mono">
                           {toPersianDigits(mov.remainingStock)}
                         </td>
-                        <td className="p-3.5 text-slate-600">
+                        <td className="p-3.5 text-slate-600 dark:text-slate-300">
                           {mov.invoiceNumber ? (
-                            <span className="font-semibold text-slate-800">
+                            <span className="font-semibold text-slate-800 dark:text-slate-100">
                               فاکتور {toPersianDigits(mov.invoiceNumber)}
                             </span>
                           ) : (
                             '---'
                           )}
                         </td>
-                        <td className="p-3.5 text-slate-500 text-[11px]">{mov.note}</td>
+                        <td className="p-3.5 text-slate-500 dark:text-slate-400 text-[11px]">{mov.note}</td>
                       </tr>
                     );
                   })
@@ -2096,7 +2096,7 @@ export const InventoryManager: React.FC<InventoryManagerProps> = ({
           </div>
 
           {movements.length > 0 && (
-            <div className="p-3 border-t border-slate-200/80 bg-slate-50/40">
+            <div className="p-3 border-t border-slate-200/80 dark:border-slate-700/80 bg-slate-50/40 dark:bg-slate-800/40">
               <SmartPagination
                 currentPage={movementsPage}
                 totalItems={movements.length}
@@ -2128,9 +2128,9 @@ export const InventoryManager: React.FC<InventoryManagerProps> = ({
 
       {/* SUBTAB 3: EXIT SLIPS (برگه‌های خروج از انبار) */}
       {activeSubTab === 'exit-slips' && (
-        <div className="bg-white rounded-2xl border border-slate-200/80 shadow-xs overflow-hidden">
+        <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-700/80 shadow-xs overflow-hidden">
           {/* Unified Filter, Search & Export Toolbar */}
-          <div className="p-3 sm:p-3.5 border-b border-slate-200/80 bg-slate-50/60 flex flex-col lg:flex-row gap-2.5 items-stretch lg:items-center justify-between">
+          <div className="p-3 sm:p-3.5 border-b border-slate-200/80 dark:border-slate-700/80 bg-slate-50/60 dark:bg-slate-800/50 flex flex-col lg:flex-row gap-2.5 items-stretch lg:items-center justify-between">
             {/* Search & Status Pills */}
             <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 flex-1">
               <div className="relative w-full sm:w-64">
@@ -2141,25 +2141,25 @@ export const InventoryManager: React.FC<InventoryManagerProps> = ({
                   placeholder="جستجو در حواله، مشتری، کالا، راننده..."
                   value={exitSlipSearch}
                   onChange={(e) => setExitSlipSearch(e.target.value)}
-                  className="w-full pr-9 pl-7 py-1.5 bg-white border border-slate-200/90 rounded-xl text-xs focus:outline-hidden focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all shadow-2xs"
+                  className="w-full pr-9 pl-7 py-1.5 bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-700/80 rounded-xl text-xs focus:outline-hidden focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all shadow-2xs"
                 />
                 {exitSlipSearch && (
                   <button
                     type="button"
                     onClick={() => setExitSlipSearch('')}
-                    className="absolute left-2 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 p-0.5"
+                    className="absolute left-2 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 p-0.5"
                   >
                     <X className="w-3.5 h-3.5" />
                   </button>
                 )}
               </div>
 
-              <div className="flex bg-slate-200/60 p-1 rounded-xl text-xs font-bold overflow-x-auto no-scrollbar gap-1">
+              <div className="flex bg-slate-200/60 dark:bg-slate-700/60 p-1 rounded-xl text-xs font-bold overflow-x-auto no-scrollbar gap-1">
                 <button
                   id="filter-all-slips"
                   onClick={() => setExitSlipFilter('all')}
                   className={`px-2.5 py-1 rounded-lg transition-all cursor-pointer whitespace-nowrap ${
-                    exitSlipFilter === 'all' ? 'bg-white text-slate-900 shadow-2xs' : 'text-slate-600 hover:text-slate-900'
+                    exitSlipFilter === 'all' ? 'bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 shadow-2xs' : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
                   }`}
                 >
                   همه ({toPersianDigits(regularInvoices.length)})
@@ -2168,7 +2168,7 @@ export const InventoryManager: React.FC<InventoryManagerProps> = ({
                   id="filter-pending-delivery-slips"
                   onClick={() => setExitSlipFilter('pending_delivery')}
                   className={`flex items-center gap-1 px-2.5 py-1 rounded-lg transition-all cursor-pointer whitespace-nowrap ${
-                    exitSlipFilter === 'pending_delivery' ? 'bg-amber-500 text-white shadow-2xs' : 'text-slate-600 hover:text-slate-900'
+                    exitSlipFilter === 'pending_delivery' ? 'bg-amber-500 text-white shadow-2xs' : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
                   }`}
                 >
                   <span>منتظر تحویل ({toPersianDigits(pendingDeliverySlipsCount)})</span>
@@ -2177,7 +2177,7 @@ export const InventoryManager: React.FC<InventoryManagerProps> = ({
                   id="filter-delivered-slips"
                   onClick={() => setExitSlipFilter('delivered')}
                   className={`flex items-center gap-1 px-2.5 py-1 rounded-lg transition-all cursor-pointer whitespace-nowrap ${
-                    exitSlipFilter === 'delivered' ? 'bg-emerald-600 text-white shadow-2xs' : 'text-slate-600 hover:text-slate-900'
+                    exitSlipFilter === 'delivered' ? 'bg-emerald-600 text-white shadow-2xs' : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
                   }`}
                 >
                   <span>تحویل شده ({toPersianDigits(deliveredSlipsCount)})</span>
@@ -2186,7 +2186,7 @@ export const InventoryManager: React.FC<InventoryManagerProps> = ({
                   id="filter-unprinted-slips"
                   onClick={() => setExitSlipFilter('unprinted')}
                   className={`flex items-center gap-1 px-2.5 py-1 rounded-lg transition-all cursor-pointer whitespace-nowrap ${
-                    exitSlipFilter === 'unprinted' ? 'bg-blue-600 text-white shadow-2xs' : 'text-slate-600 hover:text-slate-900'
+                    exitSlipFilter === 'unprinted' ? 'bg-blue-600 text-white shadow-2xs' : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
                   }`}
                 >
                   <span>منتظر چاپ ({toPersianDigits(unprintedSlipsCount)})</span>
@@ -2206,10 +2206,10 @@ export const InventoryManager: React.FC<InventoryManagerProps> = ({
                     products,
                   });
                 }}
-                className="flex items-center gap-1 px-2.5 py-1.5 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 rounded-xl text-xs font-bold transition-all shadow-2xs cursor-pointer"
+                className="flex items-center gap-1 px-2.5 py-1.5 bg-emerald-50 dark:bg-emerald-950/50 hover:bg-emerald-100 dark:hover:bg-emerald-900/60 text-emerald-800 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800/70 rounded-xl text-xs font-bold transition-all shadow-2xs cursor-pointer"
                 title="دانلود مستقیم فایل اکسل حواله‌های خروج انبار"
               >
-                <Download className="w-3.5 h-3.5 text-emerald-600" />
+                <Download className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
                 <span>اکسل حواله‌ها</span>
               </button>
 
@@ -2220,10 +2220,10 @@ export const InventoryManager: React.FC<InventoryManagerProps> = ({
                   setCustomerExportSelected(null);
                   setIsCustomerExportModalOpen(true);
                 }}
-                className="flex items-center gap-1 px-2.5 py-1.5 bg-indigo-50 hover:bg-indigo-100 text-indigo-800 border border-indigo-200 rounded-xl text-xs font-bold transition-all shadow-2xs cursor-pointer"
+                className="flex items-center gap-1 px-2.5 py-1.5 bg-indigo-50 dark:bg-indigo-950/50 hover:bg-indigo-100 dark:hover:bg-indigo-900/60 text-indigo-800 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800/70 rounded-xl text-xs font-bold transition-all shadow-2xs cursor-pointer"
                 title="اکسپورت اکسل و PDF فاکتورها و حواله‌های خروج"
               >
-                <FileSpreadsheet className="w-3.5 h-3.5 text-indigo-600" />
+                <FileSpreadsheet className="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400" />
                 <span>گزارش فاکتورها و حواله‌ها</span>
               </button>
             </div>
@@ -2232,7 +2232,7 @@ export const InventoryManager: React.FC<InventoryManagerProps> = ({
             {filteredExitSlips.length === 0 ? (
               <div className="text-center py-12 text-slate-400 p-4 space-y-2">
                 <Truck className="w-10 h-10 mx-auto text-slate-300 stroke-1" />
-                <p className="text-sm font-semibold text-slate-600">هیچ برگ خروجی با این مشخصات یافت نشد.</p>
+                <p className="text-sm font-semibold text-slate-600 dark:text-slate-300">هیچ برگ خروجی با این مشخصات یافت نشد.</p>
                 <p className="text-xs text-slate-400">
                   {invoices.length === 0
                     ? 'ابتدا در بخش صدور فاکتور، یک فاکتور صادر نمایید تا برگ خروج آن در این قسمت ایجاد شود.'
@@ -2242,7 +2242,7 @@ export const InventoryManager: React.FC<InventoryManagerProps> = ({
             ) : (
               <>
                 {/* Mobile View: Ultra-Clean 2-Row Cards */}
-                <div className="block sm:hidden divide-y divide-slate-100">
+                <div className="block sm:hidden divide-y divide-slate-100 dark:divide-slate-800">
                   {paginateArray(filteredExitSlips, slipsPage, slipsPageSize).map((inv) => {
                     const slipLog = getResolvedSlipLog(inv);
                     const isDelivered = Boolean(slipLog.isDelivered);
@@ -2252,12 +2252,12 @@ export const InventoryManager: React.FC<InventoryManagerProps> = ({
                       <div 
                         key={inv.id} 
                         onClick={() => setDetailSlipInvoice(inv)}
-                        className="p-3.5 space-y-2.5 bg-white hover:bg-slate-50 transition-colors cursor-pointer active:bg-slate-100"
+                        className="p-3.5 space-y-2.5 bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800/70 transition-colors cursor-pointer active:bg-slate-100"
                       >
                         {/* Row 1: Number, Date, and Delivery Status */}
                         <div className="flex items-center justify-between gap-2">
                           <div className="flex items-center gap-2">
-                            <span className="font-mono font-black text-slate-900 text-sm bg-slate-100 px-2 py-0.5 rounded-lg border border-slate-200" title="شماره حواله">
+                            <span className="font-mono font-black text-slate-900 dark:text-slate-100 text-sm bg-slate-100 dark:bg-slate-800 px-2 py-0.5 rounded-lg border border-slate-200 dark:border-slate-700/80" title="شماره حواله">
                               {toPersianDigits(slipNumber)}
                             </span>
                             {slipLog.slipNumber && slipLog.slipNumber !== inv.invoiceNumber && (
@@ -2265,7 +2265,7 @@ export const InventoryManager: React.FC<InventoryManagerProps> = ({
                                 (فاکتور: {toPersianDigits(inv.invoiceNumber)})
                               </span>
                             )}
-                            <span className="text-xs text-slate-500 font-mono">
+                            <span className="text-xs text-slate-500 dark:text-slate-400 font-mono">
                               {toPersianDigits(inv.date)}
                             </span>
                           </div>
@@ -2273,18 +2273,18 @@ export const InventoryManager: React.FC<InventoryManagerProps> = ({
                           <span
                             className={`px-2 py-0.5 rounded-full font-bold text-[10px] flex items-center gap-1 border shrink-0 ${
                               isDelivered
-                                ? 'bg-emerald-100 text-emerald-800 border-emerald-300'
-                                : 'bg-amber-100 text-amber-800 border-amber-300'
+                                ? 'bg-emerald-100 dark:bg-emerald-950/70 text-emerald-800 dark:text-emerald-300 border-emerald-300 dark:border-emerald-700/80'
+                                : 'bg-amber-100 dark:bg-amber-950/70 text-amber-800 dark:text-amber-300 border-amber-300 dark:border-amber-700/80'
                             }`}
                           >
                             {isDelivered ? (
                               <>
-                                <CheckCircle2 className="w-3 h-3 text-emerald-600" />
+                                <CheckCircle2 className="w-3 h-3 text-emerald-600 dark:text-emerald-400" />
                                 <span>تحویل شد</span>
                               </>
                             ) : (
                               <>
-                                <Clock className="w-3 h-3 text-amber-600" />
+                                <Clock className="w-3 h-3 text-amber-600 dark:text-amber-400" />
                                 <span>در انتظار تحویل</span>
                               </>
                             )}
@@ -2292,8 +2292,8 @@ export const InventoryManager: React.FC<InventoryManagerProps> = ({
                         </div>
 
                         {/* Row 2: Customer Name and Details Button */}
-                        <div className="flex items-center justify-between gap-2 pt-1 border-t border-slate-100 text-xs">
-                          <div className="font-bold text-slate-900 truncate max-w-[200px]" title={inv.customerName}>
+                        <div className="flex items-center justify-between gap-2 pt-1 border-t border-slate-100 dark:border-slate-800 text-xs">
+                          <div className="font-bold text-slate-900 dark:text-slate-100 truncate max-w-[200px]" title={inv.customerName}>
                             {inv.customerName}
                           </div>
 
@@ -2304,9 +2304,9 @@ export const InventoryManager: React.FC<InventoryManagerProps> = ({
                                 e.stopPropagation();
                                 setDetailSlipInvoice(inv);
                               }}
-                              className="px-2.5 py-1 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 rounded-lg text-[11px] font-bold flex items-center gap-1 transition-colors cursor-pointer"
+                              className="px-2.5 py-1 bg-emerald-50 dark:bg-emerald-950/50 hover:bg-emerald-100 dark:hover:bg-emerald-900/60 text-emerald-800 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800/70 rounded-lg text-[11px] font-bold flex items-center gap-1 transition-colors cursor-pointer"
                             >
-                              <Eye className="w-3.5 h-3.5 text-emerald-600" />
+                              <Eye className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
                               <span>جزئیات</span>
                             </button>
 
@@ -2317,7 +2317,7 @@ export const InventoryManager: React.FC<InventoryManagerProps> = ({
                                 handleOpenExitSlip(inv);
                               }}
                               title="چاپ برگه خروج"
-                              className="p-1 text-slate-500 hover:text-emerald-700 bg-slate-100 hover:bg-emerald-50 rounded-lg transition-colors cursor-pointer"
+                              className="p-1 text-slate-500 dark:text-slate-400 hover:text-emerald-700 dark:hover:text-emerald-300 bg-slate-100 dark:bg-slate-800 hover:bg-emerald-50 dark:hover:bg-emerald-950/60 rounded-lg transition-colors cursor-pointer"
                             >
                               <Printer className="w-3.5 h-3.5" />
                             </button>
@@ -2332,7 +2332,7 @@ export const InventoryManager: React.FC<InventoryManagerProps> = ({
                 <div className="hidden sm:block overflow-x-auto">
                   <table className="w-full text-right border-collapse text-xs">
                     <thead>
-                      <tr className="bg-slate-100/70 text-slate-700 border-b border-slate-200 select-none">
+                      <tr className="bg-slate-100/70 dark:bg-slate-800/70 text-slate-700 dark:text-slate-200 border-b border-slate-200 dark:border-slate-700/80 select-none">
                         <th className="py-3.5 px-3 font-bold text-center w-12">#</th>
                         <th className="py-3.5 px-3 font-bold">شماره حواله</th>
                         <th className="py-3.5 px-3 font-bold">خریدار / تحویل‌گیرنده</th>
@@ -2341,7 +2341,7 @@ export const InventoryManager: React.FC<InventoryManagerProps> = ({
                         <th className="py-3.5 px-3 font-bold text-center w-36">عملیات</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-slate-100">
+                    <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
                       {paginateArray(filteredExitSlips, slipsPage, slipsPageSize).map((inv, index) => {
                         const globalIndex = slipsPageSize > 0 ? (slipsPage - 1) * slipsPageSize + index : index;
                         const slipLog = getResolvedSlipLog(inv);
@@ -2352,7 +2352,7 @@ export const InventoryManager: React.FC<InventoryManagerProps> = ({
                           <tr 
                             key={inv.id} 
                             onClick={() => setDetailSlipInvoice(inv)}
-                            className={`${globalIndex % 2 === 1 ? 'bg-slate-50/70' : 'bg-white'} hover:bg-emerald-50/40 transition-colors cursor-pointer group`}
+                            className={`${globalIndex % 2 === 1 ? 'bg-slate-50/70 dark:bg-slate-800/60' : 'bg-white dark:bg-slate-900'} hover:bg-emerald-50/40 transition-colors cursor-pointer group`}
                           >
                             {/* Row index */}
                             <td className="py-3.5 px-3 text-center text-slate-400 font-mono font-bold text-[11px]">
@@ -2361,8 +2361,8 @@ export const InventoryManager: React.FC<InventoryManagerProps> = ({
 
                             {/* Slip Number */}
                             <td className="py-3.5 px-3">
-                              <div className="flex items-center gap-1.5 font-mono font-black text-slate-900 text-xs">
-                                <span className="bg-slate-100 group-hover:bg-white px-2.5 py-1 rounded-lg border border-slate-200">
+                              <div className="flex items-center gap-1.5 font-mono font-black text-slate-900 dark:text-slate-100 text-xs">
+                                <span className="bg-slate-100 dark:bg-slate-800 group-hover:bg-white px-2.5 py-1 rounded-lg border border-slate-200 dark:border-slate-700/80">
                                   {toPersianDigits(slipNumber)}
                                 </span>
                                 {slipLog.slipNumber && slipLog.slipNumber !== inv.invoiceNumber && (
@@ -2375,13 +2375,13 @@ export const InventoryManager: React.FC<InventoryManagerProps> = ({
 
                             {/* Customer Name */}
                             <td className="py-3.5 px-3">
-                              <div className="font-bold text-slate-900 truncate max-w-xs" title={inv.customerName}>
+                              <div className="font-bold text-slate-900 dark:text-slate-100 truncate max-w-xs" title={inv.customerName}>
                                 {inv.customerName}
                               </div>
                             </td>
 
                             {/* Issue Date */}
-                            <td className="py-3.5 px-3 font-mono text-slate-600 whitespace-nowrap text-xs">
+                            <td className="py-3.5 px-3 font-mono text-slate-600 dark:text-slate-300 whitespace-nowrap text-xs">
                               {toPersianDigits(inv.date)}
                             </td>
 
@@ -2390,18 +2390,18 @@ export const InventoryManager: React.FC<InventoryManagerProps> = ({
                               <span
                                 className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full font-bold text-[11px] border ${
                                   isDelivered
-                                    ? 'bg-emerald-100 text-emerald-800 border-emerald-300'
-                                    : 'bg-amber-100 text-amber-800 border-amber-300'
+                                    ? 'bg-emerald-100 dark:bg-emerald-950/70 text-emerald-800 dark:text-emerald-300 border-emerald-300 dark:border-emerald-700/80'
+                                    : 'bg-amber-100 dark:bg-amber-950/70 text-amber-800 dark:text-amber-300 border-amber-300 dark:border-amber-700/80'
                                 }`}
                               >
                                 {isDelivered ? (
                                   <>
-                                    <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />
+                                    <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
                                     <span>تحویل شد</span>
                                   </>
                                 ) : (
                                   <>
-                                    <Clock className="w-3.5 h-3.5 text-amber-600" />
+                                    <Clock className="w-3.5 h-3.5 text-amber-600 dark:text-amber-400" />
                                     <span>در انتظار تحویل</span>
                                   </>
                                 )}
@@ -2414,17 +2414,17 @@ export const InventoryManager: React.FC<InventoryManagerProps> = ({
                                 <button
                                   type="button"
                                   onClick={() => setDetailSlipInvoice(inv)}
-                                  className="px-2.5 py-1.5 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 rounded-xl text-xs font-bold flex items-center gap-1 transition-colors cursor-pointer shadow-2xs"
+                                  className="px-2.5 py-1.5 bg-emerald-50 dark:bg-emerald-950/50 hover:bg-emerald-100 dark:hover:bg-emerald-900/60 text-emerald-800 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800/70 rounded-xl text-xs font-bold flex items-center gap-1 transition-colors cursor-pointer shadow-2xs"
                                   title="مشاهده جزئیات کامل، خودرو و اقلام حواله خروج"
                                 >
-                                  <Eye className="w-3.5 h-3.5 text-emerald-600" />
+                                  <Eye className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
                                   <span>مشاهده جزئیات</span>
                                 </button>
 
                                 <button
                                   type="button"
                                   onClick={() => handleOpenExitSlip(inv)}
-                                  className="p-2 text-slate-600 hover:text-emerald-700 hover:bg-slate-100 active:bg-slate-200 rounded-xl transition-colors cursor-pointer"
+                                  className="p-2 text-slate-600 dark:text-slate-300 hover:text-emerald-700 dark:hover:text-emerald-300 hover:bg-slate-100 dark:hover:bg-slate-800 active:bg-slate-200 rounded-xl transition-colors cursor-pointer"
                                   title="چاپ برگه خروج"
                                 >
                                   <Printer className="w-4 h-4" />
@@ -2439,7 +2439,7 @@ export const InventoryManager: React.FC<InventoryManagerProps> = ({
                 </div>
 
                 {filteredExitSlips.length > 0 && (
-                  <div className="p-3 border-t border-slate-200/80 bg-slate-50/40">
+                  <div className="p-3 border-t border-slate-200/80 dark:border-slate-700/80 bg-slate-50/40 dark:bg-slate-800/40">
                     <SmartPagination
                       currentPage={slipsPage}
                       totalItems={filteredExitSlips.length}
@@ -2503,7 +2503,7 @@ export const InventoryManager: React.FC<InventoryManagerProps> = ({
       {/* SUB-MODAL: MANAGE PRODUCT VARIANTS (پنجره اختصاصی مدیریت تنوع‌های کالا) */}
       {canMutateInventory && isVariantModalOpen && editingProduct && (
         <div className="fixed inset-0 z-[60] flex items-center justify-center p-3 sm:p-4 bg-slate-900/70 backdrop-blur-xs">
-          <div className="bg-white rounded-2xl sm:rounded-3xl shadow-2xl border border-slate-200 w-full max-w-2xl max-h-[90vh] flex flex-col overflow-hidden">
+          <div className="bg-white dark:bg-slate-900 rounded-2xl sm:rounded-3xl shadow-2xl border border-slate-200 dark:border-slate-700/80 w-full max-w-2xl max-h-[90vh] flex flex-col overflow-hidden">
             {/* Modal Header */}
             <div className="shrink-0 bg-gradient-to-r from-purple-900 to-indigo-900 text-white px-4 sm:px-6 py-3.5 flex items-center justify-between">
               <div className="flex items-center gap-2.5">
@@ -2532,13 +2532,13 @@ export const InventoryManager: React.FC<InventoryManagerProps> = ({
             {/* Modal Content (Scrollable) */}
             <div className="flex-1 overflow-y-auto p-4 sm:p-5 space-y-4">
               {/* Quick color additions */}
-              <div className="bg-purple-50/70 p-3 rounded-2xl border border-purple-100 space-y-2">
+              <div className="bg-purple-50/70 dark:bg-purple-950/45 p-3 rounded-2xl border border-purple-100 dark:border-purple-900/50 space-y-2">
                 <div className="flex items-center justify-between">
-                  <span className="text-xs text-purple-900 font-bold flex items-center gap-1.5">
-                    <Sparkles className="w-3.5 h-3.5 text-purple-600" />
+                  <span className="text-xs text-purple-900 dark:text-purple-200 font-bold flex items-center gap-1.5">
+                    <Sparkles className="w-3.5 h-3.5 text-purple-600 dark:text-purple-400" />
                     <span>افزودن سریع رنگ‌های پرکاربرد:</span>
                   </span>
-                  <span className="text-[10px] text-purple-700 font-medium">با یک کلیک اضافه کنید</span>
+                  <span className="text-[10px] text-purple-700 dark:text-purple-300 font-medium">با یک کلیک اضافه کنید</span>
                 </div>
                 <div className="flex flex-wrap items-center gap-1.5">
                   {['طوسی', 'قرمز', 'سبز', 'زرد', 'آبی', 'مشکی', 'سفید', 'نچرال'].map((color) => {
@@ -2551,8 +2551,8 @@ export const InventoryManager: React.FC<InventoryManagerProps> = ({
                         onClick={() => handleAddQuickVariant(color)}
                         className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all ${
                           exists
-                            ? 'bg-slate-100 text-slate-400 border border-slate-200 cursor-not-allowed'
-                            : 'bg-white text-purple-900 border border-purple-200 hover:bg-purple-100 hover:border-purple-300 cursor-pointer shadow-2xs active:scale-95'
+                            ? 'bg-slate-100 dark:bg-slate-800 text-slate-400 border border-slate-200 dark:border-slate-700/80 cursor-not-allowed'
+                            : 'bg-white dark:bg-slate-900 text-purple-900 dark:text-purple-200 border border-purple-200 dark:border-purple-800/70 hover:bg-purple-100 dark:hover:bg-purple-900/60 hover:border-purple-300 dark:hover:border-purple-700 cursor-pointer shadow-2xs active:scale-95'
                         }`}
                       >
                         + {color}
@@ -2578,7 +2578,7 @@ export const InventoryManager: React.FC<InventoryManagerProps> = ({
                       }
                     }
                   }}
-                  className="flex-1 bg-white border border-slate-200 rounded-xl px-3.5 py-2 text-xs outline-none focus:border-purple-500 focus:ring-2 focus:ring-purple-500/20"
+                  className="flex-1 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700/80 rounded-xl px-3.5 py-2 text-xs outline-none focus:border-purple-500 focus:ring-2 focus:ring-purple-500/20"
                 />
                 <button
                   type="button"
@@ -2598,23 +2598,23 @@ export const InventoryManager: React.FC<InventoryManagerProps> = ({
 
               {/* Variants List: Desktop Table + Mobile Cards */}
               <div className="space-y-2">
-                <div className="flex items-center justify-between text-xs font-bold text-slate-700 px-1">
+                <div className="flex items-center justify-between text-xs font-bold text-slate-700 dark:text-slate-200 px-1">
                   <span>لیست تنوع‌های تعریف شده ({toPersianDigits((editingProduct.variants || []).length)} قلم):</span>
-                  <span className="text-[11px] text-purple-800 font-medium">
-                    مجموع موجودی: <strong className="font-mono text-purple-950 font-bold">{toPersianDigits(editingProduct.stock)} {editingProduct.unit}</strong>
+                  <span className="text-[11px] text-purple-800 dark:text-purple-300 font-medium">
+                    مجموع موجودی: <strong className="font-mono text-purple-950 dark:text-purple-200 font-bold">{toPersianDigits(editingProduct.stock)} {editingProduct.unit}</strong>
                   </span>
                 </div>
 
                 {(editingProduct.variants || []).length === 0 ? (
-                  <div className="p-8 text-center bg-slate-50 border-2 border-dashed border-slate-200 rounded-2xl text-slate-400 text-xs">
+                  <div className="p-8 text-center bg-slate-50 dark:bg-slate-800/70 border-2 border-dashed border-slate-200 dark:border-slate-700/80 rounded-2xl text-slate-400 text-xs">
                     هنوز تنوعی اضافه نشده است. از رنگ‌های سریع یا کادر بالا برای ایجاد تنوع استفاده کنید.
                   </div>
                 ) : (
                   <>
                     {/* Desktop Table */}
-                    <div className="hidden sm:block bg-white rounded-2xl border border-purple-200/90 overflow-hidden shadow-2xs">
+                    <div className="hidden sm:block bg-white dark:bg-slate-900 rounded-2xl border border-purple-200/90 overflow-hidden shadow-2xs">
                       <table className="w-full text-right text-xs">
-                        <thead className="bg-purple-50 text-purple-900 border-b border-purple-100 font-bold">
+                        <thead className="bg-purple-50 dark:bg-purple-950/50 text-purple-900 dark:text-purple-200 border-b border-purple-100 dark:border-purple-900/50 font-bold">
                           <tr>
                             <th className="p-3">نام تنوع / رنگ *</th>
                             <th className="p-3">کد تنوع (سیستم)</th>
@@ -2634,7 +2634,7 @@ export const InventoryManager: React.FC<InventoryManagerProps> = ({
                                   placeholder="مثلاً: طوسی"
                                   value={v.name}
                                   onChange={(e) => handleUpdateVariantField(v.id, 'name', e.target.value)}
-                                  className="w-full bg-slate-50 focus:bg-white border border-slate-200 rounded-xl px-2.5 py-1.5 text-xs outline-none focus:border-purple-500 font-bold text-slate-800"
+                                  className="w-full bg-slate-50 dark:bg-slate-800/70 focus:bg-white dark:focus:bg-slate-900 border border-slate-200 dark:border-slate-700/80 rounded-xl px-2.5 py-1.5 text-xs outline-none focus:border-purple-500 font-bold text-slate-800 dark:text-slate-100"
                                 />
                               </td>
                               <td className="p-2">
@@ -2643,7 +2643,7 @@ export const InventoryManager: React.FC<InventoryManagerProps> = ({
                                   placeholder={`${editingProduct.code || '101'}-${v.name}`}
                                   value={v.code || ''}
                                   onChange={(e) => handleUpdateVariantField(v.id, 'code', e.target.value)}
-                                  className="w-full bg-slate-50 focus:bg-white border border-slate-200 rounded-xl px-2.5 py-1.5 text-xs font-mono outline-none focus:border-purple-500 text-left font-bold"
+                                  className="w-full bg-slate-50 dark:bg-slate-800/70 focus:bg-white dark:focus:bg-slate-900 border border-slate-200 dark:border-slate-700/80 rounded-xl px-2.5 py-1.5 text-xs font-mono outline-none focus:border-purple-500 text-left font-bold"
                                 />
                               </td>
                               <td className="p-2">
@@ -2652,7 +2652,7 @@ export const InventoryManager: React.FC<InventoryManagerProps> = ({
                                   value={v.stock}
                                   onChange={(num) => handleUpdateVariantField(v.id, 'stock', num)}
                                   textAlign="center"
-                                  className="w-full bg-slate-50 focus:bg-white border border-slate-200 rounded-xl px-2.5 py-1.5 text-xs text-center font-bold font-mono outline-none focus:border-purple-500"
+                                  className="w-full bg-slate-50 dark:bg-slate-800/70 focus:bg-white dark:focus:bg-slate-900 border border-slate-200 dark:border-slate-700/80 rounded-xl px-2.5 py-1.5 text-xs text-center font-bold font-mono outline-none focus:border-purple-500"
                                 />
                               </td>
                               {(currentUser?.role === 'admin' || currentUser?.permissions?.canAccessAdmin) && (
@@ -2662,7 +2662,7 @@ export const InventoryManager: React.FC<InventoryManagerProps> = ({
                                     value={v.sellPrice || editingProduct.sellPrice || 0}
                                     onChange={(num) => handleUpdateVariantField(v.id, 'sellPrice', num)}
                                     textAlign="center"
-                                    className="w-full bg-slate-50 focus:bg-white border border-slate-200 rounded-xl px-2.5 py-1.5 text-xs text-center font-mono outline-none focus:border-purple-500"
+                                    className="w-full bg-slate-50 dark:bg-slate-800/70 focus:bg-white dark:focus:bg-slate-900 border border-slate-200 dark:border-slate-700/80 rounded-xl px-2.5 py-1.5 text-xs text-center font-mono outline-none focus:border-purple-500"
                                   />
                                 </td>
                               )}
@@ -2674,7 +2674,7 @@ export const InventoryManager: React.FC<InventoryManagerProps> = ({
                                     onChange={(num) => handleUpdateVariantField(v.id, 'wholesalePrice', num)}
                                     textAlign="center"
                                     placeholder="نرخ همکار"
-                                    className="w-full bg-indigo-50/40 focus:bg-white border border-indigo-200 rounded-xl px-2.5 py-1.5 text-xs text-center font-mono text-indigo-700 font-bold outline-none focus:border-indigo-500"
+                                    className="w-full bg-indigo-50/40 dark:bg-indigo-950/30 focus:bg-white dark:focus:bg-slate-900 border border-indigo-200 dark:border-indigo-800/70 rounded-xl px-2.5 py-1.5 text-xs text-center font-mono text-indigo-700 dark:text-indigo-300 font-bold outline-none focus:border-indigo-500"
                                   />
                                 </td>
                               )}
@@ -2682,7 +2682,7 @@ export const InventoryManager: React.FC<InventoryManagerProps> = ({
                                 <button
                                   type="button"
                                   onClick={() => handleRemoveVariant(v.id)}
-                                  className="p-1.5 text-slate-400 hover:text-rose-600 rounded-lg hover:bg-rose-50 transition-colors cursor-pointer"
+                                  className="p-1.5 text-slate-400 hover:text-rose-600 rounded-lg hover:bg-rose-50 dark:hover:bg-rose-950/60 transition-colors cursor-pointer"
                                   title="حذف تنوع"
                                 >
                                   <Trash2 className="w-4 h-4" />
@@ -2697,69 +2697,69 @@ export const InventoryManager: React.FC<InventoryManagerProps> = ({
                     {/* Mobile Cards (no horizontal overflow) */}
                     <div className="sm:hidden space-y-2.5">
                       {(editingProduct.variants || []).map((v, idx) => (
-                        <div key={v.id} className="bg-white p-3 rounded-2xl border border-purple-200 shadow-2xs space-y-2">
+                        <div key={v.id} className="bg-white dark:bg-slate-900 p-3 rounded-2xl border border-purple-200 dark:border-purple-800/70 shadow-2xs space-y-2">
                           <div className="flex items-center justify-between">
-                            <span className="text-xs font-black text-purple-900">
+                            <span className="text-xs font-black text-purple-900 dark:text-purple-200">
                               تنوع {toPersianDigits(idx + 1)}:
                             </span>
                             <button
                               type="button"
                               onClick={() => handleRemoveVariant(v.id)}
-                              className="text-rose-500 hover:text-rose-700 p-1 rounded-lg"
+                              className="text-rose-500 hover:text-rose-700 dark:hover:text-rose-300 p-1 rounded-lg"
                             >
                               <Trash2 className="w-4 h-4" />
                             </button>
                           </div>
                           <div>
-                            <label className="block text-[11px] font-bold text-slate-600 mb-1">نام تنوع / رنگ *</label>
+                            <label className="block text-[11px] font-bold text-slate-600 dark:text-slate-300 mb-1">نام تنوع / رنگ *</label>
                             <input
                               type="text"
                               value={v.name}
                               onChange={(e) => handleUpdateVariantField(v.id, 'name', e.target.value)}
-                              className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-1.5 text-xs font-bold text-slate-800"
+                              className="w-full bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700/80 rounded-xl px-3 py-1.5 text-xs font-bold text-slate-800 dark:text-slate-100"
                             />
                           </div>
                           <div className="grid grid-cols-2 gap-2">
                             <div>
-                              <label className="block text-[10px] font-medium text-slate-500 mb-1">موجودی ({editingProduct.unit})</label>
+                              <label className="block text-[10px] font-medium text-slate-500 dark:text-slate-400 mb-1">موجودی ({editingProduct.unit})</label>
                               <NumericInput
                                 min={0}
                                 value={v.stock}
                                 onChange={(num) => handleUpdateVariantField(v.id, 'stock', num)}
                                 textAlign="center"
-                                className="w-full bg-slate-50 border border-slate-200 rounded-xl px-2 py-1.5 text-xs font-mono font-bold text-center"
+                                className="w-full bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700/80 rounded-xl px-2 py-1.5 text-xs font-mono font-bold text-center"
                               />
                             </div>
                             <div>
-                              <label className="block text-[10px] font-medium text-slate-500 mb-1">کد اختصاصی (سیستم)</label>
+                              <label className="block text-[10px] font-medium text-slate-500 dark:text-slate-400 mb-1">کد اختصاصی (سیستم)</label>
                               <input
                                 type="text"
                                 value={v.code || ''}
                                 onChange={(e) => handleUpdateVariantField(v.id, 'code', e.target.value)}
-                                className="w-full bg-slate-50 border border-slate-200 rounded-xl px-2 py-1.5 text-xs font-mono text-left font-bold"
+                                className="w-full bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700/80 rounded-xl px-2 py-1.5 text-xs font-mono text-left font-bold"
                               />
                             </div>
                           </div>
                           {(currentUser?.role === 'admin' || currentUser?.permissions?.canAccessAdmin) && (
                             <div className="grid grid-cols-2 gap-2">
                               <div>
-                                <label className="block text-[10px] font-medium text-slate-500 mb-1">قیمت فروش عادی ({settings.currency})</label>
+                                <label className="block text-[10px] font-medium text-slate-500 dark:text-slate-400 mb-1">قیمت فروش عادی ({settings.currency})</label>
                                 <NumericInput
                                   min={0}
                                   value={v.sellPrice || editingProduct.sellPrice || 0}
                                   onChange={(num) => handleUpdateVariantField(v.id, 'sellPrice', num)}
                                   textAlign="center"
-                                  className="w-full bg-slate-50 border border-slate-200 rounded-xl px-2.5 py-1.5 text-xs font-mono text-center"
+                                  className="w-full bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700/80 rounded-xl px-2.5 py-1.5 text-xs font-mono text-center"
                                 />
                               </div>
                               <div>
-                                <label className="block text-[10px] font-bold text-indigo-700 mb-1">قیمت همکار ({settings.currency})</label>
+                                <label className="block text-[10px] font-bold text-indigo-700 dark:text-indigo-300 mb-1">قیمت همکار ({settings.currency})</label>
                                 <NumericInput
                                   min={0}
                                   value={v.wholesalePrice || editingProduct.wholesalePrice || 0}
                                   onChange={(num) => handleUpdateVariantField(v.id, 'wholesalePrice', num)}
                                   textAlign="center"
-                                  className="w-full bg-indigo-50/40 border border-indigo-200 rounded-xl px-2.5 py-1.5 text-xs font-mono font-bold text-indigo-700 text-center"
+                                  className="w-full bg-indigo-50/40 dark:bg-indigo-950/30 border border-indigo-200 dark:border-indigo-800/70 rounded-xl px-2.5 py-1.5 text-xs font-mono font-bold text-indigo-700 dark:text-indigo-300 text-center"
                                 />
                               </div>
                             </div>
@@ -2773,10 +2773,10 @@ export const InventoryManager: React.FC<InventoryManagerProps> = ({
             </div>
 
             {/* Modal Footer */}
-            <div className="shrink-0 bg-slate-50 border-t border-slate-200 px-4 sm:px-6 py-3 flex items-center justify-between">
-              <div className="text-xs text-slate-600">
+            <div className="shrink-0 bg-slate-50 dark:bg-slate-800/70 border-t border-slate-200 dark:border-slate-700/80 px-4 sm:px-6 py-3 flex items-center justify-between">
+              <div className="text-xs text-slate-600 dark:text-slate-300">
                 <span>تعداد تنوع‌ها: </span>
-                <strong className="text-purple-900 font-bold font-mono">{toPersianDigits((editingProduct.variants || []).length)}</strong>
+                <strong className="text-purple-900 dark:text-purple-200 font-bold font-mono">{toPersianDigits((editingProduct.variants || []).length)}</strong>
               </div>
               <button
                 type="button"
@@ -2808,8 +2808,8 @@ export const InventoryManager: React.FC<InventoryManagerProps> = ({
 
         return (
           <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs">
-            <div className="bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-md overflow-hidden animate-in fade-in zoom-in-95 duration-150">
-              <div className="bg-slate-900 text-white px-5 py-3.5 flex items-center justify-between">
+            <div className="bg-white dark:bg-slate-900 rounded-2xl shadow-2xl border border-slate-200 dark:border-slate-700/80 w-full max-w-md overflow-hidden animate-in fade-in zoom-in-95 duration-150">
+              <div className="bg-slate-900 dark:bg-slate-800 text-white px-5 py-3.5 flex items-center justify-between">
                 <div className="flex items-center gap-2">
                   {adjustType === 'purchase' && <ArrowDownRight className="w-5 h-5 text-emerald-400" />}
                   {adjustType === 'set_stock' && <Boxes className="w-5 h-5 text-blue-400" />}
@@ -2833,14 +2833,14 @@ export const InventoryManager: React.FC<InventoryManagerProps> = ({
 
               <form onSubmit={handleSubmitStockAdjust} className="p-5 space-y-4">
                 {/* Product Summary Card */}
-                <div className="bg-slate-50 p-3.5 rounded-xl border border-slate-200 text-xs flex items-center justify-between">
+                <div className="bg-slate-50 dark:bg-slate-800/70 p-3.5 rounded-xl border border-slate-200 dark:border-slate-700/80 text-xs flex items-center justify-between">
                   <div>
-                    <div className="font-bold text-slate-800 text-sm">{adjustingProduct.name}</div>
-                    <div className="text-slate-500 mt-0.5">کد: {toPersianDigits(adjustingProduct.code)}</div>
+                    <div className="font-bold text-slate-800 dark:text-slate-100 text-sm">{adjustingProduct.name}</div>
+                    <div className="text-slate-500 dark:text-slate-400 mt-0.5">کد: {toPersianDigits(adjustingProduct.code)}</div>
                   </div>
                   <div className="text-left">
                     <span className="text-[10px] text-slate-400 block">موجودی کل فعلی</span>
-                    <strong className="text-sm font-bold text-slate-800">
+                    <strong className="text-sm font-bold text-slate-800 dark:text-slate-100">
                       {formatNumber(adjustingProduct.stock)} {adjustingProduct.unit}
                     </strong>
                   </div>
@@ -2849,8 +2849,8 @@ export const InventoryManager: React.FC<InventoryManagerProps> = ({
                 {/* Variant Selector (if applicable) */}
                 {hasVars && (
                   <div>
-                    <label className="block text-xs font-bold text-purple-900 mb-1.5 flex items-center gap-1">
-                      <Layers className="w-3.5 h-3.5 text-purple-600" />
+                    <label className="block text-xs font-bold text-purple-900 dark:text-purple-200 mb-1.5 flex items-center gap-1">
+                      <Layers className="w-3.5 h-3.5 text-purple-600 dark:text-purple-400" />
                       <span>انتخاب تنوع کالا جهت عملیات:</span>
                     </label>
                     <div className="grid grid-cols-2 gap-2 max-h-40 overflow-y-auto p-1">
@@ -2868,13 +2868,13 @@ export const InventoryManager: React.FC<InventoryManagerProps> = ({
                             }}
                             className={`p-2.5 rounded-xl border text-right transition-all cursor-pointer ${
                               isSelected
-                                ? 'bg-purple-50 border-purple-500 text-purple-950 font-bold ring-2 ring-purple-500/20 shadow-xs'
-                                : 'bg-white border-slate-200 text-slate-700 hover:bg-slate-50'
+                                ? 'bg-purple-50 dark:bg-purple-950/50 border-purple-500 text-purple-950 dark:text-purple-200 font-bold ring-2 ring-purple-500/20 shadow-xs'
+                                : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-700/80 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800/70'
                             }`}
                           >
                             <div className="text-xs font-bold">{v.name}</div>
-                            <div className="text-[10px] text-slate-500 mt-0.5">
-                              موجودی: <strong className="font-mono text-purple-700">{formatNumber(v.stock)}</strong> {adjustingProduct.unit}
+                            <div className="text-[10px] text-slate-500 dark:text-slate-400 mt-0.5">
+                              موجودی: <strong className="font-mono text-purple-700 dark:text-purple-300">{formatNumber(v.stock)}</strong> {adjustingProduct.unit}
                             </div>
                           </button>
                         );
@@ -2885,8 +2885,8 @@ export const InventoryManager: React.FC<InventoryManagerProps> = ({
 
                 {/* Operation Type Switcher */}
                 <div>
-                  <label className="block text-xs font-bold text-slate-700 mb-1.5">نوع عملیات انبار:</label>
-                  <div className="grid grid-cols-3 gap-1.5 bg-slate-100 p-1 rounded-xl">
+                  <label className="block text-xs font-bold text-slate-700 dark:text-slate-200 mb-1.5">نوع عملیات انبار:</label>
+                  <div className="grid grid-cols-3 gap-1.5 bg-slate-100 dark:bg-slate-800 p-1 rounded-xl">
                     <button
                       type="button"
                       onClick={() => {
@@ -2896,7 +2896,7 @@ export const InventoryManager: React.FC<InventoryManagerProps> = ({
                       className={`py-2 text-[11px] font-bold rounded-lg transition-all cursor-pointer ${
                         adjustType === 'purchase'
                           ? 'bg-emerald-600 text-white shadow-xs'
-                          : 'text-slate-600 hover:text-slate-900'
+                          : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
                       }`}
                     >
                       + ورود کالا
@@ -2911,7 +2911,7 @@ export const InventoryManager: React.FC<InventoryManagerProps> = ({
                       className={`py-2 text-[11px] font-bold rounded-lg transition-all cursor-pointer ${
                         adjustType === 'set_stock'
                           ? 'bg-blue-600 text-white shadow-xs'
-                          : 'text-slate-600 hover:text-slate-900'
+                          : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
                       }`}
                     >
                       📋 انبارگردانی
@@ -2925,7 +2925,7 @@ export const InventoryManager: React.FC<InventoryManagerProps> = ({
                       className={`py-2 text-[11px] font-bold rounded-lg transition-all cursor-pointer ${
                         adjustType === 'adjustment'
                           ? 'bg-rose-600 text-white shadow-xs'
-                          : 'text-slate-600 hover:text-slate-900'
+                          : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
                       }`}
                     >
                       - خروج / کاهش
@@ -2935,8 +2935,8 @@ export const InventoryManager: React.FC<InventoryManagerProps> = ({
 
                 {/* Main Input Field */}
                 {adjustType === 'set_stock' ? (
-                  <div className="bg-blue-50/60 p-3 rounded-xl border border-blue-200 space-y-1">
-                    <label className="block text-xs font-bold text-blue-900 mb-1">
+                  <div className="bg-blue-50/60 dark:bg-blue-950/40 p-3 rounded-xl border border-blue-200 dark:border-blue-800/70 space-y-1">
+                    <label className="block text-xs font-bold text-blue-900 dark:text-blue-200 mb-1">
                       موجودی فیزیکی شمارش‌شده در انبار ({adjustingProduct.unit}) *
                     </label>
                     <NumericInput
@@ -2946,15 +2946,15 @@ export const InventoryManager: React.FC<InventoryManagerProps> = ({
                       value={exactStockTarget}
                       onChange={(num) => setExactStockTarget(num)}
                       textAlign="center"
-                      className="w-full bg-white border border-blue-300 rounded-xl px-3 py-2 text-sm font-bold text-center font-mono outline-none focus:ring-2 focus:ring-blue-500/30 focus:border-blue-600"
+                      className="w-full bg-white dark:bg-slate-900 border border-blue-300 dark:border-blue-700/80 rounded-xl px-3 py-2 text-sm font-bold text-center font-mono outline-none focus:ring-2 focus:ring-blue-500/30 focus:border-blue-600"
                     />
-                    <p className="text-[10px] text-blue-600 text-center mt-1">
+                    <p className="text-[10px] text-blue-600 dark:text-blue-400 text-center mt-1">
                       موجودی انبار مستقیماً روی این عدد تنظیم خواهد شد.
                     </p>
                   </div>
                 ) : (
                   <div>
-                    <label className="block text-xs font-medium text-slate-700 mb-1">
+                    <label className="block text-xs font-medium text-slate-700 dark:text-slate-200 mb-1">
                       {adjustType === 'purchase' ? 'تعداد ورودی به انبار' : 'تعداد خروجی از انبار'} ({adjustingProduct.unit}) *
                     </label>
                     <NumericInput
@@ -2964,23 +2964,23 @@ export const InventoryManager: React.FC<InventoryManagerProps> = ({
                       value={adjustQuantity}
                       onChange={(num) => setAdjustQuantity(num || 1)}
                       textAlign="center"
-                      className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-sm font-bold text-center font-mono outline-none focus:bg-white focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500"
+                      className="w-full bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700/80 rounded-xl px-3 py-2 text-sm font-bold text-center font-mono outline-none focus:bg-white dark:focus:bg-slate-900 focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500"
                     />
                   </div>
                 )}
 
                 {/* Calculation Preview Box */}
-                <div className="bg-slate-50 p-3 rounded-xl border border-slate-200 flex items-center justify-between text-xs">
+                <div className="bg-slate-50 dark:bg-slate-800/70 p-3 rounded-xl border border-slate-200 dark:border-slate-700/80 flex items-center justify-between text-xs">
                   <div className="text-center flex-1">
                     <span className="text-[10px] text-slate-400 block">موجودی فعلی</span>
-                    <strong className="text-slate-700 font-bold font-mono">
+                    <strong className="text-slate-700 dark:text-slate-200 font-bold font-mono">
                       {toPersianDigits(currentTargetStock)}
                     </strong>
                   </div>
                   <div className="text-slate-300 font-bold text-lg">➔</div>
                   <div className="text-center flex-1">
                     <span className="text-[10px] text-slate-400 block">موجودی جدید نهایی</span>
-                    <strong className="text-slate-900 font-black font-mono text-sm">
+                    <strong className="text-slate-900 dark:text-slate-100 font-black font-mono text-sm">
                       {toPersianDigits(projectedStock)} {adjustingProduct.unit}
                     </strong>
                   </div>
@@ -2989,10 +2989,10 @@ export const InventoryManager: React.FC<InventoryManagerProps> = ({
                     <span
                       className={`inline-block px-2 py-0.5 rounded text-[11px] font-bold font-mono ${
                         diff > 0
-                          ? 'bg-emerald-100 text-emerald-800'
+                          ? 'bg-emerald-100 dark:bg-emerald-950/70 text-emerald-800 dark:text-emerald-300'
                           : diff < 0
-                          ? 'bg-rose-100 text-rose-800'
-                          : 'bg-slate-200 text-slate-600'
+                          ? 'bg-rose-100 dark:bg-rose-950/70 text-rose-800 dark:text-rose-300'
+                          : 'bg-slate-200 dark:bg-slate-700 text-slate-600 dark:text-slate-300'
                       }`}
                     >
                       {diff > 0 ? `+${toPersianDigits(diff)}` : toPersianDigits(diff)}
@@ -3002,29 +3002,29 @@ export const InventoryManager: React.FC<InventoryManagerProps> = ({
 
                 {/* Note */}
                 <div>
-                  <label className="block text-xs font-medium text-slate-700 mb-1">علت و یادداشت تراکنش</label>
+                  <label className="block text-xs font-medium text-slate-700 dark:text-slate-200 mb-1">علت و یادداشت تراکنش</label>
                   <input
                     type="text"
                     id="stock-adjust-note-input"
                     value={adjustNote}
                     onChange={(e) => setAdjustNote(e.target.value)}
                     placeholder="خرید از تامین‌کننده، ضایعات، مغایرت انبارگردانی و..."
-                    className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs outline-none focus:bg-white focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500"
+                    className="w-full bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700/80 rounded-xl px-3 py-2 text-xs outline-none focus:bg-white dark:focus:bg-slate-900 focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500"
                   />
                 </div>
 
-                <div className="flex justify-end gap-2 pt-3 border-t border-slate-100">
+                <div className="flex justify-end gap-2 pt-3 border-t border-slate-100 dark:border-slate-800">
                   <button
                     type="button"
                     onClick={() => setAdjustingProduct(null)}
-                    className="px-4 py-2 text-xs text-slate-600 bg-white border border-slate-300 rounded-xl hover:bg-slate-50 cursor-pointer"
+                    className="px-4 py-2 text-xs text-slate-600 dark:text-slate-300 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-600 rounded-xl hover:bg-slate-50 dark:hover:bg-slate-800/70 cursor-pointer"
                   >
                     انصراف
                   </button>
                   <button
                     type="submit"
                     id="confirm-stock-adjust-btn"
-                    className="flex items-center gap-1.5 px-5 py-2 text-xs font-bold text-white bg-slate-900 hover:bg-slate-800 rounded-xl shadow-xs cursor-pointer active:scale-98 transition-all"
+                    className="flex items-center gap-1.5 px-5 py-2 text-xs font-bold text-white bg-slate-900 dark:bg-slate-800 hover:bg-slate-800 rounded-xl shadow-xs cursor-pointer active:scale-98 transition-all"
                   >
                     <CheckCircle2 className="w-4 h-4 text-emerald-400" />
                     <span>ثبت تغییر در انبار</span>
@@ -3044,22 +3044,22 @@ export const InventoryManager: React.FC<InventoryManagerProps> = ({
           role="dialog"
           aria-modal="true"
         >
-          <div className="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-200 text-right">
-            <div className="w-12 h-12 rounded-2xl bg-rose-100 text-rose-600 flex items-center justify-center mb-4 mx-auto">
+          <div className="bg-white dark:bg-slate-900 rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-200 dark:border-slate-700/80 text-right">
+            <div className="w-12 h-12 rounded-2xl bg-rose-100 dark:bg-rose-950/70 text-rose-600 dark:text-rose-400 flex items-center justify-center mb-4 mx-auto">
               <Trash2 className="w-6 h-6" />
             </div>
-            <h3 className="text-base font-bold text-slate-900 text-center mb-2">
+            <h3 className="text-base font-bold text-slate-900 dark:text-slate-100 text-center mb-2">
               حذف کالا از انبار
             </h3>
-            <p className="text-sm text-slate-600 text-center mb-6 leading-relaxed">
-              آیا از حذف کالای <span className="font-bold text-slate-800">«{productToDelete.name}»</span> (کد کالا: {productToDelete.code}) اطمینان دارید؟
+            <p className="text-sm text-slate-600 dark:text-slate-300 text-center mb-6 leading-relaxed">
+              آیا از حذف کالای <span className="font-bold text-slate-800 dark:text-slate-100">«{productToDelete.name}»</span> (کد کالا: {productToDelete.code}) اطمینان دارید؟
             </p>
             <div className="flex items-center gap-3">
               <button
                 type="button"
                 id="cancel-delete-product-btn"
                 onClick={() => setProductToDelete(null)}
-                className="flex-1 py-2.5 px-4 rounded-xl text-sm font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 transition-colors cursor-pointer"
+                className="flex-1 py-2.5 px-4 rounded-xl text-sm font-semibold text-slate-700 dark:text-slate-200 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors cursor-pointer"
               >
                 انصراف
               </button>
@@ -3070,7 +3070,7 @@ export const InventoryManager: React.FC<InventoryManagerProps> = ({
                   onDeleteProduct(productToDelete.id);
                   setProductToDelete(null);
                 }}
-                className="flex-1 py-2.5 px-4 rounded-xl text-sm font-semibold text-white bg-rose-600 hover:bg-rose-700 shadow-sm shadow-rose-200 transition-all cursor-pointer flex items-center justify-center gap-1.5"
+                className="flex-1 py-2.5 px-4 rounded-xl text-sm font-semibold text-white bg-rose-600 hover:bg-rose-700 shadow-sm shadow-rose-200 dark:shadow-rose-950/50 transition-all cursor-pointer flex items-center justify-center gap-1.5"
               >
                 <Trash2 className="w-4 h-4" />
                 <span>بله، حذف شود</span>
@@ -3162,8 +3162,8 @@ export const InventoryManager: React.FC<InventoryManagerProps> = ({
         const slipLog = getResolvedSlipLog(historyModalInvoice);
         return (
           <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs">
-            <div className="bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-md overflow-hidden">
-              <div className="bg-slate-900 text-white px-5 py-3.5 flex items-center justify-between">
+            <div className="bg-white dark:bg-slate-900 rounded-2xl shadow-2xl border border-slate-200 dark:border-slate-700/80 w-full max-w-md overflow-hidden">
+              <div className="bg-slate-900 dark:bg-slate-800 text-white px-5 py-3.5 flex items-center justify-between">
                 <div className="flex items-center gap-2">
                   <History className="w-4 h-4 text-blue-400" />
                   <h3 className="font-bold text-sm">
@@ -3180,23 +3180,23 @@ export const InventoryManager: React.FC<InventoryManagerProps> = ({
               </div>
 
               <div className="p-5 space-y-4">
-                <div className="bg-slate-50 p-3 rounded-xl border border-slate-200 text-xs space-y-1.5">
+                <div className="bg-slate-50 dark:bg-slate-800/70 p-3 rounded-xl border border-slate-200 dark:border-slate-700/80 text-xs space-y-1.5">
                   <div className="flex justify-between">
-                    <span className="text-slate-500">خریدار:</span>
-                    <span className="font-bold text-slate-800">{historyModalInvoice.customerName}</span>
+                    <span className="text-slate-500 dark:text-slate-400">خریدار:</span>
+                    <span className="font-bold text-slate-800 dark:text-slate-100">{historyModalInvoice.customerName}</span>
                   </div>
                   <div className="flex justify-between">
-                    <span className="text-slate-500">تعداد کل دفعات چاپ شده:</span>
-                    <span className="font-mono font-bold text-emerald-700 text-sm">
+                    <span className="text-slate-500 dark:text-slate-400">تعداد کل دفعات چاپ شده:</span>
+                    <span className="font-mono font-bold text-emerald-700 dark:text-emerald-300 text-sm">
                       {toPersianDigits(slipLog.printCount)} بار
                     </span>
                   </div>
                 </div>
 
                 <div>
-                  <h4 className="text-xs font-bold text-slate-700 mb-2">لیست جزئیات زمان و تاریخ هر نوبت چاپ:</h4>
+                  <h4 className="text-xs font-bold text-slate-700 dark:text-slate-200 mb-2">لیست جزئیات زمان و تاریخ هر نوبت چاپ:</h4>
                   {(!slipLog.history || slipLog.history.length === 0) ? (
-                    <div className="text-center py-6 text-slate-400 text-xs bg-slate-50 rounded-xl border border-slate-100">
+                    <div className="text-center py-6 text-slate-400 text-xs bg-slate-50 dark:bg-slate-800/70 rounded-xl border border-slate-100 dark:border-slate-800">
                       هنوز هیچ پرینتی برای این برگه خروج ثبت نشده است.
                     </div>
                   ) : (
@@ -3204,17 +3204,17 @@ export const InventoryManager: React.FC<InventoryManagerProps> = ({
                       {slipLog.history.map((record, idx) => (
                         <div
                           key={idx}
-                          className="flex items-center justify-between text-xs bg-slate-50 p-2.5 rounded-xl border border-slate-200"
+                          className="flex items-center justify-between text-xs bg-slate-50 dark:bg-slate-800/70 p-2.5 rounded-xl border border-slate-200 dark:border-slate-700/80"
                         >
                           <div className="flex items-center gap-2">
-                            <span className="w-6 h-6 rounded-full bg-blue-100 text-blue-800 text-[11px] font-bold flex items-center justify-center font-mono">
+                            <span className="w-6 h-6 rounded-full bg-blue-100 dark:bg-blue-950/70 text-blue-800 dark:text-blue-300 text-[11px] font-bold flex items-center justify-center font-mono">
                               {toPersianDigits(slipLog.history.length - idx)}
                             </span>
-                            <span className="font-semibold text-slate-800">
+                            <span className="font-semibold text-slate-800 dark:text-slate-100">
                               نوبت چاپ {toPersianDigits(slipLog.history.length - idx)}
                             </span>
                           </div>
-                          <div className="text-left font-mono text-slate-600 text-[11px]">
+                          <div className="text-left font-mono text-slate-600 dark:text-slate-300 text-[11px]">
                             <div>{toPersianDigits(record.printedAt)}</div>
                             <div className="text-[10px] text-slate-400 font-sans">
                               کاربر: {record.printedBy || 'انباردار'}
@@ -3226,7 +3226,7 @@ export const InventoryManager: React.FC<InventoryManagerProps> = ({
                   )}
                 </div>
 
-                <div className="flex items-center justify-end gap-2 pt-2 border-t border-slate-100">
+                <div className="flex items-center justify-end gap-2 pt-2 border-t border-slate-100 dark:border-slate-800">
                   <button
                     type="button"
                     onClick={() => {
@@ -3242,7 +3242,7 @@ export const InventoryManager: React.FC<InventoryManagerProps> = ({
                   <button
                     type="button"
                     onClick={() => setHistoryModalInvoice(null)}
-                    className="px-3.5 py-1.5 text-xs text-slate-600 hover:bg-slate-100 rounded-xl cursor-pointer"
+                    className="px-3.5 py-1.5 text-xs text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-xl cursor-pointer"
                   >
                     بستن
                   </button>

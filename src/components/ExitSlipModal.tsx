@@ -48,7 +48,7 @@ const MiniIranPlate: React.FC<{ plateInfo: string }> = ({ plateInfo }) => {
   const parsed = parseVehicleInfo(plateInfo);
   if (!parsed || parsed.isFreeText || !parsed.part1 || !parsed.letter || !parsed.part2 || !parsed.iranCode) {
     return (
-      <span className="font-bold text-slate-900 bg-slate-100 px-2 py-0.5 rounded border border-slate-300 font-['Vazirmatn'] text-[11px]">
+      <span className="font-bold text-slate-900 dark:text-slate-100 bg-slate-100 dark:bg-slate-800 px-2 py-0.5 rounded border border-slate-300 dark:border-slate-600 font-['Vazirmatn'] text-[11px]">
         {plateInfo}
       </span>
     );
@@ -59,15 +59,15 @@ const MiniIranPlate: React.FC<{ plateInfo: string }> = ({ plateInfo }) => {
   return (
     <div className="inline-flex items-center gap-1.5 flex-wrap">
       {parsed.vehicleType && (
-        <span className="text-[11px] font-bold text-slate-800">
+        <span className="text-[11px] font-bold text-slate-800 dark:text-slate-100">
           {parsed.vehicleType}
           {parsed.colorDesc ? ` (${parsed.colorDesc})` : ''}:
         </span>
       )}
       <div 
         dir="ltr"
-        className={`inline-flex items-stretch border border-slate-900 rounded-sm overflow-hidden text-slate-950 font-black shadow-2xs select-none ${
-          isYellow ? 'bg-amber-300' : 'bg-white'
+        className={`inline-flex items-stretch border border-slate-900 rounded-sm overflow-hidden text-slate-950 dark:text-slate-50 font-black shadow-2xs select-none ${
+          isYellow ? 'bg-amber-300' : 'bg-white dark:bg-slate-900'
         }`}
         style={{ height: '22px' }}
       >
@@ -75,7 +75,7 @@ const MiniIranPlate: React.FC<{ plateInfo: string }> = ({ plateInfo }) => {
         <div className="bg-[#003399] text-white w-3.5 flex flex-col items-center justify-between py-0.5 px-0.5 shrink-0">
           <div className="w-2 h-1 flex flex-col justify-between">
             <span className="h-[0.5px] bg-[#239f40] w-full block"></span>
-            <span className="h-[0.5px] bg-white w-full block"></span>
+            <span className="h-[0.5px] bg-white dark:bg-slate-900 w-full block"></span>
             <span className="h-[0.5px] bg-[#da0000] w-full block"></span>
           </div>
           <span className="text-[5px] font-sans font-bold leading-none">IR</span>
@@ -97,9 +97,9 @@ const MiniIranPlate: React.FC<{ plateInfo: string }> = ({ plateInfo }) => {
         </div>
 
         {/* Iran code */}
-        <div className="border-r border-slate-900 bg-slate-50/70 px-1 flex flex-col items-center justify-center leading-none">
-          <span className="text-[5px] text-slate-600 font-bold">ایران</span>
-          <span className="font-['Vazirmatn'] text-[10px] font-black text-slate-950">
+        <div className="border-r border-slate-900 bg-slate-50/70 dark:bg-slate-800/60 px-1 flex flex-col items-center justify-center leading-none">
+          <span className="text-[5px] text-slate-600 dark:text-slate-300 font-bold">ایران</span>
+          <span className="font-['Vazirmatn'] text-[10px] font-black text-slate-950 dark:text-slate-50">
             {toPersianDigits(parsed.iranCode)}
           </span>
         </div>
@@ -284,13 +284,13 @@ export const ExitSlipModal: React.FC<ExitSlipModalProps> = ({
   if (invoice.isProforma) {
     return (
       <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs font-['Vazirmatn']">
-        <div className="bg-white rounded-2xl p-6 max-w-md w-full text-center shadow-2xl border border-slate-200 animate-scaleUp">
-          <div className="w-14 h-14 rounded-2xl bg-amber-100 text-amber-600 flex items-center justify-center mx-auto mb-4">
+        <div className="bg-white dark:bg-slate-900 rounded-2xl p-6 max-w-md w-full text-center shadow-2xl border border-slate-200 dark:border-slate-700/80 animate-scaleUp">
+          <div className="w-14 h-14 rounded-2xl bg-amber-100 dark:bg-amber-950/70 text-amber-600 dark:text-amber-400 flex items-center justify-center mx-auto mb-4">
             <AlertCircle className="w-8 h-8" />
           </div>
-          <h3 className="font-bold text-base text-slate-900 mb-2">امکان صدور حواله خروج برای پیش‌فاکتور وجود ندارد</h3>
-          <p className="text-xs text-slate-600 leading-relaxed mb-6">
-            سند شماره <b className="text-slate-800 font-mono">{toPersianDigits(invoice.invoiceNumber)}</b> در وضعیت پیش‌فاکتور است. حواله خروج انبار صرفاً زمانی که سند به فاکتور قطعی و رسمی فروش تبدیل گردد صادر خواهد شد.
+          <h3 className="font-bold text-base text-slate-900 dark:text-slate-100 mb-2">امکان صدور حواله خروج برای پیش‌فاکتور وجود ندارد</h3>
+          <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed mb-6">
+            سند شماره <b className="text-slate-800 dark:text-slate-100 font-mono">{toPersianDigits(invoice.invoiceNumber)}</b> در وضعیت پیش‌فاکتور است. حواله خروج انبار صرفاً زمانی که سند به فاکتور قطعی و رسمی فروش تبدیل گردد صادر خواهد شد.
           </p>
           <button
             type="button"
@@ -308,13 +308,13 @@ export const ExitSlipModal: React.FC<ExitSlipModalProps> = ({
   if (!hasPhysicalGoods(invoice)) {
     return (
       <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs font-['Vazirmatn']">
-        <div className="bg-white rounded-2xl p-6 max-w-md w-full text-center shadow-2xl border border-slate-200 animate-scaleUp">
-          <div className="w-14 h-14 rounded-2xl bg-sky-100 text-sky-600 flex items-center justify-center mx-auto mb-4">
+        <div className="bg-white dark:bg-slate-900 rounded-2xl p-6 max-w-md w-full text-center shadow-2xl border border-slate-200 dark:border-slate-700/80 animate-scaleUp">
+          <div className="w-14 h-14 rounded-2xl bg-sky-100 dark:bg-sky-950/70 text-sky-600 dark:text-sky-400 flex items-center justify-center mx-auto mb-4">
             <AlertCircle className="w-8 h-8" />
           </div>
-          <h3 className="font-bold text-base text-slate-900 mb-2">ثبت خدمات نیازی به حواله خروج ندارد</h3>
-          <p className="text-xs text-slate-600 leading-relaxed mb-6">
-            سند شماره <b className="text-slate-800 font-mono">{toPersianDigits(invoice.invoiceNumber)}</b> مربوط به ثبت خدمات بوده و فاقد کالای فیزیکی در انبار است. در ثبت خدمات نیازی به تولید یا چاپ حواله خروج انبار نمی‌باشد.
+          <h3 className="font-bold text-base text-slate-900 dark:text-slate-100 mb-2">ثبت خدمات نیازی به حواله خروج ندارد</h3>
+          <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed mb-6">
+            سند شماره <b className="text-slate-800 dark:text-slate-100 font-mono">{toPersianDigits(invoice.invoiceNumber)}</b> مربوط به ثبت خدمات بوده و فاقد کالای فیزیکی در انبار است. در ثبت خدمات نیازی به تولید یا چاپ حواله خروج انبار نمی‌باشد.
           </p>
           <button
             type="button"
@@ -567,12 +567,12 @@ export const ExitSlipModal: React.FC<ExitSlipModalProps> = ({
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/70 backdrop-blur-xs p-2 sm:p-4 overflow-y-auto print:p-0 print:bg-white print:static print:overflow-visible font-['Vazirmatn']">
       {/* Container Dialog */}
-      <div className="bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-4xl max-h-[92vh] flex flex-col overflow-hidden my-auto print:max-h-none print:shadow-none print:border-none print:w-full print:rounded-none">
+      <div className="bg-white dark:bg-slate-900 rounded-2xl shadow-2xl border border-slate-200 dark:border-slate-700/80 w-full max-w-4xl max-h-[92vh] flex flex-col overflow-hidden my-auto print:max-h-none print:shadow-none print:border-none print:w-full print:rounded-none">
         
         {/* MODAL HEADER (No Print - Unified Decluttered Toolbar) */}
         <div className="no-print shrink-0 flex flex-col">
           {/* Tier 1: Main Header Bar (Title, Slip Badges, Delivery Button, PDF, Print, Close) */}
-          <div className="bg-slate-900 text-white px-3 sm:px-5 py-2.5 flex items-center justify-between gap-2 border-b border-slate-800">
+          <div className="bg-slate-900 dark:bg-slate-800 text-white px-3 sm:px-5 py-2.5 flex items-center justify-between gap-2 border-b border-slate-800">
             {/* Title & Slip Badges */}
             <div className="flex items-center gap-2 min-w-0">
               <span className="p-1.5 rounded-lg bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 shrink-0">
@@ -850,14 +850,14 @@ export const ExitSlipModal: React.FC<ExitSlipModalProps> = ({
 
         {/* STATUS NOTIFICATION BANNER */}
         {statusNotification && (
-          <div className="no-print bg-blue-50 border-b border-blue-200 text-blue-900 px-4 py-2.5 text-xs flex items-center justify-between animate-fadeIn">
+          <div className="no-print bg-blue-50 dark:bg-blue-950/50 border-b border-blue-200 dark:border-blue-800/70 text-blue-900 dark:text-blue-200 px-4 py-2.5 text-xs flex items-center justify-between animate-fadeIn">
             <div className="flex items-center gap-2">
-              <AlertCircle className="w-4 h-4 text-blue-600 shrink-0" />
+              <AlertCircle className="w-4 h-4 text-blue-600 dark:text-blue-400 shrink-0" />
               <span>{statusNotification}</span>
             </div>
             <button
               onClick={() => setStatusNotification(null)}
-              className="text-blue-500 hover:text-blue-800 p-0.5 cursor-pointer"
+              className="text-blue-500 hover:text-blue-800 dark:hover:text-blue-200 p-0.5 cursor-pointer"
             >
               <X className="w-3.5 h-3.5" />
             </button>
@@ -866,15 +866,15 @@ export const ExitSlipModal: React.FC<ExitSlipModalProps> = ({
 
         {/* PRINT HISTORY PANEL (If toggled - No Print) */}
         {showHistoryModal && (
-          <div className="no-print bg-amber-50/70 border-b border-amber-200 p-4 shrink-0 transition-all">
+          <div className="no-print bg-amber-50/70 dark:bg-amber-950/45 border-b border-amber-200 dark:border-amber-800/70 p-4 shrink-0 transition-all">
             <div className="flex items-center justify-between mb-2">
-              <div className="flex items-center gap-2 text-xs font-bold text-amber-900">
-                <Clock className="w-4 h-4 text-amber-700" />
+              <div className="flex items-center gap-2 text-xs font-bold text-amber-900 dark:text-amber-200">
+                <Clock className="w-4 h-4 text-amber-700 dark:text-amber-300" />
                 <span>سوابق و دفعات چاپ این برگ خروج:</span>
               </div>
               <button
                 onClick={() => setShowHistoryModal(false)}
-                className="text-[11px] text-amber-700 hover:underline cursor-pointer"
+                className="text-[11px] text-amber-700 dark:text-amber-300 hover:underline cursor-pointer"
               >
                 بستن تاریخچه
               </button>
@@ -889,17 +889,17 @@ export const ExitSlipModal: React.FC<ExitSlipModalProps> = ({
                 {slipLog.history.map((h, idx) => (
                   <div
                     key={idx}
-                    className="flex items-center justify-between text-xs bg-white px-3 py-1.5 rounded-lg border border-amber-200 shadow-2xs"
+                    className="flex items-center justify-between text-xs bg-white dark:bg-slate-900 px-3 py-1.5 rounded-lg border border-amber-200 dark:border-amber-800/70 shadow-2xs"
                   >
                     <div className="flex items-center gap-2">
-                      <span className="w-5 h-5 rounded-full bg-amber-100 text-amber-900 text-[10px] font-bold flex items-center justify-center font-['Vazirmatn']">
+                      <span className="w-5 h-5 rounded-full bg-amber-100 dark:bg-amber-950/70 text-amber-900 dark:text-amber-200 text-[10px] font-bold flex items-center justify-center font-['Vazirmatn']">
                         {toPersianDigits(slipLog.history.length - idx)}
                       </span>
-                      <span className="font-semibold text-slate-800">
+                      <span className="font-semibold text-slate-800 dark:text-slate-100">
                         چاپ نوبت {toPersianDigits(slipLog.history.length - idx)}
                       </span>
                     </div>
-                    <div className="flex items-center gap-4 text-slate-600 font-['Vazirmatn'] text-[11px]">
+                    <div className="flex items-center gap-4 text-slate-600 dark:text-slate-300 font-['Vazirmatn'] text-[11px]">
                       <span>{toPersianDigits(h.printedAt)}</span>
                       <span className="text-slate-400 font-sans">توسط: {h.printedBy || 'انباردار'}</span>
                     </div>
@@ -1181,18 +1181,18 @@ export const ExitSlipModal: React.FC<ExitSlipModalProps> = ({
         `}</style>
 
         {/* PRINTABLE SLIP CONTENT VIEW (Scrollable on screen, Full page on Print) */}
-        <div className="flex-1 overflow-y-auto p-2.5 sm:p-5 md:p-8 bg-slate-100/70 print:p-0 print:bg-white flex flex-col items-center">
+        <div className="flex-1 overflow-y-auto p-2.5 sm:p-5 md:p-8 bg-slate-100/70 dark:bg-slate-800/70 print:p-0 print:bg-white flex flex-col items-center">
           {/* Quick interactive toolbar right above paper in preview */}
           <div className="no-print max-w-[840px] w-full mb-2.5 flex flex-wrap items-center justify-between gap-2 text-xs px-1">
-            <span className="text-slate-500 text-[11px] font-medium flex items-center gap-1.5">
+            <span className="text-slate-500 dark:text-slate-400 text-[11px] font-medium flex items-center gap-1.5">
               <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
               <span>پیش‌نمایش برگه خروج ({pageSize.toUpperCase()} {orientation === 'portrait' ? 'عمودی' : 'افقی'})</span>
             </span>
 
             <div className="flex items-center gap-2">
               {/* Quick Font Size Controls */}
-              <div className="inline-flex items-center gap-1 bg-white border border-slate-300 rounded-lg px-2 py-0.5 shadow-3xs text-[11px]">
-                <span className="text-slate-500 font-medium">فونت:</span>
+              <div className="inline-flex items-center gap-1 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-600 rounded-lg px-2 py-0.5 shadow-3xs text-[11px]">
+                <span className="text-slate-500 dark:text-slate-400 font-medium">فونت:</span>
                 <button
                   type="button"
                   onClick={() => {
@@ -1201,12 +1201,12 @@ export const ExitSlipModal: React.FC<ExitSlipModalProps> = ({
                     const nextBase = Math.max(8, (currentPrintLayout.baseFontSize || 12) - 1);
                     setCurrentPrintLayout((prev) => ({ ...prev, tableBodySize: nextBody, tableHeaderSize: nextHdr, baseFontSize: nextBase }));
                   }}
-                  className="w-5 h-5 flex items-center justify-center rounded bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold cursor-pointer"
+                  className="w-5 h-5 flex items-center justify-center rounded bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 font-bold cursor-pointer"
                   title="کاهش سایز فونت"
                 >
                   -
                 </button>
-                <span className="font-mono font-bold text-slate-800 px-1">
+                <span className="font-mono font-bold text-slate-800 dark:text-slate-100 px-1">
                   {toPersianDigits(currentPrintLayout.tableBodySize || 11)}
                 </span>
                 <button
@@ -1217,7 +1217,7 @@ export const ExitSlipModal: React.FC<ExitSlipModalProps> = ({
                     const nextBase = Math.min(18, (currentPrintLayout.baseFontSize || 12) + 1);
                     setCurrentPrintLayout((prev) => ({ ...prev, tableBodySize: nextBody, tableHeaderSize: nextHdr, baseFontSize: nextBase }));
                   }}
-                  className="w-5 h-5 flex items-center justify-center rounded bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold cursor-pointer"
+                  className="w-5 h-5 flex items-center justify-center rounded bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 font-bold cursor-pointer"
                   title="افزایش سایز فونت"
                 >
                   +
@@ -1225,8 +1225,8 @@ export const ExitSlipModal: React.FC<ExitSlipModalProps> = ({
               </div>
 
               {/* Quick Row Height Controls */}
-              <div className="inline-flex items-center gap-1 bg-white border border-slate-300 rounded-lg px-2 py-0.5 shadow-3xs text-[11px]">
-                <span className="text-slate-500 font-medium">ارتفاع ردیف:</span>
+              <div className="inline-flex items-center gap-1 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-600 rounded-lg px-2 py-0.5 shadow-3xs text-[11px]">
+                <span className="text-slate-500 dark:text-slate-400 font-medium">ارتفاع ردیف:</span>
                 <button
                   type="button"
                   onClick={() => {
@@ -1234,12 +1234,12 @@ export const ExitSlipModal: React.FC<ExitSlipModalProps> = ({
                     const nextPy = Math.max(0, Math.min(22, Math.round((nextH - 18) * 0.35)));
                     setCurrentPrintLayout((prev) => ({ ...prev, tableRowMinHeight: nextH, tableRowPaddingY: nextPy }));
                   }}
-                  className="w-5 h-5 flex items-center justify-center rounded bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold cursor-pointer"
+                  className="w-5 h-5 flex items-center justify-center rounded bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 font-bold cursor-pointer"
                   title="کاهش ارتفاع ردیف‌ها"
                 >
                   -
                 </button>
-                <span className="font-mono font-bold text-slate-800 px-1">
+                <span className="font-mono font-bold text-slate-800 dark:text-slate-100 px-1">
                   {toPersianDigits(currentPrintLayout.tableRowMinHeight || 34)}
                 </span>
                 <button
@@ -1249,7 +1249,7 @@ export const ExitSlipModal: React.FC<ExitSlipModalProps> = ({
                     const nextPy = Math.max(0, Math.min(22, Math.round((nextH - 18) * 0.35)));
                     setCurrentPrintLayout((prev) => ({ ...prev, tableRowMinHeight: nextH, tableRowPaddingY: nextPy }));
                   }}
-                  className="w-5 h-5 flex items-center justify-center rounded bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold cursor-pointer"
+                  className="w-5 h-5 flex items-center justify-center rounded bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 font-bold cursor-pointer"
                   title="افزایش ارتفاع ردیف‌ها"
                 >
                   +
@@ -1263,11 +1263,11 @@ export const ExitSlipModal: React.FC<ExitSlipModalProps> = ({
                 className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-lg border font-bold text-xs transition-all cursor-pointer shadow-2xs ${
                   isDimensionsPanelOpen
                     ? 'bg-emerald-600 border-emerald-500 text-white shadow-xs'
-                    : 'bg-white hover:bg-emerald-50 border-slate-300 hover:border-emerald-400 text-slate-700 hover:text-emerald-700'
+                    : 'bg-white dark:bg-slate-900 hover:bg-emerald-50 dark:hover:bg-emerald-950/60 border-slate-300 dark:border-slate-600 hover:border-emerald-400 dark:hover:border-emerald-600 text-slate-700 dark:text-slate-200 hover:text-emerald-700 dark:hover:text-emerald-300'
                 }`}
                 title="باز کردن پنل تنظیم کامل ابعاد و رنگ‌ها"
               >
-                <SlidersHorizontal className={`w-3.5 h-3.5 ${isDimensionsPanelOpen ? 'text-white' : 'text-emerald-600'}`} />
+                <SlidersHorizontal className={`w-3.5 h-3.5 ${isDimensionsPanelOpen ? 'text-white' : 'text-emerald-600 dark:text-emerald-400'}`} />
                 <span>{isDimensionsPanelOpen ? 'بستن تنظیمات ابعاد' : 'تنظیمات ابعاد و رنگ'}</span>
               </button>
             </div>
@@ -1907,9 +1907,9 @@ export const ExitSlipModal: React.FC<ExitSlipModalProps> = ({
         </div>
 
         {/* MODAL FOOTER (No Print) */}
-        <div className="no-print bg-slate-50 border-t border-slate-200 px-4 sm:px-6 py-3 flex flex-col sm:flex-row items-center justify-between gap-3 shrink-0">
-          <div className="flex items-center gap-2 text-xs text-slate-600 bg-white/80 sm:bg-transparent px-3 py-1.5 sm:p-0 rounded-xl border border-slate-200/80 sm:border-none w-full sm:w-auto">
-            <span className="p-1 rounded-md bg-emerald-50 text-emerald-600 border border-emerald-200 shrink-0">
+        <div className="no-print bg-slate-50 dark:bg-slate-800/70 border-t border-slate-200 dark:border-slate-700/80 px-4 sm:px-6 py-3 flex flex-col sm:flex-row items-center justify-between gap-3 shrink-0">
+          <div className="flex items-center gap-2 text-xs text-slate-600 dark:text-slate-300 bg-white/80 dark:bg-slate-900/80 sm:bg-transparent px-3 py-1.5 sm:p-0 rounded-xl border border-slate-200/80 dark:border-slate-700/80 sm:border-none w-full sm:w-auto">
+            <span className="p-1 rounded-md bg-emerald-50 dark:bg-emerald-950/50 text-emerald-600 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-800/70 shrink-0">
               <CheckSquare className="w-3.5 h-3.5" />
             </span>
             <span className="leading-relaxed font-medium">
@@ -1923,7 +1923,7 @@ export const ExitSlipModal: React.FC<ExitSlipModalProps> = ({
               id="exit-slip-footer-close-btn"
               type="button"
               onClick={onClose}
-              className="order-last sm:order-first px-4 py-2 text-xs font-semibold text-slate-700 bg-white border border-slate-300 rounded-xl hover:bg-slate-100 hover:text-slate-900 active:scale-95 transition-all cursor-pointer shadow-2xs"
+              className="order-last sm:order-first px-4 py-2 text-xs font-semibold text-slate-700 dark:text-slate-200 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-600 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-white active:scale-95 transition-all cursor-pointer shadow-2xs"
             >
               بستن
             </button>
@@ -1933,7 +1933,7 @@ export const ExitSlipModal: React.FC<ExitSlipModalProps> = ({
               id="exit-slip-footer-social-btn"
               type="button"
               onClick={() => setShowSocialModal(true)}
-              className="flex items-center justify-center gap-1.5 bg-sky-50 text-sky-700 hover:bg-sky-600 hover:text-white border border-sky-200 hover:border-sky-600 active:scale-95 px-3.5 py-2 rounded-xl text-xs font-bold transition-all shadow-2xs cursor-pointer"
+              className="flex items-center justify-center gap-1.5 bg-sky-50 dark:bg-sky-950/50 text-sky-700 dark:text-sky-300 hover:bg-sky-600 hover:text-white border border-sky-200 dark:border-sky-800/70 hover:border-sky-600 active:scale-95 px-3.5 py-2 rounded-xl text-xs font-bold transition-all shadow-2xs cursor-pointer"
               title="ارسال به شبکه‌های اجتماعی"
             >
               <Share2 className="w-3.5 h-3.5" />
@@ -1946,12 +1946,12 @@ export const ExitSlipModal: React.FC<ExitSlipModalProps> = ({
               type="button"
               onClick={handleExportPdf}
               disabled={isExportingPdf}
-              className="flex items-center justify-center gap-1.5 bg-rose-50 text-rose-700 hover:bg-rose-600 hover:text-white border border-rose-200 hover:border-rose-600 active:scale-95 disabled:opacity-60 px-3.5 py-2 rounded-xl text-xs font-bold transition-all shadow-2xs cursor-pointer"
+              className="flex items-center justify-center gap-1.5 bg-rose-50 dark:bg-rose-950/50 text-rose-700 dark:text-rose-300 hover:bg-rose-600 hover:text-white border border-rose-200 dark:border-rose-800/70 hover:border-rose-600 active:scale-95 disabled:opacity-60 px-3.5 py-2 rounded-xl text-xs font-bold transition-all shadow-2xs cursor-pointer"
               title="تبدیل به PDF استاندارد و کم‌حجم"
             >
               {isExportingPdf ? (
                 <>
-                  <Loader2 className="w-3.5 h-3.5 animate-spin text-rose-600" />
+                  <Loader2 className="w-3.5 h-3.5 animate-spin text-rose-600 dark:text-rose-400" />
                   <span>در حال ساخت...</span>
                 </>
               ) : (
@@ -1981,10 +1981,10 @@ export const ExitSlipModal: React.FC<ExitSlipModalProps> = ({
       {/* MODAL: SOCIAL MEDIA SHARE & MANAGER ADDRESS CONFIGURATION */}
       {showSocialModal && (
         <div className="fixed inset-0 z-60 flex items-center justify-center p-3 sm:p-4 bg-slate-900/60 backdrop-blur-xs">
-          <div className="bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-lg overflow-hidden animate-fadeIn">
+          <div className="bg-white dark:bg-slate-900 rounded-2xl shadow-2xl border border-slate-200 dark:border-slate-700/80 w-full max-w-lg overflow-hidden animate-fadeIn">
             
             {/* Social Modal Header */}
-            <div className="bg-slate-900 text-white px-5 py-3.5 flex items-center justify-between">
+            <div className="bg-slate-900 dark:bg-slate-800 text-white px-5 py-3.5 flex items-center justify-between">
               <div className="flex items-center gap-2">
                 <Share2 className="w-4 h-4 text-sky-400" />
                 <h3 className="font-bold text-sm">ارسال برگه خروج به شبکه‌های اجتماعی</h3>
@@ -2000,26 +2000,26 @@ export const ExitSlipModal: React.FC<ExitSlipModalProps> = ({
 
             <div className="p-5 space-y-4 max-h-[80vh] overflow-y-auto">
               {/* PRIMARY: DIRECT PDF SHARE & DOWNLOAD (REMAINS EXACTLY AS PDF) */}
-              <div className="bg-sky-50 border border-sky-200 rounded-xl p-3.5 space-y-2.5">
+              <div className="bg-sky-50 dark:bg-sky-950/50 border border-sky-200 dark:border-sky-800/70 rounded-xl p-3.5 space-y-2.5">
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-2">
-                    <FileDown className="w-4 h-4 text-sky-700 shrink-0" />
-                    <span className="text-xs font-bold text-sky-950">
+                    <FileDown className="w-4 h-4 text-sky-700 dark:text-sky-300 shrink-0" />
+                    <span className="text-xs font-bold text-sky-950 dark:text-sky-200">
                       ارسال برگه خروج به صورت فایل PDF
                     </span>
                   </div>
-                  <span className="text-[10px] bg-sky-100 text-sky-800 font-bold px-2 py-0.5 rounded">
+                  <span className="text-[10px] bg-sky-100 dark:bg-sky-950/70 text-sky-800 dark:text-sky-300 font-bold px-2 py-0.5 rounded">
                     سند رسمی انبارداری
                   </span>
                 </div>
-                <p className="text-[11px] text-sky-800 leading-relaxed">
+                <p className="text-[11px] text-sky-800 dark:text-sky-300 leading-relaxed">
                   فایل PDF کم‌حجم تولید شده و از طریق منوی اشتراک‌گذاری سیستم یا پیام‌رسان‌ها به عنوان سند رسمی ارسال می‌گردد:
                 </p>
 
                 {/* Template Selector inside Social/PDF Modal */}
-                <div className="flex items-center justify-between bg-white/90 p-2 rounded-xl border border-sky-200 text-xs">
-                  <span className="text-[11px] font-bold text-sky-950">طرح و قالب خروجی PDF:</span>
-                  <div className="inline-flex rounded-lg p-0.5 bg-slate-100 border border-slate-200">
+                <div className="flex items-center justify-between bg-white/90 dark:bg-slate-900/90 p-2 rounded-xl border border-sky-200 dark:border-sky-800/70 text-xs">
+                  <span className="text-[11px] font-bold text-sky-950 dark:text-sky-200">طرح و قالب خروجی PDF:</span>
+                  <div className="inline-flex rounded-lg p-0.5 bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700/80">
                     <button
                       type="button"
                       id="exit-slip-social-tpl-simple-btn"
@@ -2027,7 +2027,7 @@ export const ExitSlipModal: React.FC<ExitSlipModalProps> = ({
                       className={`px-2.5 py-1 rounded-md text-[11px] font-bold transition-all cursor-pointer ${
                         template === 'simple'
                           ? 'bg-emerald-600 text-white shadow-xs'
-                          : 'text-slate-600 hover:text-slate-900'
+                          : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
                       }`}
                     >
                       ساده و خوانا (جدید)
@@ -2039,7 +2039,7 @@ export const ExitSlipModal: React.FC<ExitSlipModalProps> = ({
                       className={`px-2.5 py-1 rounded-md text-[11px] font-bold transition-all cursor-pointer ${
                         template === 'standard'
                           ? 'bg-amber-600 text-white shadow-xs'
-                          : 'text-slate-600 hover:text-slate-900'
+                          : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
                       }`}
                     >
                       استاندارد
@@ -2073,16 +2073,16 @@ export const ExitSlipModal: React.FC<ExitSlipModalProps> = ({
                     id="exit-slip-modal-download-pdf-btn"
                     onClick={handleExportPdf}
                     disabled={isExportingPdf}
-                    className="flex items-center justify-center gap-2 bg-white hover:bg-slate-100 active:scale-98 disabled:opacity-60 text-slate-700 border border-slate-300 py-2.5 px-3 rounded-xl text-xs font-bold transition-all shadow-2xs cursor-pointer"
+                    className="flex items-center justify-center gap-2 bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 active:scale-98 disabled:opacity-60 text-slate-700 dark:text-slate-200 border border-slate-300 dark:border-slate-600 py-2.5 px-3 rounded-xl text-xs font-bold transition-all shadow-2xs cursor-pointer"
                   >
                     {isExportingPdf ? (
                       <>
-                        <Loader2 className="w-4 h-4 animate-spin text-rose-600" />
-                        <span className="text-rose-700 font-bold">در حال ساخت و دانلود PDF...</span>
+                        <Loader2 className="w-4 h-4 animate-spin text-rose-600 dark:text-rose-400" />
+                        <span className="text-rose-700 dark:text-rose-300 font-bold">در حال ساخت و دانلود PDF...</span>
                       </>
                     ) : (
                       <>
-                        <Download className="w-4 h-4 text-slate-500" />
+                        <Download className="w-4 h-4 text-slate-500 dark:text-slate-400" />
                         <span>دانلود مستقیم فایل PDF</span>
                       </>
                     )}
@@ -2104,10 +2104,10 @@ export const ExitSlipModal: React.FC<ExitSlipModalProps> = ({
               {/* QUICK MESSENGERS LIST (TEXT ONLY) */}
               <div className="space-y-2">
                 <div className="flex items-center justify-between">
-                  <span className="text-xs font-bold text-slate-700">
+                  <span className="text-xs font-bold text-slate-700 dark:text-slate-200">
                     ارسال اختصاصی به پیام‌رسان‌ها (بصورت متنی):
                   </span>
-                  <span className="text-[10px] text-indigo-700 bg-indigo-50 px-2 py-0.5 rounded-full font-medium border border-indigo-200">
+                  <span className="text-[10px] text-indigo-700 dark:text-indigo-300 bg-indigo-50 dark:bg-indigo-950/50 px-2 py-0.5 rounded-full font-medium border border-indigo-200 dark:border-indigo-800/70">
                     متن آماده و سریع
                   </span>
                 </div>
@@ -2175,14 +2175,14 @@ export const ExitSlipModal: React.FC<ExitSlipModalProps> = ({
               </div>
 
               {/* SECTION 3: COPY COMPLETE TEXT */}
-              <div className="pt-2 border-t border-slate-100 flex items-center justify-between">
-                <span className="text-xs text-slate-500">کپی متن خلاصه حواله در حافظه:</span>
+              <div className="pt-2 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between">
+                <span className="text-xs text-slate-500 dark:text-slate-400">کپی متن خلاصه حواله در حافظه:</span>
                 <button
                   type="button"
                   onClick={handleCopyText}
-                  className="flex items-center gap-1.5 bg-slate-100 hover:bg-slate-200 text-slate-800 px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer"
+                  className="flex items-center gap-1.5 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-100 px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer"
                 >
-                  {copied ? <Check className="w-3.5 h-3.5 text-emerald-600" /> : <Copy className="w-3.5 h-3.5" />}
+                  {copied ? <Check className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" /> : <Copy className="w-3.5 h-3.5" />}
                   <span>{copied ? 'کپی شد!' : 'کپی متن حواله'}</span>
                 </button>
               </div>
@@ -2190,11 +2190,11 @@ export const ExitSlipModal: React.FC<ExitSlipModalProps> = ({
             </div>
 
             {/* Modal Footer */}
-            <div className="bg-slate-50 border-t border-slate-200 px-5 py-3 flex justify-end">
+            <div className="bg-slate-50 dark:bg-slate-800/70 border-t border-slate-200 dark:border-slate-700/80 px-5 py-3 flex justify-end">
               <button
                 type="button"
                 onClick={() => setShowSocialModal(false)}
-                className="px-4 py-1.5 text-xs text-slate-600 hover:bg-slate-200 rounded-xl cursor-pointer"
+                className="px-4 py-1.5 text-xs text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 rounded-xl cursor-pointer"
               >
                 بستن پنجره
               </button>
@@ -2229,8 +2229,8 @@ export const ExitSlipModal: React.FC<ExitSlipModalProps> = ({
       {/* Origin Warehouse Settings Modal (Quick Edit by Management) */}
       {!isReadOnly && showWarehouseConfigModal && (
         <div className="fixed inset-0 z-60 flex items-center justify-center p-3 sm:p-4 bg-slate-950/70 backdrop-blur-xs font-['Vazirmatn']">
-          <div className="bg-white w-full max-w-lg rounded-2xl shadow-2xl overflow-hidden border border-slate-200 animate-scaleUp">
-            <div className="bg-slate-900 text-white px-5 py-3.5 flex items-center justify-between border-b border-slate-800">
+          <div className="bg-white dark:bg-slate-900 w-full max-w-lg rounded-2xl shadow-2xl overflow-hidden border border-slate-200 dark:border-slate-700/80 animate-scaleUp">
+            <div className="bg-slate-900 dark:bg-slate-800 text-white px-5 py-3.5 flex items-center justify-between border-b border-slate-800">
               <div className="flex items-center gap-2">
                 <Warehouse className="w-5 h-5 text-amber-400" />
                 <div>
@@ -2250,8 +2250,8 @@ export const ExitSlipModal: React.FC<ExitSlipModalProps> = ({
             <form onSubmit={handleSaveOriginWarehouse} className="p-4 sm:p-5 space-y-4 text-xs">
               {/* Warehouse selector if warehouses exist */}
               {settings.warehouses && settings.warehouses.length > 0 && (
-                <div className="bg-slate-50 p-2.5 rounded-xl border border-slate-200">
-                  <label className="block font-bold text-slate-700 mb-1">
+                <div className="bg-slate-50 dark:bg-slate-800/70 p-2.5 rounded-xl border border-slate-200 dark:border-slate-700/80">
+                  <label className="block font-bold text-slate-700 dark:text-slate-200 mb-1">
                     انتخاب از انبارهای تعریف‌شده:
                   </label>
                   <select
@@ -2269,7 +2269,7 @@ export const ExitSlipModal: React.FC<ExitSlipModalProps> = ({
                         });
                       }
                     }}
-                    className="w-full bg-white border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs text-slate-800 font-bold cursor-pointer"
+                    className="w-full bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-600 rounded-lg px-2.5 py-1.5 text-xs text-slate-800 dark:text-slate-100 font-bold cursor-pointer"
                   >
                     <option value="">-- انتخاب انبار جهت جایگذاری مشخصات --</option>
                     {settings.warehouses.map((wh) => (
@@ -2283,7 +2283,7 @@ export const ExitSlipModal: React.FC<ExitSlipModalProps> = ({
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label className="block font-bold text-slate-700 mb-1">
+                  <label className="block font-bold text-slate-700 dark:text-slate-200 mb-1">
                     نام انبار مبدأ <span className="text-rose-500">*</span>
                   </label>
                   <input
@@ -2292,12 +2292,12 @@ export const ExitSlipModal: React.FC<ExitSlipModalProps> = ({
                     value={originWarehouseFormData.originWarehouseName}
                     onChange={(e) => setOriginWarehouseFormData({ ...originWarehouseFormData, originWarehouseName: e.target.value })}
                     placeholder="مثال: انبار مرکزی سپهر"
-                    className="w-full bg-white border border-slate-300 rounded-xl px-3 py-2 text-xs font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-amber-500"
+                    className="w-full bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-600 rounded-xl px-3 py-2 text-xs font-bold text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-amber-500"
                   />
                 </div>
 
                 <div>
-                  <label className="block font-bold text-slate-700 mb-1">
+                  <label className="block font-bold text-slate-700 dark:text-slate-200 mb-1">
                     کد / شناسه انبار مبدأ
                   </label>
                   <input
@@ -2305,12 +2305,12 @@ export const ExitSlipModal: React.FC<ExitSlipModalProps> = ({
                     value={originWarehouseFormData.originWarehouseCode}
                     onChange={(e) => setOriginWarehouseFormData({ ...originWarehouseFormData, originWarehouseCode: e.target.value })}
                     placeholder="مثال: WH-01"
-                    className="w-full bg-white border border-slate-300 rounded-xl px-3 py-2 text-xs font-mono text-left focus:outline-none focus:ring-2 focus:ring-amber-500"
+                    className="w-full bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-600 rounded-xl px-3 py-2 text-xs font-mono text-left focus:outline-none focus:ring-2 focus:ring-amber-500"
                   />
                 </div>
 
                 <div>
-                  <label className="block font-bold text-slate-700 mb-1">
+                  <label className="block font-bold text-slate-700 dark:text-slate-200 mb-1">
                     شماره تماس انبار مبدأ
                   </label>
                   <input
@@ -2318,12 +2318,12 @@ export const ExitSlipModal: React.FC<ExitSlipModalProps> = ({
                     value={originWarehouseFormData.originWarehousePhone}
                     onChange={(e) => setOriginWarehouseFormData({ ...originWarehouseFormData, originWarehousePhone: e.target.value })}
                     placeholder="مثال: ۰۲۱-۵۵۶۶۷۷۸۸"
-                    className="w-full bg-white border border-slate-300 rounded-xl px-3 py-2 text-xs dir-ltr text-right focus:outline-none focus:ring-2 focus:ring-amber-500"
+                    className="w-full bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-600 rounded-xl px-3 py-2 text-xs dir-ltr text-right focus:outline-none focus:ring-2 focus:ring-amber-500"
                   />
                 </div>
 
                 <div>
-                  <label className="block font-bold text-slate-700 mb-1">
+                  <label className="block font-bold text-slate-700 dark:text-slate-200 mb-1">
                     نام مسئول / سرپرست انبار
                   </label>
                   <input
@@ -2331,12 +2331,12 @@ export const ExitSlipModal: React.FC<ExitSlipModalProps> = ({
                     value={originWarehouseFormData.originWarehouseManager}
                     onChange={(e) => setOriginWarehouseFormData({ ...originWarehouseFormData, originWarehouseManager: e.target.value })}
                     placeholder="مثال: مرتضی اکبری"
-                    className="w-full bg-white border border-slate-300 rounded-xl px-3 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-amber-500"
+                    className="w-full bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-600 rounded-xl px-3 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-amber-500"
                   />
                 </div>
 
                 <div className="sm:col-span-2">
-                  <label className="block font-bold text-slate-700 mb-1">
+                  <label className="block font-bold text-slate-700 dark:text-slate-200 mb-1">
                     نشانی و آدرس دقیق محل بارگیری
                   </label>
                   <textarea
@@ -2344,16 +2344,16 @@ export const ExitSlipModal: React.FC<ExitSlipModalProps> = ({
                     value={originWarehouseFormData.originWarehouseAddress}
                     onChange={(e) => setOriginWarehouseFormData({ ...originWarehouseFormData, originWarehouseAddress: e.target.value })}
                     placeholder="آدرس دقیق و راهنمای بارگیری رانندگان..."
-                    className="w-full bg-white border border-slate-300 rounded-xl px-3 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-amber-500 resize-none"
+                    className="w-full bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-600 rounded-xl px-3 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-amber-500 resize-none"
                   />
                 </div>
               </div>
 
-              <div className="flex items-center justify-end gap-2 pt-3 border-t border-slate-100">
+              <div className="flex items-center justify-end gap-2 pt-3 border-t border-slate-100 dark:border-slate-800">
                 <button
                   type="button"
                   onClick={() => setShowWarehouseConfigModal(false)}
-                  className="px-4 py-2 text-xs font-bold text-slate-600 hover:bg-slate-100 rounded-xl cursor-pointer"
+                  className="px-4 py-2 text-xs font-bold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-xl cursor-pointer"
                 >
                   انصراف
                 </button>

@@ -143,10 +143,10 @@ export const JalaliDatePicker: React.FC<JalaliDatePickerProps> = ({
     <div className={`relative ${className}`} ref={containerRef}>
       {label && (
         <div className="h-5 flex items-center justify-between mb-1.5">
-          <label className="text-xs font-black text-slate-800 flex items-center gap-1">
+          <label className="text-xs font-black text-slate-800 dark:text-slate-100 flex items-center gap-1">
             <CalendarIcon className="w-3.5 h-3.5 text-slate-400" />
             <span>{label}</span>
-            {required && <span className="text-rose-600">*</span>}
+            {required && <span className="text-rose-600 dark:text-rose-400">*</span>}
           </label>
         </div>
       )}
@@ -156,29 +156,29 @@ export const JalaliDatePicker: React.FC<JalaliDatePickerProps> = ({
         <button
           type="button"
           onClick={() => setIsOpen(!isOpen)}
-          className={`w-full h-10 bg-white border border-slate-300 rounded-xl px-3 text-xs sm:text-sm font-mono font-bold text-slate-800 text-left focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 transition-all flex items-center justify-between cursor-pointer shadow-2xs hover:border-slate-400 ${buttonClassName} ${
+          className={`w-full h-10 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-600 rounded-xl px-3 text-xs sm:text-sm font-mono font-bold text-slate-800 dark:text-slate-100 text-left focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 transition-all flex items-center justify-between cursor-pointer shadow-2xs hover:border-slate-400 ${buttonClassName} ${
             isOpen ? 'ring-2 ring-emerald-500/20 border-emerald-500' : ''
           }`}
         >
-          <span className="font-mono text-slate-900 tracking-wider">
+          <span className="font-mono text-slate-900 dark:text-slate-100 tracking-wider">
             {value ? toPersianDigits(value) : placeholder}
           </span>
-          <CalendarDays className="w-4 h-4 text-emerald-600 shrink-0" />
+          <CalendarDays className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0" />
         </button>
       </div>
 
       {/* Popover Calendar */}
       {isOpen && (
-        <div className="absolute top-full left-0 mt-1.5 w-72 sm:w-80 bg-white rounded-2xl shadow-2xl border border-slate-200 z-50 p-3 text-xs animate-in fade-in zoom-in-95 duration-100 select-none">
+        <div className="absolute top-full left-0 mt-1.5 w-72 sm:w-80 bg-white dark:bg-slate-900 rounded-2xl shadow-2xl border border-slate-200 dark:border-slate-700/80 z-50 p-3 text-xs animate-in fade-in zoom-in-95 duration-100 select-none">
           {/* Quick Presets Bar */}
-          <div className="flex items-center gap-1 pb-2.5 mb-2 border-b border-slate-100 overflow-x-auto">
+          <div className="flex items-center gap-1 pb-2.5 mb-2 border-b border-slate-100 dark:border-slate-800 overflow-x-auto">
             <button
               type="button"
               onClick={handleSelectToday}
               className={`px-2.5 py-1 rounded-lg font-bold text-[11px] transition-all cursor-pointer whitespace-nowrap ${
                 value === todayStr
                   ? 'bg-emerald-600 text-white shadow-xs'
-                  : 'bg-emerald-50 text-emerald-800 hover:bg-emerald-100'
+                  : 'bg-emerald-50 dark:bg-emerald-950/50 text-emerald-800 dark:text-emerald-300 hover:bg-emerald-100 dark:hover:bg-emerald-900/60'
               }`}
             >
               امروز
@@ -186,21 +186,21 @@ export const JalaliDatePicker: React.FC<JalaliDatePickerProps> = ({
             <button
               type="button"
               onClick={handleSelectYesterday}
-              className="px-2.5 py-1 rounded-lg font-bold text-[11px] bg-slate-100 text-slate-700 hover:bg-slate-200 transition-all cursor-pointer whitespace-nowrap"
+              className="px-2.5 py-1 rounded-lg font-bold text-[11px] bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700 transition-all cursor-pointer whitespace-nowrap"
             >
               دیروز
             </button>
             <button
               type="button"
               onClick={() => handleSelectDaysAgo(2)}
-              className="px-2 py-1 rounded-lg font-medium text-[11px] bg-slate-50 text-slate-600 hover:bg-slate-100 transition-all cursor-pointer whitespace-nowrap"
+              className="px-2 py-1 rounded-lg font-medium text-[11px] bg-slate-50 dark:bg-slate-800/70 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all cursor-pointer whitespace-nowrap"
             >
               ۲ روز قبل
             </button>
             <button
               type="button"
               onClick={() => handleSelectDaysAgo(7)}
-              className="px-2 py-1 rounded-lg font-medium text-[11px] bg-slate-50 text-slate-600 hover:bg-slate-100 transition-all cursor-pointer whitespace-nowrap"
+              className="px-2 py-1 rounded-lg font-medium text-[11px] bg-slate-50 dark:bg-slate-800/70 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all cursor-pointer whitespace-nowrap"
             >
               یک هفته قبل
             </button>
@@ -211,7 +211,7 @@ export const JalaliDatePicker: React.FC<JalaliDatePickerProps> = ({
             <button
               type="button"
               onClick={handlePrevMonth}
-              className="w-7 h-7 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center transition-colors cursor-pointer"
+              className="w-7 h-7 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 flex items-center justify-center transition-colors cursor-pointer"
               title="ماه قبل"
             >
               <ChevronRight className="w-4 h-4" />
@@ -222,7 +222,7 @@ export const JalaliDatePicker: React.FC<JalaliDatePickerProps> = ({
               <select
                 value={viewMonth}
                 onChange={(e) => setViewMonth(Number(e.target.value))}
-                className="bg-slate-50 border border-slate-200 rounded-lg px-2 py-1 text-xs font-bold text-slate-800 cursor-pointer focus:outline-none focus:ring-1 focus:ring-emerald-500"
+                className="bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700/80 rounded-lg px-2 py-1 text-xs font-bold text-slate-800 dark:text-slate-100 cursor-pointer focus:outline-none focus:ring-1 focus:ring-emerald-500"
               >
                 {JALALI_MONTH_NAMES.map((name, idx) => (
                   <option key={idx} value={idx + 1}>
@@ -235,7 +235,7 @@ export const JalaliDatePicker: React.FC<JalaliDatePickerProps> = ({
               <select
                 value={viewYear}
                 onChange={(e) => setViewYear(Number(e.target.value))}
-                className="bg-slate-50 border border-slate-200 rounded-lg px-2 py-1 text-xs font-bold font-mono text-slate-800 cursor-pointer focus:outline-none focus:ring-1 focus:ring-emerald-500"
+                className="bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700/80 rounded-lg px-2 py-1 text-xs font-bold font-mono text-slate-800 dark:text-slate-100 cursor-pointer focus:outline-none focus:ring-1 focus:ring-emerald-500"
               >
                 {availableYears.map((y) => (
                   <option key={y} value={y}>
@@ -248,7 +248,7 @@ export const JalaliDatePicker: React.FC<JalaliDatePickerProps> = ({
             <button
               type="button"
               onClick={handleNextMonth}
-              className="w-7 h-7 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center transition-colors cursor-pointer"
+              className="w-7 h-7 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 flex items-center justify-center transition-colors cursor-pointer"
               title="ماه بعد"
             >
               <ChevronLeft className="w-4 h-4" />
@@ -256,7 +256,7 @@ export const JalaliDatePicker: React.FC<JalaliDatePickerProps> = ({
           </div>
 
           {/* Weekday Names Header (شنبه تا جمعه) */}
-          <div className="grid grid-cols-7 gap-1 text-center text-[10px] font-bold text-slate-400 mb-1 border-b border-slate-100 pb-1">
+          <div className="grid grid-cols-7 gap-1 text-center text-[10px] font-bold text-slate-400 mb-1 border-b border-slate-100 dark:border-slate-800 pb-1">
             <span>ش</span>
             <span>ی</span>
             <span>د</span>
@@ -296,10 +296,10 @@ export const JalaliDatePicker: React.FC<JalaliDatePickerProps> = ({
                     isSelected
                       ? 'bg-emerald-600 text-white shadow-md shadow-emerald-600/30 font-black scale-105'
                       : isToday
-                      ? 'bg-emerald-50 text-emerald-800 border border-emerald-400 font-black'
+                      ? 'bg-emerald-50 dark:bg-emerald-950/50 text-emerald-800 dark:text-emerald-300 border border-emerald-400 font-black'
                       : isFriday
-                      ? 'text-rose-600 hover:bg-rose-50'
-                      : 'text-slate-700 hover:bg-slate-100'
+                      ? 'text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/60'
+                      : 'text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800'
                   }`}
                 >
                   {toPersianDigits(dayNum)}
@@ -309,9 +309,9 @@ export const JalaliDatePicker: React.FC<JalaliDatePickerProps> = ({
           </div>
 
           {/* Direct Manual Entry Footer */}
-          <div className="mt-3 pt-2 border-t border-slate-100 flex items-center justify-between text-[11px]">
+          <div className="mt-3 pt-2 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-[11px]">
             <span className="text-slate-400">تاریخ انتخابی:</span>
-            <span className="font-mono font-black text-emerald-800">
+            <span className="font-mono font-black text-emerald-800 dark:text-emerald-300">
               {toPersianDigits(value)}
             </span>
           </div>

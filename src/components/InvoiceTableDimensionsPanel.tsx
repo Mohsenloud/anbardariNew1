@@ -938,7 +938,7 @@ export const InvoiceTableDimensionsPanel: React.FC<InvoiceTableDimensionsPanelPr
                 onClick={() => applyColorPreset('white')}
                 className="flex items-center gap-1.5 px-2.5 py-1 text-xs bg-slate-800 hover:bg-slate-700 border border-slate-700 rounded-lg text-slate-200 transition-colors cursor-pointer"
               >
-                <span className="w-3 h-3 rounded-full bg-white border border-slate-400" />
+                <span className="w-3 h-3 rounded-full bg-white dark:bg-slate-900 border border-slate-400" />
                 <span>⚪ سفید ساده و رسمی</span>
               </button>
               <button
@@ -946,7 +946,7 @@ export const InvoiceTableDimensionsPanel: React.FC<InvoiceTableDimensionsPanelPr
                 onClick={() => applyColorPreset('slate')}
                 className="flex items-center gap-1.5 px-2.5 py-1 text-xs bg-slate-800 hover:bg-slate-700 border border-slate-700 rounded-lg text-slate-200 transition-colors cursor-pointer"
               >
-                <span className="w-3 h-3 rounded-full bg-slate-200 border border-slate-400" />
+                <span className="w-3 h-3 rounded-full bg-slate-200 dark:bg-slate-700 border border-slate-400" />
                 <span>🎨 کلاسیک طوسی</span>
               </button>
               <button

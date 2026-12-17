@@ -615,24 +615,24 @@ export const CustomerPaymentsLedger: React.FC<CustomerPaymentsLedgerProps> = ({
   return (
     <div className="space-y-4 sm:space-y-5 text-right pb-8" dir="rtl">
       {!canViewBuyPrices && purchaseInvoices.length > 0 && (
-        <div className="px-3.5 py-2 rounded-xl bg-amber-50 border border-amber-200 text-amber-800 text-[11px] font-medium">
+        <div className="px-3.5 py-2 rounded-xl bg-amber-50 dark:bg-amber-950/50 border border-amber-200 dark:border-amber-800/70 text-amber-800 dark:text-amber-300 text-[11px] font-medium">
           توجه: پرداختی‌های مستقیم فاکتورهای خرید به دلیل محدودیت دسترسی «مشاهده قیمت خرید» در این فهرست نمایش داده نمی‌شوند.
         </div>
       )}
       {/* TOP BAR */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div className="min-w-0">
-          <h2 className="text-lg sm:text-xl font-extrabold text-slate-900 tracking-tight">
+          <h2 className="text-lg sm:text-xl font-extrabold text-slate-900 dark:text-slate-100 tracking-tight">
             لیست دریافت‌ها و پرداخت‌های مشتریان
           </h2>
-          <p className="text-xs text-slate-500 mt-1 tabular-nums">
+          <p className="text-xs text-slate-500 dark:text-slate-400 mt-1 tabular-nums">
             <span>{toPersianDigits(globalCounts.all)} تراکنش مالی ثبت‌شده</span>
             <span className="mx-1.5 text-slate-300">·</span>
-            <span className="text-emerald-700 font-medium">
+            <span className="text-emerald-700 dark:text-emerald-300 font-medium">
               {toPersianDigits(globalCounts.receipts)} دریافتی
             </span>
             <span className="mx-1.5 text-slate-300">·</span>
-            <span className="text-rose-700 font-medium">
+            <span className="text-rose-700 dark:text-rose-300 font-medium">
               {toPersianDigits(globalCounts.payments)} پرداختی
             </span>
           </p>
@@ -644,9 +644,9 @@ export const CustomerPaymentsLedger: React.FC<CustomerPaymentsLedgerProps> = ({
             id="btn-export-payments-csv"
             disabled={filteredEntries.length === 0}
             onClick={handleExportCsv}
-            className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 disabled:opacity-40 disabled:pointer-events-none text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap shrink-0"
+            className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700/80 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800/70 disabled:opacity-40 disabled:pointer-events-none text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap shrink-0"
           >
-            <Download className="w-3.5 h-3.5 text-slate-500" />
+            <Download className="w-3.5 h-3.5 text-slate-500 dark:text-slate-400" />
             <span>خروجی اکسل</span>
           </button>
 
@@ -670,81 +670,81 @@ export const CustomerPaymentsLedger: React.FC<CustomerPaymentsLedgerProps> = ({
 
       {/* KPI METRIC STRIP (Single-Elevation, Clean Hairline Grid) */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
-        <div className="bg-white border border-slate-200 rounded-2xl p-3.5 sm:p-4">
-          <div className="flex items-center justify-between text-xs text-slate-500 font-medium">
+        <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700/80 rounded-2xl p-3.5 sm:p-4">
+          <div className="flex items-center justify-between text-xs text-slate-500 dark:text-slate-400 font-medium">
             <span>جمع کل دریافتی‌ها</span>
-            <ArrowDownLeft className="w-4 h-4 text-emerald-600 shrink-0" />
+            <ArrowDownLeft className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0" />
           </div>
-          <div className="mt-2 font-mono tabular-nums text-base sm:text-lg font-extrabold text-emerald-700 truncate">
+          <div className="mt-2 font-mono tabular-nums text-base sm:text-lg font-extrabold text-emerald-700 dark:text-emerald-300 truncate">
             {formatPrice(stats.totalReceipts, settings.currency)}
           </div>
-          <div className="mt-1 text-[11px] text-slate-500 tabular-nums">
+          <div className="mt-1 text-[11px] text-slate-500 dark:text-slate-400 tabular-nums">
             {toPersianDigits(stats.receiptCount)} فقره دریافتی از مشتریان
           </div>
         </div>
 
-        <div className="bg-white border border-slate-200 rounded-2xl p-3.5 sm:p-4">
-          <div className="flex items-center justify-between text-xs text-slate-500 font-medium">
+        <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700/80 rounded-2xl p-3.5 sm:p-4">
+          <div className="flex items-center justify-between text-xs text-slate-500 dark:text-slate-400 font-medium">
             <span>جمع کل پرداختی‌ها</span>
-            <ArrowUpRight className="w-4 h-4 text-rose-600 shrink-0" />
+            <ArrowUpRight className="w-4 h-4 text-rose-600 dark:text-rose-400 shrink-0" />
           </div>
-          <div className="mt-2 font-mono tabular-nums text-base sm:text-lg font-extrabold text-rose-700 truncate">
+          <div className="mt-2 font-mono tabular-nums text-base sm:text-lg font-extrabold text-rose-700 dark:text-rose-300 truncate">
             {formatPrice(stats.totalPayments, settings.currency)}
           </div>
-          <div className="mt-1 text-[11px] text-slate-500 tabular-nums">
+          <div className="mt-1 text-[11px] text-slate-500 dark:text-slate-400 tabular-nums">
             {toPersianDigits(stats.paymentCount)} فقره پرداختی به طرف‌حساب‌ها
           </div>
         </div>
 
-        <div className="bg-white border border-slate-200 rounded-2xl p-3.5 sm:p-4">
-          <div className="flex items-center justify-between text-xs text-slate-500 font-medium">
+        <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700/80 rounded-2xl p-3.5 sm:p-4">
+          <div className="flex items-center justify-between text-xs text-slate-500 dark:text-slate-400 font-medium">
             <span>تراز خالص جریان نقدی</span>
-            <Wallet className="w-4 h-4 text-slate-500 shrink-0" />
+            <Wallet className="w-4 h-4 text-slate-500 dark:text-slate-400 shrink-0" />
           </div>
           <div
             className={`mt-2 font-mono tabular-nums text-base sm:text-lg font-extrabold truncate ${
               stats.netFlow > 0
-                ? 'text-emerald-700'
+                ? 'text-emerald-700 dark:text-emerald-300'
                 : stats.netFlow < 0
-                ? 'text-rose-700'
-                : 'text-slate-800'
+                ? 'text-rose-700 dark:text-rose-300'
+                : 'text-slate-800 dark:text-slate-100'
             }`}
           >
             {stats.netFlow < 0 ? '−' : stats.netFlow > 0 ? '+' : ''}
             {formatPrice(Math.abs(stats.netFlow), settings.currency)}
           </div>
-          <div className="mt-1 text-[11px] text-slate-500">
+          <div className="mt-1 text-[11px] text-slate-500 dark:text-slate-400">
             {stats.netFlow >= 0 ? 'خالص ورودی مثبت' : 'خالص خروجی بیشتر از ورودی'}
           </div>
         </div>
 
-        <div className="bg-white border border-slate-200 rounded-2xl p-3.5 sm:p-4">
-          <div className="flex items-center justify-between text-xs text-slate-500 font-medium">
+        <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700/80 rounded-2xl p-3.5 sm:p-4">
+          <div className="flex items-center justify-between text-xs text-slate-500 dark:text-slate-400 font-medium">
             <span>مجموع چک‌های ثبت‌شده</span>
-            <FileSpreadsheet className="w-4 h-4 text-amber-600 shrink-0" />
+            <FileSpreadsheet className="w-4 h-4 text-amber-600 dark:text-amber-400 shrink-0" />
           </div>
-          <div className="mt-2 font-mono tabular-nums text-base sm:text-lg font-extrabold text-slate-900 truncate">
+          <div className="mt-2 font-mono tabular-nums text-base sm:text-lg font-extrabold text-slate-900 dark:text-slate-100 truncate">
             {formatPrice(stats.chequeTotal, settings.currency)}
           </div>
-          <div className="mt-1 text-[11px] text-slate-500 tabular-nums">
+          <div className="mt-1 text-[11px] text-slate-500 dark:text-slate-400 tabular-nums">
             {toPersianDigits(stats.chequeCount)} فقره چک در لیست فعلی
           </div>
         </div>
       </div>
 
       {/* FILTER BAR */}
-      <div className="bg-white border border-slate-200 rounded-2xl p-3.5 sm:p-4 space-y-3">
+      <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700/80 rounded-2xl p-3.5 sm:p-4 space-y-3">
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
           {/* Segmented Direction Filter */}
-          <div className="inline-flex items-center bg-slate-100 p-1 rounded-xl gap-1 w-full lg:w-auto">
+          <div className="inline-flex items-center bg-slate-100 dark:bg-slate-800 p-1 rounded-xl gap-1 w-full lg:w-auto">
             <button
               type="button"
               id="filter-dir-all"
               onClick={() => setDirectionFilter('all')}
               className={`flex-1 lg:flex-initial px-3 py-1.5 rounded-lg text-xs font-bold transition-colors cursor-pointer whitespace-nowrap tabular-nums ${
                 directionFilter === 'all'
-                  ? 'bg-white text-slate-900 shadow-2xs'
-                  : 'text-slate-600 hover:text-slate-900'
+                  ? 'bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 shadow-2xs'
+                  : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
               }`}
             >
               همه ({toPersianDigits(globalCounts.all)})
@@ -756,7 +756,7 @@ export const CustomerPaymentsLedger: React.FC<CustomerPaymentsLedgerProps> = ({
               className={`flex-1 lg:flex-initial px-3 py-1.5 rounded-lg text-xs font-bold transition-colors cursor-pointer whitespace-nowrap tabular-nums ${
                 directionFilter === 'receipt'
                   ? 'bg-emerald-600 text-white'
-                  : 'text-slate-600 hover:text-emerald-700'
+                  : 'text-slate-600 dark:text-slate-300 hover:text-emerald-700 dark:hover:text-emerald-300'
               }`}
             >
               دریافتی‌ها ({toPersianDigits(globalCounts.receipts)})
@@ -768,7 +768,7 @@ export const CustomerPaymentsLedger: React.FC<CustomerPaymentsLedgerProps> = ({
               className={`flex-1 lg:flex-initial px-3 py-1.5 rounded-lg text-xs font-bold transition-colors cursor-pointer whitespace-nowrap tabular-nums ${
                 directionFilter === 'payment'
                   ? 'bg-rose-600 text-white'
-                  : 'text-slate-600 hover:text-rose-700'
+                  : 'text-slate-600 dark:text-slate-300 hover:text-rose-700 dark:hover:text-rose-300'
               }`}
             >
               پرداختی‌ها ({toPersianDigits(globalCounts.payments)})
@@ -785,13 +785,13 @@ export const CustomerPaymentsLedger: React.FC<CustomerPaymentsLedgerProps> = ({
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="جستجو بر اساس نام مشتری، شماره فاکتور، شماره چک، بانک، مبلغ یا شرح..."
-                className="w-full pr-9 pl-8 py-2 text-xs sm:text-sm bg-slate-50 border border-slate-200 rounded-xl text-slate-800 placeholder:text-slate-400 outline-none focus:bg-white focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/15 transition-all"
+                className="w-full pr-9 pl-8 py-2 text-xs sm:text-sm bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700/80 rounded-xl text-slate-800 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 outline-none focus:bg-white dark:focus:bg-slate-900 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/15 transition-all"
               />
               {searchQuery && (
                 <button
                   type="button"
                   onClick={() => setSearchQuery('')}
-                  className="absolute left-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 cursor-pointer"
+                  className="absolute left-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 cursor-pointer"
                   title="پاک کردن جستجو"
                 >
                   <X className="w-3.5 h-3.5" />
@@ -805,8 +805,8 @@ export const CustomerPaymentsLedger: React.FC<CustomerPaymentsLedgerProps> = ({
               onClick={() => setShowAdvancedFilters((prev) => !prev)}
               className={`inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
                 showAdvancedFilters || selectedCustomerKey !== 'all' || methodFilter !== 'all' || dateFrom || dateTo
-                  ? 'border-emerald-300 bg-emerald-50 text-emerald-800'
-                  : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50'
+                  ? 'border-emerald-300 dark:border-emerald-700/80 bg-emerald-50 dark:bg-emerald-950/50 text-emerald-800 dark:text-emerald-300'
+                  : 'border-slate-200 dark:border-slate-700/80 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800/70'
               }`}
             >
               <SlidersHorizontal className="w-3.5 h-3.5" />
@@ -818,7 +818,7 @@ export const CustomerPaymentsLedger: React.FC<CustomerPaymentsLedgerProps> = ({
                 type="button"
                 id="reset-payments-filters-btn"
                 onClick={resetAllFilters}
-                className="inline-flex items-center gap-1 px-2.5 py-2 rounded-xl border border-slate-200 bg-white text-slate-600 hover:text-rose-600 hover:border-rose-200 text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap shrink-0"
+                className="inline-flex items-center gap-1 px-2.5 py-2 rounded-xl border border-slate-200 dark:border-slate-700/80 bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 hover:text-rose-600 hover:border-rose-200 text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap shrink-0"
                 title="پاک کردن تمام فیلترها"
               >
                 <RotateCcw className="w-3.5 h-3.5" />
@@ -830,13 +830,13 @@ export const CustomerPaymentsLedger: React.FC<CustomerPaymentsLedgerProps> = ({
 
         {/* Advanced Filter Row */}
         {showAdvancedFilters && (
-          <div className="pt-3 border-t border-slate-100 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5">
+          <div className="pt-3 border-t border-slate-100 dark:border-slate-800 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5">
             <div>
-              <label className="block text-[11px] font-semibold text-slate-500 mb-1">مشتری / طرف‌حساب</label>
+              <label className="block text-[11px] font-semibold text-slate-500 dark:text-slate-400 mb-1">مشتری / طرف‌حساب</label>
               <select
                 value={selectedCustomerKey}
                 onChange={(e) => setSelectedCustomerKey(e.target.value)}
-                className="w-full h-9 px-2.5 text-xs bg-white border border-slate-200 rounded-xl text-slate-800 outline-none focus:border-emerald-500"
+                className="w-full h-9 px-2.5 text-xs bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700/80 rounded-xl text-slate-800 dark:text-slate-100 outline-none focus:border-emerald-500"
               >
                 <option value="all">همه مشتریان ({toPersianDigits(customerFilterOptions.length)})</option>
                 {customerFilterOptions.map((c) => (
@@ -848,11 +848,11 @@ export const CustomerPaymentsLedger: React.FC<CustomerPaymentsLedgerProps> = ({
             </div>
 
             <div>
-              <label className="block text-[11px] font-semibold text-slate-500 mb-1">روش پرداخت</label>
+              <label className="block text-[11px] font-semibold text-slate-500 dark:text-slate-400 mb-1">روش پرداخت</label>
               <select
                 value={methodFilter}
                 onChange={(e) => setMethodFilter(e.target.value as 'all' | CanonicalMethod)}
-                className="w-full h-9 px-2.5 text-xs bg-white border border-slate-200 rounded-xl text-slate-800 outline-none focus:border-emerald-500"
+                className="w-full h-9 px-2.5 text-xs bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700/80 rounded-xl text-slate-800 dark:text-slate-100 outline-none focus:border-emerald-500"
               >
                 <option value="all">همه روش‌ها</option>
                 <option value="cash">نقدی</option>
@@ -865,7 +865,7 @@ export const CustomerPaymentsLedger: React.FC<CustomerPaymentsLedgerProps> = ({
             </div>
 
             <div>
-              <label className="block text-[11px] font-semibold text-slate-500 mb-1">از تاریخ (شمسی)</label>
+              <label className="block text-[11px] font-semibold text-slate-500 dark:text-slate-400 mb-1">از تاریخ (شمسی)</label>
               <JalaliDatePicker
                 value={dateFrom}
                 onChange={setDateFrom}
@@ -875,7 +875,7 @@ export const CustomerPaymentsLedger: React.FC<CustomerPaymentsLedgerProps> = ({
             </div>
 
             <div>
-              <label className="block text-[11px] font-semibold text-slate-500 mb-1">تا تاریخ (شمسی)</label>
+              <label className="block text-[11px] font-semibold text-slate-500 dark:text-slate-400 mb-1">تا تاریخ (شمسی)</label>
               <JalaliDatePicker
                 value={dateTo}
                 onChange={setDateTo}
@@ -885,11 +885,11 @@ export const CustomerPaymentsLedger: React.FC<CustomerPaymentsLedgerProps> = ({
             </div>
 
             <div>
-              <label className="block text-[11px] font-semibold text-slate-500 mb-1">مرتب‌سازی</label>
+              <label className="block text-[11px] font-semibold text-slate-500 dark:text-slate-400 mb-1">مرتب‌سازی</label>
               <select
                 value={sortMode}
                 onChange={(e) => setSortMode(e.target.value as SortMode)}
-                className="w-full h-9 px-2.5 text-xs bg-white border border-slate-200 rounded-xl text-slate-800 outline-none focus:border-emerald-500"
+                className="w-full h-9 px-2.5 text-xs bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700/80 rounded-xl text-slate-800 dark:text-slate-100 outline-none focus:border-emerald-500"
               >
                 <option value="date_desc">جدیدترین تاریخ</option>
                 <option value="date_asc">قدیمی‌ترین تاریخ</option>
@@ -903,16 +903,16 @@ export const CustomerPaymentsLedger: React.FC<CustomerPaymentsLedgerProps> = ({
 
       {/* DATA VIEW: POPULATED OR EMPTY */}
       {filteredEntries.length === 0 ? (
-        <div className="bg-white border border-slate-200 rounded-2xl p-10 text-center">
-          <div className="w-12 h-12 rounded-2xl bg-slate-100 text-slate-400 flex items-center justify-center mx-auto mb-3">
+        <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700/80 rounded-2xl p-10 text-center">
+          <div className="w-12 h-12 rounded-2xl bg-slate-100 dark:bg-slate-800 text-slate-400 flex items-center justify-center mx-auto mb-3">
             <Wallet className="w-6 h-6" />
           </div>
-          <h3 className="text-sm font-bold text-slate-800">
+          <h3 className="text-sm font-bold text-slate-800 dark:text-slate-100">
             {allEntries.length === 0
               ? 'هنوز هیچ دریافت یا پرداختی ثبت نشده است'
               : 'موردی با فیلترهای انتخاب‌شده یافت نشد'}
           </h3>
-          <p className="text-xs text-slate-500 mt-1.5 max-w-md mx-auto leading-relaxed">
+          <p className="text-xs text-slate-500 dark:text-slate-400 mt-1.5 max-w-md mx-auto leading-relaxed">
             {allEntries.length === 0
               ? 'تمام واریزها، چک‌های دریافتی، تسویه فاکتورهای فروش و پرداخت‌های انجام‌شده به طرف‌حساب‌ها به‌صورت خودکار در این بخش نمایش داده می‌شوند.'
               : 'برای مشاهده سایر تراکنش‌ها، عبارت جستجو یا فیلترهای تاریخ و مشتری را تغییر دهید.'}
@@ -922,7 +922,7 @@ export const CustomerPaymentsLedger: React.FC<CustomerPaymentsLedgerProps> = ({
               <button
                 type="button"
                 onClick={resetAllFilters}
-                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-xs font-bold cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl border border-slate-200 dark:border-slate-700/80 bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800/70 text-slate-700 dark:text-slate-200 text-xs font-bold cursor-pointer"
               >
                 <RotateCcw className="w-3.5 h-3.5" />
                 <span>پاک کردن فیلترها</span>
@@ -949,11 +949,11 @@ export const CustomerPaymentsLedger: React.FC<CustomerPaymentsLedgerProps> = ({
       ) : (
         <>
           {/* DESKTOP HIGH-DENSITY DATA TABLE */}
-          <div className="hidden md:block bg-white border border-slate-200 rounded-2xl overflow-hidden">
+          <div className="hidden md:block bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700/80 rounded-2xl overflow-hidden">
             <div className="overflow-x-auto">
               <table className="w-full text-right border-collapse">
                 <thead>
-                  <tr className="border-b border-slate-200 bg-slate-50/80 text-[11px] font-bold text-slate-500">
+                  <tr className="border-b border-slate-200 dark:border-slate-700/80 bg-slate-50/80 dark:bg-slate-800/70 text-[11px] font-bold text-slate-500 dark:text-slate-400">
                     <th className="py-2.5 px-3 w-11 text-center">#</th>
                     <th className="py-2.5 px-3 whitespace-nowrap">تاریخ</th>
                     <th className="py-2.5 px-3">مشتری / طرف‌حساب</th>
@@ -964,7 +964,7 @@ export const CustomerPaymentsLedger: React.FC<CustomerPaymentsLedgerProps> = ({
                     <th className="py-2.5 px-3 text-center w-24 whitespace-nowrap">عملیات</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-100 text-xs text-slate-700">
+                <tbody className="divide-y divide-slate-100 dark:divide-slate-800 text-xs text-slate-700 dark:text-slate-200">
                   {paginatedEntries.map((entry, idx) => {
                     const rowNumber = pageSize === 0 ? idx + 1 : (currentPage - 1) * pageSize + idx + 1;
                     const isReceipt = entry.direction === 'receipt';
@@ -992,18 +992,18 @@ export const CustomerPaymentsLedger: React.FC<CustomerPaymentsLedgerProps> = ({
                         }}
                         tabIndex={0}
                         title="برای مشاهده جزئیات کامل این رکورد کلیک کنید"
-                        className="hover:bg-slate-50/90 focus:bg-slate-50 focus:outline-none transition-colors align-middle cursor-pointer"
+                        className="hover:bg-slate-50/90 dark:hover:bg-slate-800/70 focus:bg-slate-50 dark:focus:bg-slate-800 focus:outline-none transition-colors align-middle cursor-pointer"
                       >
                         <td className="py-2.5 px-3 text-center text-slate-400 font-mono tabular-nums text-[11px]">
                           {toPersianDigits(rowNumber)}
                         </td>
 
-                        <td className="py-2.5 px-3 whitespace-nowrap font-mono tabular-nums text-slate-700">
+                        <td className="py-2.5 px-3 whitespace-nowrap font-mono tabular-nums text-slate-700 dark:text-slate-200">
                           {toPersianDigits(entry.date || '—')}
                         </td>
 
                         <td className="py-2.5 px-3 max-w-[200px]">
-                          <div className="font-bold text-slate-900 truncate">{entry.customerName}</div>
+                          <div className="font-bold text-slate-900 dark:text-slate-100 truncate">{entry.customerName}</div>
                           {entry.customerPhone && (
                             <div className="text-[11px] text-slate-400 font-mono tabular-nums truncate mt-0.5">
                               {toPersianDigits(entry.customerPhone)}
@@ -1014,7 +1014,7 @@ export const CustomerPaymentsLedger: React.FC<CustomerPaymentsLedgerProps> = ({
                         <td className="py-2.5 px-3 whitespace-nowrap">
                           <span
                             className={`inline-flex items-center gap-1 font-bold text-xs ${
-                              isReceipt ? 'text-emerald-700' : 'text-rose-700'
+                              isReceipt ? 'text-emerald-700 dark:text-emerald-300' : 'text-rose-700 dark:text-rose-300'
                             }`}
                           >
                             {isReceipt ? (
@@ -1028,16 +1028,16 @@ export const CustomerPaymentsLedger: React.FC<CustomerPaymentsLedgerProps> = ({
                         </td>
 
                         <td className="py-2.5 px-3 max-w-[220px]">
-                          <div className="font-semibold text-slate-800">{entry.methodLabel}</div>
+                          <div className="font-semibold text-slate-800 dark:text-slate-100">{entry.methodLabel}</div>
                           {detailBits.length > 0 && (
-                            <div className="text-[11px] text-slate-500 mt-0.5 truncate" title={detailBits.join(' · ')}>
+                            <div className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5 truncate" title={detailBits.join(' · ')}>
                               {detailBits.join(' · ')}
                             </div>
                           )}
                         </td>
 
                         <td className="py-2.5 px-3 max-w-[260px]">
-                          <div className="text-slate-800 font-medium truncate" title={entry.title}>
+                          <div className="text-slate-800 dark:text-slate-100 font-medium truncate" title={entry.title}>
                             {entry.title}
                           </div>
                           <div className="flex items-center gap-1.5 text-[11px] text-slate-400 mt-0.5 truncate">
@@ -1048,12 +1048,12 @@ export const CustomerPaymentsLedger: React.FC<CustomerPaymentsLedgerProps> = ({
                                   e.stopPropagation();
                                   onViewInvoice(entry.rawInvoice!);
                                 }}
-                                className="text-sky-700 hover:text-sky-900 hover:underline font-mono tabular-nums font-semibold cursor-pointer shrink-0"
+                                className="text-sky-700 dark:text-sky-300 hover:text-sky-900 dark:hover:text-sky-200 hover:underline font-mono tabular-nums font-semibold cursor-pointer shrink-0"
                               >
                                 فاکتور #{toPersianDigits(entry.invoiceNumber)}
                               </button>
                             ) : entry.invoiceNumber ? (
-                              <span className="font-mono tabular-nums text-slate-500 shrink-0">
+                              <span className="font-mono tabular-nums text-slate-500 dark:text-slate-400 shrink-0">
                                 فاکتور #{toPersianDigits(entry.invoiceNumber)}
                               </span>
                             ) : null}
@@ -1069,7 +1069,7 @@ export const CustomerPaymentsLedger: React.FC<CustomerPaymentsLedgerProps> = ({
                         <td className="py-2.5 px-3 text-left whitespace-nowrap">
                           <span
                             className={`font-mono tabular-nums font-extrabold text-[13px] ${
-                              isReceipt ? 'text-emerald-700' : 'text-rose-700'
+                              isReceipt ? 'text-emerald-700 dark:text-emerald-300' : 'text-rose-700 dark:text-rose-300'
                             }`}
                           >
                             {isReceipt ? '+' : '−'}
@@ -1086,7 +1086,7 @@ export const CustomerPaymentsLedger: React.FC<CustomerPaymentsLedgerProps> = ({
                               type="button"
                               onClick={() => setSelectedEntryId(entry.id)}
                               title="مشاهده جزئیات رکورد"
-                              className="p-1.5 rounded-lg text-slate-500 hover:text-slate-900 hover:bg-slate-100 transition-colors cursor-pointer"
+                              className="p-1.5 rounded-lg text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer"
                             >
                               <Eye className="w-3.5 h-3.5" />
                             </button>
@@ -1096,7 +1096,7 @@ export const CustomerPaymentsLedger: React.FC<CustomerPaymentsLedgerProps> = ({
                                   type="button"
                                   onClick={() => handleEditEntry(entry)}
                                   title="ویرایش سند"
-                                  className="p-1.5 rounded-lg text-slate-500 hover:text-emerald-700 hover:bg-emerald-50 transition-colors cursor-pointer"
+                                  className="p-1.5 rounded-lg text-slate-500 dark:text-slate-400 hover:text-emerald-700 dark:hover:text-emerald-300 hover:bg-emerald-50 dark:hover:bg-emerald-950/60 transition-colors cursor-pointer"
                                 >
                                   <Edit3 className="w-3.5 h-3.5" />
                                 </button>
@@ -1104,7 +1104,7 @@ export const CustomerPaymentsLedger: React.FC<CustomerPaymentsLedgerProps> = ({
                                   type="button"
                                   onClick={() => handleDeleteEntry(entry)}
                                   title="حذف سند"
-                                  className="p-1.5 rounded-lg text-slate-500 hover:text-rose-700 hover:bg-rose-50 transition-colors cursor-pointer"
+                                  className="p-1.5 rounded-lg text-slate-500 dark:text-slate-400 hover:text-rose-700 dark:hover:text-rose-300 hover:bg-rose-50 dark:hover:bg-rose-950/60 transition-colors cursor-pointer"
                                 >
                                   <Trash2 className="w-3.5 h-3.5" />
                                 </button>
@@ -1143,15 +1143,15 @@ export const CustomerPaymentsLedger: React.FC<CustomerPaymentsLedgerProps> = ({
                       setSelectedEntryId(entry.id);
                     }
                   }}
-                  className="bg-white border border-slate-200 hover:border-slate-300 rounded-2xl p-3.5 space-y-2 transition-colors cursor-pointer"
+                  className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700/80 hover:border-slate-300 rounded-2xl p-3.5 space-y-2 transition-colors cursor-pointer"
                 >
                   <div className="flex items-start justify-between gap-2">
                     <div className="min-w-0">
-                      <div className="font-bold text-sm text-slate-900 truncate">{entry.customerName}</div>
-                      <div className="text-[11px] text-slate-500 mt-0.5 flex items-center gap-1.5 flex-wrap">
+                      <div className="font-bold text-sm text-slate-900 dark:text-slate-100 truncate">{entry.customerName}</div>
+                      <div className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5 flex items-center gap-1.5 flex-wrap">
                         <span
                           className={`inline-flex items-center gap-0.5 font-bold ${
-                            isReceipt ? 'text-emerald-700' : 'text-rose-700'
+                            isReceipt ? 'text-emerald-700 dark:text-emerald-300' : 'text-rose-700 dark:text-rose-300'
                           }`}
                         >
                           {isReceipt ? (
@@ -1167,7 +1167,7 @@ export const CustomerPaymentsLedger: React.FC<CustomerPaymentsLedgerProps> = ({
                     </div>
                     <div
                       className={`font-mono tabular-nums font-extrabold text-sm shrink-0 ${
-                        isReceipt ? 'text-emerald-700' : 'text-rose-700'
+                        isReceipt ? 'text-emerald-700 dark:text-emerald-300' : 'text-rose-700 dark:text-rose-300'
                       }`}
                     >
                       {isReceipt ? '+' : '−'}
@@ -1175,10 +1175,10 @@ export const CustomerPaymentsLedger: React.FC<CustomerPaymentsLedgerProps> = ({
                     </div>
                   </div>
 
-                  <div className="text-xs text-slate-600">{detailBits.join(' · ')}</div>
+                  <div className="text-xs text-slate-600 dark:text-slate-300">{detailBits.join(' · ')}</div>
 
-                  <div className="pt-2 border-t border-slate-100 flex items-center justify-between gap-2">
-                    <div className="text-[11px] text-slate-500 truncate min-w-0">
+                  <div className="pt-2 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between gap-2">
+                    <div className="text-[11px] text-slate-500 dark:text-slate-400 truncate min-w-0">
                       {entry.title}
                       {entry.notes ? ` — ${entry.notes}` : ''}
                     </div>
@@ -1189,7 +1189,7 @@ export const CustomerPaymentsLedger: React.FC<CustomerPaymentsLedgerProps> = ({
                       <button
                         type="button"
                         onClick={() => setSelectedEntryId(entry.id)}
-                        className="p-1.5 rounded-lg text-slate-600 bg-slate-100 hover:bg-slate-200 cursor-pointer"
+                        className="p-1.5 rounded-lg text-slate-600 dark:text-slate-300 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 cursor-pointer"
                         title="مشاهده جزئیات"
                       >
                         <Eye className="w-3.5 h-3.5" />
@@ -1199,7 +1199,7 @@ export const CustomerPaymentsLedger: React.FC<CustomerPaymentsLedgerProps> = ({
                           <button
                             type="button"
                             onClick={() => handleEditEntry(entry)}
-                            className="p-1.5 rounded-lg text-emerald-700 bg-emerald-50 hover:bg-emerald-100 cursor-pointer"
+                            className="p-1.5 rounded-lg text-emerald-700 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-950/50 hover:bg-emerald-100 dark:hover:bg-emerald-900/60 cursor-pointer"
                             title="ویرایش"
                           >
                             <Edit3 className="w-3.5 h-3.5" />
@@ -1207,7 +1207,7 @@ export const CustomerPaymentsLedger: React.FC<CustomerPaymentsLedgerProps> = ({
                           <button
                             type="button"
                             onClick={() => handleDeleteEntry(entry)}
-                            className="p-1.5 rounded-lg text-rose-700 bg-rose-50 hover:bg-rose-100 cursor-pointer"
+                            className="p-1.5 rounded-lg text-rose-700 dark:text-rose-300 bg-rose-50 dark:bg-rose-950/50 hover:bg-rose-100 dark:hover:bg-rose-900/60 cursor-pointer"
                             title="حذف"
                           >
                             <Trash2 className="w-3.5 h-3.5" />
@@ -1255,17 +1255,17 @@ export const CustomerPaymentsLedger: React.FC<CustomerPaymentsLedgerProps> = ({
             onClick={() => setSelectedEntryId(null)}
           >
             <div
-              className="bg-white w-full max-w-lg rounded-2xl border border-slate-200 shadow-2xl overflow-hidden text-right my-auto"
+              className="bg-white dark:bg-slate-900 w-full max-w-lg rounded-2xl border border-slate-200 dark:border-slate-700/80 shadow-2xl overflow-hidden text-right my-auto"
               onClick={(e) => e.stopPropagation()}
             >
               {/* Modal Header */}
-              <div className="px-5 py-4 border-b border-slate-100 flex items-center justify-between gap-3">
+              <div className="px-5 py-4 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between gap-3">
                 <div className="flex items-center gap-3 min-w-0">
                   <span
                     className={`w-10 h-10 rounded-xl border flex items-center justify-center shrink-0 ${
                       isReceipt
-                        ? 'bg-emerald-50 border-emerald-200 text-emerald-700'
-                        : 'bg-rose-50 border-rose-200 text-rose-700'
+                        ? 'bg-emerald-50 dark:bg-emerald-950/50 border-emerald-200 dark:border-emerald-800/70 text-emerald-700 dark:text-emerald-300'
+                        : 'bg-rose-50 dark:bg-rose-950/50 border-rose-200 dark:border-rose-800/70 text-rose-700 dark:text-rose-300'
                     }`}
                   >
                     {isReceipt ? (
@@ -1275,10 +1275,10 @@ export const CustomerPaymentsLedger: React.FC<CustomerPaymentsLedgerProps> = ({
                     )}
                   </span>
                   <div className="min-w-0">
-                    <h3 className="font-extrabold text-sm sm:text-base text-slate-900 truncate">
+                    <h3 className="font-extrabold text-sm sm:text-base text-slate-900 dark:text-slate-100 truncate">
                       {isReceipt ? 'جزئیات سند دریافتی از مشتری' : 'جزئیات سند پرداختی به طرف‌حساب'}
                     </h3>
-                    <div className="text-[11px] text-slate-500 mt-0.5 truncate">
+                    <div className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5 truncate">
                       <span>{selectedEntry.sourceLabel}</span>
                       <span className="mx-1.5 text-slate-300">·</span>
                       <span className="font-mono tabular-nums">
@@ -1290,7 +1290,7 @@ export const CustomerPaymentsLedger: React.FC<CustomerPaymentsLedgerProps> = ({
                 <button
                   type="button"
                   onClick={() => setSelectedEntryId(null)}
-                  className="w-8 h-8 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-500 flex items-center justify-center transition-colors cursor-pointer shrink-0"
+                  className="w-8 h-8 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-500 dark:text-slate-400 flex items-center justify-center transition-colors cursor-pointer shrink-0"
                   title="بستن"
                 >
                   <X className="w-4 h-4" />
@@ -1298,13 +1298,13 @@ export const CustomerPaymentsLedger: React.FC<CustomerPaymentsLedgerProps> = ({
               </div>
 
               {/* Amount Highlight Strip */}
-              <div className="px-5 py-4 bg-slate-50/80 border-b border-slate-100">
-                <div className="text-[11px] font-medium text-slate-500">
+              <div className="px-5 py-4 bg-slate-50/80 dark:bg-slate-800/70 border-b border-slate-100 dark:border-slate-800">
+                <div className="text-[11px] font-medium text-slate-500 dark:text-slate-400">
                   {isReceipt ? 'مبلغ دریافت‌شده' : 'مبلغ پرداخت‌شده'}
                 </div>
                 <div
                   className={`mt-1 font-mono tabular-nums text-2xl font-black tracking-tight ${
-                    isReceipt ? 'text-emerald-700' : 'text-rose-700'
+                    isReceipt ? 'text-emerald-700 dark:text-emerald-300' : 'text-rose-700 dark:text-rose-300'
                   }`}
                 >
                   {isReceipt ? '+' : '−'}
@@ -1312,10 +1312,10 @@ export const CustomerPaymentsLedger: React.FC<CustomerPaymentsLedgerProps> = ({
                 </div>
 
                 {invoiceTotal !== undefined && invoiceRemaining !== undefined && (
-                  <div className="mt-2 pt-2 border-t border-slate-200/70 text-[11px] text-slate-600 flex flex-wrap items-center gap-x-2 gap-y-1 tabular-nums">
+                  <div className="mt-2 pt-2 border-t border-slate-200/70 dark:border-slate-700/70 text-[11px] text-slate-600 dark:text-slate-300 flex flex-wrap items-center gap-x-2 gap-y-1 tabular-nums">
                     <span>
                       مبلغ کل فاکتور:{' '}
-                      <strong className="font-mono text-slate-900">
+                      <strong className="font-mono text-slate-900 dark:text-slate-100">
                         {formatPrice(invoiceTotal, settings.currency)}
                       </strong>
                     </span>
@@ -1324,7 +1324,7 @@ export const CustomerPaymentsLedger: React.FC<CustomerPaymentsLedgerProps> = ({
                       مانده فاکتور:{' '}
                       <strong
                         className={`font-mono ${
-                          invoiceRemaining > 0 ? 'text-rose-700' : 'text-emerald-700'
+                          invoiceRemaining > 0 ? 'text-rose-700 dark:text-rose-300' : 'text-emerald-700 dark:text-emerald-300'
                         }`}
                       >
                         {invoiceRemaining === 0
@@ -1341,9 +1341,9 @@ export const CustomerPaymentsLedger: React.FC<CustomerPaymentsLedgerProps> = ({
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                   <div>
                     <div className="text-[11px] text-slate-400 font-medium">مشتری / طرف‌حساب</div>
-                    <div className="mt-0.5 font-bold text-slate-900">{selectedEntry.customerName}</div>
+                    <div className="mt-0.5 font-bold text-slate-900 dark:text-slate-100">{selectedEntry.customerName}</div>
                     {selectedEntry.customerPhone && (
-                      <div className="text-[11px] text-slate-500 font-mono tabular-nums mt-0.5">
+                      <div className="text-[11px] text-slate-500 dark:text-slate-400 font-mono tabular-nums mt-0.5">
                         {toPersianDigits(selectedEntry.customerPhone)}
                       </div>
                     )}
@@ -1351,7 +1351,7 @@ export const CustomerPaymentsLedger: React.FC<CustomerPaymentsLedgerProps> = ({
 
                   <div>
                     <div className="text-[11px] text-slate-400 font-medium">تاریخ سند</div>
-                    <div className="mt-0.5 font-mono tabular-nums font-bold text-slate-900">
+                    <div className="mt-0.5 font-mono tabular-nums font-bold text-slate-900 dark:text-slate-100">
                       {toPersianDigits(selectedEntry.date || '—')}
                     </div>
                   </div>
@@ -1360,7 +1360,7 @@ export const CustomerPaymentsLedger: React.FC<CustomerPaymentsLedgerProps> = ({
                     <div className="text-[11px] text-slate-400 font-medium">نوع تراکنش</div>
                     <div
                       className={`mt-0.5 font-bold ${
-                        isReceipt ? 'text-emerald-700' : 'text-rose-700'
+                        isReceipt ? 'text-emerald-700 dark:text-emerald-300' : 'text-rose-700 dark:text-rose-300'
                       }`}
                     >
                       {isReceipt ? 'دریافتی (ورودی به صندوق/حساب)' : 'پرداختی (خروجی به طرف‌حساب)'}
@@ -1369,7 +1369,7 @@ export const CustomerPaymentsLedger: React.FC<CustomerPaymentsLedgerProps> = ({
 
                   <div>
                     <div className="text-[11px] text-slate-400 font-medium">روش پرداخت</div>
-                    <div className="mt-0.5 font-bold text-slate-900">{selectedEntry.methodLabel}</div>
+                    <div className="mt-0.5 font-bold text-slate-900 dark:text-slate-100">{selectedEntry.methodLabel}</div>
                   </div>
 
                   {selectedEntry.trackingNumber && (
@@ -1377,7 +1377,7 @@ export const CustomerPaymentsLedger: React.FC<CustomerPaymentsLedgerProps> = ({
                       <div className="text-[11px] text-slate-400 font-medium">
                         {selectedEntry.method === 'cheque' ? 'شماره چک صیادی' : 'شماره پیگیری / ارجاع'}
                       </div>
-                      <div className="mt-0.5 font-mono tabular-nums font-bold text-slate-900">
+                      <div className="mt-0.5 font-mono tabular-nums font-bold text-slate-900 dark:text-slate-100">
                         {toPersianDigits(selectedEntry.trackingNumber)}
                       </div>
                     </div>
@@ -1386,7 +1386,7 @@ export const CustomerPaymentsLedger: React.FC<CustomerPaymentsLedgerProps> = ({
                   {selectedEntry.chequeDueDate && (
                     <div>
                       <div className="text-[11px] text-slate-400 font-medium">تاریخ سررسید چک</div>
-                      <div className="mt-0.5 font-mono tabular-nums font-bold text-amber-700">
+                      <div className="mt-0.5 font-mono tabular-nums font-bold text-amber-700 dark:text-amber-300">
                         {toPersianDigits(selectedEntry.chequeDueDate)}
                       </div>
                     </div>
@@ -1397,7 +1397,7 @@ export const CustomerPaymentsLedger: React.FC<CustomerPaymentsLedgerProps> = ({
                       <div className="text-[11px] text-slate-400 font-medium">
                         {selectedEntry.method === 'cheque' ? 'بانک / صاحب حساب چک' : 'بانک / حساب'}
                       </div>
-                      <div className="mt-0.5 font-bold text-slate-900">
+                      <div className="mt-0.5 font-bold text-slate-900 dark:text-slate-100">
                         {[selectedEntry.bankName, selectedEntry.chequeOwner].filter(Boolean).join(' · ')}
                       </div>
                     </div>
@@ -1406,7 +1406,7 @@ export const CustomerPaymentsLedger: React.FC<CustomerPaymentsLedgerProps> = ({
                   {selectedEntry.invoiceNumber && (
                     <div>
                       <div className="text-[11px] text-slate-400 font-medium">شماره فاکتور مرتبط</div>
-                      <div className="mt-0.5 font-mono tabular-nums font-bold text-slate-900">
+                      <div className="mt-0.5 font-mono tabular-nums font-bold text-slate-900 dark:text-slate-100">
                         {linkedInvoice && onViewInvoice ? (
                           <button
                             type="button"
@@ -1414,7 +1414,7 @@ export const CustomerPaymentsLedger: React.FC<CustomerPaymentsLedgerProps> = ({
                               setSelectedEntryId(null);
                               onViewInvoice(linkedInvoice);
                             }}
-                            className="text-sky-700 hover:text-sky-900 hover:underline cursor-pointer"
+                            className="text-sky-700 dark:text-sky-300 hover:text-sky-900 dark:hover:text-sky-200 hover:underline cursor-pointer"
                           >
                             فاکتور #{toPersianDigits(selectedEntry.invoiceNumber)}
                           </button>
@@ -1428,14 +1428,14 @@ export const CustomerPaymentsLedger: React.FC<CustomerPaymentsLedgerProps> = ({
                   {selectedEntry.recordedBy && (
                     <div>
                       <div className="text-[11px] text-slate-400 font-medium">ثبت‌کننده</div>
-                      <div className="mt-0.5 font-semibold text-slate-800">{selectedEntry.recordedBy}</div>
+                      <div className="mt-0.5 font-semibold text-slate-800 dark:text-slate-100">{selectedEntry.recordedBy}</div>
                     </div>
                   )}
 
                   {selectedEntry.createdAt && (
                     <div>
                       <div className="text-[11px] text-slate-400 font-medium">تاریخ ثبت سیستمی</div>
-                      <div className="mt-0.5 font-mono tabular-nums text-slate-700">
+                      <div className="mt-0.5 font-mono tabular-nums text-slate-700 dark:text-slate-200">
                         {toPersianDigits(selectedEntry.createdAt)}
                       </div>
                     </div>
@@ -1443,10 +1443,10 @@ export const CustomerPaymentsLedger: React.FC<CustomerPaymentsLedgerProps> = ({
                 </div>
 
                 {/* Title & Full Notes */}
-                <div className="pt-3.5 border-t border-slate-100 space-y-2.5">
+                <div className="pt-3.5 border-t border-slate-100 dark:border-slate-800 space-y-2.5">
                   <div>
                     <div className="text-[11px] text-slate-400 font-medium">عنوان / بابت</div>
-                    <div className="mt-0.5 font-semibold text-slate-900 leading-relaxed">
+                    <div className="mt-0.5 font-semibold text-slate-900 dark:text-slate-100 leading-relaxed">
                       {selectedEntry.title}
                     </div>
                   </div>
@@ -1454,7 +1454,7 @@ export const CustomerPaymentsLedger: React.FC<CustomerPaymentsLedgerProps> = ({
                   {selectedEntry.notes && (
                     <div>
                       <div className="text-[11px] text-slate-400 font-medium">توضیحات تکمیلی</div>
-                      <div className="mt-1 p-3 rounded-xl bg-slate-50 border border-slate-200/80 text-slate-700 leading-relaxed whitespace-pre-wrap">
+                      <div className="mt-1 p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-700/80 text-slate-700 dark:text-slate-200 leading-relaxed whitespace-pre-wrap">
                         {selectedEntry.notes}
                       </div>
                     </div>
@@ -1463,7 +1463,7 @@ export const CustomerPaymentsLedger: React.FC<CustomerPaymentsLedgerProps> = ({
               </div>
 
               {/* Modal Footer */}
-              <div className="px-5 py-3.5 bg-slate-50 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2">
+              <div className="px-5 py-3.5 bg-slate-50 dark:bg-slate-800/70 border-t border-slate-100 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2">
                 <div className="flex items-center gap-2">
                   {linkedInvoice && onViewInvoice && (
                     <button
@@ -1492,7 +1492,7 @@ export const CustomerPaymentsLedger: React.FC<CustomerPaymentsLedgerProps> = ({
                       <button
                         type="button"
                         onClick={() => handleDeleteEntry(selectedEntry)}
-                        className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-rose-200 bg-white hover:bg-rose-50 text-rose-700 text-xs font-bold transition-colors cursor-pointer whitespace-nowrap"
+                        className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-rose-200 dark:border-rose-800/70 bg-white dark:bg-slate-900 hover:bg-rose-50 dark:hover:bg-rose-950/60 text-rose-700 dark:text-rose-300 text-xs font-bold transition-colors cursor-pointer whitespace-nowrap"
                       >
                         <Trash2 className="w-3.5 h-3.5" />
                         <span>حذف</span>
@@ -1504,7 +1504,7 @@ export const CustomerPaymentsLedger: React.FC<CustomerPaymentsLedgerProps> = ({
                 <button
                   type="button"
                   onClick={() => setSelectedEntryId(null)}
-                  className="px-4 py-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-100 text-slate-700 text-xs font-bold transition-colors cursor-pointer whitespace-nowrap"
+                  className="px-4 py-2 rounded-xl border border-slate-200 dark:border-slate-700/80 bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 text-xs font-bold transition-colors cursor-pointer whitespace-nowrap"
                 >
                   بستن
                 </button>
@@ -1521,20 +1521,20 @@ export const CustomerPaymentsLedger: React.FC<CustomerPaymentsLedgerProps> = ({
           onClick={() => setShowCustomerPicker(false)}
         >
           <div
-            className="bg-white w-full max-w-md rounded-2xl border border-slate-200 shadow-2xl overflow-hidden text-right"
+            className="bg-white dark:bg-slate-900 w-full max-w-md rounded-2xl border border-slate-200 dark:border-slate-700/80 shadow-2xl overflow-hidden text-right"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="px-4 py-3.5 border-b border-slate-100 flex items-center justify-between">
+            <div className="px-4 py-3.5 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between">
               <div>
-                <h3 className="font-bold text-sm text-slate-900">انتخاب مشتری برای ثبت دریافت / پرداخت</h3>
-                <p className="text-[11px] text-slate-500 mt-0.5">
+                <h3 className="font-bold text-sm text-slate-900 dark:text-slate-100">انتخاب مشتری برای ثبت دریافت / پرداخت</h3>
+                <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">
                   ابتدا نوع سند و مشتری مورد نظر را انتخاب کنید.
                 </p>
               </div>
               <button
                 type="button"
                 onClick={() => setShowCustomerPicker(false)}
-                className="w-8 h-8 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-500 flex items-center justify-center cursor-pointer"
+                className="w-8 h-8 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-500 dark:text-slate-400 flex items-center justify-center cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -1548,7 +1548,7 @@ export const CustomerPaymentsLedger: React.FC<CustomerPaymentsLedgerProps> = ({
                   className={`py-2 px-3 rounded-xl text-xs font-bold border transition-colors cursor-pointer flex items-center justify-center gap-1.5 ${
                     pickerInitialType === 'deposit'
                       ? 'bg-emerald-600 text-white border-emerald-600'
-                      : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-50'
+                      : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 border-slate-200 dark:border-slate-700/80 hover:bg-slate-50 dark:hover:bg-slate-800/70'
                   }`}
                 >
                   <ArrowDownLeft className="w-3.5 h-3.5" />
@@ -1560,7 +1560,7 @@ export const CustomerPaymentsLedger: React.FC<CustomerPaymentsLedgerProps> = ({
                   className={`py-2 px-3 rounded-xl text-xs font-bold border transition-colors cursor-pointer flex items-center justify-center gap-1.5 ${
                     pickerInitialType === 'debt'
                       ? 'bg-rose-600 text-white border-rose-600'
-                      : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-50'
+                      : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 border-slate-200 dark:border-slate-700/80 hover:bg-slate-50 dark:hover:bg-slate-800/70'
                   }`}
                 >
                   <ArrowUpRight className="w-3.5 h-3.5" />
@@ -1576,11 +1576,11 @@ export const CustomerPaymentsLedger: React.FC<CustomerPaymentsLedgerProps> = ({
                   value={pickerSearch}
                   onChange={(e) => setPickerSearch(e.target.value)}
                   placeholder="جستجوی نام یا شماره تماس مشتری..."
-                  className="w-full pr-9 pl-3 py-2 text-xs bg-slate-50 border border-slate-200 rounded-xl outline-none focus:bg-white focus:border-emerald-500"
+                  className="w-full pr-9 pl-3 py-2 text-xs bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700/80 rounded-xl outline-none focus:bg-white dark:focus:bg-slate-900 focus:border-emerald-500"
                 />
               </div>
 
-              <div className="max-h-64 overflow-y-auto divide-y divide-slate-100 border border-slate-200 rounded-xl">
+              <div className="max-h-64 overflow-y-auto divide-y divide-slate-100 dark:divide-slate-800 border border-slate-200 dark:border-slate-700/80 rounded-xl">
                 {filteredPickerCustomers.length === 0 ? (
                   <div className="p-6 text-center text-xs text-slate-400">مشتری با این مشخصات یافت نشد.</div>
                 ) : (
@@ -1594,14 +1594,14 @@ export const CustomerPaymentsLedger: React.FC<CustomerPaymentsLedgerProps> = ({
                         setActiveModalInitialType(pickerInitialType);
                         setActiveModalCustomer(c);
                       }}
-                      className="w-full px-3 py-2.5 flex items-center justify-between gap-2 hover:bg-slate-50 transition-colors text-right cursor-pointer"
+                      className="w-full px-3 py-2.5 flex items-center justify-between gap-2 hover:bg-slate-50 dark:hover:bg-slate-800/70 transition-colors text-right cursor-pointer"
                     >
                       <div className="flex items-center gap-2.5 min-w-0">
-                        <span className="w-7 h-7 rounded-lg bg-slate-100 text-slate-600 flex items-center justify-center shrink-0">
+                        <span className="w-7 h-7 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 flex items-center justify-center shrink-0">
                           <User className="w-3.5 h-3.5" />
                         </span>
                         <div className="min-w-0">
-                          <div className="text-xs font-bold text-slate-900 truncate">{c.name}</div>
+                          <div className="text-xs font-bold text-slate-900 dark:text-slate-100 truncate">{c.name}</div>
                           {c.phone && (
                             <div className="text-[11px] text-slate-400 font-mono tabular-nums truncate">
                               {toPersianDigits(c.phone)}
@@ -1609,7 +1609,7 @@ export const CustomerPaymentsLedger: React.FC<CustomerPaymentsLedgerProps> = ({
                           )}
                         </div>
                       </div>
-                      <span className="text-[11px] font-semibold text-emerald-700 shrink-0">انتخاب</span>
+                      <span className="text-[11px] font-semibold text-emerald-700 dark:text-emerald-300 shrink-0">انتخاب</span>
                     </button>
                   ))
                 )}

@@ -135,10 +135,10 @@ export const VehicleFleetModal: React.FC<VehicleFleetModalProps> = ({
     <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-slate-900/65 backdrop-blur-xs">
       <div 
         id="vehicle-fleet-modal"
-        className="bg-white w-full max-w-2xl rounded-2xl shadow-2xl overflow-hidden border border-slate-200 animate-scaleUp flex flex-col max-h-[92vh]"
+        className="bg-white dark:bg-slate-900 w-full max-w-2xl rounded-2xl shadow-2xl overflow-hidden border border-slate-200 dark:border-slate-700/80 animate-scaleUp flex flex-col max-h-[92vh]"
       >
         {/* Modal Header */}
-        <div className="bg-slate-900 text-white px-5 py-4 flex items-center justify-between shrink-0 border-b border-slate-800">
+        <div className="bg-slate-900 dark:bg-slate-800 text-white px-5 py-4 flex items-center justify-between shrink-0 border-b border-slate-800">
           <div className="flex items-center gap-3">
             <div className="w-10 h-10 rounded-xl bg-amber-500/20 border border-amber-400/30 flex items-center justify-center text-amber-400 shrink-0">
               <Truck className="w-5 h-5" />
@@ -166,22 +166,22 @@ export const VehicleFleetModal: React.FC<VehicleFleetModalProps> = ({
           <div
             className={`px-5 py-2.5 text-xs flex items-center justify-between border-b ${
               feedback.type === 'success'
-                ? 'bg-emerald-50 text-emerald-800 border-emerald-200'
-                : 'bg-rose-50 text-rose-800 border-rose-200'
+                ? 'bg-emerald-50 dark:bg-emerald-950/50 text-emerald-800 dark:text-emerald-300 border-emerald-200 dark:border-emerald-800/70'
+                : 'bg-rose-50 dark:bg-rose-950/50 text-rose-800 dark:text-rose-300 border-rose-200 dark:border-rose-800/70'
             }`}
           >
             <div className="flex items-center gap-2">
               {feedback.type === 'success' ? (
-                <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
+                <CheckCircle2 className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0" />
               ) : (
-                <AlertTriangle className="w-4 h-4 text-rose-600 shrink-0" />
+                <AlertTriangle className="w-4 h-4 text-rose-600 dark:text-rose-400 shrink-0" />
               )}
               <span className="font-medium">{feedback.message}</span>
             </div>
             <button
               type="button"
               onClick={() => setFeedback(null)}
-              className="text-slate-400 hover:text-slate-700 p-0.5 cursor-pointer"
+              className="text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 p-0.5 cursor-pointer"
             >
               <X className="w-3.5 h-3.5" />
             </button>
@@ -189,7 +189,7 @@ export const VehicleFleetModal: React.FC<VehicleFleetModalProps> = ({
         )}
 
         {/* Action & Search Bar */}
-        <div className="p-4 bg-slate-50 border-b border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-3 shrink-0">
+        <div className="p-4 bg-slate-50 dark:bg-slate-800/70 border-b border-slate-200 dark:border-slate-700/80 flex flex-col sm:flex-row items-center justify-between gap-3 shrink-0">
           <div className="relative w-full sm:w-72">
             <Search className="w-4 h-4 text-slate-400 absolute right-3 top-2.5" />
             <input
@@ -198,7 +198,7 @@ export const VehicleFleetModal: React.FC<VehicleFleetModalProps> = ({
               placeholder="جستجوی پلاک، مدل، راننده یا شماره تماس..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full pr-9 pl-3 py-1.5 text-xs bg-white border border-slate-300 rounded-xl focus:outline-hidden focus:ring-2 focus:ring-amber-500 focus:border-amber-500 shadow-2xs"
+              className="w-full pr-9 pl-3 py-1.5 text-xs bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-600 rounded-xl focus:outline-hidden focus:ring-2 focus:ring-amber-500 focus:border-amber-500 shadow-2xs"
             />
           </div>
 
@@ -219,7 +219,7 @@ export const VehicleFleetModal: React.FC<VehicleFleetModalProps> = ({
                 type="button"
                 id="clear-all-fleet-btn"
                 onClick={() => setIsDeletingAll(true)}
-                className="inline-flex items-center gap-1 px-3 py-1.5 bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 rounded-xl text-xs font-bold transition-colors cursor-pointer"
+                className="inline-flex items-center gap-1 px-3 py-1.5 bg-rose-50 dark:bg-rose-950/50 hover:bg-rose-100 dark:hover:bg-rose-900/60 text-rose-700 dark:text-rose-300 border border-rose-200 dark:border-rose-800/70 rounded-xl text-xs font-bold transition-colors cursor-pointer"
                 title="پاکسازی کلیه خودروهای ثبت‌شده"
               >
                 <Trash2 className="w-3.5 h-3.5" />
@@ -233,17 +233,17 @@ export const VehicleFleetModal: React.FC<VehicleFleetModalProps> = ({
         {showAddForm && (
           <form
             onSubmit={handleAddNewVehicle}
-            className="p-4 bg-amber-50/50 border-b border-amber-200 space-y-3 shrink-0 animate-fadeIn"
+            className="p-4 bg-amber-50/50 dark:bg-amber-950/35 border-b border-amber-200 dark:border-amber-800/70 space-y-3 shrink-0 animate-fadeIn"
           >
             <div className="flex items-center justify-between">
-              <span className="text-xs font-bold text-amber-900 flex items-center gap-1.5">
-                <BookmarkPlus className="w-4 h-4 text-amber-600" />
+              <span className="text-xs font-bold text-amber-900 dark:text-amber-200 flex items-center gap-1.5">
+                <BookmarkPlus className="w-4 h-4 text-amber-600 dark:text-amber-400" />
                 <span>مشخصات خودروی جدید جهت ثبت در ناوگان:</span>
               </span>
               <button
                 type="button"
                 onClick={() => setShowAddForm(false)}
-                className="text-xs text-slate-400 hover:text-slate-600"
+                className="text-xs text-slate-400 hover:text-slate-600 dark:hover:text-slate-200"
               >
                 بستن فرم
               </button>
@@ -251,7 +251,7 @@ export const VehicleFleetModal: React.FC<VehicleFleetModalProps> = ({
 
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
               <div>
-                <label className="block text-[11px] font-semibold text-slate-700 mb-1">
+                <label className="block text-[11px] font-semibold text-slate-700 dark:text-slate-200 mb-1">
                   نوع خودرو:
                 </label>
                 <input
@@ -259,12 +259,12 @@ export const VehicleFleetModal: React.FC<VehicleFleetModalProps> = ({
                   value={newVehicleType}
                   onChange={(e) => setNewVehicleType(e.target.value)}
                   placeholder="وانت بار، نیسان، خاور..."
-                  className="w-full px-3 py-1.5 bg-white border border-slate-300 rounded-lg text-xs"
+                  className="w-full px-3 py-1.5 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-600 rounded-lg text-xs"
                 />
               </div>
 
               <div>
-                <label className="block text-[11px] font-semibold text-slate-700 mb-1">
+                <label className="block text-[11px] font-semibold text-slate-700 dark:text-slate-200 mb-1">
                   نام راننده:
                 </label>
                 <input
@@ -272,12 +272,12 @@ export const VehicleFleetModal: React.FC<VehicleFleetModalProps> = ({
                   value={newDriverName}
                   onChange={(e) => setNewDriverName(e.target.value)}
                   placeholder="نام و نام خانوادگی راننده"
-                  className="w-full px-3 py-1.5 bg-white border border-slate-300 rounded-lg text-xs"
+                  className="w-full px-3 py-1.5 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-600 rounded-lg text-xs"
                 />
               </div>
 
               <div>
-                <label className="block text-[11px] font-semibold text-slate-700 mb-1">
+                <label className="block text-[11px] font-semibold text-slate-700 dark:text-slate-200 mb-1">
                   شماره تماس راننده:
                 </label>
                 <input
@@ -286,13 +286,13 @@ export const VehicleFleetModal: React.FC<VehicleFleetModalProps> = ({
                   value={newDriverPhone}
                   onChange={(e) => setNewDriverPhone(e.target.value)}
                   placeholder="۰۹۱۲۳۴۵۶۷۸۹"
-                  className="w-full px-3 py-1.5 bg-white border border-slate-300 rounded-lg text-xs font-mono"
+                  className="w-full px-3 py-1.5 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-600 rounded-lg text-xs font-mono"
                 />
               </div>
             </div>
 
             <div>
-              <label className="block text-[11px] font-semibold text-slate-700 mb-1">
+              <label className="block text-[11px] font-semibold text-slate-700 dark:text-slate-200 mb-1">
                 مشخصات و پلاک خودرو (ایران): <span className="text-rose-500">*</span>
               </label>
               <IranPlatePicker
@@ -316,9 +316,9 @@ export const VehicleFleetModal: React.FC<VehicleFleetModalProps> = ({
         {/* Vehicles List Container */}
         <div className="flex-1 overflow-y-auto p-4 space-y-2.5">
           {filteredVehicles.length === 0 ? (
-            <div className="text-center py-16 text-slate-400 space-y-3 bg-slate-50/50 rounded-2xl border border-dashed border-slate-200 p-8">
+            <div className="text-center py-16 text-slate-400 space-y-3 bg-slate-50/50 dark:bg-slate-800/40 rounded-2xl border border-dashed border-slate-200 dark:border-slate-700/80 p-8">
               <Car className="w-12 h-12 mx-auto text-slate-300" />
-              <div className="text-sm font-bold text-slate-700">
+              <div className="text-sm font-bold text-slate-700 dark:text-slate-200">
                 {searchQuery ? 'هیچ خودرویی با این مشخصات یافت نشد' : 'هنوز هیچ خودرویی در ناوگان ثبت نشده است'}
               </div>
               <p className="text-xs text-slate-400 max-w-md mx-auto">
@@ -330,7 +330,7 @@ export const VehicleFleetModal: React.FC<VehicleFleetModalProps> = ({
                 <button
                   type="button"
                   onClick={() => setSearchQuery('')}
-                  className="px-3 py-1.5 bg-slate-200 text-slate-700 rounded-xl text-xs font-bold cursor-pointer"
+                  className="px-3 py-1.5 bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-200 rounded-xl text-xs font-bold cursor-pointer"
                 >
                   پاک کردن جستجو
                 </button>
@@ -342,17 +342,17 @@ export const VehicleFleetModal: React.FC<VehicleFleetModalProps> = ({
                 <div
                   key={veh.id}
                   id={`fleet-card-${veh.id}`}
-                  className="bg-white p-3.5 rounded-2xl border border-slate-200 hover:border-amber-400 hover:shadow-md transition-all flex flex-col justify-between gap-3 group relative"
+                  className="bg-white dark:bg-slate-900 p-3.5 rounded-2xl border border-slate-200 dark:border-slate-700/80 hover:border-amber-400 dark:hover:border-amber-600 hover:shadow-md transition-all flex flex-col justify-between gap-3 group relative"
                 >
                   {/* Vehicle Header info */}
                   <div>
                     <div className="flex items-center justify-between gap-2">
                       <div className="flex items-center gap-1.5">
-                        <span className="font-bold text-slate-900 text-xs sm:text-sm">
+                        <span className="font-bold text-slate-900 dark:text-slate-100 text-xs sm:text-sm">
                           {veh.vehicleType}
                         </span>
                         {veh.sourceLabel && (
-                          <span className="text-[9px] bg-slate-100 text-slate-500 px-1.5 py-0.5 rounded-md border border-slate-200 font-medium">
+                          <span className="text-[9px] bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 px-1.5 py-0.5 rounded-md border border-slate-200 dark:border-slate-700/80 font-medium">
                             {veh.sourceLabel}
                           </span>
                         )}
@@ -363,7 +363,7 @@ export const VehicleFleetModal: React.FC<VehicleFleetModalProps> = ({
                         type="button"
                         id={`delete-veh-${veh.id}`}
                         onClick={() => setVehicleToDelete(veh)}
-                        className="p-1.5 text-slate-300 hover:text-rose-600 hover:bg-rose-50 rounded-lg transition-colors cursor-pointer"
+                        className="p-1.5 text-slate-300 hover:text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/60 rounded-lg transition-colors cursor-pointer"
                         title="حذف این ماشین از ناوگان"
                       >
                         <Trash2 className="w-4 h-4" />
@@ -376,11 +376,11 @@ export const VehicleFleetModal: React.FC<VehicleFleetModalProps> = ({
                     </div>
 
                     {/* Driver & Phone details */}
-                    <div className="mt-2.5 space-y-1 text-xs text-slate-600">
+                    <div className="mt-2.5 space-y-1 text-xs text-slate-600 dark:text-slate-300">
                       {veh.driverName && (
                         <div className="flex items-center gap-1.5">
                           <User className="w-3.5 h-3.5 text-slate-400" />
-                          <span className="font-medium text-slate-800">{veh.driverName}</span>
+                          <span className="font-medium text-slate-800 dark:text-slate-100">{veh.driverName}</span>
                         </div>
                       )}
                       {veh.driverPhone && (
@@ -393,7 +393,7 @@ export const VehicleFleetModal: React.FC<VehicleFleetModalProps> = ({
                   </div>
 
                   {/* Card Footer */}
-                  <div className="pt-2 border-t border-slate-100 flex items-center justify-between gap-2 text-[11px]">
+                  <div className="pt-2 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between gap-2 text-[11px]">
                     <span className="text-slate-400 text-[10px]">
                       ثبت: {veh.createdAt ? toPersianDigits(veh.createdAt) : 'نامشخص'}
                     </span>
@@ -415,7 +415,7 @@ export const VehicleFleetModal: React.FC<VehicleFleetModalProps> = ({
                       <button
                         type="button"
                         onClick={() => setVehicleToDelete(veh)}
-                        className="px-2 py-1 text-rose-600 hover:bg-rose-50 rounded-lg font-medium text-[11px] transition-colors cursor-pointer"
+                        className="px-2 py-1 text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/60 rounded-lg font-medium text-[11px] transition-colors cursor-pointer"
                       >
                         حذف
                       </button>
@@ -428,11 +428,11 @@ export const VehicleFleetModal: React.FC<VehicleFleetModalProps> = ({
         </div>
 
         {/* Modal Footer */}
-        <div className="bg-slate-100 px-5 py-3 border-t border-slate-200 flex items-center justify-between text-xs text-slate-600 shrink-0">
+        <div className="bg-slate-100 dark:bg-slate-800 px-5 py-3 border-t border-slate-200 dark:border-slate-700/80 flex items-center justify-between text-xs text-slate-600 dark:text-slate-300 shrink-0">
           <div className="flex items-center gap-1.5">
-            <Truck className="w-4 h-4 text-slate-500" />
+            <Truck className="w-4 h-4 text-slate-500 dark:text-slate-400" />
             <span>تعداد کل خودروهای ثبت‌شده:</span>
-            <strong className="text-slate-900 font-mono font-bold text-sm">
+            <strong className="text-slate-900 dark:text-slate-100 font-mono font-bold text-sm">
               {toPersianDigits(vehicles.length)}
             </strong>
           </div>
@@ -440,7 +440,7 @@ export const VehicleFleetModal: React.FC<VehicleFleetModalProps> = ({
           <button
             type="button"
             onClick={onClose}
-            className="px-4 py-1.5 bg-slate-900 hover:bg-slate-800 text-white rounded-xl font-bold cursor-pointer transition-colors"
+            className="px-4 py-1.5 bg-slate-900 dark:bg-slate-800 hover:bg-slate-800 text-white rounded-xl font-bold cursor-pointer transition-colors"
           >
             بستن پنجره
           </button>
@@ -450,17 +450,17 @@ export const VehicleFleetModal: React.FC<VehicleFleetModalProps> = ({
       {/* Confirmation Modal for Deleting Single Vehicle */}
       {vehicleToDelete && (
         <div className="fixed inset-0 z-60 flex items-center justify-center p-4 bg-slate-950/70 backdrop-blur-xs">
-          <div className="bg-white rounded-2xl p-5 max-w-sm w-full shadow-2xl border border-slate-200 space-y-4 animate-scaleUp">
-            <div className="flex items-center gap-3 text-rose-600">
-              <div className="w-10 h-10 rounded-xl bg-rose-50 flex items-center justify-center shrink-0">
+          <div className="bg-white dark:bg-slate-900 rounded-2xl p-5 max-w-sm w-full shadow-2xl border border-slate-200 dark:border-slate-700/80 space-y-4 animate-scaleUp">
+            <div className="flex items-center gap-3 text-rose-600 dark:text-rose-400">
+              <div className="w-10 h-10 rounded-xl bg-rose-50 dark:bg-rose-950/50 flex items-center justify-center shrink-0">
                 <Trash2 className="w-5 h-5" />
               </div>
-              <h4 className="font-bold text-base text-slate-900">تایید حذف خودرو</h4>
+              <h4 className="font-bold text-base text-slate-900 dark:text-slate-100">تایید حذف خودرو</h4>
             </div>
 
-            <p className="text-xs text-slate-600 leading-relaxed">
+            <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
               آیا از حذف خودروی{' '}
-              <strong className="text-slate-900">
+              <strong className="text-slate-900 dark:text-slate-100">
                 «{vehicleToDelete.vehicleType || vehicleToDelete.vehicleInfo}»
                 {vehicleToDelete.driverName ? ` (راننده: ${vehicleToDelete.driverName})` : ''}
               </strong>{' '}
@@ -471,7 +471,7 @@ export const VehicleFleetModal: React.FC<VehicleFleetModalProps> = ({
               <button
                 type="button"
                 onClick={() => setVehicleToDelete(null)}
-                className="px-3 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl text-xs font-bold cursor-pointer"
+                className="px-3 py-1.5 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 rounded-xl text-xs font-bold cursor-pointer"
               >
                 انصراف
               </button>
@@ -491,24 +491,24 @@ export const VehicleFleetModal: React.FC<VehicleFleetModalProps> = ({
       {/* Confirmation Modal for Clearing All Vehicles */}
       {isDeletingAll && (
         <div className="fixed inset-0 z-60 flex items-center justify-center p-4 bg-slate-950/70 backdrop-blur-xs">
-          <div className="bg-white rounded-2xl p-5 max-w-sm w-full shadow-2xl border border-rose-300 space-y-4 animate-scaleUp">
-            <div className="flex items-center gap-3 text-rose-600">
-              <div className="w-10 h-10 rounded-xl bg-rose-100 flex items-center justify-center shrink-0">
+          <div className="bg-white dark:bg-slate-900 rounded-2xl p-5 max-w-sm w-full shadow-2xl border border-rose-300 dark:border-rose-700/80 space-y-4 animate-scaleUp">
+            <div className="flex items-center gap-3 text-rose-600 dark:text-rose-400">
+              <div className="w-10 h-10 rounded-xl bg-rose-100 dark:bg-rose-950/70 flex items-center justify-center shrink-0">
                 <AlertTriangle className="w-5 h-5" />
               </div>
-              <h4 className="font-bold text-base text-slate-900">پاکسازی کل ناوگان</h4>
+              <h4 className="font-bold text-base text-slate-900 dark:text-slate-100">پاکسازی کل ناوگان</h4>
             </div>
 
-            <p className="text-xs text-slate-600 leading-relaxed">
+            <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
               آیا مطمئن هستید که می‌خواهید{' '}
-              <strong className="text-rose-700">تمام {toPersianDigits(vehicles.length)} خودروی</strong> ثبت‌شده در ناوگان را حذف نمایید؟
+              <strong className="text-rose-700 dark:text-rose-300">تمام {toPersianDigits(vehicles.length)} خودروی</strong> ثبت‌شده در ناوگان را حذف نمایید؟
             </p>
 
             <div className="flex justify-end gap-2 pt-2">
               <button
                 type="button"
                 onClick={() => setIsDeletingAll(false)}
-                className="px-3 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl text-xs font-bold cursor-pointer"
+                className="px-3 py-1.5 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 rounded-xl text-xs font-bold cursor-pointer"
               >
                 انصراف
               </button>

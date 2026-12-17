@@ -810,9 +810,9 @@ export const BackupManager: React.FC<BackupManagerProps> = ({
         return (
           <span
             title="پشتیبان‌گیری خودکار زمان‌بندی‌شده سرور"
-            className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-md text-[10px] font-bold bg-emerald-50 text-emerald-800 border border-emerald-200/80 shrink-0"
+            className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-md text-[10px] font-bold bg-emerald-50 dark:bg-emerald-950/50 text-emerald-800 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800/70 shrink-0"
           >
-            <Clock className="w-3 h-3 text-emerald-600 shrink-0" />
+            <Clock className="w-3 h-3 text-emerald-600 dark:text-emerald-400 shrink-0" />
             <span>خودکار</span>
           </span>
         );
@@ -820,9 +820,9 @@ export const BackupManager: React.FC<BackupManagerProps> = ({
         return (
           <span
             title="پشتیبان ایمنی خودکار ثبت‌شده قبل از بازیابی"
-            className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-md text-[10px] font-bold bg-amber-50 text-amber-800 border border-amber-200/80 shrink-0"
+            className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-md text-[10px] font-bold bg-amber-50 dark:bg-amber-950/50 text-amber-800 dark:text-amber-300 border border-amber-200/80 dark:border-amber-800/70 shrink-0"
           >
-            <ShieldCheck className="w-3 h-3 text-amber-600 shrink-0" />
+            <ShieldCheck className="w-3 h-3 text-amber-600 dark:text-amber-400 shrink-0" />
             <span>{compact ? 'ایمنی' : 'ایمنی قبل بازیابی'}</span>
           </span>
         );
@@ -830,9 +830,9 @@ export const BackupManager: React.FC<BackupManagerProps> = ({
         return (
           <span
             title="پشتیبان اولیه هنگام راه‌اندازی سرور"
-            className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-md text-[10px] font-bold bg-blue-50 text-blue-800 border border-blue-200/80 shrink-0"
+            className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-md text-[10px] font-bold bg-blue-50 dark:bg-blue-950/50 text-blue-800 dark:text-blue-300 border border-blue-200/80 dark:border-blue-800/70 shrink-0"
           >
-            <Layers className="w-3 h-3 text-blue-600 shrink-0" />
+            <Layers className="w-3 h-3 text-blue-600 dark:text-blue-400 shrink-0" />
             <span>{compact ? 'سیستمی' : 'راه‌اندازی'}</span>
           </span>
         );
@@ -840,9 +840,9 @@ export const BackupManager: React.FC<BackupManagerProps> = ({
         return (
           <span
             title="پشتیبان ثبت‌شده توسط مدیر سیستم"
-            className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-md text-[10px] font-bold bg-indigo-50 text-indigo-800 border border-indigo-200/80 shrink-0"
+            className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-md text-[10px] font-bold bg-indigo-50 dark:bg-indigo-950/50 text-indigo-800 dark:text-indigo-300 border border-indigo-200/80 dark:border-indigo-800/70 shrink-0"
           >
-            <CheckCircle2 className="w-3 h-3 text-indigo-600 shrink-0" />
+            <CheckCircle2 className="w-3 h-3 text-indigo-600 dark:text-indigo-400 shrink-0" />
             <span>دستی</span>
           </span>
         );
@@ -994,7 +994,7 @@ export const BackupManager: React.FC<BackupManagerProps> = ({
       )}
 
       {/* 1. UNIFIED DATABASE HEALTH & QUICK ACTION HUB */}
-      <div className="bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden">
+      <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-700/80 shadow-xs overflow-hidden">
         {/* Top Header Bar */}
         <div className="bg-gradient-to-l from-slate-900 via-slate-800 to-emerald-950 p-4 sm:p-5 text-white">
           <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
@@ -1064,7 +1064,7 @@ export const BackupManager: React.FC<BackupManagerProps> = ({
               type="button"
               onClick={() => setShowCreateModal(true)}
               disabled={actionLoading}
-              className="py-2.5 px-3.5 bg-emerald-500 hover:bg-emerald-400 active:scale-98 text-slate-950 font-black text-xs rounded-xl shadow-xs transition-all flex items-center justify-center gap-2 cursor-pointer"
+              className="py-2.5 px-3.5 bg-emerald-500 hover:bg-emerald-400 active:scale-98 text-slate-950 dark:text-slate-50 font-black text-xs rounded-xl shadow-xs transition-all flex items-center justify-center gap-2 cursor-pointer"
             >
               <Archive className="w-4 h-4 shrink-0" />
               <span>+ ثبت بکاپ جدید در سرور</span>
@@ -1111,7 +1111,7 @@ export const BackupManager: React.FC<BackupManagerProps> = ({
               id="backup-header-send-telegram-btn"
               onClick={() => handleSendBackupToTelegram()}
               disabled={sendingTelegram || actionLoading}
-              className="py-2.5 px-3.5 bg-sky-500 hover:bg-sky-400 active:scale-98 text-slate-950 font-black text-xs rounded-xl shadow-xs transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
+              className="py-2.5 px-3.5 bg-sky-500 hover:bg-sky-400 active:scale-98 text-slate-950 dark:text-slate-50 font-black text-xs rounded-xl shadow-xs transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
               title="ارسال مستقیم فایل‌های پشتیبان SQL و JSON به تلگرام ثبت‌شده در سیستم"
             >
               <Send className={`w-4 h-4 shrink-0 ${sendingTelegram ? 'animate-bounce' : ''}`} />
@@ -1123,74 +1123,74 @@ export const BackupManager: React.FC<BackupManagerProps> = ({
         </div>
 
         {/* Live Database Entities Summary Strip */}
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 divide-y sm:divide-y-0 sm:divide-x sm:divide-x-reverse divide-slate-100 bg-slate-50/70">
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 divide-y sm:divide-y-0 sm:divide-x sm:divide-x-reverse divide-slate-100 dark:divide-slate-800 bg-slate-50/70 dark:bg-slate-800/60">
           <div className="p-3 sm:p-3.5 flex items-center gap-2.5">
-            <div className="p-2 rounded-lg bg-blue-50 text-blue-600 shrink-0">
+            <div className="p-2 rounded-lg bg-blue-50 dark:bg-blue-950/50 text-blue-600 dark:text-blue-400 shrink-0">
               <Boxes className="w-4 h-4" />
             </div>
             <div>
-              <span className="text-[10px] text-slate-500 font-bold block">کالاهای انبار</span>
-              <span className="text-xs sm:text-sm font-black text-slate-900 tabular-nums">
+              <span className="text-[10px] text-slate-500 dark:text-slate-400 font-bold block">کالاهای انبار</span>
+              <span className="text-xs sm:text-sm font-black text-slate-900 dark:text-slate-100 tabular-nums">
                 {toPersianDigits(liveStats.productsCount)} قلم
               </span>
             </div>
           </div>
 
           <div className="p-3 sm:p-3.5 flex items-center gap-2.5">
-            <div className="p-2 rounded-lg bg-emerald-50 text-emerald-600 shrink-0">
+            <div className="p-2 rounded-lg bg-emerald-50 dark:bg-emerald-950/50 text-emerald-600 dark:text-emerald-400 shrink-0">
               <ReceiptText className="w-4 h-4" />
             </div>
             <div>
-              <span className="text-[10px] text-slate-500 font-bold block">فاکتورهای فروش</span>
-              <span className="text-xs sm:text-sm font-black text-slate-900 tabular-nums">
+              <span className="text-[10px] text-slate-500 dark:text-slate-400 font-bold block">فاکتورهای فروش</span>
+              <span className="text-xs sm:text-sm font-black text-slate-900 dark:text-slate-100 tabular-nums">
                 {toPersianDigits(liveStats.invoicesCount)} سند
               </span>
             </div>
           </div>
 
           <div className="p-3 sm:p-3.5 flex items-center gap-2.5">
-            <div className="p-2 rounded-lg bg-indigo-50 text-indigo-600 shrink-0">
+            <div className="p-2 rounded-lg bg-indigo-50 dark:bg-indigo-950/50 text-indigo-600 dark:text-indigo-400 shrink-0">
               <ShoppingBag className="w-4 h-4" />
             </div>
             <div>
-              <span className="text-[10px] text-slate-500 font-bold block">فاکتورهای خرید و خدمات</span>
-              <span className="text-xs sm:text-sm font-black text-slate-900 tabular-nums">
+              <span className="text-[10px] text-slate-500 dark:text-slate-400 font-bold block">فاکتورهای خرید و خدمات</span>
+              <span className="text-xs sm:text-sm font-black text-slate-900 dark:text-slate-100 tabular-nums">
                 {toPersianDigits(liveStats.purchaseInvoicesCount)} سند
               </span>
             </div>
           </div>
 
           <div className="p-3 sm:p-3.5 flex items-center gap-2.5">
-            <div className="p-2 rounded-lg bg-purple-50 text-purple-600 shrink-0">
+            <div className="p-2 rounded-lg bg-purple-50 dark:bg-purple-950/50 text-purple-600 dark:text-purple-400 shrink-0">
               <Users className="w-4 h-4" />
             </div>
             <div>
-              <span className="text-[10px] text-slate-500 font-bold block">مشتریان و اشخاص</span>
-              <span className="text-xs sm:text-sm font-black text-slate-900 tabular-nums">
+              <span className="text-[10px] text-slate-500 dark:text-slate-400 font-bold block">مشتریان و اشخاص</span>
+              <span className="text-xs sm:text-sm font-black text-slate-900 dark:text-slate-100 tabular-nums">
                 {toPersianDigits(liveStats.customersCount)} نفر
               </span>
             </div>
           </div>
 
           <div className="p-3 sm:p-3.5 flex items-center gap-2.5">
-            <div className="p-2 rounded-lg bg-amber-50 text-amber-600 shrink-0">
+            <div className="p-2 rounded-lg bg-amber-50 dark:bg-amber-950/50 text-amber-600 dark:text-amber-400 shrink-0">
               <Layers className="w-4 h-4" />
             </div>
             <div>
-              <span className="text-[10px] text-slate-500 font-bold block">کاردکس و تراکنش‌ها</span>
-              <span className="text-xs sm:text-sm font-black text-slate-900 tabular-nums">
+              <span className="text-[10px] text-slate-500 dark:text-slate-400 font-bold block">کاردکس و تراکنش‌ها</span>
+              <span className="text-xs sm:text-sm font-black text-slate-900 dark:text-slate-100 tabular-nums">
                 {toPersianDigits(liveStats.movementsCount + liveStats.customerTransactionsCount)} مورد
               </span>
             </div>
           </div>
 
           <div className="p-3 sm:p-3.5 flex items-center gap-2.5">
-            <div className="p-2 rounded-lg bg-slate-200/80 text-slate-700 shrink-0">
+            <div className="p-2 rounded-lg bg-slate-200/80 dark:bg-slate-700/80 text-slate-700 dark:text-slate-200 shrink-0">
               <HardDrive className="w-4 h-4" />
             </div>
             <div>
-              <span className="text-[10px] text-slate-500 font-bold block">آرشیو بکاپ / حجم</span>
-              <span className="text-xs sm:text-sm font-black text-slate-900 tabular-nums">
+              <span className="text-[10px] text-slate-500 dark:text-slate-400 font-bold block">آرشیو بکاپ / حجم</span>
+              <span className="text-xs sm:text-sm font-black text-slate-900 dark:text-slate-100 tabular-nums">
                 {toPersianDigits(backups.length)} نسخه ({toPersianDigits(liveStats.sizeKB)} KB)
               </span>
             </div>
@@ -1199,21 +1199,21 @@ export const BackupManager: React.FC<BackupManagerProps> = ({
       </div>
 
       {/* 2. ORGANIZED SUB-TABS NAVIGATION */}
-      <div className="bg-white rounded-2xl p-1.5 border border-slate-200 shadow-xs flex flex-wrap gap-1.5">
+      <div className="bg-white dark:bg-slate-900 rounded-2xl p-1.5 border border-slate-200 dark:border-slate-700/80 shadow-xs flex flex-wrap gap-1.5">
         <button
           type="button"
           onClick={() => setActiveSubTab('backups')}
           className={`flex-1 min-w-[180px] py-2.5 px-4 rounded-xl text-xs font-bold transition-all flex items-center justify-center gap-2 cursor-pointer ${
             activeSubTab === 'backups'
               ? 'bg-emerald-600 text-white shadow-xs'
-              : 'text-slate-600 hover:bg-slate-50 hover:text-slate-900'
+              : 'text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800/70 hover:text-slate-900 dark:hover:text-white'
           }`}
         >
           <Archive className="w-4 h-4 shrink-0" />
           <span>آرشیو بکاپ‌ها و بازیابی هوشمند</span>
           <span
             className={`px-2 py-0.5 rounded-md text-[10px] font-black tabular-nums ${
-              activeSubTab === 'backups' ? 'bg-white/20 text-white' : 'bg-slate-100 text-slate-700'
+              activeSubTab === 'backups' ? 'bg-white/20 text-white' : 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200'
             }`}
           >
             {toPersianDigits(backups.length)}
@@ -1226,7 +1226,7 @@ export const BackupManager: React.FC<BackupManagerProps> = ({
           className={`flex-1 min-w-[180px] py-2.5 px-4 rounded-xl text-xs font-bold transition-all flex items-center justify-center gap-2 cursor-pointer ${
             activeSubTab === 'postgres'
               ? 'bg-blue-600 text-white shadow-xs'
-              : 'text-slate-600 hover:bg-slate-50 hover:text-slate-900'
+              : 'text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800/70 hover:text-slate-900 dark:hover:text-white'
           }`}
         >
           <Database className="w-4 h-4 shrink-0" />
@@ -1238,8 +1238,8 @@ export const BackupManager: React.FC<BackupManagerProps> = ({
           onClick={() => setActiveSubTab('maintenance')}
           className={`flex-1 min-w-[180px] py-2.5 px-4 rounded-xl text-xs font-bold transition-all flex items-center justify-center gap-2 cursor-pointer ${
             activeSubTab === 'maintenance'
-              ? 'bg-slate-900 text-white shadow-xs'
-              : 'text-slate-600 hover:bg-slate-50 hover:text-slate-900'
+              ? 'bg-slate-900 dark:bg-slate-800 text-white shadow-xs'
+              : 'text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800/70 hover:text-slate-900 dark:hover:text-white'
           }`}
         >
           <Wrench className="w-4 h-4 shrink-0" />
@@ -1251,24 +1251,24 @@ export const BackupManager: React.FC<BackupManagerProps> = ({
       {/* TAB 1: SERVER BACKUPS ARCHIVE & SMART RESTORE                         */}
       {/* ===================================================================== */}
       {activeSubTab === 'backups' && (
-        <div className="bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden">
+        <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-700/80 shadow-xs overflow-hidden">
           {/* Compact Header, Search, Filter Pills & Sort Controls */}
-          <div className="p-3.5 sm:p-4 border-b border-slate-200 space-y-3 bg-slate-50/60">
+          <div className="p-3.5 sm:p-4 border-b border-slate-200 dark:border-slate-700/80 space-y-3 bg-slate-50/60 dark:bg-slate-800/50">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div className="flex items-center gap-2">
-                <div className="w-8 h-8 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0">
+                <div className="w-8 h-8 rounded-xl bg-emerald-100 dark:bg-emerald-950/70 text-emerald-700 dark:text-emerald-300 flex items-center justify-center shrink-0">
                   <Archive className="w-4 h-4" />
                 </div>
                 <div>
                   <div className="flex items-center gap-2">
-                    <h4 className="font-black text-xs sm:text-sm text-slate-900">
+                    <h4 className="font-black text-xs sm:text-sm text-slate-900 dark:text-slate-100">
                       آرشیو نسخه‌های پشتیبان ثبت‌شده در سرور
                     </h4>
-                    <span className="text-[10px] bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded-full font-bold tabular-nums">
+                    <span className="text-[10px] bg-emerald-100 dark:bg-emerald-950/70 text-emerald-800 dark:text-emerald-300 px-2 py-0.5 rounded-full font-bold tabular-nums">
                       {toPersianDigits(filteredBackups.length)} نسخه
                     </span>
                   </div>
-                  <p className="text-[11px] text-slate-500 hidden sm:block mt-0.5">
+                  <p className="text-[11px] text-slate-500 dark:text-slate-400 hidden sm:block mt-0.5">
                     روی آیکون چشم جهت مشاهده جزئیات کامل یا دکمه بازیابی جهت پیش‌نمایش و مقایسه با وضعیت فعلی کلیک کنید
                   </p>
                 </div>
@@ -1292,7 +1292,7 @@ export const BackupManager: React.FC<BackupManagerProps> = ({
                     type="button"
                     onClick={handlePruneOldAutoBackups}
                     disabled={actionLoading}
-                    className="px-2.5 py-1.5 bg-white hover:bg-amber-50 text-slate-700 hover:text-amber-800 border border-slate-200 hover:border-amber-300 rounded-xl text-[11px] font-bold transition-all flex items-center gap-1 cursor-pointer"
+                    className="px-2.5 py-1.5 bg-white dark:bg-slate-900 hover:bg-amber-50 dark:hover:bg-amber-950/60 text-slate-700 dark:text-slate-200 hover:text-amber-800 dark:hover:text-amber-200 border border-slate-200 dark:border-slate-700/80 hover:border-amber-300 dark:hover:border-amber-700 rounded-xl text-[11px] font-bold transition-all flex items-center gap-1 cursor-pointer"
                     title="حفظ ۵ نسخه خودکار آخر و حذف بکاپ‌های خودکار قدیمی‌تر"
                   >
                     <Sparkles className="w-3.5 h-3.5 text-amber-500" />
@@ -1313,13 +1313,13 @@ export const BackupManager: React.FC<BackupManagerProps> = ({
                     placeholder="جستجوی عنوان، فایل یا تاریخ..."
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
-                    className="w-full bg-white border border-slate-200 rounded-xl pr-8 pl-7 py-1.5 text-xs text-slate-800 focus:border-emerald-500 outline-none"
+                    className="w-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700/80 rounded-xl pr-8 pl-7 py-1.5 text-xs text-slate-800 dark:text-slate-100 focus:border-emerald-500 outline-none"
                   />
                   {searchQuery && (
                     <button
                       type="button"
                       onClick={() => setSearchQuery('')}
-                      className="absolute left-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 cursor-pointer"
+                      className="absolute left-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 cursor-pointer"
                     >
                       <X className="w-3.5 h-3.5" />
                     </button>
@@ -1327,7 +1327,7 @@ export const BackupManager: React.FC<BackupManagerProps> = ({
                 </div>
 
                 {/* Filter Pills with Counts */}
-                <div className="flex items-center gap-1 bg-white p-1 rounded-xl border border-slate-200 overflow-x-auto">
+                <div className="flex items-center gap-1 bg-white dark:bg-slate-900 p-1 rounded-xl border border-slate-200 dark:border-slate-700/80 overflow-x-auto">
                   {(
                     [
                       { id: 'all', label: 'همه', count: triggerCounts.all },
@@ -1343,14 +1343,14 @@ export const BackupManager: React.FC<BackupManagerProps> = ({
                       onClick={() => setTriggerFilter(tab.id)}
                       className={`px-2 py-1 rounded-lg text-[11px] font-bold transition-all cursor-pointer whitespace-nowrap flex items-center gap-1 ${
                         triggerFilter === tab.id
-                          ? 'bg-slate-900 text-white shadow-2xs'
-                          : 'text-slate-600 hover:text-slate-900 hover:bg-slate-50'
+                          ? 'bg-slate-900 dark:bg-slate-800 text-white shadow-2xs'
+                          : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-50 dark:hover:bg-slate-800/70'
                       }`}
                     >
                       <span>{tab.label}</span>
                       <span
                         className={`text-[9px] px-1 rounded tabular-nums ${
-                          triggerFilter === tab.id ? 'bg-white/20 text-white' : 'bg-slate-100 text-slate-500'
+                          triggerFilter === tab.id ? 'bg-white/20 text-white' : 'bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400'
                         }`}
                       >
                         {toPersianDigits(tab.count)}
@@ -1362,30 +1362,30 @@ export const BackupManager: React.FC<BackupManagerProps> = ({
 
               {/* Sort Selector & Legend */}
               <div className="flex items-center justify-between sm:justify-end gap-2">
-                <div className="hidden xl:flex items-center gap-2 text-[10px] text-slate-500 bg-white px-2.5 py-1.5 rounded-xl border border-slate-200/80">
+                <div className="hidden xl:flex items-center gap-2 text-[10px] text-slate-500 dark:text-slate-400 bg-white dark:bg-slate-900 px-2.5 py-1.5 rounded-xl border border-slate-200/80 dark:border-slate-700/80">
                   <span className="flex items-center gap-1" title="تعداد کالاها">
-                    <Boxes className="w-3 h-3 text-blue-600" /> کالا
+                    <Boxes className="w-3 h-3 text-blue-600 dark:text-blue-400" /> کالا
                   </span>
                   <span>•</span>
                   <span className="flex items-center gap-1" title="فاکتورهای فروش">
-                    <ReceiptText className="w-3 h-3 text-emerald-600" /> فروش
+                    <ReceiptText className="w-3 h-3 text-emerald-600 dark:text-emerald-400" /> فروش
                   </span>
                   <span>•</span>
                   <span className="flex items-center gap-1" title="فاکتورهای خرید">
-                    <ShoppingBag className="w-3 h-3 text-indigo-600" /> خرید
+                    <ShoppingBag className="w-3 h-3 text-indigo-600 dark:text-indigo-400" /> خرید
                   </span>
                   <span>•</span>
                   <span className="flex items-center gap-1" title="مشتریان و طرف‌حساب‌ها">
-                    <Users className="w-3 h-3 text-purple-600" /> مشتری
+                    <Users className="w-3 h-3 text-purple-600 dark:text-purple-400" /> مشتری
                   </span>
                 </div>
 
-                <div className="flex items-center gap-1.5 text-[11px] text-slate-600 bg-white border border-slate-200 rounded-xl px-2.5 py-1.5">
+                <div className="flex items-center gap-1.5 text-[11px] text-slate-600 dark:text-slate-300 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700/80 rounded-xl px-2.5 py-1.5">
                   <SlidersHorizontal className="w-3.5 h-3.5 text-slate-400" />
                   <select
                     value={sortBy}
                     onChange={(e) => setSortBy(e.target.value as any)}
-                    className="bg-transparent font-bold text-slate-800 outline-none cursor-pointer text-[11px]"
+                    className="bg-transparent font-bold text-slate-800 dark:text-slate-100 outline-none cursor-pointer text-[11px]"
                   >
                     <option value="newest">جدیدترین زمان ثبت</option>
                     <option value="oldest">قدیمی‌ترین زمان ثبت</option>
@@ -1399,13 +1399,13 @@ export const BackupManager: React.FC<BackupManagerProps> = ({
 
           {loading ? (
             <div className="p-12 text-center text-slate-400 space-y-3">
-              <RefreshCw className="w-8 h-8 animate-spin mx-auto text-emerald-600" />
+              <RefreshCw className="w-8 h-8 animate-spin mx-auto text-emerald-600 dark:text-emerald-400" />
               <p className="text-xs font-bold">در حال فراخوانی لیست نسخه‌های پشتیبان از سرور...</p>
             </div>
           ) : filteredBackups.length === 0 ? (
             <div className="p-12 text-center text-slate-400 space-y-3">
               <HardDrive className="w-10 h-10 mx-auto text-slate-300" />
-              <p className="text-xs font-bold text-slate-600">
+              <p className="text-xs font-bold text-slate-600 dark:text-slate-300">
                 {backups.length === 0
                   ? 'هنوز هیچ نسخه پشتیبانی در سرور ثبت نشده است.'
                   : 'هیچ نسخه پشتیبانی مطابق با فیلتر یا جستجوی شما یافت نشد.'}
@@ -1425,7 +1425,7 @@ export const BackupManager: React.FC<BackupManagerProps> = ({
                     setSearchQuery('');
                     setTriggerFilter('all');
                   }}
-                  className="px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg text-xs font-bold cursor-pointer"
+                  className="px-4 py-2 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 rounded-lg text-xs font-bold cursor-pointer"
                 >
                   نمایش همه نسخه‌ها
                 </button>
@@ -1438,7 +1438,7 @@ export const BackupManager: React.FC<BackupManagerProps> = ({
               {/* =============================================================== */}
               <div className="hidden md:block">
                 <table className="w-full text-right text-xs">
-                  <thead className="bg-slate-100/80 text-slate-600 font-bold border-b border-slate-200 text-[11px]">
+                  <thead className="bg-slate-100/80 dark:bg-slate-800/80 text-slate-600 dark:text-slate-300 font-bold border-b border-slate-200 dark:border-slate-700/80 text-[11px]">
                     <tr>
                       <th className="py-2.5 px-3 w-16 text-center">
                         <div className="flex items-center justify-center gap-1.5">
@@ -1457,7 +1457,7 @@ export const BackupManager: React.FC<BackupManagerProps> = ({
                                 setSelectedBackupFiles((prev) => prev.filter((f) => !pageSet.has(f)));
                               }
                             }}
-                            className="w-3.5 h-3.5 rounded text-emerald-600 cursor-pointer"
+                            className="w-3.5 h-3.5 rounded text-emerald-600 dark:text-emerald-400 cursor-pointer"
                             title="انتخاب همه در این صفحه"
                           />
                           <span>#</span>
@@ -1470,7 +1470,7 @@ export const BackupManager: React.FC<BackupManagerProps> = ({
                       <th className="py-2.5 px-4 w-36 text-left">جزئیات و عملیات</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-slate-100">
+                  <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
                     {paginatedBackups.map((bk, index) => {
                       const rowNumber = (currentPage - 1) * (pageSize || filteredBackups.length) + index + 1;
                       const isLatest =
@@ -1488,8 +1488,8 @@ export const BackupManager: React.FC<BackupManagerProps> = ({
                           onClick={() => setSelectedBackupModal(bk)}
                           className={`group cursor-pointer transition-colors ${
                             isSelected
-                              ? 'bg-emerald-50/60 hover:bg-emerald-50'
-                              : 'hover:bg-slate-50/90'
+                              ? 'bg-emerald-50/60 dark:bg-emerald-950/40 hover:bg-emerald-50 dark:hover:bg-emerald-950/60'
+                              : 'hover:bg-slate-50/90 dark:hover:bg-slate-800/70'
                           }`}
                         >
                           {/* 1. Checkbox + Row Number */}
@@ -1508,9 +1508,9 @@ export const BackupManager: React.FC<BackupManagerProps> = ({
                                       : prev.filter((f) => f !== bk.filename)
                                   );
                                 }}
-                                className="w-3.5 h-3.5 rounded text-emerald-600 cursor-pointer"
+                                className="w-3.5 h-3.5 rounded text-emerald-600 dark:text-emerald-400 cursor-pointer"
                               />
-                              <span className="w-5 h-5 rounded-md bg-slate-100 text-slate-600 flex items-center justify-center font-bold text-[10px] tabular-nums">
+                              <span className="w-5 h-5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 flex items-center justify-center font-bold text-[10px] tabular-nums">
                                 {toPersianDigits(rowNumber)}
                               </span>
                             </div>
@@ -1520,7 +1520,7 @@ export const BackupManager: React.FC<BackupManagerProps> = ({
                           <td className="py-3 px-3 min-w-0">
                             <div className="flex items-center gap-2">
                               <span
-                                className="font-bold text-slate-800 group-hover:text-emerald-700 transition-colors text-xs truncate max-w-[280px] lg:max-w-[420px]"
+                                className="font-bold text-slate-800 dark:text-slate-100 group-hover:text-emerald-700 dark:group-hover:text-emerald-300 transition-colors text-xs truncate max-w-[280px] lg:max-w-[420px]"
                                 title={bk.label}
                               >
                                 {bk.label}
@@ -1540,10 +1540,10 @@ export const BackupManager: React.FC<BackupManagerProps> = ({
 
                           {/* 4. Compact Date & Time */}
                           <td className="py-3 px-3 whitespace-nowrap">
-                            <div className="flex items-center gap-1.5 text-[11px] font-bold text-slate-700 tabular-nums">
+                            <div className="flex items-center gap-1.5 text-[11px] font-bold text-slate-700 dark:text-slate-200 tabular-nums">
                               <span>{dt.date}</span>
                               <span className="text-slate-300">•</span>
-                              <span className="text-slate-500 font-mono">{dt.time}</span>
+                              <span className="text-slate-500 dark:text-slate-400 font-mono">{dt.time}</span>
                               <span className="text-[10px] font-normal text-slate-400">
                                 ({dt.relative})
                               </span>
@@ -1553,7 +1553,7 @@ export const BackupManager: React.FC<BackupManagerProps> = ({
                           {/* 5. File Size */}
                           <td className="py-3 px-3 text-center whitespace-nowrap">
                             <span
-                              className="text-[11px] font-mono font-bold bg-slate-100 text-slate-700 px-2 py-0.5 rounded-md"
+                              className="text-[11px] font-mono font-bold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 px-2 py-0.5 rounded-md"
                               dir="ltr"
                             >
                               {formatFileSize(bk.sizeBytes)}
@@ -1562,7 +1562,7 @@ export const BackupManager: React.FC<BackupManagerProps> = ({
 
                           {/* 6. Subtle Prompt to Open Modal */}
                           <td className="py-3 px-4 text-left whitespace-nowrap">
-                            <span className="inline-flex items-center gap-1.5 text-[11px] font-bold text-slate-500 group-hover:text-emerald-700 bg-slate-100/80 group-hover:bg-emerald-50 border border-transparent group-hover:border-emerald-200 px-2.5 py-1 rounded-lg transition-all">
+                            <span className="inline-flex items-center gap-1.5 text-[11px] font-bold text-slate-500 dark:text-slate-400 group-hover:text-emerald-700 dark:group-hover:text-emerald-300 bg-slate-100/80 dark:bg-slate-800/80 group-hover:bg-emerald-50 border border-transparent group-hover:border-emerald-200 px-2.5 py-1 rounded-lg transition-all">
                               <Eye className="w-3.5 h-3.5" />
                               <span>مشاهده و عملیات</span>
                             </span>
@@ -1577,7 +1577,7 @@ export const BackupManager: React.FC<BackupManagerProps> = ({
               {/* =============================================================== */}
               {/* DECLUTTERED MOBILE LIST VIEW (Click Row for Details & Actions)  */}
               {/* =============================================================== */}
-              <div className="md:hidden divide-y divide-slate-100">
+              <div className="md:hidden divide-y divide-slate-100 dark:divide-slate-800">
                 {paginatedBackups.map((bk, index) => {
                   const rowNumber = (currentPage - 1) * (pageSize || filteredBackups.length) + index + 1;
                   const isLatest =
@@ -1593,8 +1593,8 @@ export const BackupManager: React.FC<BackupManagerProps> = ({
                     <div
                       key={bk.filename}
                       onClick={() => setSelectedBackupModal(bk)}
-                      className={`p-3 flex items-center justify-between gap-2.5 cursor-pointer transition-colors active:bg-slate-100 ${
-                        isSelected ? 'bg-emerald-50/60' : 'hover:bg-slate-50/80'
+                      className={`p-3 flex items-center justify-between gap-2.5 cursor-pointer transition-colors active:bg-slate-100 dark:active:bg-slate-800 ${
+                        isSelected ? 'bg-emerald-50/60 dark:bg-emerald-950/40' : 'hover:bg-slate-50/80 dark:hover:bg-slate-800/70'
                       }`}
                     >
                       {/* Right Side: Checkbox + Number + Title + Compact Date */}
@@ -1613,28 +1613,28 @@ export const BackupManager: React.FC<BackupManagerProps> = ({
                                   : prev.filter((f) => f !== bk.filename)
                               );
                             }}
-                            className="w-3.5 h-3.5 rounded text-emerald-600 cursor-pointer"
+                            className="w-3.5 h-3.5 rounded text-emerald-600 dark:text-emerald-400 cursor-pointer"
                           />
-                          <span className="w-5 h-5 rounded-md bg-slate-100 text-slate-700 flex items-center justify-center font-bold text-[10px] tabular-nums">
+                          <span className="w-5 h-5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 flex items-center justify-center font-bold text-[10px] tabular-nums">
                             {toPersianDigits(rowNumber)}
                           </span>
                         </div>
 
                         <div className="min-w-0 flex-1">
                           <div className="flex items-center gap-1.5">
-                            <p className="font-bold text-slate-900 text-xs truncate">{bk.label}</p>
+                            <p className="font-bold text-slate-900 dark:text-slate-100 text-xs truncate">{bk.label}</p>
                             {isLatest && (
                               <span className="text-[9px] font-black bg-emerald-600 text-white px-1.5 py-0.2 rounded shrink-0">
                                 آخرین
                               </span>
                             )}
                           </div>
-                          <div className="flex items-center gap-1.5 text-[10px] text-slate-500 mt-0.5 tabular-nums">
+                          <div className="flex items-center gap-1.5 text-[10px] text-slate-500 dark:text-slate-400 mt-0.5 tabular-nums">
                             <span>
                               {dt.date} • {dt.time}
                             </span>
                             <span className="text-slate-300">|</span>
-                            <span className="font-mono font-bold text-slate-600" dir="ltr">
+                            <span className="font-mono font-bold text-slate-600 dark:text-slate-300" dir="ltr">
                               {formatFileSize(bk.sizeBytes)}
                             </span>
                           </div>
@@ -1644,7 +1644,7 @@ export const BackupManager: React.FC<BackupManagerProps> = ({
                       {/* Left Side: Trigger Badge + View Icon */}
                       <div className="flex items-center gap-1.5 shrink-0">
                         {getTriggerBadge(bk.trigger, true)}
-                        <span className="p-1.5 rounded-lg bg-slate-100 text-slate-500">
+                        <span className="p-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400">
                           <Eye className="w-3.5 h-3.5" />
                         </span>
                       </div>
@@ -1653,7 +1653,7 @@ export const BackupManager: React.FC<BackupManagerProps> = ({
                 })}
               </div>
 
-              <div className="p-3 border-t border-slate-100 bg-slate-50/40">
+              <div className="p-3 border-t border-slate-100 dark:border-slate-800 bg-slate-50/40 dark:bg-slate-800/40">
                 <SmartPagination
                   currentPage={currentPage}
                   totalItems={filteredBackups.length}
@@ -1674,30 +1674,30 @@ export const BackupManager: React.FC<BackupManagerProps> = ({
       {activeSubTab === 'postgres' && (
         <div className="space-y-5">
           {/* PostgreSQL Live Diagnostics Card */}
-          <div className="bg-white rounded-2xl border border-slate-200 shadow-xs p-5 sm:p-6 space-y-5">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-100">
+          <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-700/80 shadow-xs p-5 sm:p-6 space-y-5">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-100 dark:border-slate-800">
               <div className="flex items-start sm:items-center gap-3">
-                <div className="w-10 h-10 rounded-xl bg-blue-50 text-blue-700 border border-blue-200 flex items-center justify-center shrink-0">
+                <div className="w-10 h-10 rounded-xl bg-blue-50 dark:bg-blue-950/50 text-blue-700 dark:text-blue-300 border border-blue-200 dark:border-blue-800/70 flex items-center justify-center shrink-0">
                   <Database className="w-5 h-5" />
                 </div>
                 <div>
                   <div className="flex items-center gap-2 flex-wrap">
-                    <h3 className="text-sm sm:text-base font-black text-slate-900">
+                    <h3 className="text-sm sm:text-base font-black text-slate-900 dark:text-slate-100">
                       وضعیت و پیکربندی پایگاه‌داده مرکزی (PostgreSQL - mana_db)
                     </h3>
                     {dbDiag?.postgres?.connected ? (
-                      <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md text-[11px] font-bold bg-emerald-100 text-emerald-800 border border-emerald-300">
+                      <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md text-[11px] font-bold bg-emerald-100 dark:bg-emerald-950/70 text-emerald-800 dark:text-emerald-300 border border-emerald-300 dark:border-emerald-700/80">
                         <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
                         متصل به mana_db
                       </span>
                     ) : (
-                      <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md text-[11px] font-bold bg-amber-100 text-amber-800 border border-amber-300">
+                      <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md text-[11px] font-bold bg-amber-100 dark:bg-amber-950/70 text-amber-800 dark:text-amber-300 border border-amber-300 dark:border-amber-700/80">
                         <span className="w-2 h-2 rounded-full bg-amber-500" />
                         ذخیره‌سازی محلی سرور (فایل JSON اتمیک)
                       </span>
                     )}
                   </div>
-                  <p className="text-xs text-slate-500 mt-0.5">
+                  <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
                     مدیریت اتصال، استخراج اسکریپت استاندارد SQL، اجرای مستقیم کوئری‌ها و دستورات داکر
                   </p>
                 </div>
@@ -1708,7 +1708,7 @@ export const BackupManager: React.FC<BackupManagerProps> = ({
                   type="button"
                   onClick={handleTestDatabaseConnection}
                   disabled={testingDb}
-                  className="py-2 px-3 bg-blue-50 hover:bg-blue-100 active:scale-95 text-blue-800 border border-blue-200 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
+                  className="py-2 px-3 bg-blue-50 dark:bg-blue-950/50 hover:bg-blue-100 dark:hover:bg-blue-900/60 active:scale-95 text-blue-800 dark:text-blue-300 border border-blue-200 dark:border-blue-800/70 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
                 >
                   <Activity className={`w-3.5 h-3.5 ${testingDb ? 'animate-spin' : ''}`} />
                   <span>{testingDb ? 'در حال تست...' : 'تست زنده اتصال'}</span>
@@ -1718,7 +1718,7 @@ export const BackupManager: React.FC<BackupManagerProps> = ({
                   type="button"
                   onClick={handleForceSyncDatabase}
                   disabled={syncingDb}
-                  className="py-2 px-3 bg-emerald-50 hover:bg-emerald-100 active:scale-95 text-emerald-800 border border-emerald-200 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
+                  className="py-2 px-3 bg-emerald-50 dark:bg-emerald-950/50 hover:bg-emerald-100 dark:hover:bg-emerald-900/60 active:scale-95 text-emerald-800 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800/70 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
                 >
                   <RefreshCw className={`w-3.5 h-3.5 ${syncingDb ? 'animate-spin' : ''}`} />
                   <span>{syncingDb ? 'در حال ذخیره‌سازی...' : 'همگام‌سازی فوری با دیتابیس'}</span>
@@ -1727,9 +1727,9 @@ export const BackupManager: React.FC<BackupManagerProps> = ({
                 <button
                   type="button"
                   onClick={() => setShowTerminalGuide(!showTerminalGuide)}
-                  className="py-2 px-3 bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-300 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer"
+                  className="py-2 px-3 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 border border-slate-300 dark:border-slate-600 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer"
                 >
-                  <Terminal className="w-3.5 h-3.5 text-slate-600" />
+                  <Terminal className="w-3.5 h-3.5 text-slate-600 dark:text-slate-300" />
                   <span>{showTerminalGuide ? 'بستن دستورات ترمینال' : 'دستورات داکر و شل'}</span>
                 </button>
               </div>
@@ -1737,30 +1737,30 @@ export const BackupManager: React.FC<BackupManagerProps> = ({
 
             {/* Database Metric Grid */}
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-              <div className="p-3 bg-slate-50 border border-slate-200/80 rounded-xl">
-                <span className="text-[10px] text-slate-500 font-bold block mb-1">نام پایگاه‌داده (Database)</span>
-                <span className="font-mono text-xs font-bold text-slate-800">
+              <div className="p-3 bg-slate-50 dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-700/80 rounded-xl">
+                <span className="text-[10px] text-slate-500 dark:text-slate-400 font-bold block mb-1">نام پایگاه‌داده (Database)</span>
+                <span className="font-mono text-xs font-bold text-slate-800 dark:text-slate-100">
                   {dbDiag?.postgres?.database || 'mana_db'}
                 </span>
               </div>
 
-              <div className="p-3 bg-slate-50 border border-slate-200/80 rounded-xl">
-                <span className="text-[10px] text-slate-500 font-bold block mb-1">کاربر دیتابیس (User)</span>
-                <span className="font-mono text-xs font-bold text-slate-800">
+              <div className="p-3 bg-slate-50 dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-700/80 rounded-xl">
+                <span className="text-[10px] text-slate-500 dark:text-slate-400 font-bold block mb-1">کاربر دیتابیس (User)</span>
+                <span className="font-mono text-xs font-bold text-slate-800 dark:text-slate-100">
                   {dbDiag?.postgres?.user || 'mana_user'}
                 </span>
               </div>
 
-              <div className="p-3 bg-slate-50 border border-slate-200/80 rounded-xl">
-                <span className="text-[10px] text-slate-500 font-bold block mb-1">میزبان و پورت (Host : Port)</span>
-                <span className="font-mono text-xs font-bold text-slate-800">
+              <div className="p-3 bg-slate-50 dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-700/80 rounded-xl">
+                <span className="text-[10px] text-slate-500 dark:text-slate-400 font-bold block mb-1">میزبان و پورت (Host : Port)</span>
+                <span className="font-mono text-xs font-bold text-slate-800 dark:text-slate-100">
                   {dbDiag?.postgres?.host || 'postgres'}:5432
                 </span>
               </div>
 
-              <div className="p-3 bg-slate-50 border border-slate-200/80 rounded-xl">
-                <span className="text-[10px] text-slate-500 font-bold block mb-1">زمان پاسخ و پینگ (Latency)</span>
-                <span className="font-mono text-xs font-bold text-slate-800">
+              <div className="p-3 bg-slate-50 dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-700/80 rounded-xl">
+                <span className="text-[10px] text-slate-500 dark:text-slate-400 font-bold block mb-1">زمان پاسخ و پینگ (Latency)</span>
+                <span className="font-mono text-xs font-bold text-slate-800 dark:text-slate-100">
                   {dbDiag?.postgres?.latencyMs !== undefined
                     ? `${toPersianDigits(dbDiag.postgres.latencyMs)} میلی‌ثانیه`
                     : 'محلی'}
@@ -1773,20 +1773,20 @@ export const BackupManager: React.FC<BackupManagerProps> = ({
               <div
                 className={`p-3 rounded-xl text-xs flex items-center justify-between gap-2 ${
                   dbDiag.postgres.connected
-                    ? 'bg-emerald-50 text-emerald-800 border border-emerald-200'
-                    : 'bg-slate-100 text-slate-700 border border-slate-200'
+                    ? 'bg-emerald-50 dark:bg-emerald-950/50 text-emerald-800 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800/70'
+                    : 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700/80'
                 }`}
               >
                 <div className="flex items-center gap-2">
                   {dbDiag.postgres.connected ? (
-                    <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
+                    <CheckCircle2 className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0" />
                   ) : (
-                    <HardDrive className="w-4 h-4 text-slate-500 shrink-0" />
+                    <HardDrive className="w-4 h-4 text-slate-500 dark:text-slate-400 shrink-0" />
                   )}
                   <span>{dbDiag.postgres.message}</span>
                 </div>
                 {dbDiag.postgres.connected && dbDiag.postgres.tablesCount !== undefined && (
-                  <span className="font-bold text-[11px] bg-emerald-100 px-2 py-0.5 rounded-md text-emerald-900 shrink-0">
+                  <span className="font-bold text-[11px] bg-emerald-100 dark:bg-emerald-950/70 px-2 py-0.5 rounded-md text-emerald-900 dark:text-emerald-200 shrink-0">
                     {toPersianDigits(dbDiag.postgres.tablesCount)} جدول فعال
                   </span>
                 )}
@@ -1796,13 +1796,13 @@ export const BackupManager: React.FC<BackupManagerProps> = ({
             {/* 3 SQL Operations Cards */}
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4 pt-2">
               {/* Card 1: SQL Dump Export */}
-              <div className="p-4 rounded-xl bg-blue-50/50 border border-blue-200/80 flex flex-col justify-between space-y-3">
+              <div className="p-4 rounded-xl bg-blue-50/50 dark:bg-blue-950/35 border border-blue-200/80 dark:border-blue-800/70 flex flex-col justify-between space-y-3">
                 <div className="space-y-1.5">
-                  <div className="flex items-center gap-2 text-blue-800 font-bold text-xs">
-                    <FileCode className="w-4 h-4 text-blue-600" />
+                  <div className="flex items-center gap-2 text-blue-800 dark:text-blue-300 font-bold text-xs">
+                    <FileCode className="w-4 h-4 text-blue-600 dark:text-blue-400" />
                     <span>۱. خروجی اسکریپت کامل SQL</span>
                   </div>
-                  <p className="text-[11px] text-slate-600 leading-relaxed">
+                  <p className="text-[11px] text-slate-600 dark:text-slate-300 leading-relaxed">
                     تولید اسکریپت جامع DDL/DML شامل جداول `system_state`، کالاها، مشتریان، فاکتورها و انبارها سازگار با PostgreSQL، DBeaver و pgAdmin.
                   </p>
                 </div>
@@ -1818,13 +1818,13 @@ export const BackupManager: React.FC<BackupManagerProps> = ({
               </div>
 
               {/* Card 2: SQL Import / Restore */}
-              <div className="p-4 rounded-xl bg-amber-50/50 border border-amber-200/80 flex flex-col justify-between space-y-3">
+              <div className="p-4 rounded-xl bg-amber-50/50 dark:bg-amber-950/35 border border-amber-200/80 dark:border-amber-800/70 flex flex-col justify-between space-y-3">
                 <div className="space-y-1.5">
-                  <div className="flex items-center gap-2 text-amber-900 font-bold text-xs">
-                    <Upload className="w-4 h-4 text-amber-600" />
+                  <div className="flex items-center gap-2 text-amber-900 dark:text-amber-200 font-bold text-xs">
+                    <Upload className="w-4 h-4 text-amber-600 dark:text-amber-400" />
                     <span>۲. بازیابی و اجرای اسکریپت SQL</span>
                   </div>
-                  <p className="text-[11px] text-slate-600 leading-relaxed">
+                  <p className="text-[11px] text-slate-600 dark:text-slate-300 leading-relaxed">
                     انتخاب فایل اسکریپت `.sql` برای بازگردانی ساختار و اطلاعات به پایگاه‌داده PostgreSQL با تراکنش امن (ACID Rollback).
                   </p>
                 </div>
@@ -1841,13 +1841,13 @@ export const BackupManager: React.FC<BackupManagerProps> = ({
               </div>
 
               {/* Card 3: Internal Snapshot in db_backups */}
-              <div className="p-4 rounded-xl bg-emerald-50/50 border border-emerald-200/80 flex flex-col justify-between space-y-3">
+              <div className="p-4 rounded-xl bg-emerald-50/50 dark:bg-emerald-950/35 border border-emerald-200/80 dark:border-emerald-800/70 flex flex-col justify-between space-y-3">
                 <div className="space-y-1.5">
-                  <div className="flex items-center gap-2 text-emerald-900 font-bold text-xs">
-                    <Archive className="w-4 h-4 text-emerald-600" />
+                  <div className="flex items-center gap-2 text-emerald-900 dark:text-emerald-200 font-bold text-xs">
+                    <Archive className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
                     <span>۳. ثبت اسنپ‌شات در جدول db_backups</span>
                   </div>
-                  <p className="text-[11px] text-slate-600 leading-relaxed">
+                  <p className="text-[11px] text-slate-600 dark:text-slate-300 leading-relaxed">
                     ایجاد یک رکورد پشتیبان دائمی در جدول داخلی خود دیتابیس PostgreSQL بدون نیاز به نگهداری فایل خارجی.
                   </p>
                 </div>
@@ -1857,7 +1857,7 @@ export const BackupManager: React.FC<BackupManagerProps> = ({
                     placeholder="عنوان اسنپ‌شات..."
                     value={snapshotLabel}
                     onChange={(e) => setSnapshotLabel(e.target.value)}
-                    className="flex-1 bg-white border border-emerald-300 rounded-xl px-2.5 py-2 text-xs text-slate-800 outline-none focus:border-emerald-600"
+                    className="flex-1 bg-white dark:bg-slate-900 border border-emerald-300 dark:border-emerald-700/80 rounded-xl px-2.5 py-2 text-xs text-slate-800 dark:text-slate-100 outline-none focus:border-emerald-600"
                   />
                   <button
                     type="button"
@@ -1939,17 +1939,17 @@ export const BackupManager: React.FC<BackupManagerProps> = ({
       {activeSubTab === 'maintenance' && (
         <div className="space-y-5">
           {/* 1. Smart Database Optimizer & Integrity Check */}
-          <div className="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200 shadow-xs space-y-4">
+          <div className="bg-white dark:bg-slate-900 rounded-2xl p-5 sm:p-6 border border-slate-200 dark:border-slate-700/80 shadow-xs space-y-4">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div className="flex items-start gap-3">
-                <div className="w-10 h-10 rounded-xl bg-indigo-50 text-indigo-600 border border-indigo-200 flex items-center justify-center shrink-0">
+                <div className="w-10 h-10 rounded-xl bg-indigo-50 dark:bg-indigo-950/50 text-indigo-600 dark:text-indigo-400 border border-indigo-200 dark:border-indigo-800/70 flex items-center justify-center shrink-0">
                   <Sparkles className="w-5 h-5" />
                 </div>
                 <div>
-                  <h4 className="font-black text-sm text-slate-900">
+                  <h4 className="font-black text-sm text-slate-900 dark:text-slate-100">
                     بهینه‌سازی و یکپارچه‌سازی هوشمند پایگاه‌داده (Database Optimizer)
                   </h4>
-                  <p className="text-xs text-slate-500 mt-1 leading-relaxed">
+                  <p className="text-xs text-slate-500 dark:text-slate-400 mt-1 leading-relaxed">
                     پاکسازی خودکار حواله‌های خروج یتیم، حذف شناسه‌های حذفی (Tombstones) تکراری یا منقضی، تکمیل خودکار کد و بارکد کالاها، و فشرده‌سازی حافظه محلی و سرور بدون حذف هیچ‌گونه سند یا فاکتور فعال.
                   </p>
                 </div>
@@ -1967,27 +1967,27 @@ export const BackupManager: React.FC<BackupManagerProps> = ({
             </div>
 
             {optimizeReport && (
-              <div className="p-4 rounded-xl bg-indigo-50/60 border border-indigo-200 text-xs space-y-2 animate-in fade-in">
-                <div className="font-bold text-indigo-950 flex items-center gap-1.5">
-                  <CheckCircle2 className="w-4 h-4 text-indigo-600" />
+              <div className="p-4 rounded-xl bg-indigo-50/60 dark:bg-indigo-950/40 border border-indigo-200 dark:border-indigo-800/70 text-xs space-y-2 animate-in fade-in">
+                <div className="font-bold text-indigo-950 dark:text-indigo-200 flex items-center gap-1.5">
+                  <CheckCircle2 className="w-4 h-4 text-indigo-600 dark:text-indigo-400" />
                   <span>گزارش آخرین بهینه‌سازی انجام‌شده:</span>
                 </div>
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 pt-1">
-                  <div className="bg-white p-2.5 rounded-lg border border-indigo-100">
-                    <span className="text-[10px] text-slate-500 block">حواله‌های یتیم پاک‌شده</span>
-                    <span className="font-black text-slate-800">{toPersianDigits(optimizeReport.cleanedOrphanSlips)} مورد</span>
+                  <div className="bg-white dark:bg-slate-900 p-2.5 rounded-lg border border-indigo-100 dark:border-indigo-900/50">
+                    <span className="text-[10px] text-slate-500 dark:text-slate-400 block">حواله‌های یتیم پاک‌شده</span>
+                    <span className="font-black text-slate-800 dark:text-slate-100">{toPersianDigits(optimizeReport.cleanedOrphanSlips)} مورد</span>
                   </div>
-                  <div className="bg-white p-2.5 rounded-lg border border-indigo-100">
-                    <span className="text-[10px] text-slate-500 block">رکوردهای حذفی بهینه‌شده</span>
-                    <span className="font-black text-slate-800">{toPersianDigits(optimizeReport.cleanedTombstones)} مورد</span>
+                  <div className="bg-white dark:bg-slate-900 p-2.5 rounded-lg border border-indigo-100 dark:border-indigo-900/50">
+                    <span className="text-[10px] text-slate-500 dark:text-slate-400 block">رکوردهای حذفی بهینه‌شده</span>
+                    <span className="font-black text-slate-800 dark:text-slate-100">{toPersianDigits(optimizeReport.cleanedTombstones)} مورد</span>
                   </div>
-                  <div className="bg-white p-2.5 rounded-lg border border-indigo-100">
-                    <span className="text-[10px] text-slate-500 block">لاگ‌های قدیمی فشرده‌شده</span>
-                    <span className="font-black text-slate-800">{toPersianDigits(optimizeReport.trimmedLogs)} رویداد</span>
+                  <div className="bg-white dark:bg-slate-900 p-2.5 rounded-lg border border-indigo-100 dark:border-indigo-900/50">
+                    <span className="text-[10px] text-slate-500 dark:text-slate-400 block">لاگ‌های قدیمی فشرده‌شده</span>
+                    <span className="font-black text-slate-800 dark:text-slate-100">{toPersianDigits(optimizeReport.trimmedLogs)} رویداد</span>
                   </div>
-                  <div className="bg-white p-2.5 rounded-lg border border-indigo-100">
-                    <span className="text-[10px] text-slate-500 block">حجم حافظه (قبل ← بعد)</span>
-                    <span className="font-mono font-bold text-emerald-700">
+                  <div className="bg-white dark:bg-slate-900 p-2.5 rounded-lg border border-indigo-100 dark:border-indigo-900/50">
+                    <span className="text-[10px] text-slate-500 dark:text-slate-400 block">حجم حافظه (قبل ← بعد)</span>
+                    <span className="font-mono font-bold text-emerald-700 dark:text-emerald-300">
                       {toPersianDigits(optimizeReport.sizeBeforeKB)} ← {toPersianDigits(optimizeReport.sizeAfterKB)} KB
                     </span>
                   </div>
@@ -1997,20 +1997,20 @@ export const BackupManager: React.FC<BackupManagerProps> = ({
           </div>
 
           {/* 2. Accounting CSV Export Card */}
-          <div className="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200 shadow-xs space-y-4">
-            <div className="p-4 rounded-xl border border-emerald-300/80 bg-emerald-50/40 space-y-3">
+          <div className="bg-white dark:bg-slate-900 rounded-2xl p-5 sm:p-6 border border-slate-200 dark:border-slate-700/80 shadow-xs space-y-4">
+            <div className="p-4 rounded-xl border border-emerald-300/80 bg-emerald-50/40 dark:bg-emerald-950/30 space-y-3">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                <div className="flex items-center gap-2 text-emerald-800">
-                  <FileSpreadsheet className="w-5 h-5 text-emerald-600 shrink-0" />
-                  <h4 className="font-bold text-xs sm:text-sm text-slate-900">
+                <div className="flex items-center gap-2 text-emerald-800 dark:text-emerald-300">
+                  <FileSpreadsheet className="w-5 h-5 text-emerald-600 dark:text-emerald-400 shrink-0" />
+                  <h4 className="font-bold text-xs sm:text-sm text-slate-900 dark:text-slate-100">
                     خروجی اکسل و CSV فاکتورها (ویژه نرم‌افزارهای حسابداری)
                   </h4>
                 </div>
-                <span className="text-[10px] bg-emerald-100 text-emerald-800 px-2.5 py-0.5 rounded-md font-bold self-start sm:self-auto">
+                <span className="text-[10px] bg-emerald-100 dark:bg-emerald-950/70 text-emerald-800 dark:text-emerald-300 px-2.5 py-0.5 rounded-md font-bold self-start sm:self-auto">
                   سازگار با هلو، سپیدار، راه‌کاران، پارسیان و اکسل
                 </span>
               </div>
-              <p className="text-[11px] text-slate-600 leading-relaxed">
+              <p className="text-[11px] text-slate-600 dark:text-slate-300 leading-relaxed">
                 استخراج جامع کلیه فاکتورهای فروش ثبت‌شده به همراه مشخصات خریدار، شماره تماس، کد پیگیری، اقلام فاکتور، مبالغ مالیات و تخفیفات، وضعیت تسویه و روش پرداخت با انکودینگ استاندارد UTF-8 BOM جهت گزارش‌گیری و ثبت اسناد حسابداری.
               </p>
               <div className="flex flex-wrap gap-2 pt-1">
@@ -2034,9 +2034,9 @@ export const BackupManager: React.FC<BackupManagerProps> = ({
                   <button
                     type="button"
                     onClick={onNavigateToInvoicesCsv}
-                    className="py-2.5 px-4 bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 rounded-xl text-xs font-bold transition-all flex items-center justify-center gap-1.5 cursor-pointer"
+                    className="py-2.5 px-4 bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-300 dark:border-slate-600 rounded-xl text-xs font-bold transition-all flex items-center justify-center gap-1.5 cursor-pointer"
                   >
-                    <Filter className="w-4 h-4 text-slate-500" />
+                    <Filter className="w-4 h-4 text-slate-500 dark:text-slate-400" />
                     <span>مشاهده و فیلترگذاری قبل از خروجی</span>
                   </button>
                 )}
@@ -2044,13 +2044,13 @@ export const BackupManager: React.FC<BackupManagerProps> = ({
             </div>
 
             {/* 3. Protected Sensitive Reset Operations */}
-            <div className="pt-3 border-t border-slate-100 space-y-3">
+            <div className="pt-3 border-t border-slate-100 dark:border-slate-800 space-y-3">
               <div className="flex items-center justify-between flex-wrap gap-2">
-                <h4 className="font-bold text-xs text-rose-700 flex items-center gap-1.5">
-                  <AlertTriangle className="w-4 h-4 text-rose-600" />
+                <h4 className="font-bold text-xs text-rose-700 dark:text-rose-300 flex items-center gap-1.5">
+                  <AlertTriangle className="w-4 h-4 text-rose-600 dark:text-rose-400" />
                   <span>عملیات حساس و بازنشانی داده‌ها (مجهز به پشتیبان‌گیری خودکار قبل از اجرا)</span>
                 </h4>
-                <span className="text-[10px] text-slate-500">
+                <span className="text-[10px] text-slate-500 dark:text-slate-400">
                   قبل از اجرای هر یک از گزینه‌های زیر، یک بکاپ ایمنی در سرور ذخیره می‌شود
                 </span>
               </div>
@@ -2060,11 +2060,11 @@ export const BackupManager: React.FC<BackupManagerProps> = ({
                 <button
                   type="button"
                   onClick={() => setMaintenanceAction('clear_invoices')}
-                  className="p-3.5 bg-amber-50/70 hover:bg-amber-100/80 text-amber-900 border border-amber-200 rounded-xl text-xs font-bold flex flex-col items-center justify-center gap-1.5 text-center cursor-pointer transition-colors"
+                  className="p-3.5 bg-amber-50/70 dark:bg-amber-950/45 hover:bg-amber-100/80 text-amber-900 dark:text-amber-200 border border-amber-200 dark:border-amber-800/70 rounded-xl text-xs font-bold flex flex-col items-center justify-center gap-1.5 text-center cursor-pointer transition-colors"
                 >
-                  <Trash2 className="w-5 h-5 text-amber-600" />
+                  <Trash2 className="w-5 h-5 text-amber-600 dark:text-amber-400" />
                   <span>پاکسازی فاکتورهای آزمایشی</span>
-                  <span className="text-[10px] text-amber-700 font-normal">
+                  <span className="text-[10px] text-amber-700 dark:text-amber-300 font-normal">
                     حذف فاکتورهای فروش (کالاها و مشتریان حفظ می‌شوند)
                   </span>
                 </button>
@@ -2073,11 +2073,11 @@ export const BackupManager: React.FC<BackupManagerProps> = ({
                 <button
                   type="button"
                   onClick={() => setMaintenanceAction('reset_demo')}
-                  className="p-3.5 bg-slate-50 hover:bg-slate-100 text-slate-800 border border-slate-200 rounded-xl text-xs font-bold flex flex-col items-center justify-center gap-1.5 text-center cursor-pointer transition-colors"
+                  className="p-3.5 bg-slate-50 dark:bg-slate-800/70 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-800 dark:text-slate-100 border border-slate-200 dark:border-slate-700/80 rounded-xl text-xs font-bold flex flex-col items-center justify-center gap-1.5 text-center cursor-pointer transition-colors"
                 >
-                  <RotateCcw className="w-5 h-5 text-slate-600" />
+                  <RotateCcw className="w-5 h-5 text-slate-600 dark:text-slate-300" />
                   <span>بارگذاری داده‌های دمو و نمونه</span>
-                  <span className="text-[10px] text-slate-500 font-normal">
+                  <span className="text-[10px] text-slate-500 dark:text-slate-400 font-normal">
                     جایگزینی با اطلاعات نمونه اولیه فروشگاه
                   </span>
                 </button>
@@ -2086,11 +2086,11 @@ export const BackupManager: React.FC<BackupManagerProps> = ({
                 <button
                   type="button"
                   onClick={() => setMaintenanceAction('factory_reset')}
-                  className="p-3.5 bg-rose-50/70 hover:bg-rose-100/80 text-rose-900 border border-rose-200 rounded-xl text-xs font-bold flex flex-col items-center justify-center gap-1.5 text-center cursor-pointer transition-colors"
+                  className="p-3.5 bg-rose-50/70 dark:bg-rose-950/45 hover:bg-rose-100/80 text-rose-900 dark:text-rose-200 border border-rose-200 dark:border-rose-800/70 rounded-xl text-xs font-bold flex flex-col items-center justify-center gap-1.5 text-center cursor-pointer transition-colors"
                 >
-                  <AlertTriangle className="w-5 h-5 text-rose-600" />
+                  <AlertTriangle className="w-5 h-5 text-rose-600 dark:text-rose-400" />
                   <span>بازنشانی کامل به تنظیمات کارخانه</span>
-                  <span className="text-[10px] text-rose-700 font-normal">
+                  <span className="text-[10px] text-rose-700 dark:text-rose-300 font-normal">
                     پاکسازی کامل کالاها، مشتریان و فاکتورها
                   </span>
                 </button>
@@ -2105,27 +2105,27 @@ export const BackupManager: React.FC<BackupManagerProps> = ({
       {/* ===================================================================== */}
       {showCreateModal && (
         <div className="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-white rounded-2xl max-w-md w-full p-5 sm:p-6 shadow-2xl border border-slate-200 space-y-4 animate-in fade-in zoom-in-95">
-            <div className="flex items-center justify-between border-b border-slate-100 pb-3">
-              <div className="flex items-center gap-2 text-emerald-700">
+          <div className="bg-white dark:bg-slate-900 rounded-2xl max-w-md w-full p-5 sm:p-6 shadow-2xl border border-slate-200 dark:border-slate-700/80 space-y-4 animate-in fade-in zoom-in-95">
+            <div className="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-3">
+              <div className="flex items-center gap-2 text-emerald-700 dark:text-emerald-300">
                 <Archive className="w-5 h-5" />
-                <h3 className="font-black text-sm text-slate-900">ایجاد نسخه پشتیبان جدید در سرور</h3>
+                <h3 className="font-black text-sm text-slate-900 dark:text-slate-100">ایجاد نسخه پشتیبان جدید در سرور</h3>
               </div>
               <button
                 type="button"
                 onClick={() => setShowCreateModal(false)}
-                className="text-slate-400 hover:text-slate-600 text-sm font-bold cursor-pointer"
+                className="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 text-sm font-bold cursor-pointer"
               >
                 ✕
               </button>
             </div>
 
-            <p className="text-xs text-slate-500 leading-relaxed">
+            <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
               ابتدا آخرین تغییرات مرورگر با سرور همگام‌سازی شده و سپس یک نسخه کامل از تمامی اطلاعات (کالاها، فاکتورهای فروش و خرید، کاردکس، مشتریان و کاربران) با امضای دیجیتال SHA-256 ذخیره می‌شود.
             </p>
 
             <div>
-              <label className="block text-xs font-bold text-slate-700 mb-1.5">
+              <label className="block text-xs font-bold text-slate-700 dark:text-slate-200 mb-1.5">
                 برچسب یا یادداشت این نسخه (اختیاری):
               </label>
               <input
@@ -2136,7 +2136,7 @@ export const BackupManager: React.FC<BackupManagerProps> = ({
                   if (e.key === 'Enter' && !actionLoading) handleCreateBackup();
                 }}
                 placeholder="مثال: قبل از انبارگردانی، پایان حسابداری ماه..."
-                className="w-full px-3.5 py-2.5 text-xs rounded-xl border border-slate-300 focus:outline-hidden focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20"
+                className="w-full px-3.5 py-2.5 text-xs rounded-xl border border-slate-300 dark:border-slate-600 focus:outline-hidden focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20"
                 dir="rtl"
                 autoFocus
               />
@@ -2159,7 +2159,7 @@ export const BackupManager: React.FC<BackupManagerProps> = ({
               <button
                 type="button"
                 onClick={() => setShowCreateModal(false)}
-                className="px-4 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl text-xs font-bold cursor-pointer"
+                className="px-4 py-2.5 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 rounded-xl text-xs font-bold cursor-pointer"
               >
                 انصراف
               </button>
@@ -2173,28 +2173,28 @@ export const BackupManager: React.FC<BackupManagerProps> = ({
       {/* ===================================================================== */}
       {restoreTarget && (
         <div className="fixed inset-0 z-50 bg-slate-900/65 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4 overflow-y-auto">
-          <div className="bg-white rounded-2xl max-w-2xl w-full p-4 sm:p-6 shadow-2xl border border-slate-200 space-y-4 my-auto max-h-[92vh] flex flex-col animate-in fade-in zoom-in-95">
+          <div className="bg-white dark:bg-slate-900 rounded-2xl max-w-2xl w-full p-4 sm:p-6 shadow-2xl border border-slate-200 dark:border-slate-700/80 space-y-4 my-auto max-h-[92vh] flex flex-col animate-in fade-in zoom-in-95">
             {/* Modal Header */}
-            <div className="flex items-start justify-between gap-3 border-b border-slate-100 pb-3 shrink-0">
+            <div className="flex items-start justify-between gap-3 border-b border-slate-100 dark:border-slate-800 pb-3 shrink-0">
               <div className="flex items-center gap-3">
-                <div className="p-2.5 rounded-xl bg-amber-50 border border-amber-200 text-amber-600 shrink-0">
+                <div className="p-2.5 rounded-xl bg-amber-50 dark:bg-amber-950/50 border border-amber-200 dark:border-amber-800/70 text-amber-600 dark:text-amber-400 shrink-0">
                   <ArrowLeftRight className="w-5 h-5" />
                 </div>
                 <div>
                   <div className="flex items-center gap-2 flex-wrap">
-                    <h3 className="font-black text-sm sm:text-base text-slate-900">
+                    <h3 className="font-black text-sm sm:text-base text-slate-900 dark:text-slate-100">
                       {restoreTarget.mode === 'uploaded_json'
                         ? 'پیش‌نمایش و بررسی فایل پشتیبان بارگذاری‌شده'
                         : 'پیش‌نمایش، مقایسه و بازیابی نسخه پشتیبان'}
                     </h3>
                     {restoreTarget.checksumValid !== false && (
-                      <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[10px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">
+                      <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[10px] font-bold bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800/70">
                         <FileCheck className="w-3 h-3" />
                         ساختار و یکپارچگی معتبر
                       </span>
                     )}
                   </div>
-                  <p className="text-[11px] text-slate-500 mt-0.5">
+                  <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">
                     {restoreTarget.label} • {formatIsoToPersianTime(restoreTarget.createdAt)} ({formatFileSize(restoreTarget.sizeBytes)})
                   </p>
                 </div>
@@ -2202,7 +2202,7 @@ export const BackupManager: React.FC<BackupManagerProps> = ({
               <button
                 type="button"
                 onClick={() => setRestoreTarget(null)}
-                className="p-1.5 text-slate-400 hover:text-slate-600 rounded-lg cursor-pointer"
+                className="p-1.5 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 rounded-lg cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -2212,21 +2212,21 @@ export const BackupManager: React.FC<BackupManagerProps> = ({
             <div className="space-y-4 overflow-y-auto pr-0.5 flex-1">
               {/* If uploaded file: choose between Restore Now vs Save Only */}
               {restoreTarget.mode === 'uploaded_json' && (
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 p-2.5 bg-slate-50 rounded-xl border border-slate-200">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 p-2.5 bg-slate-50 dark:bg-slate-800/70 rounded-xl border border-slate-200 dark:border-slate-700/80">
                   <button
                     type="button"
                     onClick={() => setUploadActionType('restore_now')}
                     className={`p-2.5 rounded-lg text-xs font-bold text-right transition-all cursor-pointer border ${
                       uploadActionType === 'restore_now'
-                        ? 'bg-amber-50 border-amber-300 text-amber-950 shadow-2xs'
-                        : 'bg-white border-slate-200 text-slate-600 hover:bg-slate-100'
+                        ? 'bg-amber-50 dark:bg-amber-950/50 border-amber-300 dark:border-amber-700/80 text-amber-950 dark:text-amber-200 shadow-2xs'
+                        : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-700/80 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'
                     }`}
                   >
                     <div className="flex items-center gap-1.5">
-                      <RotateCcw className="w-4 h-4 text-amber-600 shrink-0" />
+                      <RotateCcw className="w-4 h-4 text-amber-600 dark:text-amber-400 shrink-0" />
                       <span>ذخیره در سرور + بازیابی فوری اطلاعات</span>
                     </div>
-                    <p className="text-[10px] font-normal text-slate-500 mt-1">
+                    <p className="text-[10px] font-normal text-slate-500 dark:text-slate-400 mt-1">
                       فایل در آرشیو سرور ذخیره شده و بخش‌های انتخابی بلافاصله جایگزین می‌شوند.
                     </p>
                   </button>
@@ -2236,15 +2236,15 @@ export const BackupManager: React.FC<BackupManagerProps> = ({
                     onClick={() => setUploadActionType('save_only')}
                     className={`p-2.5 rounded-lg text-xs font-bold text-right transition-all cursor-pointer border ${
                       uploadActionType === 'save_only'
-                        ? 'bg-blue-50 border-blue-300 text-blue-950 shadow-2xs'
-                        : 'bg-white border-slate-200 text-slate-600 hover:bg-slate-100'
+                        ? 'bg-blue-50 dark:bg-blue-950/50 border-blue-300 dark:border-blue-700/80 text-blue-950 dark:text-blue-200 shadow-2xs'
+                        : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-700/80 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'
                     }`}
                   >
                     <div className="flex items-center gap-1.5">
-                      <Archive className="w-4 h-4 text-blue-600 shrink-0" />
+                      <Archive className="w-4 h-4 text-blue-600 dark:text-blue-400 shrink-0" />
                       <span>فقط ذخیره در آرشیو سرور (بدون بازیابی)</span>
                     </div>
-                    <p className="text-[10px] font-normal text-slate-500 mt-1">
+                    <p className="text-[10px] font-normal text-slate-500 dark:text-slate-400 mt-1">
                       اطلاعات فعلی تغییر نمی‌کند و این فایل فقط به لیست بکاپ‌های سرور اضافه می‌شود.
                     </p>
                   </button>
@@ -2253,8 +2253,8 @@ export const BackupManager: React.FC<BackupManagerProps> = ({
 
               {/* Restore Scope Selector (Full vs Selective) */}
               {(restoreTarget.mode === 'server_backup' || uploadActionType === 'restore_now') && (
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 bg-slate-100 p-2 rounded-xl">
-                  <span className="text-xs font-bold text-slate-700 px-1">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 bg-slate-100 dark:bg-slate-800 p-2 rounded-xl">
+                  <span className="text-xs font-bold text-slate-700 dark:text-slate-200 px-1">
                     نحوه بازگردانی اطلاعات:
                   </span>
                   <div className="flex items-center gap-1.5">
@@ -2266,8 +2266,8 @@ export const BackupManager: React.FC<BackupManagerProps> = ({
                       }}
                       className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${
                         restoreScope === 'full'
-                          ? 'bg-slate-900 text-white shadow-2xs'
-                          : 'bg-white text-slate-600 hover:text-slate-900'
+                          ? 'bg-slate-900 dark:bg-slate-800 text-white shadow-2xs'
+                          : 'bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
                       }`}
                     >
                       بازیابی کامل (همه بخش‌ها)
@@ -2278,7 +2278,7 @@ export const BackupManager: React.FC<BackupManagerProps> = ({
                       className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${
                         restoreScope === 'selective'
                           ? 'bg-indigo-600 text-white shadow-2xs'
-                          : 'bg-white text-slate-600 hover:text-slate-900'
+                          : 'bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
                       }`}
                     >
                       بازیابی انتخابی بخش‌ها ({toPersianDigits(selectedModules.length)} از {toPersianDigits(ALL_RESTORE_MODULES.length)})
@@ -2288,8 +2288,8 @@ export const BackupManager: React.FC<BackupManagerProps> = ({
               )}
 
               {/* Comparison & Module Selection Table */}
-              <div className="border border-slate-200 rounded-xl overflow-hidden">
-                <div className="bg-slate-50 px-3.5 py-2 border-b border-slate-200 flex items-center justify-between text-[11px] font-bold text-slate-600">
+              <div className="border border-slate-200 dark:border-slate-700/80 rounded-xl overflow-hidden">
+                <div className="bg-slate-50 dark:bg-slate-800/70 px-3.5 py-2 border-b border-slate-200 dark:border-slate-700/80 flex items-center justify-between text-[11px] font-bold text-slate-600 dark:text-slate-300">
                   <span>بخش‌های اطلاعاتی</span>
                   <div className="flex items-center gap-4 sm:gap-6">
                     <span>وضعیت فعلی</span>
@@ -2298,7 +2298,7 @@ export const BackupManager: React.FC<BackupManagerProps> = ({
                   </div>
                 </div>
 
-                <div className="divide-y divide-slate-100">
+                <div className="divide-y divide-slate-100 dark:divide-slate-800">
                   {restoreComparisonModules.map((mod) => {
                     const isChecked = restoreScope === 'full' || selectedModules.includes(mod.key);
                     const diff = mod.backupCount - mod.currentCount;
@@ -2312,8 +2312,8 @@ export const BackupManager: React.FC<BackupManagerProps> = ({
                           }
                         }}
                         className={`p-3 flex items-center justify-between gap-3 text-xs transition-colors ${
-                          restoreScope === 'selective' ? 'cursor-pointer hover:bg-slate-50' : ''
-                        } ${!isChecked ? 'opacity-50 bg-slate-50/50' : 'bg-white'}`}
+                          restoreScope === 'selective' ? 'cursor-pointer hover:bg-slate-50 dark:hover:bg-slate-800/70' : ''
+                        } ${!isChecked ? 'opacity-50 bg-slate-50/50 dark:bg-slate-800/40' : 'bg-white dark:bg-slate-900'}`}
                       >
                         <div className="flex items-center gap-2.5 min-w-0">
                           {restoreScope === 'selective' ? (
@@ -2321,35 +2321,35 @@ export const BackupManager: React.FC<BackupManagerProps> = ({
                               type="checkbox"
                               checked={isChecked}
                               onChange={() => {}}
-                              className="w-4 h-4 text-indigo-600 rounded cursor-pointer shrink-0"
+                              className="w-4 h-4 text-indigo-600 dark:text-indigo-400 rounded cursor-pointer shrink-0"
                             />
                           ) : (
-                            <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
+                            <CheckCircle2 className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0" />
                           )}
                           <div className="min-w-0">
-                            <p className="font-bold text-slate-800 truncate">{mod.title}</p>
+                            <p className="font-bold text-slate-800 dark:text-slate-100 truncate">{mod.title}</p>
                             <p className="text-[10px] text-slate-400 truncate">{mod.description}</p>
                           </div>
                         </div>
 
                         <div className="flex items-center gap-4 sm:gap-6 shrink-0 tabular-nums text-xs">
-                          <span className="text-slate-500 font-medium">
+                          <span className="text-slate-500 dark:text-slate-400 font-medium">
                             {toPersianDigits(mod.currentCount)}
                           </span>
-                          <span className="font-black text-slate-900">
+                          <span className="font-black text-slate-900 dark:text-slate-100">
                             {toPersianDigits(mod.backupCount)}
                           </span>
                           <span className="w-16 text-left">
                             {diff === 0 ? (
-                              <span className="text-[10px] px-1.5 py-0.5 rounded bg-slate-100 text-slate-500 font-bold">
+                              <span className="text-[10px] px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 font-bold">
                                 برابر
                               </span>
                             ) : diff > 0 ? (
-                              <span className="text-[10px] px-1.5 py-0.5 rounded bg-emerald-50 text-emerald-700 border border-emerald-200 font-bold">
+                              <span className="text-[10px] px-1.5 py-0.5 rounded bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800/70 font-bold">
                                 +{toPersianDigits(diff)}
                               </span>
                             ) : (
-                              <span className="text-[10px] px-1.5 py-0.5 rounded bg-amber-50 text-amber-800 border border-amber-200 font-bold">
+                              <span className="text-[10px] px-1.5 py-0.5 rounded bg-amber-50 dark:bg-amber-950/50 text-amber-800 dark:text-amber-300 border border-amber-200 dark:border-amber-800/70 font-bold">
                                 {toPersianDigits(diff)}
                               </span>
                             )}
@@ -2362,8 +2362,8 @@ export const BackupManager: React.FC<BackupManagerProps> = ({
               </div>
 
               {/* Automatic Safety Backup Guarantee Notice */}
-              <div className="p-3 rounded-xl bg-emerald-50/80 border border-emerald-200 text-[11px] text-emerald-900 flex items-start gap-2 leading-relaxed">
-                <ShieldCheck className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
+              <div className="p-3 rounded-xl bg-emerald-50/80 dark:bg-emerald-950/50 border border-emerald-200 dark:border-emerald-800/70 text-[11px] text-emerald-900 dark:text-emerald-200 flex items-start gap-2 leading-relaxed">
+                <ShieldCheck className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0 mt-0.5" />
                 <div>
                   <strong>محافظت دوگانه و بدون ریسک:</strong> پیش از اعمال بازیابی، یک نسخه پشتیبان خودکار اضطراری از وضعیت فعلی سیستم در سرور ثبت می‌شود؛ همچنین تمامی اقلام موجود در نسخه پشتیبان (حتی مواردی که قبلاً حذف شده بودند) به‌طور کامل احیا خواهند شد.
                 </div>
@@ -2371,7 +2371,7 @@ export const BackupManager: React.FC<BackupManagerProps> = ({
             </div>
 
             {/* Modal Footer */}
-            <div className="flex items-center gap-2 pt-3 border-t border-slate-100 shrink-0">
+            <div className="flex items-center gap-2 pt-3 border-t border-slate-100 dark:border-slate-800 shrink-0">
               <button
                 type="button"
                 onClick={handleConfirmAndExecuteRestore}
@@ -2395,7 +2395,7 @@ export const BackupManager: React.FC<BackupManagerProps> = ({
                 type="button"
                 onClick={() => setRestoreTarget(null)}
                 disabled={actionLoading}
-                className="px-4 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl text-xs font-bold cursor-pointer"
+                className="px-4 py-2.5 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 rounded-xl text-xs font-bold cursor-pointer"
               >
                 انصراف
               </button>
@@ -2413,23 +2413,23 @@ export const BackupManager: React.FC<BackupManagerProps> = ({
           onClick={() => setSelectedBackupModal(null)}
         >
           <div
-            className="bg-white rounded-2xl max-w-lg w-full p-5 sm:p-6 shadow-2xl border border-slate-200 space-y-5 animate-in fade-in zoom-in-95"
+            className="bg-white dark:bg-slate-900 rounded-2xl max-w-lg w-full p-5 sm:p-6 shadow-2xl border border-slate-200 dark:border-slate-700/80 space-y-5 animate-in fade-in zoom-in-95"
             onClick={(e) => e.stopPropagation()}
           >
             {/* Header */}
-            <div className="flex items-start justify-between gap-3 border-b border-slate-100 pb-3.5">
+            <div className="flex items-start justify-between gap-3 border-b border-slate-100 dark:border-slate-800 pb-3.5">
               <div className="flex items-center gap-2.5 min-w-0">
-                <div className="p-2.5 rounded-xl bg-emerald-50 border border-emerald-200 shrink-0">
-                  <Archive className="w-5 h-5 text-emerald-600" />
+                <div className="p-2.5 rounded-xl bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200 dark:border-emerald-800/70 shrink-0">
+                  <Archive className="w-5 h-5 text-emerald-600 dark:text-emerald-400" />
                 </div>
                 <div className="min-w-0">
                   <div className="flex items-center gap-2 flex-wrap">
-                    <h3 className="font-black text-sm sm:text-base text-slate-900 truncate">
+                    <h3 className="font-black text-sm sm:text-base text-slate-900 dark:text-slate-100 truncate">
                       {selectedBackupModal.label}
                     </h3>
                     {getTriggerBadge(selectedBackupModal.trigger, true)}
                   </div>
-                  <p className="text-[11px] text-slate-500 mt-0.5">
+                  <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">
                     {formatIsoToPersianTime(selectedBackupModal.createdAt)} (
                     {formatCompactPersianDateTime(selectedBackupModal.createdAt).relative})
                   </p>
@@ -2438,27 +2438,27 @@ export const BackupManager: React.FC<BackupManagerProps> = ({
               <button
                 type="button"
                 onClick={() => setSelectedBackupModal(null)}
-                className="p-1.5 text-slate-400 hover:text-slate-700 hover:bg-slate-100 rounded-lg cursor-pointer shrink-0"
+                className="p-1.5 text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg cursor-pointer shrink-0"
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
 
             {/* Metadata Box (Filename, Size, SHA-256) */}
-            <div className="bg-slate-50 rounded-xl p-3 border border-slate-200/80 space-y-2 text-xs">
+            <div className="bg-slate-50 dark:bg-slate-800/70 rounded-xl p-3 border border-slate-200/80 dark:border-slate-700/80 space-y-2 text-xs">
               <div className="flex items-center justify-between gap-2">
-                <span className="text-slate-500 font-medium">نام فایل آرشیو:</span>
+                <span className="text-slate-500 dark:text-slate-400 font-medium">نام فایل آرشیو:</span>
                 <button
                   type="button"
                   onClick={() =>
                     handleCopyCommand(selectedBackupModal.filename, `modal_fn_${selectedBackupModal.filename}`)
                   }
-                  className="flex items-center gap-1.5 font-mono text-[11px] text-slate-700 hover:text-emerald-700 bg-white px-2 py-1 rounded-md border border-slate-200 cursor-pointer truncate max-w-[260px]"
+                  className="flex items-center gap-1.5 font-mono text-[11px] text-slate-700 dark:text-slate-200 hover:text-emerald-700 dark:hover:text-emerald-300 bg-white dark:bg-slate-900 px-2 py-1 rounded-md border border-slate-200 dark:border-slate-700/80 cursor-pointer truncate max-w-[260px]"
                   dir="ltr"
                   title="کپی نام فایل"
                 >
                   {copiedKey === `modal_fn_${selectedBackupModal.filename}` ? (
-                    <Check className="w-3 h-3 text-emerald-600 shrink-0" />
+                    <Check className="w-3 h-3 text-emerald-600 dark:text-emerald-400 shrink-0" />
                   ) : (
                     <Copy className="w-3 h-3 text-slate-400 shrink-0" />
                   )}
@@ -2467,9 +2467,9 @@ export const BackupManager: React.FC<BackupManagerProps> = ({
               </div>
 
               <div className="flex items-center justify-between gap-2">
-                <span className="text-slate-500 font-medium">حجم فایل پشتیبان:</span>
+                <span className="text-slate-500 dark:text-slate-400 font-medium">حجم فایل پشتیبان:</span>
                 <span
-                  className="font-mono font-bold text-slate-800 bg-white px-2 py-0.5 rounded-md border border-slate-200"
+                  className="font-mono font-bold text-slate-800 dark:text-slate-100 bg-white dark:bg-slate-900 px-2 py-0.5 rounded-md border border-slate-200 dark:border-slate-700/80"
                   dir="ltr"
                 >
                   {formatFileSize(selectedBackupModal.sizeBytes)}
@@ -2477,9 +2477,9 @@ export const BackupManager: React.FC<BackupManagerProps> = ({
               </div>
 
               {selectedBackupModal.checksum && (
-                <div className="flex items-center justify-between gap-2 pt-1 border-t border-slate-200/60">
-                  <span className="text-slate-500 font-medium flex items-center gap-1">
-                    <FileCheck className="w-3.5 h-3.5 text-emerald-600" />
+                <div className="flex items-center justify-between gap-2 pt-1 border-t border-slate-200/60 dark:border-slate-700/60">
+                  <span className="text-slate-500 dark:text-slate-400 font-medium flex items-center gap-1">
+                    <FileCheck className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
                     امضای دیجیتال SHA-256:
                   </span>
                   <button
@@ -2490,15 +2490,15 @@ export const BackupManager: React.FC<BackupManagerProps> = ({
                         `modal_hash_${selectedBackupModal.filename}`
                       )
                     }
-                    className="flex items-center gap-1.5 font-mono text-[10px] text-emerald-800 bg-emerald-50 hover:bg-emerald-100 px-2 py-1 rounded-md border border-emerald-200 cursor-pointer"
+                    className="flex items-center gap-1.5 font-mono text-[10px] text-emerald-800 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-950/50 hover:bg-emerald-100 dark:hover:bg-emerald-900/60 px-2 py-1 rounded-md border border-emerald-200 dark:border-emerald-800/70 cursor-pointer"
                     dir="ltr"
                     title="کپی کد یکپارچگی SHA-256"
                   >
                     <span>{selectedBackupModal.checksum.slice(0, 18)}...</span>
                     {copiedKey === `modal_hash_${selectedBackupModal.filename}` ? (
-                      <Check className="w-3 h-3 text-emerald-600" />
+                      <Check className="w-3 h-3 text-emerald-600 dark:text-emerald-400" />
                     ) : (
-                      <Copy className="w-3 h-3 text-emerald-600" />
+                      <Copy className="w-3 h-3 text-emerald-600 dark:text-emerald-400" />
                     )}
                   </button>
                 </div>
@@ -2507,47 +2507,47 @@ export const BackupManager: React.FC<BackupManagerProps> = ({
 
             {/* Content Statistics Grid */}
             <div className="space-y-2">
-              <h4 className="text-xs font-bold text-slate-700 flex items-center gap-1.5">
-                <Layers className="w-3.5 h-3.5 text-slate-500" />
+              <h4 className="text-xs font-bold text-slate-700 dark:text-slate-200 flex items-center gap-1.5">
+                <Layers className="w-3.5 h-3.5 text-slate-500 dark:text-slate-400" />
                 <span>آمار رکوردهای ذخیره‌شده در این نسخه:</span>
               </h4>
               <div className="grid grid-cols-2 sm:grid-cols-5 gap-2 text-center">
-                <div className="p-2.5 rounded-xl bg-blue-50/60 border border-blue-200/70">
-                  <Boxes className="w-4 h-4 text-blue-600 mx-auto mb-1" />
-                  <span className="text-[10px] text-slate-500 block">کالاهای انبار</span>
-                  <strong className="font-mono text-sm text-blue-900">
+                <div className="p-2.5 rounded-xl bg-blue-50/60 dark:bg-blue-950/40 border border-blue-200/70 dark:border-blue-800/60">
+                  <Boxes className="w-4 h-4 text-blue-600 dark:text-blue-400 mx-auto mb-1" />
+                  <span className="text-[10px] text-slate-500 dark:text-slate-400 block">کالاهای انبار</span>
+                  <strong className="font-mono text-sm text-blue-900 dark:text-blue-200">
                     {toPersianDigits(selectedBackupModal.stats?.productsCount ?? 0)}
                   </strong>
                 </div>
 
-                <div className="p-2.5 rounded-xl bg-emerald-50/60 border border-emerald-200/70">
-                  <ReceiptText className="w-4 h-4 text-emerald-600 mx-auto mb-1" />
-                  <span className="text-[10px] text-slate-500 block">فاکتور فروش</span>
-                  <strong className="font-mono text-sm text-emerald-900">
+                <div className="p-2.5 rounded-xl bg-emerald-50/60 dark:bg-emerald-950/40 border border-emerald-200/70 dark:border-emerald-800/60">
+                  <ReceiptText className="w-4 h-4 text-emerald-600 dark:text-emerald-400 mx-auto mb-1" />
+                  <span className="text-[10px] text-slate-500 dark:text-slate-400 block">فاکتور فروش</span>
+                  <strong className="font-mono text-sm text-emerald-900 dark:text-emerald-200">
                     {toPersianDigits(selectedBackupModal.stats?.invoicesCount ?? 0)}
                   </strong>
                 </div>
 
-                <div className="p-2.5 rounded-xl bg-indigo-50/60 border border-indigo-200/70">
-                  <ShoppingBag className="w-4 h-4 text-indigo-600 mx-auto mb-1" />
-                  <span className="text-[10px] text-slate-500 block">خرید و خدمات</span>
-                  <strong className="font-mono text-sm text-indigo-900">
+                <div className="p-2.5 rounded-xl bg-indigo-50/60 dark:bg-indigo-950/40 border border-indigo-200/70 dark:border-indigo-800/60">
+                  <ShoppingBag className="w-4 h-4 text-indigo-600 dark:text-indigo-400 mx-auto mb-1" />
+                  <span className="text-[10px] text-slate-500 dark:text-slate-400 block">خرید و خدمات</span>
+                  <strong className="font-mono text-sm text-indigo-900 dark:text-indigo-200">
                     {toPersianDigits(selectedBackupModal.stats?.purchaseInvoicesCount ?? 0)}
                   </strong>
                 </div>
 
-                <div className="p-2.5 rounded-xl bg-amber-50/60 border border-amber-200/70">
-                  <HardDrive className="w-4 h-4 text-amber-600 mx-auto mb-1" />
-                  <span className="text-[10px] text-slate-500 block">رسید انبار</span>
-                  <strong className="font-mono text-sm text-amber-900">
+                <div className="p-2.5 rounded-xl bg-amber-50/60 dark:bg-amber-950/40 border border-amber-200/70 dark:border-amber-800/60">
+                  <HardDrive className="w-4 h-4 text-amber-600 dark:text-amber-400 mx-auto mb-1" />
+                  <span className="text-[10px] text-slate-500 dark:text-slate-400 block">رسید انبار</span>
+                  <strong className="font-mono text-sm text-amber-900 dark:text-amber-200">
                     {toPersianDigits(selectedBackupModal.stats?.inboundReceiptsCount ?? 0)}
                   </strong>
                 </div>
 
-                <div className="p-2.5 rounded-xl bg-purple-50/60 border border-purple-200/70 col-span-2 sm:col-span-1">
-                  <Users className="w-4 h-4 text-purple-600 mx-auto mb-1" />
-                  <span className="text-[10px] text-slate-500 block">مشتریان</span>
-                  <strong className="font-mono text-sm text-purple-900">
+                <div className="p-2.5 rounded-xl bg-purple-50/60 dark:bg-purple-950/40 border border-purple-200/70 dark:border-purple-800/60 col-span-2 sm:col-span-1">
+                  <Users className="w-4 h-4 text-purple-600 dark:text-purple-400 mx-auto mb-1" />
+                  <span className="text-[10px] text-slate-500 dark:text-slate-400 block">مشتریان</span>
+                  <strong className="font-mono text-sm text-purple-900 dark:text-purple-200">
                     {toPersianDigits(selectedBackupModal.stats?.customersCount ?? 0)}
                   </strong>
                 </div>
@@ -2555,8 +2555,8 @@ export const BackupManager: React.FC<BackupManagerProps> = ({
             </div>
 
             {/* Operations Section */}
-            <div className="space-y-2.5 pt-2 border-t border-slate-100">
-              <h4 className="text-xs font-bold text-slate-700">عملیات قابل انجام روی این نسخه:</h4>
+            <div className="space-y-2.5 pt-2 border-t border-slate-100 dark:border-slate-800">
+              <h4 className="text-xs font-bold text-slate-700 dark:text-slate-200">عملیات قابل انجام روی این نسخه:</h4>
 
               {/* Primary Action: Preview & Restore */}
               <button
@@ -2583,9 +2583,9 @@ export const BackupManager: React.FC<BackupManagerProps> = ({
                       selectedBackupModal.filename
                     );
                   }}
-                  className="py-2.5 px-3 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
+                  className="py-2.5 px-3 bg-emerald-50 dark:bg-emerald-950/50 hover:bg-emerald-100 dark:hover:bg-emerald-900/60 text-emerald-800 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800/70 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
                 >
-                  <Download className="w-4 h-4 text-emerald-600" />
+                  <Download className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
                   <span>دانلود فایل JSON</span>
                 </button>
 
@@ -2593,10 +2593,10 @@ export const BackupManager: React.FC<BackupManagerProps> = ({
                   type="button"
                   onClick={() => handleSendBackupToTelegram(selectedBackupModal.filename)}
                   disabled={sendingTelegramFile === selectedBackupModal.filename || actionLoading}
-                  className="py-2.5 px-3 bg-sky-50 hover:bg-sky-100 text-sky-800 border border-sky-200 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 transition-colors cursor-pointer disabled:opacity-50"
+                  className="py-2.5 px-3 bg-sky-50 dark:bg-sky-950/50 hover:bg-sky-100 dark:hover:bg-sky-900/60 text-sky-800 dark:text-sky-300 border border-sky-200 dark:border-sky-800/70 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 transition-colors cursor-pointer disabled:opacity-50"
                 >
                   <Send
-                    className={`w-4 h-4 text-sky-600 ${
+                    className={`w-4 h-4 text-sky-600 dark:text-sky-400 ${
                       sendingTelegramFile === selectedBackupModal.filename ? 'animate-bounce' : ''
                     }`}
                   />
@@ -2615,9 +2615,9 @@ export const BackupManager: React.FC<BackupManagerProps> = ({
                     setDeleteTarget({ filename: target.filename, label: target.label });
                   }}
                   disabled={actionLoading}
-                  className="py-2.5 px-3 bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
+                  className="py-2.5 px-3 bg-rose-50 dark:bg-rose-950/50 hover:bg-rose-100 dark:hover:bg-rose-900/60 text-rose-700 dark:text-rose-300 border border-rose-200 dark:border-rose-800/70 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
                 >
-                  <Trash2 className="w-4 h-4 text-rose-600" />
+                  <Trash2 className="w-4 h-4 text-rose-600 dark:text-rose-400" />
                   <span>حذف از سرور</span>
                 </button>
               </div>
@@ -2631,19 +2631,19 @@ export const BackupManager: React.FC<BackupManagerProps> = ({
       {/* ===================================================================== */}
       {deleteTarget && (
         <div className="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-white rounded-2xl max-w-md w-full p-5 sm:p-6 shadow-2xl border border-rose-200 space-y-4 animate-in fade-in zoom-in-95">
-            <div className="flex items-center gap-3 text-rose-600 border-b border-slate-100 pb-3">
-              <div className="p-2 rounded-xl bg-rose-50 border border-rose-200">
-                <Trash2 className="w-5 h-5 text-rose-600" />
+          <div className="bg-white dark:bg-slate-900 rounded-2xl max-w-md w-full p-5 sm:p-6 shadow-2xl border border-rose-200 dark:border-rose-800/70 space-y-4 animate-in fade-in zoom-in-95">
+            <div className="flex items-center gap-3 text-rose-600 dark:text-rose-400 border-b border-slate-100 dark:border-slate-800 pb-3">
+              <div className="p-2 rounded-xl bg-rose-50 dark:bg-rose-950/50 border border-rose-200 dark:border-rose-800/70">
+                <Trash2 className="w-5 h-5 text-rose-600 dark:text-rose-400" />
               </div>
               <div>
-                <h3 className="font-black text-sm text-slate-900">حذف فایل پشتیبان از سرور</h3>
-                <p className="text-[11px] text-slate-500 mt-0.5">{deleteTarget.label}</p>
+                <h3 className="font-black text-sm text-slate-900 dark:text-slate-100">حذف فایل پشتیبان از سرور</h3>
+                <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">{deleteTarget.label}</p>
               </div>
             </div>
 
-            <p className="text-xs text-slate-600 leading-relaxed">
-              آیا از حذف دائمی فایل پشتیبان <span className="font-mono font-bold text-slate-800">{deleteTarget.filename}</span> از آرشیو سرور اطمینان دارید؟
+            <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+              آیا از حذف دائمی فایل پشتیبان <span className="font-mono font-bold text-slate-800 dark:text-slate-100">{deleteTarget.filename}</span> از آرشیو سرور اطمینان دارید؟
             </p>
 
             <div className="flex gap-2 pt-2">
@@ -2659,7 +2659,7 @@ export const BackupManager: React.FC<BackupManagerProps> = ({
               <button
                 type="button"
                 onClick={() => setDeleteTarget(null)}
-                className="px-4 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl text-xs font-bold cursor-pointer"
+                className="px-4 py-2.5 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 rounded-xl text-xs font-bold cursor-pointer"
               >
                 انصراف
               </button>
@@ -2670,20 +2670,20 @@ export const BackupManager: React.FC<BackupManagerProps> = ({
 
       {showBulkDeleteModal && selectedBackupFiles.length > 0 && (
         <div className="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-white rounded-2xl max-w-md w-full p-5 sm:p-6 shadow-2xl border border-rose-200 space-y-4 animate-in fade-in zoom-in-95">
-            <div className="flex items-center gap-3 text-rose-600 border-b border-slate-100 pb-3">
-              <div className="p-2 rounded-xl bg-rose-50 border border-rose-200">
-                <Trash2 className="w-5 h-5 text-rose-600" />
+          <div className="bg-white dark:bg-slate-900 rounded-2xl max-w-md w-full p-5 sm:p-6 shadow-2xl border border-rose-200 dark:border-rose-800/70 space-y-4 animate-in fade-in zoom-in-95">
+            <div className="flex items-center gap-3 text-rose-600 dark:text-rose-400 border-b border-slate-100 dark:border-slate-800 pb-3">
+              <div className="p-2 rounded-xl bg-rose-50 dark:bg-rose-950/50 border border-rose-200 dark:border-rose-800/70">
+                <Trash2 className="w-5 h-5 text-rose-600 dark:text-rose-400" />
               </div>
               <div>
-                <h3 className="font-black text-sm text-slate-900">
+                <h3 className="font-black text-sm text-slate-900 dark:text-slate-100">
                   حذف گروهی نسخه‌های پشتیبان ({toPersianDigits(selectedBackupFiles.length)} فایل)
                 </h3>
-                <p className="text-[11px] text-slate-500 mt-0.5">پاکسازی آرشیو سرور</p>
+                <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">پاکسازی آرشیو سرور</p>
               </div>
             </div>
 
-            <p className="text-xs text-slate-600 leading-relaxed">
+            <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
               آیا از حذف دائمی <strong>{toPersianDigits(selectedBackupFiles.length)} نسخه پشتیبان انتخاب‌شده</strong> از آرشیو سرور اطمینان دارید؟
             </p>
 
@@ -2700,7 +2700,7 @@ export const BackupManager: React.FC<BackupManagerProps> = ({
               <button
                 type="button"
                 onClick={() => setShowBulkDeleteModal(false)}
-                className="px-4 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl text-xs font-bold cursor-pointer"
+                className="px-4 py-2.5 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 rounded-xl text-xs font-bold cursor-pointer"
               >
                 انصراف
               </button>
@@ -2714,24 +2714,24 @@ export const BackupManager: React.FC<BackupManagerProps> = ({
       {/* ===================================================================== */}
       {maintenanceAction && (
         <div className="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-white rounded-2xl max-w-md w-full p-5 sm:p-6 shadow-2xl border border-rose-200 space-y-4 animate-in fade-in zoom-in-95">
-            <div className="flex items-center gap-3 text-rose-600 border-b border-slate-100 pb-3">
-              <div className="p-2 rounded-xl bg-rose-50 border border-rose-200">
-                <AlertTriangle className="w-6 h-6 text-rose-600" />
+          <div className="bg-white dark:bg-slate-900 rounded-2xl max-w-md w-full p-5 sm:p-6 shadow-2xl border border-rose-200 dark:border-rose-800/70 space-y-4 animate-in fade-in zoom-in-95">
+            <div className="flex items-center gap-3 text-rose-600 dark:text-rose-400 border-b border-slate-100 dark:border-slate-800 pb-3">
+              <div className="p-2 rounded-xl bg-rose-50 dark:bg-rose-950/50 border border-rose-200 dark:border-rose-800/70">
+                <AlertTriangle className="w-6 h-6 text-rose-600 dark:text-rose-400" />
               </div>
               <div>
-                <h3 className="font-black text-sm text-slate-900">
+                <h3 className="font-black text-sm text-slate-900 dark:text-slate-100">
                   {maintenanceAction === 'clear_invoices'
                     ? 'تأیید پاکسازی فاکتورهای آزمایشی'
                     : maintenanceAction === 'reset_demo'
                     ? 'تأیید بارگذاری داده‌های نمونه (دمو)'
                     : 'تأیید بازنشانی کامل به تنظیمات کارخانه'}
                 </h3>
-                <p className="text-[11px] text-slate-500 mt-0.5">عملیات حساس مدیریتی</p>
+                <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">عملیات حساس مدیریتی</p>
               </div>
             </div>
 
-            <div className="p-3.5 rounded-xl bg-rose-50/60 border border-rose-200 text-xs text-rose-950 space-y-2 leading-relaxed">
+            <div className="p-3.5 rounded-xl bg-rose-50/60 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-800/70 text-xs text-rose-950 dark:text-rose-200 space-y-2 leading-relaxed">
               {maintenanceAction === 'clear_invoices' && (
                 <p>
                   تمامی <strong>{toPersianDigits(liveStats.invoicesCount)} فاکتور فروش</strong> ثبت‌شده پاک خواهند شد، اما لیست کالاها، موجودی انبار و مشتریان بدون تغییر حفظ می‌شوند.
@@ -2747,7 +2747,7 @@ export const BackupManager: React.FC<BackupManagerProps> = ({
                   کلیه اطلاعات کالاها، مشتریان، فاکتورهای فروش و خرید و گردش انبار پاک شده و تنظیمات به حالت اولیه کارخانه بازمی‌گردد.
                 </p>
               )}
-              <p className="text-[11px] text-emerald-800 font-bold bg-white p-2 rounded-lg border border-emerald-200">
+              <p className="text-[11px] text-emerald-800 dark:text-emerald-300 font-bold bg-white dark:bg-slate-900 p-2 rounded-lg border border-emerald-200 dark:border-emerald-800/70">
                 🛡️ قبل از اجرای این عملیات، سیستم به‌طور خودکار یک نسخه پشتیبان کامل در آرشیو سرور ثبت می‌کند تا در صورت نیاز بتوانید اطلاعات فعلی را بازگردانی کنید.
               </p>
             </div>
@@ -2770,7 +2770,7 @@ export const BackupManager: React.FC<BackupManagerProps> = ({
                 type="button"
                 onClick={() => setMaintenanceAction(null)}
                 disabled={actionLoading}
-                className="px-4 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl text-xs font-bold cursor-pointer"
+                className="px-4 py-2.5 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 rounded-xl text-xs font-bold cursor-pointer"
               >
                 انصراف
               </button>
@@ -2784,22 +2784,22 @@ export const BackupManager: React.FC<BackupManagerProps> = ({
       {/* ===================================================================== */}
       {showSqlModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs">
-          <div className="bg-white rounded-2xl max-w-lg w-full p-5 sm:p-6 shadow-2xl border border-slate-200 space-y-4 animate-in fade-in zoom-in-95">
-            <div className="flex items-center gap-3 text-blue-700">
-              <div className="p-2.5 bg-blue-100 rounded-xl">
-                <FileCode className="w-6 h-6 text-blue-600" />
+          <div className="bg-white dark:bg-slate-900 rounded-2xl max-w-lg w-full p-5 sm:p-6 shadow-2xl border border-slate-200 dark:border-slate-700/80 space-y-4 animate-in fade-in zoom-in-95">
+            <div className="flex items-center gap-3 text-blue-700 dark:text-blue-300">
+              <div className="p-2.5 bg-blue-100 dark:bg-blue-950/70 rounded-xl">
+                <FileCode className="w-6 h-6 text-blue-600 dark:text-blue-400" />
               </div>
               <div>
-                <h4 className="font-black text-slate-800 text-base">بازیابی و اجرای فایل اسکریپت SQL</h4>
-                <p className="text-xs text-slate-500 font-mono" dir="ltr">{sqlFileName}</p>
+                <h4 className="font-black text-slate-800 dark:text-slate-100 text-base">بازیابی و اجرای فایل اسکریپت SQL</h4>
+                <p className="text-xs text-slate-500 dark:text-slate-400 font-mono" dir="ltr">{sqlFileName}</p>
               </div>
             </div>
 
-            <div className="bg-blue-50/60 border border-blue-200/80 rounded-xl p-3.5 space-y-2 text-xs text-blue-900 leading-relaxed">
+            <div className="bg-blue-50/60 dark:bg-blue-950/40 border border-blue-200/80 dark:border-blue-800/70 rounded-xl p-3.5 space-y-2 text-xs text-blue-900 dark:text-blue-200 leading-relaxed">
               <p className="font-bold">
                 آیا از اجرای این اسکریپت بر روی پایگاه‌داده PostgreSQL (mana_db) اطمینان دارید؟
               </p>
-              <div className="bg-white p-2.5 rounded-lg border border-blue-200 text-[11px] space-y-1">
+              <div className="bg-white dark:bg-slate-900 p-2.5 rounded-lg border border-blue-200 dark:border-blue-800/70 text-[11px] space-y-1">
                 <p><strong>نام فایل:</strong> {sqlFileName}</p>
                 <p><strong>حجم اسکریپت:</strong> {toPersianDigits(Math.round(sqlFileContent.length / 1024))} کیلوبایت</p>
                 <p><strong>تعداد سطرهای اسکریپت:</strong> {toPersianDigits(sqlFileContent.split('\n').length)} سطر</p>
@@ -2807,7 +2807,7 @@ export const BackupManager: React.FC<BackupManagerProps> = ({
               <div className="p-2 bg-slate-900 text-emerald-400 font-mono text-[10px] rounded-lg max-h-24 overflow-y-auto" dir="ltr">
                 {sqlFileContent.slice(0, 350)}...
               </div>
-              <p className="text-[11px] text-amber-800 font-medium">
+              <p className="text-[11px] text-amber-800 dark:text-amber-300 font-medium">
                 ⚠️ <strong>تراکنش امن:</strong> اجرای این فایل دستورات SQL را در قالب یک تراکنش اتمیک بر روی دیتابیس اعمال می‌کند و در صورت بروز خطا، تغییرات به‌طور کامل لغو (Rollback) می‌گردد.
               </p>
             </div>
@@ -2833,7 +2833,7 @@ export const BackupManager: React.FC<BackupManagerProps> = ({
                   setSqlFileContent('');
                   setSqlFileName('');
                 }}
-                className="px-4 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl text-xs font-bold cursor-pointer"
+                className="px-4 py-2.5 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 rounded-xl text-xs font-bold cursor-pointer"
               >
                 انصراف
               </button>

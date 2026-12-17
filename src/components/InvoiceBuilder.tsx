@@ -1924,10 +1924,10 @@ export const InvoiceBuilder: React.FC<InvoiceBuilderProps> = ({
       {/* ========================================================================= */}
       <div
         id="invoice-builder-mobile-card"
-        className="lg:hidden max-w-xl mx-auto w-full flex flex-col bg-white rounded-2xl sm:rounded-3xl border border-slate-200/90 shadow-sm overflow-hidden min-h-[calc(100dvh-5rem)] flex-1"
+        className="lg:hidden max-w-xl mx-auto w-full flex flex-col bg-white dark:bg-slate-900 rounded-2xl sm:rounded-3xl border border-slate-200/90 dark:border-slate-700/80 shadow-sm overflow-hidden min-h-[calc(100dvh-5rem)] flex-1"
       >
         {/* ================= 1. TOP HEADER (TWO ROWS ON MOBILE) ================= */}
-        <div className="border-b border-slate-200/90 bg-white sticky top-0 z-20 shrink-0 shadow-2xs">
+        <div className="border-b border-slate-200/90 dark:border-slate-700/80 bg-white dark:bg-slate-900 sticky top-0 z-20 shrink-0 shadow-2xs">
           {/* Row 1: Back Button, Hamburger, Title, Invoice # & Type Switcher */}
           <div className="flex items-center justify-between px-3 pt-2.5 pb-2 border-b border-slate-100/80">
             {/* Title & Document Identity */}
@@ -1939,7 +1939,7 @@ export const InvoiceBuilder: React.FC<InvoiceBuilderProps> = ({
                   onClick={onToggleSidebar}
                   title="منوی سایدبار برنامه"
                   aria-label="دکمه همبرگری سایدبار"
-                  className="w-8 h-8 rounded-xl border border-slate-200 hover:bg-slate-100 flex items-center justify-center text-slate-700 transition-colors shrink-0 cursor-pointer active:scale-95"
+                  className="w-8 h-8 rounded-xl border border-slate-200 dark:border-slate-700/80 hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center justify-center text-slate-700 dark:text-slate-200 transition-colors shrink-0 cursor-pointer active:scale-95"
                 >
                   <Menu className="w-4 h-4" />
                 </button>
@@ -1949,20 +1949,20 @@ export const InvoiceBuilder: React.FC<InvoiceBuilderProps> = ({
                   type="button"
                   onClick={onCancel}
                   title="بازگشت"
-                  className="w-8 h-8 rounded-xl border border-slate-200 hover:bg-slate-100 flex items-center justify-center text-slate-600 transition-colors shrink-0 cursor-pointer active:scale-95"
+                  className="w-8 h-8 rounded-xl border border-slate-200 dark:border-slate-700/80 hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center justify-center text-slate-600 dark:text-slate-300 transition-colors shrink-0 cursor-pointer active:scale-95"
                 >
                   <ArrowRight className="w-4 h-4" />
                 </button>
               )}
               <div className="flex items-center gap-1.5 min-w-0">
-                <h1 className="text-sm sm:text-base font-black text-slate-900 tracking-tight whitespace-nowrap">
+                <h1 className="text-sm sm:text-base font-black text-slate-900 dark:text-slate-100 tracking-tight whitespace-nowrap">
                   {isEditing ? 'ویرایش فاکتور فروش' : isProforma ? 'پیش‌فاکتور فروش' : 'صدور فاکتور فروش'}
                 </h1>
-                <span className="text-[11px] font-mono font-bold bg-slate-100 text-slate-700 px-1.5 py-0.2 rounded-md border border-slate-200/60 shrink-0">
+                <span className="text-[11px] font-mono font-bold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 px-1.5 py-0.2 rounded-md border border-slate-200/60 dark:border-slate-700/60 shrink-0">
                   #{invoiceNumber}
                 </span>
                 {isProforma && (
-                  <span className="text-[10px] bg-indigo-50 text-indigo-700 font-bold px-1.5 py-0.2 rounded-md border border-indigo-200 shrink-0">
+                  <span className="text-[10px] bg-indigo-50 dark:bg-indigo-950/50 text-indigo-700 dark:text-indigo-300 font-bold px-1.5 py-0.2 rounded-md border border-indigo-200 dark:border-indigo-800/70 shrink-0">
                     پیش‌نویس
                   </span>
                 )}
@@ -1973,18 +1973,18 @@ export const InvoiceBuilder: React.FC<InvoiceBuilderProps> = ({
           </div>
 
           {/* Row 2: Date, Print Template & Action Buttons */}
-          <div className="flex items-center justify-between px-3 py-1.5 bg-slate-50/70">
+          <div className="flex items-center justify-between px-3 py-1.5 bg-slate-50/70 dark:bg-slate-800/60">
             {/* Meta Info: Date */}
-            <div className="flex items-center gap-1.5 text-[10px] text-slate-500 font-medium">
+            <div className="flex items-center gap-1.5 text-[10px] text-slate-500 dark:text-slate-400 font-medium">
               <button
                 type="button"
                 onClick={() => setIsDateModalOpen(true)}
-                className="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg bg-white hover:bg-emerald-50 active:scale-95 border border-slate-200 hover:border-emerald-400 text-slate-700 hover:text-emerald-800 font-bold transition-all cursor-pointer shadow-2xs group"
+                className="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg bg-white dark:bg-slate-900 hover:bg-emerald-50 dark:hover:bg-emerald-950/60 active:scale-95 border border-slate-200 dark:border-slate-700/80 hover:border-emerald-400 dark:hover:border-emerald-600 text-slate-700 dark:text-slate-200 hover:text-emerald-800 dark:hover:text-emerald-200 font-bold transition-all cursor-pointer shadow-2xs group"
                 title="کلیک برای تغییر تاریخ فاکتور یا پیش‌فاکتور"
               >
-                <Calendar className="w-3 h-3 text-emerald-600 group-hover:scale-110 transition-transform" />
-                <span className="font-mono font-bold text-slate-800 group-hover:text-emerald-900">{toPersianDigits(invoiceDate)}</span>
-                <Pencil className="w-2.5 h-2.5 text-slate-400 group-hover:text-emerald-600" />
+                <Calendar className="w-3 h-3 text-emerald-600 dark:text-emerald-400 group-hover:scale-110 transition-transform" />
+                <span className="font-mono font-bold text-slate-800 dark:text-slate-100 group-hover:text-emerald-900">{toPersianDigits(invoiceDate)}</span>
+                <Pencil className="w-2.5 h-2.5 text-slate-400 group-hover:text-emerald-600 dark:group-hover:text-emerald-400" />
               </button>
             </div>
 
@@ -1997,7 +1997,7 @@ export const InvoiceBuilder: React.FC<InvoiceBuilderProps> = ({
                 onClick={() => setIsSearchOpen(!isSearchOpen)}
                 title="جستجوی اقلام داخل فاکتور"
                 className={`h-7 px-2 rounded-lg flex items-center gap-1 text-[11px] font-bold transition-all cursor-pointer border ${
-                  isSearchOpen ? 'bg-sky-100 text-sky-700 border-sky-300' : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-100'
+                  isSearchOpen ? 'bg-sky-100 dark:bg-sky-950/70 text-sky-700 dark:text-sky-300 border-sky-300 dark:border-sky-700/80' : 'bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700/80 hover:bg-slate-100 dark:hover:bg-slate-800'
                 }`}
               >
                 <Search className="w-3.5 h-3.5 stroke-[2.2]" />
@@ -2011,9 +2011,9 @@ export const InvoiceBuilder: React.FC<InvoiceBuilderProps> = ({
                 onClick={() => setIsSettingsModalOpen(true)}
                 title="مشخصات سند و قالب"
                 aria-label="مشخصات سند و قالب"
-                className="w-7 h-7 rounded-lg bg-slate-100 hover:bg-slate-200 active:scale-95 text-slate-700 border border-slate-200/80 flex items-center justify-center transition-all cursor-pointer shrink-0"
+                className="w-7 h-7 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 active:scale-95 text-slate-700 dark:text-slate-200 border border-slate-200/80 dark:border-slate-700/80 flex items-center justify-center transition-all cursor-pointer shrink-0"
               >
-                <Settings className="w-3.5 h-3.5 text-slate-700" />
+                <Settings className="w-3.5 h-3.5 text-slate-700 dark:text-slate-200" />
               </button>
 
               {/* Continue to checkout top button */}
@@ -2033,21 +2033,21 @@ export const InvoiceBuilder: React.FC<InvoiceBuilderProps> = ({
 
         {/* Quick In-Invoice Search Input (Collapsible) */}
         {isSearchOpen && (
-          <div className="px-3 py-2 bg-slate-50 border-b border-slate-200 flex items-center gap-2 animate-in fade-in">
+          <div className="px-3 py-2 bg-slate-50 dark:bg-slate-800/70 border-b border-slate-200 dark:border-slate-700/80 flex items-center gap-2 animate-in fade-in">
             <Search className="w-4 h-4 text-slate-400 shrink-0" />
             <input
               type="text"
               value={filterQuery}
               onChange={(e) => setFilterQuery(e.target.value)}
               placeholder="جستجو بین اقلام فاکتور..."
-              className="w-full bg-white border border-slate-200 rounded-lg px-2.5 py-1.5 text-xs text-slate-800 focus:outline-none focus:ring-1 focus:ring-emerald-500"
+              className="w-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700/80 rounded-lg px-2.5 py-1.5 text-xs text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-1 focus:ring-emerald-500"
               autoFocus
             />
             {filterQuery && (
               <button
                 type="button"
                 onClick={() => setFilterQuery('')}
-                className="text-slate-400 hover:text-slate-600"
+                className="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200"
               >
                 <X className="w-3.5 h-3.5" />
               </button>
@@ -2057,15 +2057,15 @@ export const InvoiceBuilder: React.FC<InvoiceBuilderProps> = ({
 
         {/* ================= 1.8. OFFICIAL SELLER BANNER (MOBILE) ================= */}
         {invoiceType === 'official' && (
-          <div className="px-3.5 py-2.5 bg-gradient-to-r from-emerald-50 via-teal-50 to-white border-b-2 border-emerald-300/80 text-xs shrink-0 space-y-2">
+          <div className="px-3.5 py-2.5 bg-gradient-to-r from-emerald-50 dark:from-emerald-950/50 via-teal-50 dark:via-teal-950/40 to-white dark:to-slate-900 border-b-2 border-emerald-300/80 text-xs shrink-0 space-y-2">
             <div className="flex items-center justify-between gap-2">
               <div className="flex items-center gap-2 min-w-0">
                 <div className="w-6 h-6 rounded-lg bg-emerald-600 text-white flex items-center justify-center shrink-0">
                   <Building2 className="w-3.5 h-3.5" />
                 </div>
                 <div className="truncate">
-                  <span className="text-[10px] text-emerald-800 font-bold ml-1">فروشنده رسمی:</span>
-                  <span className="font-black text-slate-900 truncate">
+                  <span className="text-[10px] text-emerald-800 dark:text-emerald-300 font-bold ml-1">فروشنده رسمی:</span>
+                  <span className="font-black text-slate-900 dark:text-slate-100 truncate">
                     {officialSellerName || settings.sellerName || settings.storeName || 'ثبت نشده'}
                   </span>
                 </div>
@@ -2074,36 +2074,36 @@ export const InvoiceBuilder: React.FC<InvoiceBuilderProps> = ({
                 <button
                   type="button"
                   onClick={() => setIsOfficialSellerModalOpen(true)}
-                  className="text-[10px] font-black text-emerald-800 hover:text-emerald-950 bg-emerald-100/90 hover:bg-emerald-200 px-2.5 py-1 rounded-lg border border-emerald-300 shadow-2xs shrink-0 cursor-pointer active:scale-95 transition-all flex items-center gap-1"
+                  className="text-[10px] font-black text-emerald-800 dark:text-emerald-300 hover:text-emerald-950 bg-emerald-100/90 dark:bg-emerald-950/70 hover:bg-emerald-200 dark:hover:bg-emerald-900/70 px-2.5 py-1 rounded-lg border border-emerald-300 dark:border-emerald-700/80 shadow-2xs shrink-0 cursor-pointer active:scale-95 transition-all flex items-center gap-1"
                 >
-                  <Pencil className="w-2.5 h-2.5 text-emerald-700" />
+                  <Pencil className="w-2.5 h-2.5 text-emerald-700 dark:text-emerald-300" />
                   <span>ویرایش مشخصات</span>
                 </button>
               </div>
             </div>
 
-            <div className="grid grid-cols-2 gap-x-2.5 gap-y-1 pt-1.5 border-t border-emerald-200/60 text-[10px] text-slate-600">
+            <div className="grid grid-cols-2 gap-x-2.5 gap-y-1 pt-1.5 border-t border-emerald-200/60 text-[10px] text-slate-600 dark:text-slate-300">
               <div>
                 <span className="text-slate-400 ml-1">شماره اقتصادی:</span>
-                <b className="font-mono text-slate-800 font-bold" dir="ltr">
+                <b className="font-mono text-slate-800 dark:text-slate-100 font-bold" dir="ltr">
                   {officialEconomicCode || settings.economicCode ? toPersianDigits(officialEconomicCode || settings.economicCode) : 'ثبت نشده'}
                 </b>
               </div>
               <div>
                 <span className="text-slate-400 ml-1">شماره ثبت:</span>
-                <b className="font-mono text-slate-800 font-bold" dir="ltr">
+                <b className="font-mono text-slate-800 dark:text-slate-100 font-bold" dir="ltr">
                   {officialRegistrationNumber || settings.registrationNumber ? toPersianDigits(officialRegistrationNumber || settings.registrationNumber) : (settings.nationalCode ? toPersianDigits(settings.nationalCode) : 'ثبت نشده')}
                 </b>
               </div>
               <div>
                 <span className="text-slate-400 ml-1">شماره تلفن:</span>
-                <b className="font-mono text-slate-800 font-bold" dir="ltr">
+                <b className="font-mono text-slate-800 dark:text-slate-100 font-bold" dir="ltr">
                   {(officialPhone || settings.phone || settings.mobile) ? toPersianDigits(officialPhone || settings.phone || settings.mobile) : 'ثبت نشده'}
                 </b>
               </div>
               <div className="truncate">
                 <span className="text-slate-400 ml-1">آدرس:</span>
-                <span className="text-slate-800 font-medium truncate" title={officialAddress || settings.address}>
+                <span className="text-slate-800 dark:text-slate-100 font-medium truncate" title={officialAddress || settings.address}>
                   {officialAddress || settings.address || 'ثبت نشده'}
                 </span>
               </div>
@@ -2112,25 +2112,25 @@ export const InvoiceBuilder: React.FC<InvoiceBuilderProps> = ({
         )}
 
         {/* ================= 2. SUB-BAR: CUSTOMER SELECTOR & PRICING TIER ================= */}
-        <div className="flex items-center justify-between gap-2 px-3.5 py-2.5 border-b border-slate-100 bg-slate-50/70 shrink-0">
+        <div className="flex items-center justify-between gap-2 px-3.5 py-2.5 border-b border-slate-100 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/60 shrink-0">
           {/* Customer Selection Target */}
           <div
             id="btn-customer-selector"
             onClick={() => setIsCustomerModalOpen(true)}
             className="flex items-center gap-2 cursor-pointer group select-none min-w-0 flex-1"
           >
-            <div className="w-8 h-8 rounded-xl bg-slate-900 text-white flex items-center justify-center shrink-0 group-hover:bg-emerald-600 transition-colors shadow-2xs">
+            <div className="w-8 h-8 rounded-xl bg-slate-900 dark:bg-slate-800 text-white flex items-center justify-center shrink-0 group-hover:bg-emerald-600 transition-colors shadow-2xs">
               <Contact className="w-4 h-4 stroke-[2]" />
             </div>
 
             <div className="min-w-0">
               <div className="flex items-center gap-1.5 flex-wrap">
                 <span className="text-xs text-slate-400 font-medium">مشتری:</span>
-                <span className="text-xs sm:text-sm font-black text-slate-900 group-hover:text-emerald-700 transition-colors truncate">
+                <span className="text-xs sm:text-sm font-black text-slate-900 dark:text-slate-100 group-hover:text-emerald-700 dark:group-hover:text-emerald-300 transition-colors truncate">
                   {customerName || 'مشتری متفرقه / گذری'}
                 </span>
                 {customerPhone && (
-                  <span className="text-[11px] text-slate-700 font-mono font-bold bg-slate-100 px-1.5 py-0.5 rounded border border-slate-200/80" dir="ltr">
+                  <span className="text-[11px] text-slate-700 dark:text-slate-200 font-mono font-bold bg-slate-100 dark:bg-slate-800 px-1.5 py-0.5 rounded border border-slate-200/80 dark:border-slate-700/80" dir="ltr">
                     {customerPhone}
                   </span>
                 )}
@@ -2146,7 +2146,7 @@ export const InvoiceBuilder: React.FC<InvoiceBuilderProps> = ({
               className={`w-8 h-8 rounded-xl border transition-all cursor-pointer flex items-center justify-center shrink-0 ${
                 pricingTier === 'colleague'
                   ? 'bg-indigo-600 text-white border-indigo-600 shadow-2xs'
-                  : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-100'
+                  : 'bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700/80 hover:bg-slate-100 dark:hover:bg-slate-800'
               }`}
               title={
                 pricingTier === 'colleague'
@@ -2166,7 +2166,7 @@ export const InvoiceBuilder: React.FC<InvoiceBuilderProps> = ({
             <button
               type="button"
               onClick={() => setIsCustomerModalOpen(true)}
-              className="px-2.5 py-1 rounded-lg border border-slate-200 bg-white hover:bg-slate-100 text-slate-700 text-[11px] font-bold transition-colors cursor-pointer shrink-0"
+              className="px-2.5 py-1 rounded-lg border border-slate-200 dark:border-slate-700/80 bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 text-[11px] font-bold transition-colors cursor-pointer shrink-0"
             >
               تغییر
             </button>
@@ -2174,7 +2174,7 @@ export const InvoiceBuilder: React.FC<InvoiceBuilderProps> = ({
         </div>
 
         {/* ================= 2.5. MOBILE FAST PRODUCT SEARCH & SCAN BAR ================= */}
-        <div className="p-2.5 sm:p-3 bg-white border-b border-slate-100 relative shrink-0">
+        <div className="p-2.5 sm:p-3 bg-white dark:bg-slate-900 border-b border-slate-100 dark:border-slate-800 relative shrink-0">
           <div className="flex items-center gap-2">
             <div className="relative flex-1 min-w-0">
               <Search className="w-4 h-4 text-slate-400 absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none" />
@@ -2183,13 +2183,13 @@ export const InvoiceBuilder: React.FC<InvoiceBuilderProps> = ({
                 value={mobileProductSearch}
                 onChange={(e) => setMobileProductSearch(e.target.value)}
                 placeholder="جستجوی سریع نام، کد یا بارکد کالا..."
-                className="w-full bg-slate-50 hover:bg-slate-100/70 focus:bg-white border border-slate-200 rounded-xl pr-9 pl-8 py-2 text-xs font-medium placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 transition-all"
+                className="w-full bg-slate-50 dark:bg-slate-800/70 hover:bg-slate-100/70 focus:bg-white dark:focus:bg-slate-900 border border-slate-200 dark:border-slate-700/80 rounded-xl pr-9 pl-8 py-2 text-xs font-medium placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 transition-all"
               />
               {mobileProductSearch && (
                 <button
                   type="button"
                   onClick={() => setMobileProductSearch('')}
-                  className="absolute left-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 p-0.5 cursor-pointer"
+                  className="absolute left-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 p-0.5 cursor-pointer"
                   title="پاک کردن جستجو"
                 >
                   <X className="w-3.5 h-3.5" />
@@ -2201,7 +2201,7 @@ export const InvoiceBuilder: React.FC<InvoiceBuilderProps> = ({
               type="button"
               id="btn-mobile-open-catalog-top"
               onClick={() => setIsProductCatalogOpen(true)}
-              className="px-2.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs flex items-center gap-1 shrink-0 active:scale-95 shadow-xs cursor-pointer"
+              className="px-2.5 py-2 rounded-xl bg-slate-900 dark:bg-slate-800 hover:bg-slate-800 text-white font-bold text-xs flex items-center gap-1 shrink-0 active:scale-95 shadow-xs cursor-pointer"
               title="مشاهده کاتالوگ انبار"
             >
               <Package className="w-3.5 h-3.5 text-emerald-400" />
@@ -2212,19 +2212,19 @@ export const InvoiceBuilder: React.FC<InvoiceBuilderProps> = ({
               type="button"
               id="btn-mobile-open-service-top"
               onClick={() => setIsServiceModalOpen(true)}
-              className="px-2.5 py-2 rounded-xl bg-purple-50 hover:bg-purple-100 text-purple-900 border border-purple-200 font-bold text-xs flex items-center gap-1 shrink-0 active:scale-95 cursor-pointer"
+              className="px-2.5 py-2 rounded-xl bg-purple-50 dark:bg-purple-950/50 hover:bg-purple-100 dark:hover:bg-purple-900/60 text-purple-900 dark:text-purple-200 border border-purple-200 dark:border-purple-800/70 font-bold text-xs flex items-center gap-1 shrink-0 active:scale-95 cursor-pointer"
               title="ثبت خدمات یا آیتم متفرقه"
             >
-              <Shapes className="w-3.5 h-3.5 text-purple-600" />
+              <Shapes className="w-3.5 h-3.5 text-purple-600 dark:text-purple-400" />
               <span className="text-[11px]">خدمات</span>
             </button>
           </div>
 
           {/* Instant Dropdown Search Results */}
           {mobileProductSearch.trim() && (
-            <div className="absolute left-2.5 right-2.5 top-full mt-1.5 bg-white rounded-2xl shadow-xl border border-slate-200 z-30 overflow-hidden max-h-72 overflow-y-auto animate-in fade-in duration-100">
+            <div className="absolute left-2.5 right-2.5 top-full mt-1.5 bg-white dark:bg-slate-900 rounded-2xl shadow-xl border border-slate-200 dark:border-slate-700/80 z-30 overflow-hidden max-h-72 overflow-y-auto animate-in fade-in duration-100">
               {mobileSearchResults.length > 0 ? (
-                <div className="divide-y divide-slate-100">
+                <div className="divide-y divide-slate-100 dark:divide-slate-800">
                   {mobileSearchResults.map((prod) => {
                     const effectivePrice = getEffectiveProductPrice(prod, undefined, pricingTier);
                     const effectiveStock = getProductEffectiveStock(prod);
@@ -2238,17 +2238,17 @@ export const InvoiceBuilder: React.FC<InvoiceBuilderProps> = ({
                           setMobileProductSearch('');
                         }}
                         className={`px-3.5 py-2.5 flex items-center justify-between gap-3 cursor-pointer transition-colors ${
-                          isInList ? 'bg-emerald-50/50 active:bg-rose-50/60' : 'active:bg-emerald-50/70 hover:bg-slate-50'
+                          isInList ? 'bg-emerald-50/50 dark:bg-emerald-950/35 active:bg-rose-50/60' : 'active:bg-emerald-50/70 hover:bg-slate-50 dark:hover:bg-slate-800/70'
                         }`}
                       >
                         <div className="flex-1 min-w-0">
-                          <div className="font-bold text-[13px] text-slate-900 truncate">{prod.name}</div>
-                          <div className="flex items-center gap-1.5 text-[11px] text-slate-500 mt-0.5">
-                            <span className="font-mono tabular-nums font-bold text-slate-800">
+                          <div className="font-bold text-[13px] text-slate-900 dark:text-slate-100 truncate">{prod.name}</div>
+                          <div className="flex items-center gap-1.5 text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">
+                            <span className="font-mono tabular-nums font-bold text-slate-800 dark:text-slate-100">
                               {formatPrice(effectivePrice, '')} {settings.currency}
                             </span>
                             <span className="text-slate-300">·</span>
-                            <span className={`font-mono tabular-nums ${isOutOfStock ? 'text-rose-600 font-semibold' : 'text-slate-500'}`}>
+                            <span className={`font-mono tabular-nums ${isOutOfStock ? 'text-rose-600 dark:text-rose-400 font-semibold' : 'text-slate-500 dark:text-slate-400'}`}>
                               {isOutOfStock ? 'ناموجود' : `موجودی ${toPersianDigits(effectiveStock)}`}
                             </span>
                             {prod.code && (
@@ -2277,7 +2277,7 @@ export const InvoiceBuilder: React.FC<InvoiceBuilderProps> = ({
                   })}
                 </div>
               ) : (
-                <div className="p-3.5 flex items-center justify-between gap-2 text-xs text-slate-500">
+                <div className="p-3.5 flex items-center justify-between gap-2 text-xs text-slate-500 dark:text-slate-400">
                   <span className="truncate">کالایی با «{mobileProductSearch.trim()}» یافت نشد</span>
                   {canEditCatalogProducts && (
                     <button
@@ -2287,7 +2287,7 @@ export const InvoiceBuilder: React.FC<InvoiceBuilderProps> = ({
                         setMobileProductSearch('');
                         handleOpenCreateCatalogProduct(term);
                       }}
-                      className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-slate-900 text-white font-bold text-[11px] shrink-0 whitespace-nowrap cursor-pointer"
+                      className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-slate-900 dark:bg-slate-800 text-white font-bold text-[11px] shrink-0 whitespace-nowrap cursor-pointer"
                     >
                       <Plus className="w-3.5 h-3.5" />
                       <span>تعریف کالا</span>
@@ -2303,7 +2303,7 @@ export const InvoiceBuilder: React.FC<InvoiceBuilderProps> = ({
 
         {/* Error banner */}
         {errorMessage && (
-          <div className="mx-3 my-2 p-2.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-800 text-xs flex items-center gap-2 animate-in fade-in shrink-0">
+          <div className="mx-3 my-2 p-2.5 rounded-xl bg-rose-50 dark:bg-rose-950/50 border border-rose-200 dark:border-rose-800/70 text-rose-800 dark:text-rose-300 text-xs flex items-center gap-2 animate-in fade-in shrink-0">
             <AlertTriangle className="w-4 h-4 text-rose-500 shrink-0" />
             <span className="flex-1">{errorMessage}</span>
             <button
@@ -2321,12 +2321,12 @@ export const InvoiceBuilder: React.FC<InvoiceBuilderProps> = ({
           {displayedItems.length === 0 ? (
             /* INTERACTIVE FRIENDLY EMPTY STATE */
             <div className="flex-1 flex flex-col items-center justify-center text-center py-12 px-4 space-y-4">
-              <div className="w-16 h-16 rounded-3xl bg-slate-100 text-slate-400 flex items-center justify-center shadow-xs">
+              <div className="w-16 h-16 rounded-3xl bg-slate-100 dark:bg-slate-800 text-slate-400 flex items-center justify-center shadow-xs">
                 <ShoppingBag className="w-8 h-8 stroke-[1.5]" />
               </div>
 
               <div className="space-y-1 max-w-xs">
-                <h3 className="text-sm sm:text-base font-extrabold text-slate-800">
+                <h3 className="text-sm sm:text-base font-extrabold text-slate-800 dark:text-slate-100">
                   فاکتور فروش در حال حاضر خالی است
                 </h3>
                 <p className="text-xs text-slate-400 leading-relaxed">
@@ -2339,7 +2339,7 @@ export const InvoiceBuilder: React.FC<InvoiceBuilderProps> = ({
                   type="button"
                   id="btn-mobile-empty-catalog"
                   onClick={() => setIsProductCatalogOpen(true)}
-                  className="flex-1 py-2.5 px-3 bg-slate-900 hover:bg-slate-800 active:scale-95 text-white font-extrabold text-xs rounded-xl shadow-xs flex items-center justify-center gap-1.5 cursor-pointer transition-all"
+                  className="flex-1 py-2.5 px-3 bg-slate-900 dark:bg-slate-800 hover:bg-slate-800 active:scale-95 text-white font-extrabold text-xs rounded-xl shadow-xs flex items-center justify-center gap-1.5 cursor-pointer transition-all"
                 >
                   <Package className="w-4 h-4 text-emerald-400" />
                   <span>انتخاب کالا از انبار</span>
@@ -2349,9 +2349,9 @@ export const InvoiceBuilder: React.FC<InvoiceBuilderProps> = ({
                   type="button"
                   id="btn-mobile-empty-service"
                   onClick={() => setIsServiceModalOpen(true)}
-                  className="py-2.5 px-3 bg-purple-50 hover:bg-purple-100 active:scale-95 text-purple-900 font-extrabold text-xs rounded-xl border border-purple-200 flex items-center justify-center gap-1 cursor-pointer transition-all"
+                  className="py-2.5 px-3 bg-purple-50 dark:bg-purple-950/50 hover:bg-purple-100 dark:hover:bg-purple-900/60 active:scale-95 text-purple-900 dark:text-purple-200 font-extrabold text-xs rounded-xl border border-purple-200 dark:border-purple-800/70 flex items-center justify-center gap-1 cursor-pointer transition-all"
                 >
-                  <Shapes className="w-4 h-4 text-purple-600" />
+                  <Shapes className="w-4 h-4 text-purple-600 dark:text-purple-400" />
                   <span>آیتم خدماتی</span>
                 </button>
               </div>
@@ -2361,18 +2361,18 @@ export const InvoiceBuilder: React.FC<InvoiceBuilderProps> = ({
             <div className="space-y-2.5 pb-2">
               {items.length > 1 && (
                 <div className="flex items-center justify-between gap-2 px-1 pb-1">
-                  <div className="flex items-center gap-1.5 text-xs text-slate-600 font-bold">
+                  <div className="flex items-center gap-1.5 text-xs text-slate-600 dark:text-slate-300 font-bold">
                     <span>اقلام فاکتور:</span>
-                    <span className="font-extrabold text-slate-900 bg-slate-100 px-2 py-0.5 rounded-md font-mono">
+                    <span className="font-extrabold text-slate-900 dark:text-slate-100 bg-slate-100 dark:bg-slate-800 px-2 py-0.5 rounded-md font-mono">
                       {toPersianDigits(items.length)} قلم
                     </span>
                   </div>
                   <button
                     type="button"
                     onClick={() => setIsReorderModalOpen(true)}
-                    className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 font-extrabold text-xs border border-indigo-200/80 active:scale-95 transition-all cursor-pointer shadow-2xs"
+                    className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-indigo-50 dark:bg-indigo-950/50 hover:bg-indigo-100 dark:hover:bg-indigo-900/60 text-indigo-700 dark:text-indigo-300 font-extrabold text-xs border border-indigo-200/80 dark:border-indigo-800/70 active:scale-95 transition-all cursor-pointer shadow-2xs"
                   >
-                    <ArrowUpDown className="w-3.5 h-3.5 text-indigo-600" />
+                    <ArrowUpDown className="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400" />
                     <span>جابجایی و ترتیب ردیف‌ها</span>
                   </button>
                 </div>
@@ -2392,18 +2392,18 @@ export const InvoiceBuilder: React.FC<InvoiceBuilderProps> = ({
                     onDrop={() => handleDrop(actualIndex)}
                     onDragEnd={handleDragEnd}
                     className={`${
-                      idx % 2 === 1 ? 'bg-slate-50/90' : 'bg-white'
+                      idx % 2 === 1 ? 'bg-slate-50/90 dark:bg-slate-800/70' : 'bg-white dark:bg-slate-900'
                     } ${isDraggingThis ? 'opacity-40 border-dashed border-2 border-indigo-400' : ''} ${
-                      isDragOverThis && !isDraggingThis ? 'border-t-2 border-indigo-500 bg-indigo-50/40' : ''
-                    } rounded-2xl border border-slate-200/90 p-3 shadow-2xs hover:border-slate-300 transition-all space-y-2.5`}
+                      isDragOverThis && !isDraggingThis ? 'border-t-2 border-indigo-500 bg-indigo-50/40 dark:bg-indigo-950/30' : ''
+                    } rounded-2xl border border-slate-200/90 dark:border-slate-700/80 p-3 shadow-2xs hover:border-slate-300 transition-all space-y-2.5`}
                   >
                     {/* Top Header Row of Mobile Card: Row Badge, Reorder controls & Delete */}
-                    <div className="flex items-center justify-between pb-1.5 border-b border-slate-100 gap-2">
+                    <div className="flex items-center justify-between pb-1.5 border-b border-slate-100 dark:border-slate-800 gap-2">
                       <div className="flex items-center gap-1.5">
                         <button
                           type="button"
                           onClick={() => handleOpenMoveDialog(actualIndex)}
-                          className="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg bg-slate-100 hover:bg-indigo-50 text-slate-700 hover:text-indigo-700 font-black text-xs border border-slate-200 hover:border-indigo-300 cursor-pointer transition-all active:scale-95 shadow-2xs"
+                          className="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-indigo-50 dark:hover:bg-indigo-950/60 text-slate-700 dark:text-slate-200 hover:text-indigo-700 dark:hover:text-indigo-300 font-black text-xs border border-slate-200 dark:border-slate-700/80 hover:border-indigo-300 dark:hover:border-indigo-700 cursor-pointer transition-all active:scale-95 shadow-2xs"
                           title="کلیک جهت انتقال به ردیف دیگر (مثلا ردیف ۱ به ۳) یا تعویض جایگاه"
                         >
                           <span>ردیف {toPersianDigits(actualIndex + 1)}</span>
@@ -2411,12 +2411,12 @@ export const InvoiceBuilder: React.FC<InvoiceBuilderProps> = ({
                         </button>
 
                         {items.length > 1 && (
-                          <div className="flex items-center gap-0.5 bg-slate-100/90 rounded-lg p-0.5 border border-slate-200/60">
+                          <div className="flex items-center gap-0.5 bg-slate-100/90 dark:bg-slate-800/90 rounded-lg p-0.5 border border-slate-200/60 dark:border-slate-700/60">
                             <button
                               type="button"
                               disabled={actualIndex === 0}
                               onClick={() => handleMoveItemUp(actualIndex)}
-                              className="w-6 h-6 flex items-center justify-center text-slate-500 hover:text-indigo-600 disabled:opacity-20 cursor-pointer"
+                              className="w-6 h-6 flex items-center justify-center text-slate-500 dark:text-slate-400 hover:text-indigo-600 disabled:opacity-20 cursor-pointer"
                               title="انتقال به ردیف بالا"
                             >
                               <ChevronUp className="w-3.5 h-3.5" />
@@ -2425,7 +2425,7 @@ export const InvoiceBuilder: React.FC<InvoiceBuilderProps> = ({
                               type="button"
                               disabled={actualIndex === items.length - 1}
                               onClick={() => handleMoveItemDown(actualIndex)}
-                              className="w-6 h-6 flex items-center justify-center text-slate-500 hover:text-indigo-600 disabled:opacity-20 cursor-pointer"
+                              className="w-6 h-6 flex items-center justify-center text-slate-500 dark:text-slate-400 hover:text-indigo-600 disabled:opacity-20 cursor-pointer"
                               title="انتقال به ردیف پایین"
                             >
                               <ChevronDown className="w-3.5 h-3.5" />
@@ -2439,10 +2439,10 @@ export const InvoiceBuilder: React.FC<InvoiceBuilderProps> = ({
                         <button
                           type="button"
                           onClick={() => handleOpenRowDescription(item)}
-                          className="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-slate-100 hover:bg-amber-50 text-slate-600 hover:text-amber-800 border border-slate-200/80 hover:border-amber-300 font-bold text-[11px] transition-all cursor-pointer shadow-2xs active:scale-95"
+                          className="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-amber-50 dark:hover:bg-amber-950/60 text-slate-600 dark:text-slate-300 hover:text-amber-800 dark:hover:text-amber-200 border border-slate-200/80 dark:border-slate-700/80 hover:border-amber-300 dark:hover:border-amber-700 font-bold text-[11px] transition-all cursor-pointer shadow-2xs active:scale-95"
                           title={item.description ? 'ویرایش توضیح ردیف (چاپ و PDF)' : 'افزودن توضیح ردیف (چاپ و PDF)'}
                         >
-                          <FileText className={`w-3.5 h-3.5 ${item.description ? 'text-amber-600' : 'text-slate-500'}`} />
+                          <FileText className={`w-3.5 h-3.5 ${item.description ? 'text-amber-600 dark:text-amber-400' : 'text-slate-500 dark:text-slate-400'}`} />
                           <span>{item.description ? 'توضیح' : 'افزودن توضیح'}</span>
                         </button>
 
@@ -2450,7 +2450,7 @@ export const InvoiceBuilder: React.FC<InvoiceBuilderProps> = ({
                         <button
                           type="button"
                           onClick={() => handleRemoveItem(item.id)}
-                          className="text-slate-300 hover:text-rose-500 p-1.5 rounded-lg hover:bg-rose-50 transition-colors cursor-pointer shrink-0"
+                          className="text-slate-300 hover:text-rose-500 p-1.5 rounded-lg hover:bg-rose-50 dark:hover:bg-rose-950/60 transition-colors cursor-pointer shrink-0"
                           title="حذف ردیف"
                         >
                           <Trash2 className="w-4 h-4" />
@@ -2461,33 +2461,33 @@ export const InvoiceBuilder: React.FC<InvoiceBuilderProps> = ({
                     {/* Product Name & Unit Price Row (قیمت واحد روبروی نام کالا) */}
                     <div className="flex items-start justify-between gap-2">
                       <div className="flex items-center gap-2 flex-wrap min-w-0 flex-1">
-                        <span className="font-extrabold text-slate-900 text-xs sm:text-sm truncate">
+                        <span className="font-extrabold text-slate-900 dark:text-slate-100 text-xs sm:text-sm truncate">
                           {item.productName}
                         </span>
                         {isService ? (
-                          <span className="text-[10px] bg-amber-50 text-amber-700 font-bold px-1.5 py-0.5 rounded-md border border-amber-200 shrink-0">
+                          <span className="text-[10px] bg-amber-50 dark:bg-amber-950/50 text-amber-700 dark:text-amber-300 font-bold px-1.5 py-0.5 rounded-md border border-amber-200 dark:border-amber-800/70 shrink-0">
                             خدماتی / بدون کالا
                           </span>
                         ) : item.productCode ? (
-                          <span className="text-[10px] bg-slate-100 text-slate-600 font-bold px-1.5 py-0.5 rounded-md font-mono shrink-0" dir="ltr">
+                          <span className="text-[10px] bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 font-bold px-1.5 py-0.5 rounded-md font-mono shrink-0" dir="ltr">
                             #{item.productCode}
                           </span>
                         ) : null}
                         {item.variantName && (
-                          <span className="text-[10px] bg-purple-100 text-purple-800 font-bold px-1.5 py-0.5 rounded-md border border-purple-200 flex items-center gap-1 shrink-0">
-                            <Layers className="w-3 h-3 text-purple-600" />
+                          <span className="text-[10px] bg-purple-100 dark:bg-purple-950/70 text-purple-800 dark:text-purple-300 font-bold px-1.5 py-0.5 rounded-md border border-purple-200 dark:border-purple-800/70 flex items-center gap-1 shrink-0">
+                            <Layers className="w-3 h-3 text-purple-600 dark:text-purple-400" />
                             <span>{item.variantName}</span>
                           </span>
                         )}
                       </div>
 
                       {/* Unit Price Button (روبروی نام کالا) */}
-                      <div className="text-[11px] text-slate-500 flex items-center gap-1.5 shrink-0">
+                      <div className="text-[11px] text-slate-500 dark:text-slate-400 flex items-center gap-1.5 shrink-0">
                         <span className="text-slate-400 font-medium">قیمت واحد:</span>
                         <button
                           type="button"
                           onClick={() => handleOpenMobileEditItem(item)}
-                          className="font-bold text-slate-800 hover:text-emerald-700 bg-slate-100 hover:bg-emerald-50 px-2 py-0.5 rounded-lg border border-slate-200/80 hover:border-emerald-300 flex items-center gap-1 transition-all cursor-pointer shadow-2xs active:scale-95"
+                          className="font-bold text-slate-800 dark:text-slate-100 hover:text-emerald-700 dark:hover:text-emerald-300 bg-slate-100 dark:bg-slate-800 hover:bg-emerald-50 dark:hover:bg-emerald-950/60 px-2 py-0.5 rounded-lg border border-slate-200/80 dark:border-slate-700/80 hover:border-emerald-300 dark:hover:border-emerald-700 flex items-center gap-1 transition-all cursor-pointer shadow-2xs active:scale-95"
                           title="کلیک جهت ویرایش قیمت، تخفیف یا توضیحات این ردیف"
                         >
                           <span>{formatPrice(item.unitPrice, '')}</span>
@@ -2501,22 +2501,22 @@ export const InvoiceBuilder: React.FC<InvoiceBuilderProps> = ({
                     {item.description && (
                       <div 
                         onClick={() => handleOpenRowDescription(item)}
-                        className="mt-1.5 flex items-start gap-1.5 text-[11px] text-slate-700 bg-amber-50/80 border border-amber-200/80 rounded-xl px-2.5 py-1.5 cursor-pointer hover:bg-amber-100/70 transition-colors"
+                        className="mt-1.5 flex items-start gap-1.5 text-[11px] text-slate-700 dark:text-slate-200 bg-amber-50/80 dark:bg-amber-950/50 border border-amber-200/80 dark:border-amber-800/70 rounded-xl px-2.5 py-1.5 cursor-pointer hover:bg-amber-100/70 dark:hover:bg-amber-900/50 transition-colors"
                         title="کلیک برای ویرایش توضیح چاپ"
                       >
-                        <FileText className="w-3.5 h-3.5 text-amber-600 shrink-0 mt-0.5" />
+                        <FileText className="w-3.5 h-3.5 text-amber-600 dark:text-amber-400 shrink-0 mt-0.5" />
                         <div className="flex-1 min-w-0">
-                          <span className="font-bold text-amber-800 text-[10px] ml-1">توضیح چاپ:</span>
-                          <span className="text-slate-700 leading-tight break-words">{item.description}</span>
+                          <span className="font-bold text-amber-800 dark:text-amber-300 text-[10px] ml-1">توضیح چاپ:</span>
+                          <span className="text-slate-700 dark:text-slate-200 leading-tight break-words">{item.description}</span>
                         </div>
                       </div>
                     )}
 
                     {/* Quantity & Row Total Bar */}
-                    <div className="flex items-center justify-between pt-2 border-t border-slate-100">
+                    <div className="flex items-center justify-between pt-2 border-t border-slate-100 dark:border-slate-800">
                       {/* Quantity Input (بدون دکمه‌های منفی و مثبت) */}
-                      <div className="flex items-center gap-1.5 bg-slate-100/90 px-2.5 py-1.5 rounded-xl border border-slate-200/80 shadow-2xs">
-                        <span className="text-[11px] font-bold text-slate-500">تعداد:</span>
+                      <div className="flex items-center gap-1.5 bg-slate-100/90 dark:bg-slate-800/90 px-2.5 py-1.5 rounded-xl border border-slate-200/80 dark:border-slate-700/80 shadow-2xs">
+                        <span className="text-[11px] font-bold text-slate-500 dark:text-slate-400">تعداد:</span>
                         <input
                           type="text"
                           inputMode="numeric"
@@ -2539,17 +2539,17 @@ export const InvoiceBuilder: React.FC<InvoiceBuilderProps> = ({
                               handleSetQuantity(item.id, 1);
                             }
                           }}
-                          className="w-14 h-7 text-center text-xs font-black text-slate-900 bg-white rounded-lg border border-slate-200 focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 focus:outline-none transition-all shadow-2xs"
+                          className="w-14 h-7 text-center text-xs font-black text-slate-900 dark:text-slate-100 bg-white dark:bg-slate-900 rounded-lg border border-slate-200 dark:border-slate-700/80 focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 focus:outline-none transition-all shadow-2xs"
                           title="تعداد کالا"
                           placeholder="۱"
                         />
-                        {item.unit && <span className="text-[11px] text-slate-600 font-bold">{item.unit}</span>}
+                        {item.unit && <span className="text-[11px] text-slate-600 dark:text-slate-300 font-bold">{item.unit}</span>}
                       </div>
 
                       {/* Row Total */}
                       <div className="flex flex-col items-end">
                         <span className="text-[10px] text-slate-400 font-bold">مجموع ردیف</span>
-                        <span className="text-xs sm:text-sm font-black text-emerald-600 font-mono" dir="ltr">
+                        <span className="text-xs sm:text-sm font-black text-emerald-600 dark:text-emerald-400 font-mono" dir="ltr">
                           {formatPrice(item.total, '')}
                         </span>
                       </div>
@@ -2562,25 +2562,25 @@ export const InvoiceBuilder: React.FC<InvoiceBuilderProps> = ({
         </div>
 
         {/* ================= 4. BOTTOM DOCK (ACTION BUTTONS) ================= */}
-        <div className="p-3 bg-white border-t border-slate-100 space-y-2.5 shrink-0 shadow-lg shadow-slate-900/5">
+        <div className="p-3 bg-white dark:bg-slate-900 border-t border-slate-100 dark:border-slate-800 space-y-2.5 shrink-0 shadow-lg shadow-slate-900/5">
           {/* Quick Summary row if items exist */}
           {items.length > 0 && (
-            <div className="flex items-center justify-between text-xs px-1 text-slate-600">
+            <div className="flex items-center justify-between text-xs px-1 text-slate-600 dark:text-slate-300">
               <div className="flex items-center gap-1.5">
                 <span className="font-bold text-slate-400">اقلام:</span>
-                <span className="font-black bg-slate-100 text-slate-800 px-2 py-0.5 rounded-md font-mono">
+                <span className="font-black bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-100 px-2 py-0.5 rounded-md font-mono">
                   {toPersianDigits(items.length)} قلم ({toPersianDigits(items.reduce((s, it) => s + it.quantity, 0))} واحد)
                 </span>
               </div>
               {totalDiscount > 0 && (
-                <span className="text-[10px] sm:text-[11px] font-bold text-rose-600 bg-rose-50 px-2 py-0.5 rounded-md border border-rose-200">
+                <span className="text-[10px] sm:text-[11px] font-bold text-rose-600 dark:text-rose-400 bg-rose-50 dark:bg-rose-950/50 px-2 py-0.5 rounded-md border border-rose-200 dark:border-rose-800/70">
                   تخفیف: {formatPrice(totalDiscount)}
                 </span>
               )}
               <button
                 type="button"
                 onClick={handleClearAllItems}
-                className="text-[11px] text-rose-500 hover:text-rose-700 font-medium flex items-center gap-1 cursor-pointer transition-colors"
+                className="text-[11px] text-rose-500 hover:text-rose-700 dark:hover:text-rose-300 font-medium flex items-center gap-1 cursor-pointer transition-colors"
                 title="پاک کردن همه اقلام"
               >
                 <Trash2 className="w-3.5 h-3.5" />
@@ -2595,7 +2595,7 @@ export const InvoiceBuilder: React.FC<InvoiceBuilderProps> = ({
               type="button"
               id="btn-dock-select-product"
               onClick={() => setIsProductCatalogOpen(true)}
-              className="bg-slate-900 hover:bg-slate-800 active:scale-97 text-white rounded-2xl py-2.5 sm:py-3 px-3 flex items-center justify-center gap-2 transition-all cursor-pointer shadow-xs"
+              className="bg-slate-900 dark:bg-slate-800 hover:bg-slate-800 active:scale-97 text-white rounded-2xl py-2.5 sm:py-3 px-3 flex items-center justify-center gap-2 transition-all cursor-pointer shadow-xs"
             >
               <div className="w-6 h-6 rounded-lg bg-white/20 text-white flex items-center justify-center shrink-0">
                 <Package className="w-4 h-4 stroke-[2.2]" />
@@ -2610,14 +2610,14 @@ export const InvoiceBuilder: React.FC<InvoiceBuilderProps> = ({
               type="button"
               id="btn-dock-service-item"
               onClick={() => setIsServiceModalOpen(true)}
-              className="bg-slate-100 hover:bg-slate-200/90 active:scale-97 border border-slate-200 rounded-2xl py-2.5 sm:py-3 px-3 flex items-center justify-center gap-2 transition-all cursor-pointer"
+              className="bg-slate-100 dark:bg-slate-800 hover:bg-slate-200/90 active:scale-97 border border-slate-200 dark:border-slate-700/80 rounded-2xl py-2.5 sm:py-3 px-3 flex items-center justify-center gap-2 transition-all cursor-pointer"
             >
-              <div className="flex items-center gap-0.5 text-slate-800 font-black text-xs shrink-0">
+              <div className="flex items-center gap-0.5 text-slate-800 dark:text-slate-100 font-black text-xs shrink-0">
                 <span>▲</span>
                 <span>■</span>
                 <span>●</span>
               </div>
-              <span className="text-xs sm:text-sm font-extrabold text-slate-800">
+              <span className="text-xs sm:text-sm font-extrabold text-slate-800 dark:text-slate-100">
                 آیتم خدماتی
               </span>
             </button>
@@ -2649,9 +2649,9 @@ export const InvoiceBuilder: React.FC<InvoiceBuilderProps> = ({
       {/* ========================================================================= */}
       {/*                      2. DESKTOP VIEW (Screens >= lg)                      */}
       {/* ========================================================================= */}
-      <div className="hidden lg:flex flex-col min-h-[calc(100vh-5rem)] bg-white rounded-3xl border border-slate-200/90 shadow-xl overflow-hidden">
+      <div className="hidden lg:flex flex-col min-h-[calc(100vh-5rem)] bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/90 dark:border-slate-700/80 shadow-xl overflow-hidden">
         {/* DESKTOP HEADER */}
-        <div className="flex flex-col xl:flex-row xl:items-center justify-between gap-3.5 px-6 py-3.5 border-b border-slate-200 bg-white sticky top-0 z-20 shadow-2xs">
+        <div className="flex flex-col xl:flex-row xl:items-center justify-between gap-3.5 px-6 py-3.5 border-b border-slate-200 dark:border-slate-700/80 bg-white dark:bg-slate-900 sticky top-0 z-20 shadow-2xs">
           {/* Document Title & Meta Information */}
           <div className="flex items-center gap-3.5 min-w-0">
             {onCancel && (
@@ -2659,33 +2659,33 @@ export const InvoiceBuilder: React.FC<InvoiceBuilderProps> = ({
                 type="button"
                 onClick={onCancel}
                 title="بازگشت به داشبورد"
-                className="w-9 h-9 rounded-xl border border-slate-200 hover:bg-slate-100 flex items-center justify-center text-slate-600 hover:text-slate-900 transition-all cursor-pointer shrink-0 active:scale-95"
+                className="w-9 h-9 rounded-xl border border-slate-200 dark:border-slate-700/80 hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center justify-center text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition-all cursor-pointer shrink-0 active:scale-95"
               >
                 <ArrowRight className="w-4.5 h-4.5" />
               </button>
             )}
             <div>
               <div className="flex items-center gap-2.5 flex-wrap">
-                <h1 className="text-lg sm:text-xl font-black text-slate-900 tracking-tight">
+                <h1 className="text-lg sm:text-xl font-black text-slate-900 dark:text-slate-100 tracking-tight">
                   {isEditing ? 'ویرایش فاکتور فروش' : isProforma ? 'پیش‌فاکتور فروش' : 'صدور فاکتور فروش'}
                 </h1>
-                <span className="inline-flex items-center gap-1 bg-slate-100 text-slate-800 px-2.5 py-1 rounded-lg font-['Vazirmatn'] text-[11px] font-bold border border-slate-200/60">
+                <span className="inline-flex items-center gap-1 bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-100 px-2.5 py-1 rounded-lg font-['Vazirmatn'] text-[11px] font-bold border border-slate-200/60 dark:border-slate-700/60">
                   <span className="text-slate-400 font-normal">شماره:</span>
                   <span>{toPersianDigits(invoiceNumber)}</span>
                 </span>
                 <button
                   type="button"
                   onClick={() => setIsDateModalOpen(true)}
-                  className="inline-flex items-center gap-1.5 bg-white hover:bg-emerald-50 active:scale-95 text-slate-800 hover:text-emerald-900 px-2.5 py-1 rounded-lg font-['Vazirmatn'] text-[11px] font-bold border border-slate-200 hover:border-emerald-400 shadow-2xs transition-all cursor-pointer group"
+                  className="inline-flex items-center gap-1.5 bg-white dark:bg-slate-900 hover:bg-emerald-50 dark:hover:bg-emerald-950/60 active:scale-95 text-slate-800 dark:text-slate-100 hover:text-emerald-900 dark:hover:text-emerald-200 px-2.5 py-1 rounded-lg font-['Vazirmatn'] text-[11px] font-bold border border-slate-200 dark:border-slate-700/80 hover:border-emerald-400 dark:hover:border-emerald-600 shadow-2xs transition-all cursor-pointer group"
                   title="کلیک برای تغییر تاریخ صدور فاکتور / پیش‌فاکتور"
                 >
-                  <Calendar className="w-3.5 h-3.5 text-emerald-600 group-hover:scale-110 transition-transform" />
-                  <span className="text-slate-500 font-normal">تاریخ:</span>
-                  <span className="font-mono text-emerald-700 font-extrabold">{toPersianDigits(invoiceDate)}</span>
-                  <Pencil className="w-3 h-3 text-slate-400 group-hover:text-emerald-600 transition-colors" />
+                  <Calendar className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400 group-hover:scale-110 transition-transform" />
+                  <span className="text-slate-500 dark:text-slate-400 font-normal">تاریخ:</span>
+                  <span className="font-mono text-emerald-700 dark:text-emerald-300 font-extrabold">{toPersianDigits(invoiceDate)}</span>
+                  <Pencil className="w-3 h-3 text-slate-400 group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition-colors" />
                 </button>
                 {isProforma && (
-                  <span className="text-[11px] bg-indigo-50 text-indigo-700 font-bold px-2 py-0.5 rounded-lg border border-indigo-200">
+                  <span className="text-[11px] bg-indigo-50 dark:bg-indigo-950/50 text-indigo-700 dark:text-indigo-300 font-bold px-2 py-0.5 rounded-lg border border-indigo-200 dark:border-indigo-800/70">
                     پیش‌نویس (بدون کسر از موجودی)
                   </span>
                 )}
@@ -2694,11 +2694,11 @@ export const InvoiceBuilder: React.FC<InvoiceBuilderProps> = ({
                   type="button"
                   id="btn-desktop-doc-settings"
                   onClick={() => setIsSettingsModalOpen(true)}
-                  className="w-8 h-8 rounded-xl bg-slate-100 hover:bg-slate-200/90 active:scale-95 border border-slate-200/90 text-slate-700 hover:text-slate-900 flex items-center justify-center transition-all cursor-pointer shadow-2xs shrink-0"
+                  className="w-8 h-8 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200/90 active:scale-95 border border-slate-200/90 dark:border-slate-700/80 text-slate-700 dark:text-slate-200 hover:text-slate-900 dark:hover:text-white flex items-center justify-center transition-all cursor-pointer shadow-2xs shrink-0"
                   title="مشخصات سند و قالب فاکتور"
                   aria-label="مشخصات سند و قالب"
                 >
-                  <Settings className="w-4.5 h-4.5 text-slate-700" />
+                  <Settings className="w-4.5 h-4.5 text-slate-700 dark:text-slate-200" />
                 </button>
               </div>
             </div>
@@ -2725,25 +2725,25 @@ export const InvoiceBuilder: React.FC<InvoiceBuilderProps> = ({
         )}
 
         {/* DESKTOP WORKSTATION BODY */}
-        <div className="grid grid-cols-12 gap-5 p-5 bg-slate-50/70 flex-1">
+        <div className="grid grid-cols-12 gap-5 p-5 bg-slate-50/70 dark:bg-slate-800/60 flex-1">
           {/* RIGHT COLUMN: INVOICE TABLE & FAST ADD (Col Span 8) */}
           <div className="col-span-8 flex flex-col gap-4">
             {/* اطلاعات و مشخصات فروشنده رسمی در بالای فاکتور رسمی */}
             {invoiceType === 'official' && (
-              <div className="bg-gradient-to-r from-emerald-50 via-teal-50/50 to-white rounded-2xl p-4 border-2 border-emerald-300/80 shadow-2xs space-y-3">
-                <div className="flex items-center justify-between border-b border-emerald-200/70 pb-2.5 flex-wrap gap-2">
+              <div className="bg-gradient-to-r from-emerald-50 dark:from-emerald-950/50 via-teal-50/50 to-white dark:to-slate-900 rounded-2xl p-4 border-2 border-emerald-300/80 shadow-2xs space-y-3">
+                <div className="flex items-center justify-between border-b border-emerald-200/70 dark:border-emerald-800/60 pb-2.5 flex-wrap gap-2">
                   <div className="flex items-center gap-2.5">
                     <div className="w-8 h-8 rounded-xl bg-emerald-600 text-white flex items-center justify-center shadow-xs">
                       <Building2 className="w-4.5 h-4.5" />
                     </div>
                     <div>
-                      <h3 className="text-xs sm:text-sm font-black text-slate-900 flex items-center gap-2">
+                      <h3 className="text-xs sm:text-sm font-black text-slate-900 dark:text-slate-100 flex items-center gap-2">
                         <span>اطلاعات فروشنده رسمی (فاکتور رسمی دارایی)</span>
                         <span className="text-[10px] bg-emerald-600 text-white px-2 py-0.5 rounded-md font-bold">
                           درج در بالای فاکتور
                         </span>
                       </h3>
-                      <p className="text-[11px] text-slate-500 font-medium">
+                      <p className="text-[11px] text-slate-500 dark:text-slate-400 font-medium">
                         مشخصات فروشنده رسمی طبق قوانین مالیاتی که در سربرگ و بالای فاکتور رسمی ثبت و چاپ می‌گردد.
                       </p>
                     </div>
@@ -2761,7 +2761,7 @@ export const InvoiceBuilder: React.FC<InvoiceBuilderProps> = ({
                     <button
                       type="button"
                       onClick={() => setIsSettingsModalOpen(true)}
-                      className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-white hover:bg-emerald-50 text-emerald-800 border border-emerald-200 hover:border-emerald-300 text-xs font-bold transition-all cursor-pointer shadow-2xs active:scale-95"
+                      className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-white dark:bg-slate-900 hover:bg-emerald-50 dark:hover:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800/70 hover:border-emerald-300 dark:hover:border-emerald-700 text-xs font-bold transition-all cursor-pointer shadow-2xs active:scale-95"
                       title="باز کردن پنل تنظیمات کامل فروشگاه"
                     >
                       <span>تنظیمات</span>
@@ -2771,56 +2771,56 @@ export const InvoiceBuilder: React.FC<InvoiceBuilderProps> = ({
 
                 <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2.5 text-xs">
                   {/* نام فروشنده */}
-                  <div className="bg-white/95 p-2.5 rounded-xl border border-emerald-100 shadow-2xs">
+                  <div className="bg-white/95 dark:bg-slate-900/95 p-2.5 rounded-xl border border-emerald-100 dark:border-emerald-900/50 shadow-2xs">
                     <span className="text-[10px] text-slate-400 block font-bold mb-0.5">نام فروشنده / شرکت:</span>
-                    <span className="font-black text-slate-900 truncate block" title={officialSellerName || settings.sellerName || settings.storeName}>
+                    <span className="font-black text-slate-900 dark:text-slate-100 truncate block" title={officialSellerName || settings.sellerName || settings.storeName}>
                       {officialSellerName || settings.sellerName || settings.storeName || 'ثبت نشده'}
                     </span>
                   </div>
 
                   {/* شماره اقتصادی */}
-                  <div className="bg-white/95 p-2.5 rounded-xl border border-emerald-100 shadow-2xs">
+                  <div className="bg-white/95 dark:bg-slate-900/95 p-2.5 rounded-xl border border-emerald-100 dark:border-emerald-900/50 shadow-2xs">
                     <span className="text-[10px] text-slate-400 block font-bold mb-0.5">شماره اقتصادی:</span>
-                    <span className="font-black text-slate-900 font-mono truncate block" dir="ltr">
+                    <span className="font-black text-slate-900 dark:text-slate-100 font-mono truncate block" dir="ltr">
                       {officialEconomicCode || settings.economicCode ? toPersianDigits(officialEconomicCode || settings.economicCode) : 'ثبت نشده'}
                     </span>
                   </div>
 
                   {/* شماره ثبت */}
-                  <div className="bg-white/95 p-2.5 rounded-xl border border-emerald-100 shadow-2xs">
+                  <div className="bg-white/95 dark:bg-slate-900/95 p-2.5 rounded-xl border border-emerald-100 dark:border-emerald-900/50 shadow-2xs">
                     <span className="text-[10px] text-slate-400 block font-bold mb-0.5">شماره ثبت / مجوز:</span>
-                    <span className="font-black text-slate-900 font-mono truncate block" dir="ltr">
+                    <span className="font-black text-slate-900 dark:text-slate-100 font-mono truncate block" dir="ltr">
                       {officialRegistrationNumber || settings.registrationNumber ? toPersianDigits(officialRegistrationNumber || settings.registrationNumber) : (settings.nationalCode ? toPersianDigits(settings.nationalCode) : 'ثبت نشده')}
                     </span>
                   </div>
 
                   {/* شماره تلفن */}
-                  <div className="bg-white/95 p-2.5 rounded-xl border border-emerald-100 shadow-2xs">
+                  <div className="bg-white/95 dark:bg-slate-900/95 p-2.5 rounded-xl border border-emerald-100 dark:border-emerald-900/50 shadow-2xs">
                     <span className="text-[10px] text-slate-400 block font-bold mb-0.5">شماره تلفن:</span>
-                    <span className="font-black text-slate-900 font-mono truncate block" dir="ltr">
+                    <span className="font-black text-slate-900 dark:text-slate-100 font-mono truncate block" dir="ltr">
                       {(officialPhone || settings.phone || settings.mobile) ? toPersianDigits(officialPhone || settings.phone || settings.mobile) : 'ثبت نشده'}
                     </span>
                   </div>
 
                   {/* آدرس */}
-                  <div className="bg-white/95 p-2.5 rounded-xl border border-emerald-100 shadow-2xs col-span-2 sm:col-span-1 lg:col-span-1">
+                  <div className="bg-white/95 dark:bg-slate-900/95 p-2.5 rounded-xl border border-emerald-100 dark:border-emerald-900/50 shadow-2xs col-span-2 sm:col-span-1 lg:col-span-1">
                     <span className="text-[10px] text-slate-400 block font-bold mb-0.5">آدرس و نشانی:</span>
-                    <span className="font-bold text-slate-800 truncate block text-[11px]" title={`${officialAddress || settings.address || 'ثبت نشده'} ${settings.postalCode ? `(کدپستی: ${settings.postalCode})` : ''}`}>
+                    <span className="font-bold text-slate-800 dark:text-slate-100 truncate block text-[11px]" title={`${officialAddress || settings.address || 'ثبت نشده'} ${settings.postalCode ? `(کدپستی: ${settings.postalCode})` : ''}`}>
                       {officialAddress || settings.address || 'ثبت نشده'}
                     </span>
                   </div>
                 </div>
 
                 {(!officialEconomicCode && !settings.economicCode || !officialRegistrationNumber && !settings.registrationNumber || !officialAddress && !settings.address) && (
-                  <div className="text-[11px] text-amber-800 bg-amber-50/90 border border-amber-200/90 rounded-xl px-3 py-1.5 flex items-center justify-between gap-2">
+                  <div className="text-[11px] text-amber-800 dark:text-amber-300 bg-amber-50/90 dark:bg-amber-950/50 border border-amber-200/90 rounded-xl px-3 py-1.5 flex items-center justify-between gap-2">
                     <div className="flex items-center gap-1.5 font-bold">
-                      <AlertTriangle className="w-3.5 h-3.5 text-amber-600 shrink-0" />
+                      <AlertTriangle className="w-3.5 h-3.5 text-amber-600 dark:text-amber-400 shrink-0" />
                       <span>توجه: برخی از مشخصات رسمی فروشنده (کد اقتصادی، شماره ثبت یا آدرس) خالی است.</span>
                     </div>
                     <button
                       type="button"
                       onClick={() => setIsOfficialSellerModalOpen(true)}
-                      className="text-amber-900 font-black underline hover:text-amber-700 cursor-pointer text-xs shrink-0"
+                      className="text-amber-900 dark:text-amber-200 font-black underline hover:text-amber-700 dark:hover:text-amber-300 cursor-pointer text-xs shrink-0"
                     >
                       تکمیل سریع اطلاعات
                     </button>
@@ -2830,24 +2830,24 @@ export const InvoiceBuilder: React.FC<InvoiceBuilderProps> = ({
             )}
 
             {/* 1. Customer Selection Card & Automatic Pricing Tier Switcher */}
-            <div className="bg-white rounded-2xl p-4 border border-slate-200/90 shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-3.5">
+            <div className="bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-200/90 dark:border-slate-700/80 shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-3.5">
               <div className="flex items-center gap-3.5 min-w-0">
-                <div className="w-11 h-11 rounded-2xl bg-emerald-50 text-emerald-700 border border-emerald-200/60 flex items-center justify-center shrink-0 shadow-2xs">
+                <div className="w-11 h-11 rounded-2xl bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-300 border border-emerald-200/60 flex items-center justify-center shrink-0 shadow-2xs">
                   <Contact className="w-5 h-5 stroke-[2.2]" />
                 </div>
                 <div className="min-w-0 flex-1">
                   <div className="flex items-center gap-2 flex-wrap">
                     <span className="text-xs text-slate-400 font-medium">طرف‌حساب فاکتور:</span>
-                    <span className="text-sm font-black text-slate-900 truncate">
+                    <span className="text-sm font-black text-slate-900 dark:text-slate-100 truncate">
                       {customerName || 'مشتری متفرقه / گذری (نقدی)'}
                     </span>
                     {pricingTier === 'colleague' && (
-                      <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg bg-indigo-50 text-indigo-700 text-[11px] font-black border border-indigo-200">
+                      <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg bg-indigo-50 dark:bg-indigo-950/50 text-indigo-700 dark:text-indigo-300 text-[11px] font-black border border-indigo-200 dark:border-indigo-800/70">
                         همکار / عمده
                       </span>
                     )}
                     {customerPhone && (
-                      <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-lg bg-slate-100 text-slate-700 text-xs font-mono font-bold border border-slate-200/80 shadow-2xs" dir="ltr">
+                      <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 text-xs font-mono font-bold border border-slate-200/80 dark:border-slate-700/80 shadow-2xs" dir="ltr">
                         {customerPhone}
                       </span>
                     )}
@@ -2857,7 +2857,7 @@ export const InvoiceBuilder: React.FC<InvoiceBuilderProps> = ({
 
               <div className="flex items-center gap-2 shrink-0 self-end md:self-auto flex-wrap">
                 {/* Pricing Tier Segmented Switcher (Icon-Only for Decluttered UI) */}
-                <div className="inline-flex items-center bg-slate-100 p-1 rounded-xl border border-slate-200/80 gap-0.5 h-[33.6px]">
+                <div className="inline-flex items-center bg-slate-100 dark:bg-slate-800 p-1 rounded-xl border border-slate-200/80 dark:border-slate-700/80 gap-0.5 h-[33.6px]">
                   <button
                     type="button"
                     onClick={() => handleSwitchPricingTier('regular')}
@@ -2865,8 +2865,8 @@ export const InvoiceBuilder: React.FC<InvoiceBuilderProps> = ({
                     aria-label="نرخ فروش عادی"
                     className={`w-[30px] h-[26px] rounded-lg flex items-center justify-center transition-all cursor-pointer ${
                       pricingTier === 'regular'
-                        ? 'bg-white text-emerald-700 shadow-2xs'
-                        : 'text-slate-400 hover:text-slate-700'
+                        ? 'bg-white dark:bg-slate-900 text-emerald-700 dark:text-emerald-300 shadow-2xs'
+                        : 'text-slate-400 hover:text-slate-700 dark:hover:text-slate-200'
                     }`}
                   >
                     <User className="w-4 h-4 stroke-[2.2]" />
@@ -2879,7 +2879,7 @@ export const InvoiceBuilder: React.FC<InvoiceBuilderProps> = ({
                     className={`w-[30px] h-[26px] pr-0 mr-[2px] rounded-lg flex items-center justify-center transition-all cursor-pointer ${
                       pricingTier === 'colleague'
                         ? 'bg-indigo-600 text-white shadow-2xs'
-                        : 'text-slate-400 hover:text-indigo-700'
+                        : 'text-slate-400 hover:text-indigo-700 dark:hover:text-indigo-300'
                     }`}
                   >
                     <Users className="w-4 h-4 stroke-[2.2]" />
@@ -2892,9 +2892,9 @@ export const InvoiceBuilder: React.FC<InvoiceBuilderProps> = ({
                     setIsNewCustomerFormOpen(false);
                     setIsCustomerModalOpen(true);
                   }}
-                  className="px-3.5 py-2 rounded-xl border border-slate-200 hover:border-slate-300 bg-slate-50 hover:bg-white text-xs font-extrabold text-slate-700 transition-all flex items-center gap-1.5 cursor-pointer shadow-2xs hover:shadow-xs active:scale-95"
+                  className="px-3.5 py-2 rounded-xl border border-slate-200 dark:border-slate-700/80 hover:border-slate-300 bg-slate-50 dark:bg-slate-800/70 hover:bg-white dark:hover:bg-slate-800 text-xs font-extrabold text-slate-700 dark:text-slate-200 transition-all flex items-center gap-1.5 cursor-pointer shadow-2xs hover:shadow-xs active:scale-95"
                 >
-                  <User className="w-4 h-4 text-slate-500" />
+                  <User className="w-4 h-4 text-slate-500 dark:text-slate-400" />
                   <span>انتخاب / تغییر مشتری</span>
                 </button>
                 <button
@@ -2903,7 +2903,7 @@ export const InvoiceBuilder: React.FC<InvoiceBuilderProps> = ({
                     setIsNewCustomerFormOpen(true);
                     setIsCustomerModalOpen(true);
                   }}
-                  className="w-9 h-9 rounded-xl bg-slate-900 hover:bg-slate-800 text-white transition-all flex items-center justify-center cursor-pointer shadow-xs active:scale-95 shrink-0"
+                  className="w-9 h-9 rounded-xl bg-slate-900 dark:bg-slate-800 hover:bg-slate-800 text-white transition-all flex items-center justify-center cursor-pointer shadow-xs active:scale-95 shrink-0"
                   title="تعریف مشتری جدید"
                   aria-label="تعریف مشتری جدید"
                 >
@@ -2913,26 +2913,26 @@ export const InvoiceBuilder: React.FC<InvoiceBuilderProps> = ({
             </div>
 
             {/* 2. Fast Item Addition Toolbar (Optimized Layout for High-Productivity POS) */}
-            <div className="bg-white rounded-2xl p-3.5 border border-slate-200 shadow-xs flex flex-col gap-3">
+            <div className="bg-white dark:bg-slate-900 rounded-2xl p-3.5 border border-slate-200 dark:border-slate-700/80 shadow-xs flex flex-col gap-3">
               {/* Top Row: Fast Search Bar + Direct Actions */}
               <div className="flex items-center justify-between gap-3 flex-wrap">
                 {/* Search & Barcode Input with Autocomplete */}
                 <div className="relative flex-1 min-w-[280px]">
                   <div className="relative flex items-center">
-                    <ScanLine className="w-4 h-4 text-emerald-600 absolute right-3.5 pointer-events-none" />
+                    <ScanLine className="w-4 h-4 text-emerald-600 dark:text-emerald-400 absolute right-3.5 pointer-events-none" />
                     <input
                       type="text"
                       value={desktopFastSearch}
                       onChange={(e) => setDesktopFastSearch(e.target.value)}
                       onKeyDown={handleDesktopFastSearchKeyDown}
                       placeholder="جستجوی سریع کالا / اسکن بارکد (نام، کد یا بارکد)... [Enter برای ثبت مستقیم]"
-                      className="w-full bg-slate-50 hover:bg-slate-100/60 focus:bg-white border border-slate-200 rounded-xl pr-10 pl-9 py-2 text-xs font-medium placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 transition-all"
+                      className="w-full bg-slate-50 dark:bg-slate-800/70 hover:bg-slate-100/60 focus:bg-white dark:focus:bg-slate-900 border border-slate-200 dark:border-slate-700/80 rounded-xl pr-10 pl-9 py-2 text-xs font-medium placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 transition-all"
                     />
                     {desktopFastSearch && (
                       <button
                         type="button"
                         onClick={() => setDesktopFastSearch('')}
-                        className="absolute left-3 text-slate-400 hover:text-slate-600 p-0.5 cursor-pointer"
+                        className="absolute left-3 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 p-0.5 cursor-pointer"
                         title="پاک کردن جستجو"
                       >
                         <X className="w-3.5 h-3.5" />
@@ -2942,8 +2942,8 @@ export const InvoiceBuilder: React.FC<InvoiceBuilderProps> = ({
 
                   {/* Autocomplete Dropdown */}
                   {desktopFastSearchResults.length > 0 && (
-                    <div className="absolute left-0 right-0 top-full mt-1.5 bg-white rounded-2xl shadow-2xl border border-slate-200 p-2 z-40 space-y-1 divide-y divide-slate-100 max-h-72 overflow-y-auto animate-in fade-in zoom-in-98 duration-100">
-                      <div className="px-2.5 py-1.5 text-[11px] font-black text-slate-500 flex items-center justify-between bg-slate-50 rounded-lg">
+                    <div className="absolute left-0 right-0 top-full mt-1.5 bg-white dark:bg-slate-900 rounded-2xl shadow-2xl border border-slate-200 dark:border-slate-700/80 p-2 z-40 space-y-1 divide-y divide-slate-100 dark:divide-slate-800 max-h-72 overflow-y-auto animate-in fade-in zoom-in-98 duration-100">
+                      <div className="px-2.5 py-1.5 text-[11px] font-black text-slate-500 dark:text-slate-400 flex items-center justify-between bg-slate-50 dark:bg-slate-800/70 rounded-lg">
                         <span>کالاهای منطبق با جستجو ({toPersianDigits(desktopFastSearchResults.length)} قلم):</span>
                         <span className="text-[10px] text-slate-400">کلید Enter یا کلیک برای افزودن به فاکتور</span>
                       </div>
@@ -2961,16 +2961,16 @@ export const InvoiceBuilder: React.FC<InvoiceBuilderProps> = ({
                           className="p-2.5 hover:bg-emerald-50/80 rounded-xl flex items-center justify-between gap-3 cursor-pointer transition-colors group"
                         >
                           <div className="flex-1 min-w-0">
-                            <div className="font-black text-xs text-slate-900 group-hover:text-emerald-800 transition-colors">
+                            <div className="font-black text-xs text-slate-900 dark:text-slate-100 group-hover:text-emerald-800 transition-colors">
                               {prod.name}
                             </div>
-                            <div className="flex items-center gap-2 text-[10px] text-slate-500 mt-0.5 flex-wrap">
-                              {prod.code && <span className="font-mono bg-slate-100 px-1.5 py-0.2 rounded text-slate-700">#{prod.code}</span>}
+                            <div className="flex items-center gap-2 text-[10px] text-slate-500 dark:text-slate-400 mt-0.5 flex-wrap">
+                              {prod.code && <span className="font-mono bg-slate-100 dark:bg-slate-800 px-1.5 py-0.2 rounded text-slate-700 dark:text-slate-200">#{prod.code}</span>}
                               {prod.barcode && <span className="font-mono text-slate-400">بارکد: {prod.barcode}</span>}
                               <span>•</span>
-                              <span>موجودی: <b className="text-slate-800">{toPersianDigits(getProductEffectiveStock(prod))} {prod.unit || ''}</b></span>
+                              <span>موجودی: <b className="text-slate-800 dark:text-slate-100">{toPersianDigits(getProductEffectiveStock(prod))} {prod.unit || ''}</b></span>
                               <span>•</span>
-                              <span className="text-emerald-700 font-extrabold">{formatPrice(prod.sellPrice)}</span>
+                              <span className="text-emerald-700 dark:text-emerald-300 font-extrabold">{formatPrice(prod.sellPrice)}</span>
                             </div>
                           </div>
                           <button
@@ -2992,7 +2992,7 @@ export const InvoiceBuilder: React.FC<InvoiceBuilderProps> = ({
                     type="button"
                     id="btn-desktop-open-catalog"
                     onClick={() => setIsProductCatalogOpen(true)}
-                    className="px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-black text-xs flex items-center gap-2 transition-all shadow-xs cursor-pointer active:scale-95"
+                    className="px-3.5 py-2 rounded-xl bg-slate-900 dark:bg-slate-800 hover:bg-slate-800 text-white font-black text-xs flex items-center gap-2 transition-all shadow-xs cursor-pointer active:scale-95"
                   >
                     <Package className="w-4 h-4 text-emerald-400" />
                     <span>+ کاتالوگ انبار</span>
@@ -3003,11 +3003,11 @@ export const InvoiceBuilder: React.FC<InvoiceBuilderProps> = ({
                     type="button"
                     id="btn-desktop-open-service"
                     onClick={() => setIsServiceModalOpen(true)}
-                    className="px-3.5 py-2 rounded-xl bg-purple-50 hover:bg-purple-100 text-purple-900 border border-purple-200 font-black text-xs flex items-center gap-1.5 transition-all cursor-pointer active:scale-95"
+                    className="px-3.5 py-2 rounded-xl bg-purple-50 dark:bg-purple-950/50 hover:bg-purple-100 dark:hover:bg-purple-900/60 text-purple-900 dark:text-purple-200 border border-purple-200 dark:border-purple-800/70 font-black text-xs flex items-center gap-1.5 transition-all cursor-pointer active:scale-95"
                   >
-                    <Shapes className="w-4 h-4 text-purple-600" />
+                    <Shapes className="w-4 h-4 text-purple-600 dark:text-purple-400" />
                     <span>+ ثبت خدمات</span>
-                    <kbd className="px-1.5 py-0.5 bg-purple-200 text-purple-900 rounded text-[10px] font-mono">F3</kbd>
+                    <kbd className="px-1.5 py-0.5 bg-purple-200 text-purple-900 dark:text-purple-200 rounded text-[10px] font-mono">F3</kbd>
                   </button>
                 </div>
               </div>
@@ -3016,13 +3016,13 @@ export const InvoiceBuilder: React.FC<InvoiceBuilderProps> = ({
             </div>
 
             {/* 3. Invoice Items POS Table */}
-            <div className="bg-white rounded-2xl border border-slate-200 shadow-xs flex-1 flex flex-col overflow-hidden">
+            <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-700/80 shadow-xs flex-1 flex flex-col overflow-hidden">
               {items.length === 0 ? (
                 <div className="flex-1 flex flex-col items-center justify-center p-12 text-center">
-                  <div className="w-20 h-20 rounded-3xl bg-slate-100 text-slate-400 flex items-center justify-center mb-4">
+                  <div className="w-20 h-20 rounded-3xl bg-slate-100 dark:bg-slate-800 text-slate-400 flex items-center justify-center mb-4">
                     <ShoppingBag className="w-10 h-10 stroke-[1.4]" />
                   </div>
-                  <h3 className="text-base font-extrabold text-slate-800 mb-1">
+                  <h3 className="text-base font-extrabold text-slate-800 dark:text-slate-100 mb-1">
                     فاکتور در حال حاضر خالی است
                   </h3>
                   <p className="text-xs text-slate-400 max-w-md mb-6 leading-relaxed">
@@ -3032,7 +3032,7 @@ export const InvoiceBuilder: React.FC<InvoiceBuilderProps> = ({
                     <button
                       type="button"
                       onClick={() => setIsProductCatalogOpen(true)}
-                      className="px-4 py-2.5 bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs rounded-xl transition-colors flex items-center gap-2 cursor-pointer"
+                      className="px-4 py-2.5 bg-slate-900 dark:bg-slate-800 hover:bg-slate-800 text-white font-bold text-xs rounded-xl transition-colors flex items-center gap-2 cursor-pointer"
                     >
                       <Package className="w-4 h-4" />
                       <span>مشاهده و انتخاب از انبار کالا</span>
@@ -3040,7 +3040,7 @@ export const InvoiceBuilder: React.FC<InvoiceBuilderProps> = ({
                     <button
                       type="button"
                       onClick={() => setIsServiceModalOpen(true)}
-                      className="px-4 py-2.5 bg-purple-50 hover:bg-purple-100 border border-purple-200 text-purple-800 font-bold text-xs rounded-xl transition-colors flex items-center gap-2 cursor-pointer"
+                      className="px-4 py-2.5 bg-purple-50 dark:bg-purple-950/50 hover:bg-purple-100 dark:hover:bg-purple-900/60 border border-purple-200 dark:border-purple-800/70 text-purple-800 dark:text-purple-300 font-bold text-xs rounded-xl transition-colors flex items-center gap-2 cursor-pointer"
                     >
                       <Shapes className="w-4 h-4" />
                       <span>ثبت هزینه یا خدمات</span>
@@ -3053,7 +3053,7 @@ export const InvoiceBuilder: React.FC<InvoiceBuilderProps> = ({
                   <div className="w-full overflow-hidden">
                     <table className="w-full table-fixed text-right border-collapse text-xs">
                       <thead>
-                        <tr className="bg-slate-100/95 text-slate-700 font-black border-b border-slate-200 select-none shadow-2xs">
+                        <tr className="bg-slate-100/95 text-slate-700 dark:text-slate-200 font-black border-b border-slate-200 dark:border-slate-700/80 select-none shadow-2xs">
                           <th className="py-2.5 px-1 text-center w-[6%] text-[11px] font-black">ردیف</th>
                           <th className="py-2.5 px-1 text-center w-[9%] text-[11px] font-black">کد کالا</th>
                           <th className="py-2.5 px-3 text-right w-[40.6%] text-xs font-black">شرح کالا یا خدمت</th>
@@ -3063,7 +3063,7 @@ export const InvoiceBuilder: React.FC<InvoiceBuilderProps> = ({
                           <th className="py-2.5 p-0 text-center w-[4%]" title="حذف"></th>
                         </tr>
                       </thead>
-                      <tbody className="divide-y divide-slate-100 font-medium text-slate-800">
+                      <tbody className="divide-y divide-slate-100 dark:divide-slate-800 font-medium text-slate-800 dark:text-slate-100">
                         {displayedItems.map((item, idx) => {
                           const prod = products.find((p) => p.id === item.productId);
                           const rowIsService = !item.productId || isServiceItem(item, products);
@@ -3082,9 +3082,9 @@ export const InvoiceBuilder: React.FC<InvoiceBuilderProps> = ({
                               onDrop={() => handleDrop(actualIndex)}
                               onDragEnd={handleDragEnd}
                               className={`${
-                                idx % 2 === 1 ? 'bg-slate-50/85' : 'bg-white'
-                              } ${isDraggingThis ? 'opacity-40 bg-indigo-50 border-dashed border-2 border-indigo-400' : ''} ${
-                                isDragOverThis && !isDraggingThis ? 'border-t-2 border-indigo-500 bg-indigo-50/40' : ''
+                                idx % 2 === 1 ? 'bg-slate-50/85' : 'bg-white dark:bg-slate-900'
+                              } ${isDraggingThis ? 'opacity-40 bg-indigo-50 dark:bg-indigo-950/50 border-dashed border-2 border-indigo-400' : ''} ${
+                                isDragOverThis && !isDraggingThis ? 'border-t-2 border-indigo-500 bg-indigo-50/40 dark:bg-indigo-950/30' : ''
                               } hover:bg-slate-100/75 transition-all group/row`}
                             >
                               {/* Index & Reorder Controls */}
@@ -3092,7 +3092,7 @@ export const InvoiceBuilder: React.FC<InvoiceBuilderProps> = ({
                                 <div className="flex items-center justify-center gap-0.5">
                                   {items.length > 1 && (
                                     <span
-                                      className="text-slate-300 group-hover/row:text-slate-500 cursor-grab active:cursor-grabbing p-0.5 rounded hover:bg-slate-200 transition-colors hidden sm:inline-block"
+                                      className="text-slate-300 group-hover/row:text-slate-500 cursor-grab active:cursor-grabbing p-0.5 rounded hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors hidden sm:inline-block"
                                       title="کشیدن و رها کردن برای تغییر ترتیب ردیف"
                                     >
                                       <GripVertical className="w-3 h-3" />
@@ -3101,7 +3101,7 @@ export const InvoiceBuilder: React.FC<InvoiceBuilderProps> = ({
                                   <button
                                     type="button"
                                     onClick={() => handleOpenMoveDialog(actualIndex)}
-                                    className="min-w-5 h-5 px-1 rounded bg-slate-100 hover:bg-indigo-50 text-slate-700 hover:text-indigo-700 font-black text-[11px] border border-slate-200/80 hover:border-indigo-300 flex items-center justify-center transition-all cursor-pointer shadow-2xs active:scale-95"
+                                    className="min-w-5 h-5 px-1 rounded bg-slate-100 dark:bg-slate-800 hover:bg-indigo-50 dark:hover:bg-indigo-950/60 text-slate-700 dark:text-slate-200 hover:text-indigo-700 dark:hover:text-indigo-300 font-black text-[11px] border border-slate-200/80 dark:border-slate-700/80 hover:border-indigo-300 dark:hover:border-indigo-700 flex items-center justify-center transition-all cursor-pointer shadow-2xs active:scale-95"
                                     title="کلیک جهت انتقال به ردیف دیگر یا تعویض جایگاه ردیف‌ها"
                                   >
                                     {toPersianDigits(actualIndex + 1)}
@@ -3112,7 +3112,7 @@ export const InvoiceBuilder: React.FC<InvoiceBuilderProps> = ({
                                         type="button"
                                         disabled={actualIndex === 0}
                                         onClick={() => handleMoveItemUp(actualIndex)}
-                                        className="w-3.5 h-3.5 rounded flex items-center justify-center text-slate-400 hover:text-indigo-600 hover:bg-indigo-50 disabled:opacity-20 disabled:hover:text-slate-400 disabled:hover:bg-transparent transition-all cursor-pointer"
+                                        className="w-3.5 h-3.5 rounded flex items-center justify-center text-slate-400 hover:text-indigo-600 hover:bg-indigo-50 dark:hover:bg-indigo-950/60 disabled:opacity-20 disabled:hover:text-slate-400 disabled:hover:bg-transparent transition-all cursor-pointer"
                                         title="یک ردیف به بالا"
                                       >
                                         <ChevronUp className="w-2.5 h-2.5 stroke-[2.5]" />
@@ -3121,7 +3121,7 @@ export const InvoiceBuilder: React.FC<InvoiceBuilderProps> = ({
                                         type="button"
                                         disabled={actualIndex === items.length - 1}
                                         onClick={() => handleMoveItemDown(actualIndex)}
-                                        className="w-3.5 h-3.5 rounded flex items-center justify-center text-slate-400 hover:text-indigo-600 hover:bg-indigo-50 disabled:opacity-20 disabled:hover:text-slate-400 disabled:hover:bg-transparent transition-all cursor-pointer"
+                                        className="w-3.5 h-3.5 rounded flex items-center justify-center text-slate-400 hover:text-indigo-600 hover:bg-indigo-50 dark:hover:bg-indigo-950/60 disabled:opacity-20 disabled:hover:text-slate-400 disabled:hover:bg-transparent transition-all cursor-pointer"
                                         title="یک ردیف به پایین"
                                       >
                                         <ChevronDown className="w-2.5 h-2.5 stroke-[2.5]" />
@@ -3132,13 +3132,13 @@ export const InvoiceBuilder: React.FC<InvoiceBuilderProps> = ({
                               </td>
 
                               {/* Product Code */}
-                              <td className="py-2.5 px-1 text-center text-slate-500 font-mono text-[11px] w-[9%] truncate" dir="ltr" title={item.productCode || '-'}>
+                              <td className="py-2.5 px-1 text-center text-slate-500 dark:text-slate-400 font-mono text-[11px] w-[9%] truncate" dir="ltr" title={item.productCode || '-'}>
                                 {item.productCode || '-'}
                               </td>
 
                               {/* Item name and variant */}
                               <td className="py-2.5 px-3 w-[40.6%] overflow-hidden">
-                                <div className="font-extrabold text-slate-900 text-xs flex items-center gap-1.5 flex-wrap">
+                                <div className="font-extrabold text-slate-900 dark:text-slate-100 text-xs flex items-center gap-1.5 flex-wrap">
                                   <span className="truncate max-w-[240px] xl:max-w-[340px]" title={item.productName}>
                                     {item.productName}
                                   </span>
@@ -3148,26 +3148,26 @@ export const InvoiceBuilder: React.FC<InvoiceBuilderProps> = ({
                                     onClick={() => handleOpenRowDescription(item)}
                                     className={`inline-flex items-center justify-center p-1 rounded-md transition-all cursor-pointer shrink-0 ${
                                       item.description
-                                        ? 'text-amber-700 bg-amber-50 hover:bg-amber-100 hover:text-amber-800 border border-amber-200 shadow-2xs'
-                                        : 'text-slate-400 hover:text-emerald-700 hover:bg-emerald-50 border border-slate-200/60 hover:border-emerald-300'
+                                        ? 'text-amber-700 dark:text-amber-300 bg-amber-50 dark:bg-amber-950/50 hover:bg-amber-100 dark:hover:bg-amber-900/60 hover:text-amber-800 dark:hover:text-amber-200 border border-amber-200 dark:border-amber-800/70 shadow-2xs'
+                                        : 'text-slate-400 hover:text-emerald-700 dark:hover:text-emerald-300 hover:bg-emerald-50 dark:hover:bg-emerald-950/60 border border-slate-200/60 dark:border-slate-700/60 hover:border-emerald-300 dark:hover:border-emerald-700'
                                     }`}
                                     title={item.description ? 'ویرایش توضیح این ردیف (چاپ و PDF)' : 'افزودن توضیح برای این ردیف (چاپ و PDF)'}
                                   >
                                     <Pencil className="w-3.5 h-3.5" />
                                   </button>
                                   {isShortage && (
-                                    <span className="text-[10px] bg-rose-100 text-rose-700 font-bold px-1.5 py-0.2 rounded shrink-0" title="موجودی انبار کمتر از این مقدار است">
+                                    <span className="text-[10px] bg-rose-100 dark:bg-rose-950/70 text-rose-700 dark:text-rose-300 font-bold px-1.5 py-0.2 rounded shrink-0" title="موجودی انبار کمتر از این مقدار است">
                                       کسری موجودی
                                     </span>
                                   )}
                                 </div>
                                 {item.variantName && (
-                                  <span className="text-[10px] bg-purple-50 text-purple-700 font-bold px-1.5 py-0.5 rounded border border-purple-200 inline-block mt-0.5 truncate max-w-full">
+                                  <span className="text-[10px] bg-purple-50 dark:bg-purple-950/50 text-purple-700 dark:text-purple-300 font-bold px-1.5 py-0.5 rounded border border-purple-200 dark:border-purple-800/70 inline-block mt-0.5 truncate max-w-full">
                                     تنوع: {item.variantName}
                                   </span>
                                 )}
                                 {!item.productId && (
-                                  <span className="text-[10px] bg-amber-50 text-amber-700 font-bold px-1.5 py-0.5 rounded border border-amber-200 inline-block mt-0.5">
+                                  <span className="text-[10px] bg-amber-50 dark:bg-amber-950/50 text-amber-700 dark:text-amber-300 font-bold px-1.5 py-0.5 rounded border border-amber-200 dark:border-amber-800/70 inline-block mt-0.5">
                                     آیتم خدماتی
                                   </span>
                                 )}
@@ -3176,12 +3176,12 @@ export const InvoiceBuilder: React.FC<InvoiceBuilderProps> = ({
                                 {item.description && (
                                   <div
                                     onClick={() => handleOpenRowDescription(item)}
-                                    className="flex items-start gap-1.5 mt-1 text-[11px] text-slate-700 bg-amber-50/80 border border-amber-200/80 rounded-lg px-2 py-0.5 max-w-md cursor-pointer hover:bg-amber-100/70 transition-colors group"
+                                    className="flex items-start gap-1.5 mt-1 text-[11px] text-slate-700 dark:text-slate-200 bg-amber-50/80 dark:bg-amber-950/50 border border-amber-200/80 dark:border-amber-800/70 rounded-lg px-2 py-0.5 max-w-md cursor-pointer hover:bg-amber-100/70 dark:hover:bg-amber-900/50 transition-colors group"
                                     title="کلیک برای ویرایش توضیح چاپ"
                                   >
-                                    <FileText className="w-3.5 h-3.5 text-amber-600 shrink-0 mt-0.5" />
-                                    <span className="flex-1 font-normal leading-tight text-slate-700 break-words" title={item.description}>
-                                      <span className="text-amber-800 font-bold ml-1 text-[10px]">توضیح:</span>
+                                    <FileText className="w-3.5 h-3.5 text-amber-600 dark:text-amber-400 shrink-0 mt-0.5" />
+                                    <span className="flex-1 font-normal leading-tight text-slate-700 dark:text-slate-200 break-words" title={item.description}>
+                                      <span className="text-amber-800 dark:text-amber-300 font-bold ml-1 text-[10px]">توضیح:</span>
                                       {item.description}
                                     </span>
                                     <Pencil className="w-3 h-3 text-amber-600/70 group-hover:text-amber-800 shrink-0 mr-1 mt-0.5" />
@@ -3194,7 +3194,7 @@ export const InvoiceBuilder: React.FC<InvoiceBuilderProps> = ({
                                 <button
                                   type="button"
                                   onClick={() => handleOpenMobileEditItem(item)}
-                                  className="group/price inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-slate-50 hover:bg-emerald-50 text-slate-800 hover:text-emerald-700 font-mono font-bold text-xs border border-slate-200/80 hover:border-emerald-300 transition-all cursor-pointer shadow-2xs active:scale-95 text-right"
+                                  className="group/price inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-slate-50 dark:bg-slate-800/70 hover:bg-emerald-50 dark:hover:bg-emerald-950/60 text-slate-800 dark:text-slate-100 hover:text-emerald-700 dark:hover:text-emerald-300 font-mono font-bold text-xs border border-slate-200/80 dark:border-slate-700/80 hover:border-emerald-300 dark:hover:border-emerald-700 transition-all cursor-pointer shadow-2xs active:scale-95 text-right"
                                   title="جهت تغییر قیمت این کالا در فاکتور کلیک کنید"
                                 >
                                   <span className="truncate">{formatPrice(item.unitPrice, '')}</span>
@@ -3227,12 +3227,12 @@ export const InvoiceBuilder: React.FC<InvoiceBuilderProps> = ({
                                         handleSetQuantity(item.id, 1);
                                       }
                                     }}
-                                    className="w-12 sm:w-14 h-7 bg-white rounded-lg text-center font-black text-xs text-slate-900 border border-slate-300 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 outline-none shadow-2xs transition-all"
+                                    className="w-12 sm:w-14 h-7 bg-white dark:bg-slate-900 rounded-lg text-center font-black text-xs text-slate-900 dark:text-slate-100 border border-slate-300 dark:border-slate-600 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 outline-none shadow-2xs transition-all"
                                     placeholder="۱"
                                     title="تعداد یا مقدار کالا"
                                   />
                                   {item.unit && (
-                                    <span className="text-[10px] text-slate-500 font-bold hidden xl:inline">
+                                    <span className="text-[10px] text-slate-500 dark:text-slate-400 font-bold hidden xl:inline">
                                       {item.unit}
                                     </span>
                                   )}
@@ -3240,7 +3240,7 @@ export const InvoiceBuilder: React.FC<InvoiceBuilderProps> = ({
                               </td>
 
                               {/* Total Row Price */}
-                              <td className="py-2.5 px-2 w-[15.4%] font-black text-emerald-700 text-xs whitespace-nowrap text-right font-mono" style={{ textAlign: 'right' }}>
+                              <td className="py-2.5 px-2 w-[15.4%] font-black text-emerald-700 dark:text-emerald-300 text-xs whitespace-nowrap text-right font-mono" style={{ textAlign: 'right' }}>
                                 {formatPrice(item.total, '')}
                               </td>
 
@@ -3249,7 +3249,7 @@ export const InvoiceBuilder: React.FC<InvoiceBuilderProps> = ({
                                 <button
                                   type="button"
                                   onClick={() => handleRemoveItem(item.id)}
-                                  className="w-5 h-5 rounded-md text-slate-400 hover:text-rose-600 hover:bg-rose-50 flex items-center justify-center transition-colors mx-auto cursor-pointer"
+                                  className="w-5 h-5 rounded-md text-slate-400 hover:text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/60 flex items-center justify-center transition-colors mx-auto cursor-pointer"
                                   title="حذف ردیف"
                                 >
                                   <Trash2 className="w-3.5 h-3.5" />
@@ -3263,15 +3263,15 @@ export const InvoiceBuilder: React.FC<InvoiceBuilderProps> = ({
                   </div>
 
                   {/* Table Footer Bar */}
-                  <div className="p-3.5 bg-slate-50 border-t border-slate-200 flex items-center justify-between text-xs font-bold text-slate-700">
+                  <div className="p-3.5 bg-slate-50 dark:bg-slate-800/70 border-t border-slate-200 dark:border-slate-700/80 flex items-center justify-between text-xs font-bold text-slate-700 dark:text-slate-200">
                     <div className="flex items-center gap-4">
-                      <span>تعداد ردیف‌ها: <b className="text-slate-900">{toPersianDigits(items.length)} قلم</b></span>
-                      <span>مجموع اقلام فاکتور: <b className="text-slate-900">{toPersianDigits(items.reduce((acc, it) => acc + it.quantity, 0))} عدد</b></span>
+                      <span>تعداد ردیف‌ها: <b className="text-slate-900 dark:text-slate-100">{toPersianDigits(items.length)} قلم</b></span>
+                      <span>مجموع اقلام فاکتور: <b className="text-slate-900 dark:text-slate-100">{toPersianDigits(items.reduce((acc, it) => acc + it.quantity, 0))} عدد</b></span>
                     </div>
 
                     <div className="flex items-center gap-2">
-                      <span className="text-slate-500">جمع ناخالص اقلام:</span>
-                      <span className="text-sm font-black text-slate-900">{formatPrice(subtotal)}</span>
+                      <span className="text-slate-500 dark:text-slate-400">جمع ناخالص اقلام:</span>
+                      <span className="text-sm font-black text-slate-900 dark:text-slate-100">{formatPrice(subtotal)}</span>
                     </div>
                   </div>
                 </div>
@@ -3282,21 +3282,21 @@ export const InvoiceBuilder: React.FC<InvoiceBuilderProps> = ({
           {/* LEFT COLUMN: DESKTOP ASSISTANT - CATALOG & CHECKOUT (Col Span 4) */}
           <div className="col-span-4 flex flex-col gap-4">
             {/* Sidebar Tabs: Settlement/Checkout First (Default Active), then Catalog */}
-            <div className="bg-white rounded-2xl p-1.5 border border-slate-200 shadow-xs flex items-center gap-1">
+            <div className="bg-white dark:bg-slate-900 rounded-2xl p-1.5 border border-slate-200 dark:border-slate-700/80 shadow-xs flex items-center gap-1">
               <button
                 type="button"
                 onClick={() => setDesktopSidebarTab('checkout')}
                 className={`flex-1 py-2.5 rounded-xl text-xs font-extrabold transition-all flex items-center justify-center gap-1.5 cursor-pointer ${
                   desktopSidebarTab === 'checkout'
                     ? 'bg-emerald-600 text-white shadow-xs'
-                    : 'text-slate-600 hover:bg-slate-100'
+                    : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'
                 }`}
               >
                 <FileText className="w-4 h-4" />
                 <span>تسویه و ثبت فاکتور</span>
                 {items.length > 0 && (
                   <span className={`w-5 h-5 rounded-full text-[10px] flex items-center justify-center font-bold ${
-                    desktopSidebarTab === 'checkout' ? 'bg-white text-emerald-800' : 'bg-emerald-100 text-emerald-800'
+                    desktopSidebarTab === 'checkout' ? 'bg-white dark:bg-slate-900 text-emerald-800 dark:text-emerald-300' : 'bg-emerald-100 dark:bg-emerald-950/70 text-emerald-800 dark:text-emerald-300'
                   }`}>
                     {toPersianDigits(items.length)}
                   </span>
@@ -3308,8 +3308,8 @@ export const InvoiceBuilder: React.FC<InvoiceBuilderProps> = ({
                 onClick={() => setDesktopSidebarTab('catalog')}
                 className={`flex-1 py-2.5 rounded-xl text-xs font-extrabold transition-all flex items-center justify-center gap-1.5 cursor-pointer ${
                   desktopSidebarTab === 'catalog'
-                    ? 'bg-slate-900 text-white shadow-xs'
-                    : 'text-slate-600 hover:bg-slate-100'
+                    ? 'bg-slate-900 dark:bg-slate-800 text-white shadow-xs'
+                    : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'
                 }`}
               >
                 <Boxes className="w-4 h-4" />
@@ -3319,7 +3319,7 @@ export const InvoiceBuilder: React.FC<InvoiceBuilderProps> = ({
 
             {/* TAB CONTENT 1: QUICK CATALOG */}
             {desktopSidebarTab === 'catalog' && (
-              <div className="bg-white rounded-2xl p-4 border border-slate-200 shadow-xs flex-1 flex flex-col gap-3">
+              <div className="bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-200 dark:border-slate-700/80 shadow-xs flex-1 flex flex-col gap-3">
                 {/* Search */}
                 <div className="relative">
                   <Search className="w-4 h-4 text-slate-400 absolute right-3 top-2.5" />
@@ -3328,13 +3328,13 @@ export const InvoiceBuilder: React.FC<InvoiceBuilderProps> = ({
                     value={desktopCatalogSearch}
                     onChange={(e) => setDesktopCatalogSearch(e.target.value)}
                     placeholder="جستجوی سریع نام یا کد کالا..."
-                    className="w-full bg-slate-50 border border-slate-200 rounded-xl pr-9 pl-3 py-2 text-xs font-bold text-slate-800 focus:bg-white focus:ring-2 focus:ring-emerald-500 focus:outline-none"
+                    className="w-full bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700/80 rounded-xl pr-9 pl-3 py-2 text-xs font-bold text-slate-800 dark:text-slate-100 focus:bg-white dark:focus:bg-slate-900 focus:ring-2 focus:ring-emerald-500 focus:outline-none"
                   />
                   {desktopCatalogSearch && (
                     <button
                       type="button"
                       onClick={() => setDesktopCatalogSearch('')}
-                      className="absolute left-2.5 top-2.5 text-slate-400 hover:text-slate-600 cursor-pointer"
+                      className="absolute left-2.5 top-2.5 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 cursor-pointer"
                     >
                       <X className="w-3.5 h-3.5" />
                     </button>
@@ -3349,7 +3349,7 @@ export const InvoiceBuilder: React.FC<InvoiceBuilderProps> = ({
                     className={`px-2.5 py-1 rounded-lg font-bold text-[11px] whitespace-nowrap transition-colors cursor-pointer ${
                       desktopCatalogCategory === 'all'
                         ? 'bg-emerald-600 text-white'
-                        : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
+                        : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700'
                     }`}
                   >
                     همه دسته‌ها
@@ -3362,7 +3362,7 @@ export const InvoiceBuilder: React.FC<InvoiceBuilderProps> = ({
                       className={`px-2.5 py-1 rounded-lg font-bold text-[11px] whitespace-nowrap transition-colors cursor-pointer ${
                         desktopCatalogCategory === cat
                           ? 'bg-emerald-600 text-white'
-                          : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
+                          : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700'
                       }`}
                     >
                       {cat}
@@ -3385,24 +3385,24 @@ export const InvoiceBuilder: React.FC<InvoiceBuilderProps> = ({
                           onClick={() => handleAddProduct(prod)}
                           className={`p-3 rounded-xl border transition-all cursor-pointer flex items-center justify-between group ${
                             existing
-                              ? 'border-emerald-500 bg-emerald-50/40'
-                              : 'border-slate-200 hover:border-slate-300 hover:bg-slate-50/70'
+                              ? 'border-emerald-500 bg-emerald-50/40 dark:bg-emerald-950/30'
+                              : 'border-slate-200 dark:border-slate-700/80 hover:border-slate-300 hover:bg-slate-50/70 dark:hover:bg-slate-800/60'
                           }`}
                         >
                           <div className="flex-1 min-w-0 pr-1">
                             <div className="flex items-center gap-1.5">
-                              <span className="font-extrabold text-slate-900 text-xs truncate block">
+                              <span className="font-extrabold text-slate-900 dark:text-slate-100 text-xs truncate block">
                                 {prod.name}
                               </span>
                               {prod.hasVariants && (
-                                <span className="text-[9px] bg-purple-100 text-purple-800 font-bold px-1.5 py-0.2 rounded shrink-0">
+                                <span className="text-[9px] bg-purple-100 dark:bg-purple-950/70 text-purple-800 dark:text-purple-300 font-bold px-1.5 py-0.2 rounded shrink-0">
                                   دارای تنوع
                                 </span>
                               )}
                             </div>
-                            <div className="flex items-center gap-2 mt-1 text-[11px] text-slate-500">
+                            <div className="flex items-center gap-2 mt-1 text-[11px] text-slate-500 dark:text-slate-400">
                               <span>کد: <b className="font-mono">{prod.code}</b></span>
-                              <span>• موجودی: <b className={getProductEffectiveStock(prod) <= 0 ? 'text-rose-600 font-bold' : 'text-slate-700'}>{toPersianDigits(getProductEffectiveStock(prod))}</b></span>
+                              <span>• موجودی: <b className={getProductEffectiveStock(prod) <= 0 ? 'text-rose-600 dark:text-rose-400 font-bold' : 'text-slate-700 dark:text-slate-200'}>{toPersianDigits(getProductEffectiveStock(prod))}</b></span>
                             </div>
                           </div>
 
@@ -3414,14 +3414,14 @@ export const InvoiceBuilder: React.FC<InvoiceBuilderProps> = ({
                                   e.stopPropagation();
                                   handleOpenMobileEditItem(existing);
                                 }}
-                                className="font-black text-xs text-emerald-700 hover:text-emerald-800 hover:underline inline-flex items-center gap-1 cursor-pointer"
+                                className="font-black text-xs text-emerald-700 dark:text-emerald-300 hover:text-emerald-800 dark:hover:text-emerald-200 hover:underline inline-flex items-center gap-1 cursor-pointer"
                                 title="کلیک برای تغییر قیمت در فاکتور"
                               >
                                 <span>{formatPrice(existing.unitPrice)}</span>
-                                <Pencil className="w-2.5 h-2.5 text-emerald-600" />
+                                <Pencil className="w-2.5 h-2.5 text-emerald-600 dark:text-emerald-400" />
                               </button>
                             ) : (
-                              <div className="font-black text-slate-900 text-xs">
+                              <div className="font-black text-slate-900 dark:text-slate-100 text-xs">
                                 {formatPrice(prod.sellPrice)}
                               </div>
                             )}
@@ -3432,7 +3432,7 @@ export const InvoiceBuilder: React.FC<InvoiceBuilderProps> = ({
                                 </span>
                               </div>
                             ) : (
-                              <span className="text-[10px] text-slate-400 group-hover:text-emerald-600 font-bold inline-flex items-center gap-0.5 mt-1">
+                              <span className="text-[10px] text-slate-400 group-hover:text-emerald-600 dark:group-hover:text-emerald-400 font-bold inline-flex items-center gap-0.5 mt-1">
                                 <Plus className="w-3 h-3" /> افزودن
                               </span>
                             )}
@@ -3447,38 +3447,38 @@ export const InvoiceBuilder: React.FC<InvoiceBuilderProps> = ({
 
             {/* TAB CONTENT 2: CHECKOUT & SETTLEMENT */}
             {desktopSidebarTab === 'checkout' && (
-              <div className="bg-white rounded-2xl p-4 border border-slate-200 shadow-xs flex-1 flex flex-col gap-3.5 overflow-y-auto max-h-[640px]">
+              <div className="bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-200 dark:border-slate-700/80 shadow-xs flex-1 flex flex-col gap-3.5 overflow-y-auto max-h-[640px]">
                 {/* Financial Summary */}
-                <div className="bg-slate-50 rounded-xl p-3.5 border border-slate-200 space-y-2 text-xs">
-                  <div className="flex items-center justify-between text-slate-600">
+                <div className="bg-slate-50 dark:bg-slate-800/70 rounded-xl p-3.5 border border-slate-200 dark:border-slate-700/80 space-y-2 text-xs">
+                  <div className="flex items-center justify-between text-slate-600 dark:text-slate-300">
                     <span>جمع اقلام ({toPersianDigits(items.length)} قلم):</span>
                     <span className="font-bold">{formatPrice(subtotal)}</span>
                   </div>
 
                   {totalDiscount > 0 && (
-                    <div className="flex items-center justify-between text-rose-600 font-bold">
+                    <div className="flex items-center justify-between text-rose-600 dark:text-rose-400 font-bold">
                       <span>مجموع تخفیف‌ها:</span>
                       <span>- {formatPrice(totalDiscount)}</span>
                     </div>
                   )}
 
                   {taxEnabled && (
-                    <div className="flex items-center justify-between text-slate-600">
+                    <div className="flex items-center justify-between text-slate-600 dark:text-slate-300">
                       <span>مالیات بر ارزش افزوده ({toPersianDigits(taxRate)}٪):</span>
                       <span className="font-bold">+ {formatPrice(taxAmount)}</span>
                     </div>
                   )}
 
-                  <div className="pt-2 border-t border-slate-200 flex items-center justify-between">
-                    <span className="font-black text-slate-900 text-xs">مبلغ قابل پرداخت نهایی:</span>
-                    <span className="font-black text-emerald-700 text-base">{formatPrice(finalTotal)}</span>
+                  <div className="pt-2 border-t border-slate-200 dark:border-slate-700/80 flex items-center justify-between">
+                    <span className="font-black text-slate-900 dark:text-slate-100 text-xs">مبلغ قابل پرداخت نهایی:</span>
+                    <span className="font-black text-emerald-700 dark:text-emerald-300 text-base">{formatPrice(finalTotal)}</span>
                   </div>
                 </div>
 
                 {/* Extra discount */}
                 {settings.enableInvoiceDiscount !== false && (
                   <div>
-                    <label className="block text-[11px] font-bold text-slate-700 mb-1">
+                    <label className="block text-[11px] font-bold text-slate-700 dark:text-slate-200 mb-1">
                       تخفیف کلی مازاد روی فاکتور:
                     </label>
                     <NumericInput
@@ -3487,14 +3487,14 @@ export const InvoiceBuilder: React.FC<InvoiceBuilderProps> = ({
                       onChange={(num) => setExtraDiscount(num)}
                       placeholder="مبلغ تخفیف"
                       currency={settings.currency}
-                      className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-1.5 text-xs font-bold text-slate-800 text-left focus:ring-2 focus:ring-emerald-500 focus:outline-none"
+                      className="w-full bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700/80 rounded-xl px-3 py-1.5 text-xs font-bold text-slate-800 dark:text-slate-100 text-left focus:ring-2 focus:ring-emerald-500 focus:outline-none"
                     />
                   </div>
                 )}
 
                 {/* Payment Method */}
                 <div>
-                  <label className="block text-[11px] font-bold text-slate-700 mb-1.5">
+                  <label className="block text-[11px] font-bold text-slate-700 dark:text-slate-200 mb-1.5">
                     روش تسویه:
                   </label>
                   <div className={`grid gap-1.5 ${enabledPaymentMethods.length >= 4 ? 'grid-cols-3 sm:grid-cols-5' : enabledPaymentMethods.length === 3 ? 'grid-cols-3' : 'grid-cols-2'}`}>
@@ -3504,8 +3504,8 @@ export const InvoiceBuilder: React.FC<InvoiceBuilderProps> = ({
                         onClick={() => setPaymentMethod('cash')}
                         className={`py-2 text-center rounded-xl text-xs font-bold border transition-colors flex flex-col items-center gap-1 cursor-pointer ${
                           paymentMethod === 'cash'
-                            ? 'border-blue-500 bg-blue-50 text-blue-800'
-                            : 'border-slate-200 bg-white text-slate-600'
+                            ? 'border-blue-500 bg-blue-50 dark:bg-blue-950/50 text-blue-800 dark:text-blue-300'
+                            : 'border-slate-200 dark:border-slate-700/80 bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300'
                         }`}
                       >
                         <Banknote className="w-3.5 h-3.5" />
@@ -3519,8 +3519,8 @@ export const InvoiceBuilder: React.FC<InvoiceBuilderProps> = ({
                         onClick={() => setPaymentMethod('pos')}
                         className={`py-2 text-center rounded-xl text-xs font-bold border transition-colors flex flex-col items-center gap-1 cursor-pointer ${
                           paymentMethod === 'pos'
-                            ? 'border-blue-500 bg-blue-50 text-blue-800'
-                            : 'border-slate-200 bg-white text-slate-600'
+                            ? 'border-blue-500 bg-blue-50 dark:bg-blue-950/50 text-blue-800 dark:text-blue-300'
+                            : 'border-slate-200 dark:border-slate-700/80 bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300'
                         }`}
                       >
                         <CreditCard className="w-3.5 h-3.5" />
@@ -3534,8 +3534,8 @@ export const InvoiceBuilder: React.FC<InvoiceBuilderProps> = ({
                         onClick={() => setPaymentMethod('cheque')}
                         className={`py-2 text-center rounded-xl text-xs font-bold border transition-colors flex flex-col items-center gap-1 cursor-pointer ${
                           paymentMethod === 'cheque'
-                            ? 'border-blue-500 bg-blue-50 text-blue-800'
-                            : 'border-slate-200 bg-white text-slate-600'
+                            ? 'border-blue-500 bg-blue-50 dark:bg-blue-950/50 text-blue-800 dark:text-blue-300'
+                            : 'border-slate-200 dark:border-slate-700/80 bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300'
                         }`}
                       >
                         <Landmark className="w-3.5 h-3.5" />
@@ -3549,8 +3549,8 @@ export const InvoiceBuilder: React.FC<InvoiceBuilderProps> = ({
                         onClick={() => setPaymentMethod('transfer')}
                         className={`py-2 text-center rounded-xl text-xs font-bold border transition-colors flex flex-col items-center gap-1 cursor-pointer ${
                           paymentMethod === 'transfer'
-                            ? 'border-blue-500 bg-blue-50 text-blue-800'
-                            : 'border-slate-200 bg-white text-slate-600'
+                            ? 'border-blue-500 bg-blue-50 dark:bg-blue-950/50 text-blue-800 dark:text-blue-300'
+                            : 'border-slate-200 dark:border-slate-700/80 bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300'
                         }`}
                       >
                         <ArrowUpDown className="w-3.5 h-3.5" />
@@ -3570,8 +3570,8 @@ export const InvoiceBuilder: React.FC<InvoiceBuilderProps> = ({
                         }}
                         className={`py-2 text-center rounded-xl text-xs font-bold border transition-colors flex flex-col items-center gap-1 cursor-pointer ${
                           paymentMethod === 'credit'
-                            ? 'border-blue-500 bg-blue-50 text-blue-800'
-                            : 'border-slate-200 bg-white text-slate-600'
+                            ? 'border-blue-500 bg-blue-50 dark:bg-blue-950/50 text-blue-800 dark:text-blue-300'
+                            : 'border-slate-200 dark:border-slate-700/80 bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300'
                         }`}
                       >
                         <Calendar className="w-3.5 h-3.5" />
@@ -3583,7 +3583,7 @@ export const InvoiceBuilder: React.FC<InvoiceBuilderProps> = ({
 
                 {/* Payment Status */}
                 <div>
-                  <label className="block text-[11px] font-bold text-slate-700 mb-1.5">
+                  <label className="block text-[11px] font-bold text-slate-700 dark:text-slate-200 mb-1.5">
                     وضعیت پرداخت:
                   </label>
                   <div className="grid grid-cols-3 gap-1.5">
@@ -3598,8 +3598,8 @@ export const InvoiceBuilder: React.FC<InvoiceBuilderProps> = ({
                       }}
                       className={`py-1.5 text-center rounded-xl text-xs font-bold border transition-colors cursor-pointer ${
                         paymentStatus === 'paid'
-                          ? 'border-emerald-500 bg-emerald-50 text-emerald-800'
-                          : 'border-slate-200 bg-white text-slate-600'
+                          ? 'border-emerald-500 bg-emerald-50 dark:bg-emerald-950/50 text-emerald-800 dark:text-emerald-300'
+                          : 'border-slate-200 dark:border-slate-700/80 bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300'
                       }`}
                     >
                       تسویه کامل
@@ -3618,8 +3618,8 @@ export const InvoiceBuilder: React.FC<InvoiceBuilderProps> = ({
                       }}
                       className={`py-1.5 text-center rounded-xl text-xs font-bold border transition-colors cursor-pointer ${
                         paymentStatus === 'partial'
-                          ? 'border-amber-500 bg-amber-50 text-amber-800'
-                          : 'border-slate-200 bg-white text-slate-600'
+                          ? 'border-amber-500 bg-amber-50 dark:bg-amber-950/50 text-amber-800 dark:text-amber-300'
+                          : 'border-slate-200 dark:border-slate-700/80 bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300'
                       }`}
                     >
                       بیعانه / بخشی
@@ -3634,8 +3634,8 @@ export const InvoiceBuilder: React.FC<InvoiceBuilderProps> = ({
                       }}
                       className={`py-1.5 text-center rounded-xl text-xs font-bold border transition-colors cursor-pointer ${
                         paymentStatus === 'unpaid'
-                          ? 'border-rose-500 bg-rose-50 text-rose-800'
-                          : 'border-slate-200 bg-white text-slate-600'
+                          ? 'border-rose-500 bg-rose-50 dark:bg-rose-950/50 text-rose-800 dark:text-rose-300'
+                          : 'border-slate-200 dark:border-slate-700/80 bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300'
                       }`}
                     >
                       نسیه
@@ -3645,7 +3645,7 @@ export const InvoiceBuilder: React.FC<InvoiceBuilderProps> = ({
 
                 {paymentStatus === 'partial' && (
                   <div>
-                    <label className="block text-[11px] font-bold text-slate-700 mb-1">
+                    <label className="block text-[11px] font-bold text-slate-700 dark:text-slate-200 mb-1">
                       مبلغ پرداخت شده علی‌الحساب:
                     </label>
                     <NumericInput
@@ -3655,7 +3655,7 @@ export const InvoiceBuilder: React.FC<InvoiceBuilderProps> = ({
                       placeholder="مبلغ پرداختی"
                       currency={settings.currency}
                       showWords={true}
-                      className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-1.5 text-xs font-bold text-slate-800 text-left focus:ring-2 focus:ring-blue-500 focus:outline-none"
+                      className="w-full bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700/80 rounded-xl px-3 py-1.5 text-xs font-bold text-slate-800 dark:text-slate-100 text-left focus:ring-2 focus:ring-blue-500 focus:outline-none"
                     />
                   </div>
                 )}
@@ -3663,7 +3663,7 @@ export const InvoiceBuilder: React.FC<InvoiceBuilderProps> = ({
                 {/* Invoice Due Date (if enableDueDate !== false) */}
                 {settings.enableDueDate !== false && (
                   <div>
-                    <label className="block text-[11px] font-bold text-slate-700 mb-1">
+                    <label className="block text-[11px] font-bold text-slate-700 dark:text-slate-200 mb-1">
                       تاریخ سررسید تسویه فاکتور (اختیاری):
                     </label>
                     <input
@@ -3671,21 +3671,21 @@ export const InvoiceBuilder: React.FC<InvoiceBuilderProps> = ({
                       value={dueDate}
                       onChange={(e) => setDueDate(e.target.value)}
                       placeholder="مثلاً ۱۴۰۵/۰۹/۳۰"
-                      className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-1.5 text-xs font-bold text-slate-800 text-center focus:ring-2 focus:ring-emerald-500 focus:outline-none"
+                      className="w-full bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700/80 rounded-xl px-3 py-1.5 text-xs font-bold text-slate-800 dark:text-slate-100 text-center focus:ring-2 focus:ring-emerald-500 focus:outline-none"
                     />
                   </div>
                 )}
 
                 {/* Cheque Info if Cheque */}
                 {paymentMethod === 'cheque' && (
-                  <div className="p-3 bg-amber-50/70 border border-amber-200 rounded-xl space-y-2 text-xs">
-                    <span className="font-extrabold text-amber-900 block text-[11px]">مشخصات چک صیادی:</span>
+                  <div className="p-3 bg-amber-50/70 dark:bg-amber-950/45 border border-amber-200 dark:border-amber-800/70 rounded-xl space-y-2 text-xs">
+                    <span className="font-extrabold text-amber-900 dark:text-amber-200 block text-[11px]">مشخصات چک صیادی:</span>
                     <input
                       type="text"
                       value={chequeNumber}
                       onChange={(e) => setChequeNumber(e.target.value)}
                       placeholder="شناسه ۱۶ رقمی صیادی"
-                      className="w-full bg-white border border-amber-300 rounded-lg px-2.5 py-1 text-xs"
+                      className="w-full bg-white dark:bg-slate-900 border border-amber-300 dark:border-amber-700/80 rounded-lg px-2.5 py-1 text-xs"
                     />
                     <div className="grid grid-cols-2 gap-2">
                       <input
@@ -3693,14 +3693,14 @@ export const InvoiceBuilder: React.FC<InvoiceBuilderProps> = ({
                         value={chequeDueDate}
                         onChange={(e) => setChequeDueDate(e.target.value)}
                         placeholder="سررسید (۱۴۰۳/۰۵/۰۱)"
-                        className="w-full bg-white border border-amber-300 rounded-lg px-2 py-1 text-xs text-center"
+                        className="w-full bg-white dark:bg-slate-900 border border-amber-300 dark:border-amber-700/80 rounded-lg px-2 py-1 text-xs text-center"
                       />
                       <input
                         type="text"
                         value={chequeName}
                         onChange={(e) => setChequeName(e.target.value)}
                         placeholder="صاحب حساب"
-                        className="w-full bg-white border border-amber-300 rounded-lg px-2 py-1 text-xs"
+                        className="w-full bg-white dark:bg-slate-900 border border-amber-300 dark:border-amber-700/80 rounded-lg px-2 py-1 text-xs"
                       />
                     </div>
                   </div>
@@ -3710,13 +3710,13 @@ export const InvoiceBuilder: React.FC<InvoiceBuilderProps> = ({
                 {settings.enableInvoiceNotes !== false && (
                   <div>
                     <div className="flex items-center justify-between mb-1">
-                      <label className="block text-[11px] font-bold text-slate-700">
+                      <label className="block text-[11px] font-bold text-slate-700 dark:text-slate-200">
                         توضیحات و یادداشت فاکتور:
                       </label>
                       <button
                         type="button"
                         onClick={handleFormatAllLinesWithBullet}
-                        className="text-[10px] text-indigo-600 hover:text-indigo-800 font-bold flex items-center gap-1 cursor-pointer hover:underline"
+                        className="text-[10px] text-indigo-600 dark:text-indigo-400 hover:text-indigo-800 dark:hover:text-indigo-200 font-bold flex items-center gap-1 cursor-pointer hover:underline"
                         title="افزودن بولت (•) به تمام خطوط توضیحات"
                       >
                         <span>• بولت‌گذاری خطوط</span>
@@ -3729,7 +3729,7 @@ export const InvoiceBuilder: React.FC<InvoiceBuilderProps> = ({
                       onFocus={handleNotesFocus}
                       rows={2}
                       placeholder="• هر توضیح را بنویسید؛ با فشردن Enter بولت جدید در اول خط بعد درج می‌شود..."
-                      className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-1.5 text-xs text-slate-800 focus:ring-2 focus:ring-blue-500 focus:outline-none leading-relaxed"
+                      className="w-full bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700/80 rounded-xl px-3 py-1.5 text-xs text-slate-800 dark:text-slate-100 focus:ring-2 focus:ring-blue-500 focus:outline-none leading-relaxed"
                     />
                     <div className="flex items-center justify-between mt-1 text-[10px] text-slate-400">
                       <span>💡 با فشردن Enter در اول هر خط به طور خودکار علامت بولت (•) قرار داده می‌شود.</span>
@@ -3738,7 +3738,7 @@ export const InvoiceBuilder: React.FC<InvoiceBuilderProps> = ({
                 )}
 
                 {/* Final Action Buttons */}
-                <div className="space-y-2 pt-2 border-t border-slate-100">
+                <div className="space-y-2 pt-2 border-t border-slate-100 dark:border-slate-800">
                   <button
                     type="button"
                     onClick={() => handleFinalSubmit(true)}
@@ -3763,7 +3763,7 @@ export const InvoiceBuilder: React.FC<InvoiceBuilderProps> = ({
         </div>
 
         {/* DESKTOP FOOTER SHORTCUTS BAR */}
-        <div className="px-6 py-2.5 bg-slate-900 text-white flex items-center justify-between text-xs">
+        <div className="px-6 py-2.5 bg-slate-900 dark:bg-slate-800 text-white flex items-center justify-between text-xs">
           <div className="flex items-center gap-4 text-slate-300">
             <span className="flex items-center gap-1.5">
               <kbd className="px-1.5 py-0.5 bg-slate-800 border border-slate-700 rounded text-[10px] text-amber-300 font-mono">F2</kbd>
@@ -3809,17 +3809,17 @@ export const InvoiceBuilder: React.FC<InvoiceBuilderProps> = ({
         >
           <div
             id="product-catalog-modal"
-            className="bg-white rounded-t-3xl sm:rounded-2xl w-full sm:max-w-2xl lg:max-w-3xl xl:max-w-4xl shadow-2xl border-t sm:border border-slate-200 h-[92dvh] sm:h-auto sm:max-h-[88vh] flex flex-col overflow-hidden animate-in slide-in-from-bottom-4 sm:zoom-in-95 duration-150"
+            className="bg-white dark:bg-slate-900 rounded-t-3xl sm:rounded-2xl w-full sm:max-w-2xl lg:max-w-3xl xl:max-w-4xl shadow-2xl border-t sm:border border-slate-200 dark:border-slate-700/80 h-[92dvh] sm:h-auto sm:max-h-[88vh] flex flex-col overflow-hidden animate-in slide-in-from-bottom-4 sm:zoom-in-95 duration-150"
           >
             {/* Mobile Sheet Handle */}
-            <div className="sm:hidden flex justify-center pt-2.5 pb-0.5 bg-white shrink-0">
+            <div className="sm:hidden flex justify-center pt-2.5 pb-0.5 bg-white dark:bg-slate-900 shrink-0">
               <span className="w-10 h-1 rounded-full bg-slate-300/90" />
             </div>
 
             {/* Compact Minimal Header */}
-            <div className="flex items-center justify-between gap-2 px-4 py-2.5 sm:px-5 sm:py-3.5 bg-white border-b border-slate-100 sm:border-slate-200 shrink-0">
+            <div className="flex items-center justify-between gap-2 px-4 py-2.5 sm:px-5 sm:py-3.5 bg-white dark:bg-slate-900 border-b border-slate-100 dark:border-slate-800 sm:border-slate-200 shrink-0">
               <div className="flex items-baseline gap-2 min-w-0">
-                <h3 className="font-bold text-slate-900 text-[15px] sm:text-base tracking-tight truncate">
+                <h3 className="font-bold text-slate-900 dark:text-slate-100 text-[15px] sm:text-base tracking-tight truncate">
                   <span className="sm:hidden">انتخاب کالا</span>
                   <span className="hidden sm:inline">انتخاب کالا از انبار</span>
                 </h3>
@@ -3836,10 +3836,10 @@ export const InvoiceBuilder: React.FC<InvoiceBuilderProps> = ({
                   <button
                     type="button"
                     onClick={handleRenumberAllProductsByCategory}
-                    className="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 hover:bg-slate-100 border border-slate-200 transition-colors cursor-pointer whitespace-nowrap shrink-0"
+                    className="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-semibold text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-700/80 transition-colors cursor-pointer whitespace-nowrap shrink-0"
                     title="شماره‌گذاری خودکار همه کالاها بر اساس کد دسته‌بندی (مثلاً ۰۱-۰۱، ۰۲-۰۱)"
                   >
-                    <Hash className="w-3.5 h-3.5 text-slate-500 shrink-0" />
+                    <Hash className="w-3.5 h-3.5 text-slate-500 dark:text-slate-400 shrink-0" />
                     <span>کدگذاری دسته‌ای</span>
                   </button>
                 )}
@@ -3849,7 +3849,7 @@ export const InvoiceBuilder: React.FC<InvoiceBuilderProps> = ({
                     type="button"
                     id="catalog-new-product-btn"
                     onClick={() => handleOpenCreateCatalogProduct('')}
-                    className="h-9 sm:h-8 inline-flex items-center gap-1.5 px-3 rounded-xl sm:rounded-lg text-xs font-bold bg-slate-900 hover:bg-emerald-600 active:bg-emerald-600 text-white transition-colors cursor-pointer whitespace-nowrap shrink-0"
+                    className="h-9 sm:h-8 inline-flex items-center gap-1.5 px-3 rounded-xl sm:rounded-lg text-xs font-bold bg-slate-900 dark:bg-slate-800 hover:bg-emerald-600 active:bg-emerald-600 text-white transition-colors cursor-pointer whitespace-nowrap shrink-0"
                     title="تعریف کالای جدید در انبار"
                   >
                     <Plus className="w-3.5 h-3.5 stroke-[2.5] shrink-0" />
@@ -3861,7 +3861,7 @@ export const InvoiceBuilder: React.FC<InvoiceBuilderProps> = ({
                 <button
                   type="button"
                   onClick={() => setIsProductCatalogOpen(false)}
-                  className="w-9 h-9 sm:w-8 sm:h-8 rounded-xl sm:rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 flex items-center justify-center cursor-pointer transition-colors shrink-0"
+                  className="w-9 h-9 sm:w-8 sm:h-8 rounded-xl sm:rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center justify-center cursor-pointer transition-colors shrink-0"
                   title="بستن پنجره"
                 >
                   <X className="w-4 h-4" />
@@ -3870,7 +3870,7 @@ export const InvoiceBuilder: React.FC<InvoiceBuilderProps> = ({
             </div>
 
             {/* Clean Search & Category Strip */}
-            <div className="px-4 py-2.5 sm:px-5 sm:py-3 bg-white sm:bg-slate-50/70 border-b border-slate-200/80 space-y-2 shrink-0">
+            <div className="px-4 py-2.5 sm:px-5 sm:py-3 bg-white dark:bg-slate-900 sm:bg-slate-50/70 border-b border-slate-200/80 dark:border-slate-700/80 space-y-2 shrink-0">
               <div className="flex items-center gap-2">
                 <div className="relative flex-1 min-w-0">
                   <Search className="w-4 h-4 text-slate-400 absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none" />
@@ -3879,13 +3879,13 @@ export const InvoiceBuilder: React.FC<InvoiceBuilderProps> = ({
                     value={productCatalogSearch}
                     onChange={(e) => setProductCatalogSearch(e.target.value)}
                     placeholder="جستجوی نام یا کد کالا..."
-                    className="w-full h-10 sm:h-9 bg-slate-50 sm:bg-white border border-slate-200 rounded-xl sm:rounded-lg pr-9 pl-8 text-sm sm:text-sm text-slate-900 placeholder:text-slate-400 focus:bg-white focus:border-emerald-600 focus:ring-2 focus:ring-emerald-500/15 focus:outline-none transition-all"
+                    className="w-full h-10 sm:h-9 bg-slate-50 dark:bg-slate-800/70 sm:bg-white border border-slate-200 dark:border-slate-700/80 rounded-xl sm:rounded-lg pr-9 pl-8 text-sm sm:text-sm text-slate-900 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:bg-white dark:focus:bg-slate-900 focus:border-emerald-600 focus:ring-2 focus:ring-emerald-500/15 focus:outline-none transition-all"
                   />
                   {productCatalogSearch && (
                     <button
                       type="button"
                       onClick={() => setProductCatalogSearch('')}
-                      className="absolute left-2 top-1/2 -translate-y-1/2 w-7 h-7 flex items-center justify-center text-slate-400 hover:text-slate-700 cursor-pointer"
+                      className="absolute left-2 top-1/2 -translate-y-1/2 w-7 h-7 flex items-center justify-center text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 cursor-pointer"
                       title="پاک کردن جستجو"
                     >
                       <X className="w-3.5 h-3.5" />
@@ -3898,11 +3898,11 @@ export const InvoiceBuilder: React.FC<InvoiceBuilderProps> = ({
                   onClick={() => setCatalogOnlyInStock(!catalogOnlyInStock)}
                   className={`h-10 sm:h-9 inline-flex items-center gap-1.5 px-3 rounded-xl sm:rounded-lg border text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
                     catalogOnlyInStock
-                      ? 'bg-emerald-50 border-emerald-500 text-emerald-800'
-                      : 'bg-slate-50 sm:bg-white border-slate-200 text-slate-600 hover:text-slate-900 hover:border-slate-300'
+                      ? 'bg-emerald-50 dark:bg-emerald-950/50 border-emerald-500 text-emerald-800 dark:text-emerald-300'
+                      : 'bg-slate-50 dark:bg-slate-800/70 sm:bg-white border-slate-200 dark:border-slate-700/80 text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:border-slate-300'
                   }`}
                 >
-                  <Check className={`w-3.5 h-3.5 shrink-0 ${catalogOnlyInStock ? 'text-emerald-600' : 'text-slate-300'}`} />
+                  <Check className={`w-3.5 h-3.5 shrink-0 ${catalogOnlyInStock ? 'text-emerald-600 dark:text-emerald-400' : 'text-slate-300'}`} />
                   <span>فقط موجود</span>
                 </button>
               </div>
@@ -3915,8 +3915,8 @@ export const InvoiceBuilder: React.FC<InvoiceBuilderProps> = ({
                     onClick={() => setCatalogCategory('all')}
                     className={`h-8 sm:h-auto px-3 sm:px-2.5 py-1 rounded-lg sm:rounded-md font-semibold whitespace-nowrap transition-colors cursor-pointer inline-flex items-center gap-1.5 shrink-0 ${
                       catalogCategory === 'all'
-                        ? 'bg-slate-900 text-white'
-                        : 'bg-slate-100/80 sm:bg-transparent text-slate-600 hover:bg-slate-200/70 hover:text-slate-900'
+                        ? 'bg-slate-900 dark:bg-slate-800 text-white'
+                        : 'bg-slate-100/80 dark:bg-slate-800/80 sm:bg-transparent text-slate-600 dark:text-slate-300 hover:bg-slate-200/70 hover:text-slate-900 dark:hover:text-white'
                     }`}
                   >
                     <span>همه</span>
@@ -3941,8 +3941,8 @@ export const InvoiceBuilder: React.FC<InvoiceBuilderProps> = ({
                         onClick={() => setCatalogCategory(cat)}
                         className={`h-8 sm:h-auto px-3 sm:px-2.5 py-1 rounded-lg sm:rounded-md font-semibold whitespace-nowrap transition-colors cursor-pointer inline-flex items-center gap-1.5 shrink-0 ${
                           isActive
-                            ? 'bg-slate-900 text-white'
-                            : 'bg-slate-100/80 sm:bg-transparent text-slate-600 hover:bg-slate-200/70 hover:text-slate-900'
+                            ? 'bg-slate-900 dark:bg-slate-800 text-white'
+                            : 'bg-slate-100/80 dark:bg-slate-800/80 sm:bg-transparent text-slate-600 dark:text-slate-300 hover:bg-slate-200/70 hover:text-slate-900 dark:hover:text-white'
                         }`}
                       >
                         <span
@@ -3970,7 +3970,7 @@ export const InvoiceBuilder: React.FC<InvoiceBuilderProps> = ({
                     <button
                       type="button"
                       onClick={handleRenumberAllProductsByCategory}
-                      className="sm:hidden h-8 px-2.5 rounded-lg font-semibold text-slate-500 border border-slate-200 bg-white whitespace-nowrap inline-flex items-center gap-1 shrink-0 cursor-pointer"
+                      className="sm:hidden h-8 px-2.5 rounded-lg font-semibold text-slate-500 dark:text-slate-400 border border-slate-200 dark:border-slate-700/80 bg-white dark:bg-slate-900 whitespace-nowrap inline-flex items-center gap-1 shrink-0 cursor-pointer"
                     >
                       <Hash className="w-3 h-3" />
                       <span>کدگذاری دسته‌ای</span>
@@ -3981,12 +3981,12 @@ export const InvoiceBuilder: React.FC<InvoiceBuilderProps> = ({
             </div>
 
             {/* Minimal Single-Elevation Product List */}
-            <div className="flex-1 overflow-y-auto overscroll-contain bg-white">
+            <div className="flex-1 overflow-y-auto overscroll-contain bg-white dark:bg-slate-900">
               {filteredProducts.length === 0 ? (
                 <div className="flex flex-col items-center justify-center py-14 px-5 text-center">
                   <Package className="w-8 h-8 text-slate-300 stroke-[1.5] mb-3" />
-                  <h4 className="text-sm font-bold text-slate-800 mb-1">کالایی پیدا نشد</h4>
-                  <p className="text-xs text-slate-500 max-w-xs mb-4 leading-relaxed">
+                  <h4 className="text-sm font-bold text-slate-800 dark:text-slate-100 mb-1">کالایی پیدا نشد</h4>
+                  <p className="text-xs text-slate-500 dark:text-slate-400 max-w-xs mb-4 leading-relaxed">
                     جستجو یا دسته را تغییر دهید یا همین حالا کالای جدید ثبت کنید.
                   </p>
                   <div className="flex flex-wrap items-center justify-center gap-2">
@@ -3994,7 +3994,7 @@ export const InvoiceBuilder: React.FC<InvoiceBuilderProps> = ({
                       <button
                         type="button"
                         onClick={() => handleOpenCreateCatalogProduct(productCatalogSearch)}
-                        className="h-10 sm:h-9 inline-flex items-center gap-1.5 px-4 rounded-xl sm:rounded-lg text-xs font-bold bg-slate-900 hover:bg-emerald-600 text-white transition-colors cursor-pointer whitespace-nowrap"
+                        className="h-10 sm:h-9 inline-flex items-center gap-1.5 px-4 rounded-xl sm:rounded-lg text-xs font-bold bg-slate-900 dark:bg-slate-800 hover:bg-emerald-600 text-white transition-colors cursor-pointer whitespace-nowrap"
                       >
                         <Plus className="w-3.5 h-3.5 stroke-[2.5]" />
                         <span>
@@ -4012,7 +4012,7 @@ export const InvoiceBuilder: React.FC<InvoiceBuilderProps> = ({
                           setCatalogCategory('all');
                           setCatalogOnlyInStock(false);
                         }}
-                        className="h-10 sm:h-9 px-4 rounded-xl sm:rounded-lg text-xs font-semibold bg-white border border-slate-300 text-slate-700 hover:bg-slate-50 transition-colors cursor-pointer whitespace-nowrap"
+                        className="h-10 sm:h-9 px-4 rounded-xl sm:rounded-lg text-xs font-semibold bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-600 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800/70 transition-colors cursor-pointer whitespace-nowrap"
                       >
                         حذف فیلترها
                       </button>
@@ -4020,7 +4020,7 @@ export const InvoiceBuilder: React.FC<InvoiceBuilderProps> = ({
                   </div>
                 </div>
               ) : (
-                <div className="divide-y divide-slate-100">
+                <div className="divide-y divide-slate-100 dark:divide-slate-800">
                   {filteredProducts.map((p) => {
                     const invoiceItemsForProduct = items.filter((it) => it.productId === p.id);
                     const totalQtyInInvoice = invoiceItemsForProduct.reduce((sum, it) => sum + it.quantity, 0);
@@ -4040,8 +4040,8 @@ export const InvoiceBuilder: React.FC<InvoiceBuilderProps> = ({
                         id={`catalog-product-${p.id}`}
                         className={`px-4 sm:px-5 py-3 flex items-center justify-between gap-3 sm:gap-4 transition-colors select-none ${
                           inInvoice
-                            ? 'bg-emerald-50/50 border-r-2 border-r-emerald-600'
-                            : 'bg-white active:bg-slate-50 sm:hover:bg-slate-50/80 border-r-2 border-r-transparent'
+                            ? 'bg-emerald-50/50 dark:bg-emerald-950/35 border-r-2 border-r-emerald-600'
+                            : 'bg-white dark:bg-slate-900 active:bg-slate-50 sm:hover:bg-slate-50/80 border-r-2 border-r-transparent'
                         }`}
                       >
                         {/* Clickable Row Main Content */}
@@ -4054,7 +4054,7 @@ export const InvoiceBuilder: React.FC<InvoiceBuilderProps> = ({
                           <span
                             dir="ltr"
                             className={`hidden sm:inline-block font-mono tabular-nums text-xs font-bold w-16 shrink-0 text-right transition-colors ${
-                              inInvoice ? 'text-emerald-700' : 'text-slate-400 group-hover:text-slate-600'
+                              inInvoice ? 'text-emerald-700 dark:text-emerald-300' : 'text-slate-400 group-hover:text-slate-600'
                             }`}
                           >
                             {displayCode}
@@ -4063,29 +4063,29 @@ export const InvoiceBuilder: React.FC<InvoiceBuilderProps> = ({
                           {/* Readable Name + Single Calm Metadata Line */}
                           <div className="min-w-0 flex-1">
                             <div className="flex items-baseline gap-1.5 min-w-0">
-                              <span className="font-bold text-slate-900 text-[14px] sm:text-sm leading-snug group-hover:text-emerald-700 transition-colors line-clamp-2 sm:line-clamp-none sm:truncate">
+                              <span className="font-bold text-slate-900 dark:text-slate-100 text-[14px] sm:text-sm leading-snug group-hover:text-emerald-700 dark:group-hover:text-emerald-300 transition-colors line-clamp-2 sm:line-clamp-none sm:truncate">
                                 {p.name}
                               </span>
                               {hasVariants && (
-                                <span className="hidden sm:inline text-[11px] text-purple-700 font-semibold shrink-0">
+                                <span className="hidden sm:inline text-[11px] text-purple-700 dark:text-purple-300 font-semibold shrink-0">
                                   ({toPersianDigits(p.variants!.length)} تنوع)
                                 </span>
                               )}
                             </div>
 
                             {/* Mobile Single-Line Metadata: Price · Stock · Code */}
-                            <div className="sm:hidden flex items-center gap-1.5 mt-1 text-xs text-slate-500">
-                              <span className="font-mono tabular-nums font-bold text-slate-900">
+                            <div className="sm:hidden flex items-center gap-1.5 mt-1 text-xs text-slate-500 dark:text-slate-400">
+                              <span className="font-mono tabular-nums font-bold text-slate-900 dark:text-slate-100">
                                 {formatPrice(effectivePrice)}
                               </span>
                               <span className="text-slate-300">·</span>
                               <span
                                 className={`font-mono tabular-nums ${
                                   isOutOfStock
-                                    ? 'text-rose-600 font-semibold'
+                                    ? 'text-rose-600 dark:text-rose-400 font-semibold'
                                     : isLowStock
-                                    ? 'text-amber-700 font-semibold'
-                                    : 'text-slate-500'
+                                    ? 'text-amber-700 dark:text-amber-300 font-semibold'
+                                    : 'text-slate-500 dark:text-slate-400'
                                 }`}
                               >
                                 {isOutOfStock ? 'ناموجود' : `موجودی ${toPersianDigits(effectiveStock)}`}
@@ -4097,7 +4097,7 @@ export const InvoiceBuilder: React.FC<InvoiceBuilderProps> = ({
                             </div>
 
                             {/* Desktop Metadata: Category · Stock · Price */}
-                            <div className="hidden sm:flex items-center flex-wrap gap-x-1.5 gap-y-0.5 mt-0.5 text-xs text-slate-500">
+                            <div className="hidden sm:flex items-center flex-wrap gap-x-1.5 gap-y-0.5 mt-0.5 text-xs text-slate-500 dark:text-slate-400">
                               <span className="truncate max-w-[160px]">
                                 <span dir="ltr" className="font-mono tabular-nums text-slate-400">
                                   {toPersianDigits(catCode)}
@@ -4108,10 +4108,10 @@ export const InvoiceBuilder: React.FC<InvoiceBuilderProps> = ({
                               <span
                                 className={`font-mono tabular-nums ${
                                   isOutOfStock
-                                    ? 'text-rose-600 font-semibold'
+                                    ? 'text-rose-600 dark:text-rose-400 font-semibold'
                                     : isLowStock
-                                    ? 'text-amber-700 font-semibold'
-                                    : 'text-slate-600'
+                                    ? 'text-amber-700 dark:text-amber-300 font-semibold'
+                                    : 'text-slate-600 dark:text-slate-300'
                                 }`}
                               >
                                 {isOutOfStock
@@ -4119,7 +4119,7 @@ export const InvoiceBuilder: React.FC<InvoiceBuilderProps> = ({
                                   : `موجودی: ${toPersianDigits(effectiveStock)} ${p.unit || 'عدد'}`}
                               </span>
                               <span className="text-slate-300">·</span>
-                              <span className="font-mono tabular-nums font-semibold text-slate-800">
+                              <span className="font-mono tabular-nums font-semibold text-slate-800 dark:text-slate-100">
                                 {formatPrice(effectivePrice, '')} {settings.currency}
                               </span>
                             </div>
@@ -4134,7 +4134,7 @@ export const InvoiceBuilder: React.FC<InvoiceBuilderProps> = ({
                               e.stopPropagation();
                               setViewingCatalogProduct(p);
                             }}
-                            className="w-9 h-9 sm:w-8 sm:h-8 rounded-xl sm:rounded-lg text-slate-300 sm:text-slate-400 hover:text-slate-700 hover:bg-slate-100 flex items-center justify-center transition-colors cursor-pointer shrink-0"
+                            className="w-9 h-9 sm:w-8 sm:h-8 rounded-xl sm:rounded-lg text-slate-300 sm:text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center justify-center transition-colors cursor-pointer shrink-0"
                             title="جزئیات و ویرایش کالا"
                           >
                             <Eye className="w-4 h-4" />
@@ -4147,7 +4147,7 @@ export const InvoiceBuilder: React.FC<InvoiceBuilderProps> = ({
                                 e.stopPropagation();
                                 handleOpenEditProduct(p);
                               }}
-                              className="hidden sm:flex w-8 h-8 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 items-center justify-center transition-colors cursor-pointer shrink-0"
+                              className="hidden sm:flex w-8 h-8 rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 items-center justify-center transition-colors cursor-pointer shrink-0"
                               title="ویرایش مشخصات کالا"
                             >
                               <Pencil className="w-3.5 h-3.5" />
@@ -4164,7 +4164,7 @@ export const InvoiceBuilder: React.FC<InvoiceBuilderProps> = ({
                               className={`h-10 sm:h-8 inline-flex items-center justify-center gap-1 px-3 sm:px-2.5 rounded-xl sm:rounded-lg text-xs font-bold border transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
                                 totalQtyInInvoice > 0
                                   ? 'bg-purple-600 text-white border-purple-600 hover:bg-purple-700'
-                                  : 'bg-white text-purple-700 border-purple-200 hover:bg-purple-50'
+                                  : 'bg-white dark:bg-slate-900 text-purple-700 dark:text-purple-300 border-purple-200 dark:border-purple-800/70 hover:bg-purple-50 dark:hover:bg-purple-950/60'
                               }`}
                               title="انتخاب تنوع"
                             >
@@ -4186,7 +4186,7 @@ export const InvoiceBuilder: React.FC<InvoiceBuilderProps> = ({
                               className={`w-10 h-10 sm:w-auto sm:h-8 inline-flex items-center justify-center gap-1 sm:px-3 rounded-xl sm:rounded-lg text-xs font-bold transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
                                 inInvoice
                                   ? 'bg-emerald-600 hover:bg-rose-600 active:bg-rose-600 text-white'
-                                  : 'bg-slate-900 hover:bg-emerald-600 active:bg-emerald-600 text-white'
+                                  : 'bg-slate-900 dark:bg-slate-800 hover:bg-emerald-600 active:bg-emerald-600 text-white'
                               }`}
                               title={inInvoice ? 'کلیک مجدد برای حذف از لیست' : 'افزودن به فاکتور'}
                               aria-label={inInvoice ? `حذف ${p.name} از لیست` : `افزودن ${p.name}`}
@@ -4213,22 +4213,22 @@ export const InvoiceBuilder: React.FC<InvoiceBuilderProps> = ({
             </div>
 
             {/* Single-Row Thumb-Zone Bottom Bar on Mobile / Clean Summary Bar on Desktop */}
-            <div className="px-4 py-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] sm:px-5 sm:py-3 bg-white sm:bg-slate-50/70 border-t border-slate-200 flex items-center justify-between gap-3 shrink-0">
+            <div className="px-4 py-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] sm:px-5 sm:py-3 bg-white dark:bg-slate-900 sm:bg-slate-50/70 border-t border-slate-200 dark:border-slate-700/80 flex items-center justify-between gap-3 shrink-0">
               {/* Mobile Stacked Compact Summary */}
               <div className="sm:hidden min-w-0">
-                <div className="text-[11px] text-slate-500 font-medium truncate">
+                <div className="text-[11px] text-slate-500 dark:text-slate-400 font-medium truncate">
                   {toPersianDigits(items.length)} ردیف · {toPersianDigits(items.reduce((s, it) => s + it.quantity, 0))} قلم
                 </div>
-                <div className="text-sm font-bold font-mono tabular-nums text-slate-900 truncate">
-                  {formatPrice(finalTotal, '')} <span className="text-[11px] font-sans font-medium text-slate-500">{settings.currency}</span>
+                <div className="text-sm font-bold font-mono tabular-nums text-slate-900 dark:text-slate-100 truncate">
+                  {formatPrice(finalTotal, '')} <span className="text-[11px] font-sans font-medium text-slate-500 dark:text-slate-400">{settings.currency}</span>
                 </div>
               </div>
 
               {/* Desktop Inline Summary */}
-              <div className="hidden sm:flex items-center gap-2.5 text-xs text-slate-600">
+              <div className="hidden sm:flex items-center gap-2.5 text-xs text-slate-600 dark:text-slate-300">
                 <span className="font-semibold">
                   انتخاب‌شده:{' '}
-                  <strong className="font-mono tabular-nums text-emerald-700">
+                  <strong className="font-mono tabular-nums text-emerald-700 dark:text-emerald-300">
                     {toPersianDigits(items.length)} ردیف
                   </strong>{' '}
                   <span className="text-slate-400 font-mono tabular-nums">
@@ -4238,10 +4238,10 @@ export const InvoiceBuilder: React.FC<InvoiceBuilderProps> = ({
                 <span className="text-slate-300">·</span>
                 <span className="font-semibold">
                   جمع:{' '}
-                  <strong className="font-mono tabular-nums text-slate-900">
+                  <strong className="font-mono tabular-nums text-slate-900 dark:text-slate-100">
                     {formatPrice(finalTotal, '')}
                   </strong>{' '}
-                  <span className="text-slate-500">{settings.currency}</span>
+                  <span className="text-slate-500 dark:text-slate-400">{settings.currency}</span>
                 </span>
               </div>
 
@@ -4249,7 +4249,7 @@ export const InvoiceBuilder: React.FC<InvoiceBuilderProps> = ({
                 <button
                   type="button"
                   onClick={() => setIsProductCatalogOpen(false)}
-                  className="hidden sm:inline-flex px-4 py-2 rounded-lg text-xs font-semibold bg-white hover:bg-slate-100 text-slate-700 border border-slate-200 transition-colors cursor-pointer whitespace-nowrap"
+                  className="hidden sm:inline-flex px-4 py-2 rounded-lg text-xs font-semibold bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700/80 transition-colors cursor-pointer whitespace-nowrap"
                 >
                   بستن
                 </button>
@@ -4281,16 +4281,16 @@ export const InvoiceBuilder: React.FC<InvoiceBuilderProps> = ({
         >
           <div
             id="product-details-modal"
-            className="bg-white rounded-3xl w-full max-w-lg shadow-2xl border border-slate-200/80 max-h-[92vh] sm:max-h-[90vh] flex flex-col overflow-hidden animate-in zoom-in-95 duration-150"
+            className="bg-white dark:bg-slate-900 rounded-3xl w-full max-w-lg shadow-2xl border border-slate-200/80 dark:border-slate-700/80 max-h-[92vh] sm:max-h-[90vh] flex flex-col overflow-hidden animate-in zoom-in-95 duration-150"
           >
             {/* Header */}
-            <div className="flex items-center justify-between px-3.5 py-3 sm:px-5 sm:py-3.5 bg-slate-50/90 border-b border-slate-200/80 shrink-0">
+            <div className="flex items-center justify-between px-3.5 py-3 sm:px-5 sm:py-3.5 bg-slate-50/90 dark:bg-slate-800/70 border-b border-slate-200/80 dark:border-slate-700/80 shrink-0">
               <div className="flex items-center gap-2.5 min-w-0">
-                <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl sm:rounded-2xl bg-sky-100 text-sky-700 flex items-center justify-center shadow-2xs shrink-0">
+                <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl sm:rounded-2xl bg-sky-100 dark:bg-sky-950/70 text-sky-700 dark:text-sky-300 flex items-center justify-center shadow-2xs shrink-0">
                   <Eye className="w-4 h-4 sm:w-5 sm:h-5" />
                 </div>
                 <div className="min-w-0">
-                  <h3 className="font-black text-slate-900 text-sm sm:text-base leading-tight truncate">
+                  <h3 className="font-black text-slate-900 dark:text-slate-100 text-sm sm:text-base leading-tight truncate">
                     جزئیات و مشخصات کالا
                   </h3>
                   <span className="text-[11px] text-slate-400 font-medium truncate block">
@@ -4301,7 +4301,7 @@ export const InvoiceBuilder: React.FC<InvoiceBuilderProps> = ({
               <button
                 type="button"
                 onClick={() => setViewingCatalogProduct(null)}
-                className="w-8 h-8 rounded-full bg-slate-200/70 hover:bg-slate-200 text-slate-600 flex items-center justify-center cursor-pointer transition-colors shrink-0"
+                className="w-8 h-8 rounded-full bg-slate-200/70 dark:bg-slate-700/70 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 flex items-center justify-center cursor-pointer transition-colors shrink-0"
                 title="بستن"
               >
                 <X className="w-4 h-4" />
@@ -4311,33 +4311,33 @@ export const InvoiceBuilder: React.FC<InvoiceBuilderProps> = ({
             {/* Modal Body */}
             <div className="flex-1 overflow-y-auto p-3.5 sm:p-5 space-y-3 sm:space-y-4">
               {/* Product Title Card */}
-              <div className="p-3.5 sm:p-4 rounded-2xl bg-slate-50 border border-slate-200/80 flex flex-col sm:flex-row sm:items-start justify-between gap-2.5 sm:gap-3">
+              <div className="p-3.5 sm:p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-700/80 flex flex-col sm:flex-row sm:items-start justify-between gap-2.5 sm:gap-3">
                 <div className="space-y-1 flex-1 min-w-0">
                   <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">
                     نام محصول
                   </span>
-                  <h4 className="text-sm sm:text-base font-black text-slate-900 leading-snug break-words">
+                  <h4 className="text-sm sm:text-base font-black text-slate-900 dark:text-slate-100 leading-snug break-words">
                     {viewingCatalogProduct.name}
                   </h4>
                 </div>
                 <div className="shrink-0 flex items-center sm:flex-col sm:items-end gap-1.5 flex-wrap">
                   {viewingCatalogProduct.category && (
-                    <span className="px-2.5 py-1 rounded-xl bg-white border border-slate-200 text-slate-700 text-xs font-bold shadow-2xs">
+                    <span className="px-2.5 py-1 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700/80 text-slate-700 dark:text-slate-200 text-xs font-bold shadow-2xs">
                       {viewingCatalogProduct.category}
                     </span>
                   )}
                   {viewingCatalogProduct.stock <= 0 ? (
-                    <span className="inline-flex items-center gap-1 text-[10px] font-bold text-rose-700 bg-rose-50 border border-rose-200 px-2 py-0.5 rounded-lg">
+                    <span className="inline-flex items-center gap-1 text-[10px] font-bold text-rose-700 dark:text-rose-300 bg-rose-50 dark:bg-rose-950/50 border border-rose-200 dark:border-rose-800/70 px-2 py-0.5 rounded-lg">
                       <AlertTriangle className="w-3 h-3 shrink-0" />
                       ناموجود
                     </span>
                   ) : viewingCatalogProduct.stock <= (viewingCatalogProduct.minStockAlert || 5) ? (
-                    <span className="inline-flex items-center gap-1 text-[10px] font-bold text-amber-700 bg-amber-50 border border-amber-200 px-2 py-0.5 rounded-lg">
+                    <span className="inline-flex items-center gap-1 text-[10px] font-bold text-amber-700 dark:text-amber-300 bg-amber-50 dark:bg-amber-950/50 border border-amber-200 dark:border-amber-800/70 px-2 py-0.5 rounded-lg">
                       <AlertTriangle className="w-3 h-3 shrink-0" />
                       موجودی رو به اتمام
                     </span>
                   ) : (
-                    <span className="inline-flex items-center gap-1 text-[10px] font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded-lg">
+                    <span className="inline-flex items-center gap-1 text-[10px] font-bold text-emerald-700 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200 dark:border-emerald-800/70 px-2 py-0.5 rounded-lg">
                       <CheckCircle2 className="w-3 h-3 shrink-0" />
                       موجود در انبار
                     </span>
@@ -4348,27 +4348,27 @@ export const InvoiceBuilder: React.FC<InvoiceBuilderProps> = ({
               {/* Specs Grid */}
               <div className="grid grid-cols-2 gap-2 sm:gap-2.5">
                 {/* Sell Price */}
-                <div className="p-3 rounded-2xl bg-emerald-50/50 border border-emerald-200/70 space-y-1">
-                  <span className="text-[11px] font-bold text-emerald-800 flex items-center gap-1">
-                    <CreditCard className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
+                <div className="p-3 rounded-2xl bg-emerald-50/50 dark:bg-emerald-950/35 border border-emerald-200/70 dark:border-emerald-800/60 space-y-1">
+                  <span className="text-[11px] font-bold text-emerald-800 dark:text-emerald-300 flex items-center gap-1">
+                    <CreditCard className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400 shrink-0" />
                     قیمت فروش:
                   </span>
-                  <div className="text-xs sm:text-base font-black text-emerald-700 font-mono">
+                  <div className="text-xs sm:text-base font-black text-emerald-700 dark:text-emerald-300 font-mono">
                     {formatPrice(viewingCatalogProduct.sellPrice, '')} <span className="text-[11px] font-bold text-emerald-800/80">{settings.currency}</span>
                   </div>
                 </div>
 
                 {/* Wholesale Price */}
-                <div className="p-3 rounded-2xl bg-indigo-50/60 border border-indigo-200/80 space-y-1">
-                  <span className="text-[11px] font-bold text-indigo-700 flex items-center gap-1">
+                <div className="p-3 rounded-2xl bg-indigo-50/60 dark:bg-indigo-950/40 border border-indigo-200/80 dark:border-indigo-800/70 space-y-1">
+                  <span className="text-[11px] font-bold text-indigo-700 dark:text-indigo-300 flex items-center gap-1">
                     <Tag className="w-3.5 h-3.5 text-indigo-500 shrink-0" />
                     قیمت فروش همکار/عمده:
                   </span>
-                  <div className="text-xs sm:text-base font-black text-indigo-900 font-mono">
+                  <div className="text-xs sm:text-base font-black text-indigo-900 dark:text-indigo-200 font-mono">
                     {viewingCatalogProduct.wholesalePrice ? (
                       <>
                         {formatPrice(viewingCatalogProduct.wholesalePrice, '')}{' '}
-                        <span className="text-[11px] font-medium text-indigo-600">{settings.currency}</span>
+                        <span className="text-[11px] font-medium text-indigo-600 dark:text-indigo-400">{settings.currency}</span>
                       </>
                     ) : (
                       <span className="text-xs font-normal text-slate-400">تعریف نشده</span>
@@ -4378,64 +4378,64 @@ export const InvoiceBuilder: React.FC<InvoiceBuilderProps> = ({
 
                 {/* Buy Price */}
                 {canUserViewBuyPrices(currentUser) && (
-                  <div className="p-3 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-1">
-                    <span className="text-[11px] font-bold text-slate-600 flex items-center justify-between gap-1">
+                  <div className="p-3 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-700/80 space-y-1">
+                    <span className="text-[11px] font-bold text-slate-600 dark:text-slate-300 flex items-center justify-between gap-1">
                       <span className="flex items-center gap-1">
                         <Banknote className="w-3.5 h-3.5 text-slate-400 shrink-0" />
                         قیمت خرید:
                       </span>
                       {viewingCatalogProduct.buyPrice > 0 && viewingCatalogProduct.sellPrice > 0 && (
-                        <span className="text-[10px] font-black text-emerald-700 bg-emerald-50 border border-emerald-200 px-1.5 py-0.2 rounded font-mono">
+                        <span className="text-[10px] font-black text-emerald-700 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200 dark:border-emerald-800/70 px-1.5 py-0.2 rounded font-mono">
                           سود: {toPersianDigits(Math.round(((viewingCatalogProduct.sellPrice - viewingCatalogProduct.buyPrice) / viewingCatalogProduct.buyPrice) * 100))}٪
                         </span>
                       )}
                     </span>
-                    <div className="text-xs sm:text-base font-black text-slate-800 font-mono">
-                      {viewingCatalogProduct.buyPrice ? formatPrice(viewingCatalogProduct.buyPrice, '') : '۰'} <span className="text-[11px] font-medium text-slate-500">{settings.currency}</span>
+                    <div className="text-xs sm:text-base font-black text-slate-800 dark:text-slate-100 font-mono">
+                      {viewingCatalogProduct.buyPrice ? formatPrice(viewingCatalogProduct.buyPrice, '') : '۰'} <span className="text-[11px] font-medium text-slate-500 dark:text-slate-400">{settings.currency}</span>
                     </div>
                   </div>
                 )}
 
                 {/* Stock */}
-                <div className="p-3 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-1">
-                  <span className="text-[11px] font-bold text-slate-600 flex items-center gap-1">
+                <div className="p-3 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-700/80 space-y-1">
+                  <span className="text-[11px] font-bold text-slate-600 dark:text-slate-300 flex items-center gap-1">
                     <Boxes className="w-3.5 h-3.5 text-slate-400 shrink-0" />
                     موجودی فعلی انبار:
                   </span>
-                  <div className="text-xs sm:text-base font-black text-slate-900 font-mono">
-                    {toPersianDigits(viewingCatalogProduct.stock)} <span className="text-[11px] font-medium text-slate-500">{viewingCatalogProduct.unit || 'عدد'}</span>
+                  <div className="text-xs sm:text-base font-black text-slate-900 dark:text-slate-100 font-mono">
+                    {toPersianDigits(viewingCatalogProduct.stock)} <span className="text-[11px] font-medium text-slate-500 dark:text-slate-400">{viewingCatalogProduct.unit || 'عدد'}</span>
                   </div>
                 </div>
 
                 {/* Min Stock Alert */}
-                <div className="p-3 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-1">
-                  <span className="text-[11px] font-bold text-slate-600 flex items-center gap-1">
+                <div className="p-3 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-700/80 space-y-1">
+                  <span className="text-[11px] font-bold text-slate-600 dark:text-slate-300 flex items-center gap-1">
                     <AlertTriangle className="w-3.5 h-3.5 text-slate-400 shrink-0" />
                     حداقل هشدار موجودی:
                   </span>
-                  <div className="text-xs sm:text-base font-black text-slate-800 font-mono">
-                    {toPersianDigits(viewingCatalogProduct.minStockAlert || 0)} <span className="text-[11px] font-medium text-slate-500">{viewingCatalogProduct.unit || 'عدد'}</span>
+                  <div className="text-xs sm:text-base font-black text-slate-800 dark:text-slate-100 font-mono">
+                    {toPersianDigits(viewingCatalogProduct.minStockAlert || 0)} <span className="text-[11px] font-medium text-slate-500 dark:text-slate-400">{viewingCatalogProduct.unit || 'عدد'}</span>
                   </div>
                 </div>
 
                 {/* Code */}
-                <div className="p-3 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-1">
-                  <span className="text-[11px] font-bold text-slate-600 flex items-center gap-1">
+                <div className="p-3 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-700/80 space-y-1">
+                  <span className="text-[11px] font-bold text-slate-600 dark:text-slate-300 flex items-center gap-1">
                     <Hash className="w-3.5 h-3.5 text-slate-400 shrink-0" />
                     کد کالا:
                   </span>
-                  <div className="text-xs sm:text-sm font-black font-mono text-slate-800 truncate">
+                  <div className="text-xs sm:text-sm font-black font-mono text-slate-800 dark:text-slate-100 truncate">
                     {toPersianDigits(viewingCatalogProduct.code)}
                   </div>
                 </div>
 
                 {/* Unit */}
-                <div className="p-3 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-1">
-                  <span className="text-[11px] font-bold text-slate-600 flex items-center gap-1">
+                <div className="p-3 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-700/80 space-y-1">
+                  <span className="text-[11px] font-bold text-slate-600 dark:text-slate-300 flex items-center gap-1">
                     <Boxes className="w-3.5 h-3.5 text-slate-400 shrink-0" />
                     واحد سنجش:
                   </span>
-                  <div className="text-xs sm:text-sm font-black text-slate-800 truncate">
+                  <div className="text-xs sm:text-sm font-black text-slate-800 dark:text-slate-100 truncate">
                     {viewingCatalogProduct.unit || 'عدد'}
                   </div>
                 </div>
@@ -4443,9 +4443,9 @@ export const InvoiceBuilder: React.FC<InvoiceBuilderProps> = ({
 
               {/* Description if available */}
               {viewingCatalogProduct.description && (
-                <div className="p-3 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-1">
-                  <span className="text-[11px] font-bold text-slate-500 block">توضیحات و مشخصات تکمیلی:</span>
-                  <p className="text-xs text-slate-700 leading-relaxed whitespace-pre-wrap break-words">
+                <div className="p-3 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-700/80 space-y-1">
+                  <span className="text-[11px] font-bold text-slate-500 dark:text-slate-400 block">توضیحات و مشخصات تکمیلی:</span>
+                  <p className="text-xs text-slate-700 dark:text-slate-200 leading-relaxed whitespace-pre-wrap break-words">
                     {viewingCatalogProduct.description}
                   </p>
                 </div>
@@ -4453,10 +4453,10 @@ export const InvoiceBuilder: React.FC<InvoiceBuilderProps> = ({
 
               {/* Variants List if available */}
               {viewingCatalogProduct.hasVariants && viewingCatalogProduct.variants && viewingCatalogProduct.variants.length > 0 && (
-                <div className="p-3 sm:p-3.5 rounded-2xl bg-purple-50/50 border border-purple-200/80 space-y-2">
-                  <div className="flex items-center justify-between text-xs font-bold text-purple-900">
+                <div className="p-3 sm:p-3.5 rounded-2xl bg-purple-50/50 dark:bg-purple-950/35 border border-purple-200/80 dark:border-purple-800/70 space-y-2">
+                  <div className="flex items-center justify-between text-xs font-bold text-purple-900 dark:text-purple-200">
                     <span className="flex items-center gap-1.5">
-                      <Layers className="w-4 h-4 text-purple-600 shrink-0" />
+                      <Layers className="w-4 h-4 text-purple-600 dark:text-purple-400 shrink-0" />
                       تنوع‌های رنگ و مدل تعریف‌شده ({toPersianDigits(viewingCatalogProduct.variants.length)} مورد):
                     </span>
                   </div>
@@ -4464,14 +4464,14 @@ export const InvoiceBuilder: React.FC<InvoiceBuilderProps> = ({
                     {viewingCatalogProduct.variants.map((v) => (
                       <div
                         key={v.id}
-                        className="bg-white p-2.5 rounded-xl border border-purple-100 flex items-center justify-between text-xs gap-2"
+                        className="bg-white dark:bg-slate-900 p-2.5 rounded-xl border border-purple-100 dark:border-purple-900/50 flex items-center justify-between text-xs gap-2"
                       >
-                        <span className="font-bold text-slate-800 truncate">{v.name}</span>
+                        <span className="font-bold text-slate-800 dark:text-slate-100 truncate">{v.name}</span>
                         <div className="flex items-center gap-2.5 shrink-0">
-                          <span className="text-[11px] text-slate-500">
-                            موجودی: <strong className="text-slate-800 font-mono">{toPersianDigits(v.stock)}</strong>
+                          <span className="text-[11px] text-slate-500 dark:text-slate-400">
+                            موجودی: <strong className="text-slate-800 dark:text-slate-100 font-mono">{toPersianDigits(v.stock)}</strong>
                           </span>
-                          <span className="text-[11px] font-black text-emerald-700 font-mono">
+                          <span className="text-[11px] font-black text-emerald-700 dark:text-emerald-300 font-mono">
                             {formatPrice(getEffectiveProductPrice(viewingCatalogProduct, v, pricingTier), '')} {settings.currency}
                           </span>
                         </div>
@@ -4483,25 +4483,25 @@ export const InvoiceBuilder: React.FC<InvoiceBuilderProps> = ({
 
               {/* Purchase Price History inside Catalog Details Modal */}
               {canUserViewBuyPrices(currentUser) && viewingCatalogProduct.priceHistory && viewingCatalogProduct.priceHistory.length > 0 && (
-                <div className="p-3 sm:p-3.5 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-2">
-                  <div className="flex items-center justify-between text-xs font-bold text-slate-800">
+                <div className="p-3 sm:p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-700/80 space-y-2">
+                  <div className="flex items-center justify-between text-xs font-bold text-slate-800 dark:text-slate-100">
                     <span className="flex items-center gap-1.5">
-                      <RefreshCw className="w-3.5 h-3.5 text-blue-600 shrink-0" />
+                      <RefreshCw className="w-3.5 h-3.5 text-blue-600 dark:text-blue-400 shrink-0" />
                       تاریخچه تغییرات قیمت خرید ({toPersianDigits(viewingCatalogProduct.priceHistory.length)} مورد):
                     </span>
                   </div>
                   <div className="space-y-1.5 max-h-36 overflow-y-auto">
                     {[...viewingCatalogProduct.priceHistory].reverse().map((ph, idx) => (
-                      <div key={ph.id || idx} className="bg-white p-2 rounded-xl border border-slate-200/80 flex items-center justify-between text-xs">
+                      <div key={ph.id || idx} className="bg-white dark:bg-slate-900 p-2 rounded-xl border border-slate-200/80 dark:border-slate-700/80 flex items-center justify-between text-xs">
                         <div className="flex items-center gap-2">
-                          <span className="font-mono text-[11px] text-slate-600 bg-slate-100 px-1.5 py-0.5 rounded">
+                          <span className="font-mono text-[11px] text-slate-600 dark:text-slate-300 bg-slate-100 dark:bg-slate-800 px-1.5 py-0.5 rounded">
                             {toPersianDigits(ph.date)}
                           </span>
-                          <span className="text-[11px] text-slate-600 truncate">
+                          <span className="text-[11px] text-slate-600 dark:text-slate-300 truncate">
                             {ph.supplierName ? `تامین: ${ph.supplierName}` : ph.note || 'ثبت قیمت خرید'}
                           </span>
                         </div>
-                        <span className="font-mono font-black text-slate-900 text-xs">
+                        <span className="font-mono font-black text-slate-900 dark:text-slate-100 text-xs">
                           {formatPrice(ph.buyPrice, '')} {settings.currency}
                         </span>
                       </div>
@@ -4512,7 +4512,7 @@ export const InvoiceBuilder: React.FC<InvoiceBuilderProps> = ({
             </div>
 
             {/* Footer */}
-            <div className="px-3.5 py-3 sm:px-5 sm:py-3.5 bg-slate-50/80 border-t border-slate-200/80 flex flex-col-reverse sm:flex-row items-stretch sm:items-center justify-between gap-2.5 shrink-0">
+            <div className="px-3.5 py-3 sm:px-5 sm:py-3.5 bg-slate-50/80 dark:bg-slate-800/70 border-t border-slate-200/80 dark:border-slate-700/80 flex flex-col-reverse sm:flex-row items-stretch sm:items-center justify-between gap-2.5 shrink-0">
               {canEditCatalogProducts ? (
                 <button
                   type="button"
@@ -4521,9 +4521,9 @@ export const InvoiceBuilder: React.FC<InvoiceBuilderProps> = ({
                     setViewingCatalogProduct(null);
                     handleOpenEditProduct(p);
                   }}
-                  className="flex items-center justify-center gap-1.5 px-4 py-2.5 sm:py-2 rounded-xl text-xs font-bold bg-amber-50 hover:bg-amber-100 text-amber-700 border border-amber-200 transition-all cursor-pointer shadow-2xs active:scale-[0.98]"
+                  className="flex items-center justify-center gap-1.5 px-4 py-2.5 sm:py-2 rounded-xl text-xs font-bold bg-amber-50 dark:bg-amber-950/50 hover:bg-amber-100 dark:hover:bg-amber-900/60 text-amber-700 dark:text-amber-300 border border-amber-200 dark:border-amber-800/70 transition-all cursor-pointer shadow-2xs active:scale-[0.98]"
                 >
-                  <Pencil className="w-3.5 h-3.5 text-amber-600 shrink-0" />
+                  <Pencil className="w-3.5 h-3.5 text-amber-600 dark:text-amber-400 shrink-0" />
                   <span>ویرایش این کالا</span>
                 </button>
               ) : (
@@ -4534,7 +4534,7 @@ export const InvoiceBuilder: React.FC<InvoiceBuilderProps> = ({
                 <button
                   type="button"
                   onClick={() => setViewingCatalogProduct(null)}
-                  className="flex-1 sm:flex-none px-4 py-2.5 sm:py-2 rounded-xl text-xs font-bold bg-white hover:bg-slate-100 text-slate-700 border border-slate-200 transition-colors cursor-pointer text-center"
+                  className="flex-1 sm:flex-none px-4 py-2.5 sm:py-2 rounded-xl text-xs font-bold bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700/80 transition-colors cursor-pointer text-center"
                 >
                   بستن
                 </button>
@@ -4570,15 +4570,15 @@ export const InvoiceBuilder: React.FC<InvoiceBuilderProps> = ({
         >
           <div
             id="product-edit-modal"
-            className="bg-white rounded-2xl w-full max-w-lg shadow-2xl border border-slate-200 max-h-[92vh] sm:max-h-[90vh] flex flex-col overflow-hidden animate-in zoom-in-95 duration-150"
+            className="bg-white dark:bg-slate-900 rounded-2xl w-full max-w-lg shadow-2xl border border-slate-200 dark:border-slate-700/80 max-h-[92vh] sm:max-h-[90vh] flex flex-col overflow-hidden animate-in zoom-in-95 duration-150"
           >
             {/* Header */}
-            <div className="flex items-center justify-between px-4 py-3.5 sm:px-5 bg-white border-b border-slate-200 shrink-0">
+            <div className="flex items-center justify-between px-4 py-3.5 sm:px-5 bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-700/80 shrink-0">
               <div className="min-w-0">
-                <h3 className="font-bold text-slate-900 text-sm sm:text-base leading-tight truncate">
+                <h3 className="font-bold text-slate-900 dark:text-slate-100 text-sm sm:text-base leading-tight truncate">
                   {isCreatingCatalogProduct ? 'تعریف کالای جدید در انبار' : 'ویرایش مشخصات کالا'}
                 </h3>
-                <span className="text-[11px] text-slate-500 font-medium truncate block mt-0.5">
+                <span className="text-[11px] text-slate-500 dark:text-slate-400 font-medium truncate block mt-0.5">
                   {isCreatingCatalogProduct
                     ? 'کد کالا به صورت خودکار بر اساس کد دسته‌بندی تولید می‌شود'
                     : 'بروزرسانی مستقیم نام، کد، قیمت و موجودی انبار'}
@@ -4587,7 +4587,7 @@ export const InvoiceBuilder: React.FC<InvoiceBuilderProps> = ({
               <button
                 type="button"
                 onClick={handleCloseCatalogProductModal}
-                className="w-8 h-8 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 flex items-center justify-center cursor-pointer transition-colors shrink-0"
+                className="w-8 h-8 rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center justify-center cursor-pointer transition-colors shrink-0"
                 title="بستن"
               >
                 <X className="w-4 h-4" />
@@ -4599,7 +4599,7 @@ export const InvoiceBuilder: React.FC<InvoiceBuilderProps> = ({
               <div className="flex-1 overflow-y-auto p-4 sm:p-5 space-y-3.5">
                 {/* Product Name (الزامی) */}
                 <div>
-                  <label className="block text-xs font-bold text-slate-700 mb-1">
+                  <label className="block text-xs font-bold text-slate-700 dark:text-slate-200 mb-1">
                     نام کالا *
                   </label>
                   <input
@@ -4609,7 +4609,7 @@ export const InvoiceBuilder: React.FC<InvoiceBuilderProps> = ({
                     value={editProductForm.name}
                     onChange={(e) => setEditProductForm({ ...editProductForm, name: e.target.value })}
                     placeholder="نام کامل کالا..."
-                    className="w-full bg-white border border-slate-300 rounded-lg px-3 py-2 text-xs sm:text-sm font-semibold text-slate-900 outline-none focus:border-emerald-600 focus:ring-2 focus:ring-emerald-500/15 transition-all"
+                    className="w-full bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-600 rounded-lg px-3 py-2 text-xs sm:text-sm font-semibold text-slate-900 dark:text-slate-100 outline-none focus:border-emerald-600 focus:ring-2 focus:ring-emerald-500/15 transition-all"
                   />
                 </div>
 
@@ -4618,10 +4618,10 @@ export const InvoiceBuilder: React.FC<InvoiceBuilderProps> = ({
                   {/* Category */}
                   <div className="sm:col-span-7">
                     <div className="flex items-center justify-between mb-1">
-                      <label className="block text-xs font-bold text-slate-700">
+                      <label className="block text-xs font-bold text-slate-700 dark:text-slate-200">
                         دسته‌بندی
                       </label>
-                      <span className="text-[11px] font-mono tabular-nums text-slate-500">
+                      <span className="text-[11px] font-mono tabular-nums text-slate-500 dark:text-slate-400">
                         کد دسته: {toPersianDigits(getCategoryCode(editProductForm.category || 'عمومی', categories, products))}
                       </span>
                     </div>
@@ -4631,7 +4631,7 @@ export const InvoiceBuilder: React.FC<InvoiceBuilderProps> = ({
                       value={editProductForm.category}
                       onChange={(e) => handleCatalogProductCategoryChange(e.target.value)}
                       placeholder="انتخاب یا تایپ دسته جدید..."
-                      className="w-full bg-white border border-slate-300 rounded-lg px-3 py-2 text-xs sm:text-sm font-medium text-slate-900 outline-none focus:border-emerald-600 focus:ring-2 focus:ring-emerald-500/15 transition-all"
+                      className="w-full bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-600 rounded-lg px-3 py-2 text-xs sm:text-sm font-medium text-slate-900 dark:text-slate-100 outline-none focus:border-emerald-600 focus:ring-2 focus:ring-emerald-500/15 transition-all"
                     />
                     <datalist id="catalog-categories-datalist">
                       {categories.map((cat) => (
@@ -4643,10 +4643,10 @@ export const InvoiceBuilder: React.FC<InvoiceBuilderProps> = ({
                   {/* Category-Based Product Code */}
                   <div className="sm:col-span-5">
                     <div className="flex items-center justify-between mb-1">
-                      <label className="block text-xs font-bold text-slate-700">
+                      <label className="block text-xs font-bold text-slate-700 dark:text-slate-200">
                         کد کالا
                       </label>
-                      <span className="text-[10px] font-medium text-emerald-700">
+                      <span className="text-[10px] font-medium text-emerald-700 dark:text-emerald-300">
                         بر اساس دسته
                       </span>
                     </div>
@@ -4660,12 +4660,12 @@ export const InvoiceBuilder: React.FC<InvoiceBuilderProps> = ({
                           setEditProductForm({ ...editProductForm, code: e.target.value });
                         }}
                         placeholder="01-01"
-                        className="w-full bg-white border border-slate-300 rounded-lg px-3 py-2 pl-8 text-xs sm:text-sm font-mono tabular-nums font-bold text-slate-900 outline-none focus:border-emerald-600 focus:ring-2 focus:ring-emerald-500/15 transition-all text-left"
+                        className="w-full bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-600 rounded-lg px-3 py-2 pl-8 text-xs sm:text-sm font-mono tabular-nums font-bold text-slate-900 dark:text-slate-100 outline-none focus:border-emerald-600 focus:ring-2 focus:ring-emerald-500/15 transition-all text-left"
                       />
                       <button
                         type="button"
                         onClick={handleRegenerateCatalogCode}
-                        className="absolute left-1.5 top-1/2 -translate-y-1/2 p-1 text-slate-400 hover:text-emerald-600 hover:bg-slate-100 rounded-md transition-colors cursor-pointer"
+                        className="absolute left-1.5 top-1/2 -translate-y-1/2 p-1 text-slate-400 hover:text-emerald-600 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-md transition-colors cursor-pointer"
                         title="تولید مجدد کد کالا بر اساس دسته‌بندی"
                       >
                         <RefreshCw className="w-3.5 h-3.5" />
@@ -4687,8 +4687,8 @@ export const InvoiceBuilder: React.FC<InvoiceBuilderProps> = ({
                           onClick={() => handleCatalogProductCategoryChange(cat)}
                           className={`px-2 py-1 rounded-md text-[11px] font-semibold whitespace-nowrap shrink-0 transition-colors cursor-pointer inline-flex items-center gap-1 ${
                             isPicked
-                              ? 'bg-slate-900 text-white'
-                              : 'bg-slate-100 text-slate-600 hover:bg-slate-200 hover:text-slate-900'
+                              ? 'bg-slate-900 dark:bg-slate-800 text-white'
+                              : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 hover:text-slate-900 dark:hover:text-white'
                           }`}
                         >
                           <span dir="ltr" className={`font-mono tabular-nums ${isPicked ? 'text-emerald-300' : 'text-slate-400'}`}>
@@ -4704,13 +4704,13 @@ export const InvoiceBuilder: React.FC<InvoiceBuilderProps> = ({
                 {/* Unit + Stock Row */}
                 <div className="grid grid-cols-3 gap-2.5">
                   <div>
-                    <label className="block text-xs font-bold text-slate-700 mb-1">
+                    <label className="block text-xs font-bold text-slate-700 dark:text-slate-200 mb-1">
                       واحد
                     </label>
                     <select
                       value={editProductForm.unit}
                       onChange={(e) => setEditProductForm({ ...editProductForm, unit: e.target.value })}
-                      className="w-full h-9 bg-white border border-slate-300 rounded-lg px-2.5 text-xs font-medium text-slate-900 outline-none focus:border-emerald-600 focus:ring-2 focus:ring-emerald-500/15 transition-all cursor-pointer"
+                      className="w-full h-9 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-600 rounded-lg px-2.5 text-xs font-medium text-slate-900 dark:text-slate-100 outline-none focus:border-emerald-600 focus:ring-2 focus:ring-emerald-500/15 transition-all cursor-pointer"
                     >
                       <option value="عدد">عدد</option>
                       <option value="دستگاه">دستگاه</option>
@@ -4725,50 +4725,50 @@ export const InvoiceBuilder: React.FC<InvoiceBuilderProps> = ({
                     </select>
                   </div>
                   <div>
-                    <label className="block text-xs font-bold text-slate-700 mb-1">
+                    <label className="block text-xs font-bold text-slate-700 dark:text-slate-200 mb-1">
                       موجودی ({editProductForm.unit})
                     </label>
                     <NumericInput
                       min={0}
                       value={editProductForm.stock}
                       onChange={(num) => setEditProductForm({ ...editProductForm, stock: num })}
-                      className="w-full h-9 bg-white border border-slate-300 rounded-lg px-2.5 text-xs font-mono tabular-nums font-bold text-slate-900 outline-none focus:border-emerald-600 focus:ring-2 focus:ring-emerald-500/15 transition-all text-center"
+                      className="w-full h-9 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-600 rounded-lg px-2.5 text-xs font-mono tabular-nums font-bold text-slate-900 dark:text-slate-100 outline-none focus:border-emerald-600 focus:ring-2 focus:ring-emerald-500/15 transition-all text-center"
                       textAlign="center"
                     />
                   </div>
                   <div>
-                    <label className="block text-xs font-bold text-slate-700 mb-1">
+                    <label className="block text-xs font-bold text-slate-700 dark:text-slate-200 mb-1">
                       حداقل هشدار
                     </label>
                     <NumericInput
                       min={0}
                       value={editProductForm.minStockAlert}
                       onChange={(num) => setEditProductForm({ ...editProductForm, minStockAlert: num })}
-                      className="w-full h-9 bg-white border border-slate-300 rounded-lg px-2.5 text-xs font-mono tabular-nums font-bold text-slate-900 outline-none focus:border-emerald-600 focus:ring-2 focus:ring-emerald-500/15 transition-all text-center"
+                      className="w-full h-9 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-600 rounded-lg px-2.5 text-xs font-mono tabular-nums font-bold text-slate-900 dark:text-slate-100 outline-none focus:border-emerald-600 focus:ring-2 focus:ring-emerald-500/15 transition-all text-center"
                       textAlign="center"
                     />
                   </div>
                 </div>
 
                 {/* Pricing Section */}
-                <div className="pt-2 border-t border-slate-100 space-y-2">
-                  <span className="text-xs font-bold text-slate-700 block">
+                <div className="pt-2 border-t border-slate-100 dark:border-slate-800 space-y-2">
+                  <span className="text-xs font-bold text-slate-700 dark:text-slate-200 block">
                     قیمت‌گذاری ({settings.currency})
                   </span>
                   <div className={`grid grid-cols-1 ${canUserViewBuyPrices(currentUser) ? 'sm:grid-cols-3' : 'sm:grid-cols-2'} gap-2.5`}>
                     <div>
-                      <label className="block text-[11px] font-semibold text-slate-600 mb-1">
+                      <label className="block text-[11px] font-semibold text-slate-600 dark:text-slate-300 mb-1">
                         قیمت فروش عادی *
                       </label>
                       <NumericInput
                         min={0}
                         value={editProductForm.sellPrice}
                         onChange={(num) => setEditProductForm({ ...editProductForm, sellPrice: num })}
-                        className="w-full h-9 bg-white border border-slate-300 rounded-lg px-3 text-xs font-mono tabular-nums font-bold text-emerald-700 outline-none focus:ring-2 focus:ring-emerald-500/15 focus:border-emerald-600"
+                        className="w-full h-9 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-600 rounded-lg px-3 text-xs font-mono tabular-nums font-bold text-emerald-700 dark:text-emerald-300 outline-none focus:ring-2 focus:ring-emerald-500/15 focus:border-emerald-600"
                       />
                     </div>
                     <div>
-                      <label className="block text-[11px] font-semibold text-slate-600 mb-1">
+                      <label className="block text-[11px] font-semibold text-slate-600 dark:text-slate-300 mb-1">
                         قیمت همکار / عمده
                       </label>
                       <NumericInput
@@ -4776,19 +4776,19 @@ export const InvoiceBuilder: React.FC<InvoiceBuilderProps> = ({
                         value={editProductForm.wholesalePrice}
                         onChange={(num) => setEditProductForm({ ...editProductForm, wholesalePrice: num })}
                         placeholder="اختیاری..."
-                        className="w-full h-9 bg-white border border-slate-300 rounded-lg px-3 text-xs font-mono tabular-nums font-bold text-indigo-700 outline-none focus:ring-2 focus:ring-indigo-500/15 focus:border-indigo-500"
+                        className="w-full h-9 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-600 rounded-lg px-3 text-xs font-mono tabular-nums font-bold text-indigo-700 dark:text-indigo-300 outline-none focus:ring-2 focus:ring-indigo-500/15 focus:border-indigo-500"
                       />
                     </div>
                     {canUserViewBuyPrices(currentUser) && (
                       <div>
-                        <label className="block text-[11px] font-semibold text-slate-600 mb-1">
+                        <label className="block text-[11px] font-semibold text-slate-600 dark:text-slate-300 mb-1">
                           قیمت خرید
                         </label>
                         <NumericInput
                           min={0}
                           value={editProductForm.buyPrice}
                           onChange={(num) => setEditProductForm({ ...editProductForm, buyPrice: num })}
-                          className="w-full h-9 bg-white border border-slate-300 rounded-lg px-3 text-xs font-mono tabular-nums font-bold text-slate-700 outline-none focus:ring-2 focus:ring-emerald-500/15 focus:border-emerald-600"
+                          className="w-full h-9 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-600 rounded-lg px-3 text-xs font-mono tabular-nums font-bold text-slate-700 dark:text-slate-200 outline-none focus:ring-2 focus:ring-emerald-500/15 focus:border-emerald-600"
                         />
                       </div>
                     )}
@@ -4797,7 +4797,7 @@ export const InvoiceBuilder: React.FC<InvoiceBuilderProps> = ({
 
                 {/* Description */}
                 <div>
-                  <label className="block text-xs font-bold text-slate-700 mb-1">
+                  <label className="block text-xs font-bold text-slate-700 dark:text-slate-200 mb-1">
                     توضیحات (اختیاری)
                   </label>
                   <textarea
@@ -4805,7 +4805,7 @@ export const InvoiceBuilder: React.FC<InvoiceBuilderProps> = ({
                     value={editProductForm.description}
                     onChange={(e) => setEditProductForm({ ...editProductForm, description: e.target.value })}
                     placeholder="مشخصات فنی، محل قفسه یا یادداشت..."
-                    className="w-full bg-white border border-slate-300 rounded-lg px-3 py-2 text-xs font-medium text-slate-900 outline-none focus:border-emerald-600 focus:ring-2 focus:ring-emerald-500/15 transition-all resize-none"
+                    className="w-full bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-600 rounded-lg px-3 py-2 text-xs font-medium text-slate-900 dark:text-slate-100 outline-none focus:border-emerald-600 focus:ring-2 focus:ring-emerald-500/15 transition-all resize-none"
                   />
                 </div>
 
@@ -4816,9 +4816,9 @@ export const InvoiceBuilder: React.FC<InvoiceBuilderProps> = ({
                       type="checkbox"
                       checked={addCreatedProductToInvoice}
                       onChange={(e) => setAddCreatedProductToInvoice(e.target.checked)}
-                      className="w-4 h-4 rounded border-slate-300 text-emerald-600 focus:ring-emerald-500 cursor-pointer"
+                      className="w-4 h-4 rounded border-slate-300 dark:border-slate-600 text-emerald-600 dark:text-emerald-400 focus:ring-emerald-500 cursor-pointer"
                     />
-                    <span className="text-xs font-semibold text-slate-700">
+                    <span className="text-xs font-semibold text-slate-700 dark:text-slate-200">
                       بلافاصله پس از ثبت در انبار، به فاکتور اضافه شود
                     </span>
                   </label>
@@ -4826,11 +4826,11 @@ export const InvoiceBuilder: React.FC<InvoiceBuilderProps> = ({
               </div>
 
               {/* Footer */}
-              <div className="px-4 py-3 sm:px-5 bg-slate-50/80 border-t border-slate-200 flex items-center justify-end gap-2 shrink-0">
+              <div className="px-4 py-3 sm:px-5 bg-slate-50/80 dark:bg-slate-800/70 border-t border-slate-200 dark:border-slate-700/80 flex items-center justify-end gap-2 shrink-0">
                 <button
                   type="button"
                   onClick={handleCloseCatalogProductModal}
-                  className="flex-1 sm:flex-none px-4 py-2 rounded-lg text-xs font-semibold bg-white hover:bg-slate-100 text-slate-700 border border-slate-200 transition-colors cursor-pointer text-center"
+                  className="flex-1 sm:flex-none px-4 py-2 rounded-lg text-xs font-semibold bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700/80 transition-colors cursor-pointer text-center"
                 >
                   انصراف
                 </button>
@@ -4856,17 +4856,17 @@ export const InvoiceBuilder: React.FC<InvoiceBuilderProps> = ({
       {/* MODAL: VARIANT SELECTION MODAL (انتخاب تنوع و رنگ کالا) */}
       {variantPickerProduct && (
         <div className="fixed inset-0 z-60 bg-black/60 backdrop-blur-xs flex items-center justify-center p-2.5 sm:p-4 animate-in fade-in duration-150">
-          <div className="bg-white rounded-3xl w-full max-w-md p-4 sm:p-5 shadow-2xl space-y-3.5 sm:space-y-4 max-h-[88vh] sm:max-h-[85vh] flex flex-col animate-in zoom-in-95">
-            <div className="flex items-center justify-between pb-3 border-b border-slate-100">
+          <div className="bg-white dark:bg-slate-900 rounded-3xl w-full max-w-md p-4 sm:p-5 shadow-2xl space-y-3.5 sm:space-y-4 max-h-[88vh] sm:max-h-[85vh] flex flex-col animate-in zoom-in-95">
+            <div className="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-slate-800">
               <div className="flex items-center gap-2.5 min-w-0">
-                <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl sm:rounded-2xl bg-purple-100 text-purple-700 flex items-center justify-center shrink-0">
+                <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl sm:rounded-2xl bg-purple-100 dark:bg-purple-950/70 text-purple-700 dark:text-purple-300 flex items-center justify-center shrink-0">
                   <Layers className="w-4 h-4 sm:w-5 sm:h-5" />
                 </div>
                 <div className="min-w-0">
-                  <h3 className="font-black text-slate-900 text-sm sm:text-base leading-tight truncate">
+                  <h3 className="font-black text-slate-900 dark:text-slate-100 text-sm sm:text-base leading-tight truncate">
                     {variantPickerProduct.name}
                   </h3>
-                  <span className="text-[11px] text-purple-700 font-medium truncate block">
+                  <span className="text-[11px] text-purple-700 dark:text-purple-300 font-medium truncate block">
                     انتخاب رنگ و مدل جهت درج در فاکتور
                   </span>
                 </div>
@@ -4874,13 +4874,13 @@ export const InvoiceBuilder: React.FC<InvoiceBuilderProps> = ({
               <button
                 type="button"
                 onClick={() => setVariantPickerProduct(null)}
-                className="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-500 flex items-center justify-center transition-colors shrink-0"
+                className="w-8 h-8 rounded-full bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-500 dark:text-slate-400 flex items-center justify-center transition-colors shrink-0"
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
 
-            <div className="text-xs text-slate-500">
+            <div className="text-xs text-slate-500 dark:text-slate-400">
               این کالا دارای تنوع‌های مختلف است. رنگ یا مدل مورد نظرتان را برای افزودن به فاکتور انتخاب نمایید:
             </div>
 
@@ -4899,31 +4899,31 @@ export const InvoiceBuilder: React.FC<InvoiceBuilderProps> = ({
                     onClick={() => handleAddProduct(variantPickerProduct, v)}
                     className={`p-3 sm:p-3.5 rounded-2xl border transition-all cursor-pointer flex items-center justify-between gap-3 ${
                       inInvoice
-                        ? 'border-purple-500 bg-purple-50/50 shadow-xs'
-                        : 'border-slate-200 hover:border-purple-300 hover:bg-purple-50/20 bg-white'
+                        ? 'border-purple-500 bg-purple-50/50 dark:bg-purple-950/35 shadow-xs'
+                        : 'border-slate-200 dark:border-slate-700/80 hover:border-purple-300 dark:hover:border-purple-700 hover:bg-purple-50/20 bg-white dark:bg-slate-900'
                     }`}
                   >
                     <div className="flex-1 min-w-0">
                       <div className="flex items-center gap-2 flex-wrap">
-                        <span className="font-black text-slate-900 text-xs sm:text-sm">
+                        <span className="font-black text-slate-900 dark:text-slate-100 text-xs sm:text-sm">
                           {v.name}
                         </span>
                         {v.code && (
-                          <span className="text-[10px] bg-slate-100 text-slate-600 px-1.5 py-0.5 rounded-md font-mono">
+                          <span className="text-[10px] bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 px-1.5 py-0.5 rounded-md font-mono">
                             {v.code}
                           </span>
                         )}
                       </div>
 
-                      <div className="text-[11px] text-slate-500 mt-1 flex items-center gap-2 flex-wrap">
+                      <div className="text-[11px] text-slate-500 dark:text-slate-400 mt-1 flex items-center gap-2 flex-wrap">
                         <span>
                           موجودی:{' '}
-                          <strong className={isOutOfStock ? 'text-rose-600 font-bold' : 'text-slate-800 font-mono'}>
+                          <strong className={isOutOfStock ? 'text-rose-600 dark:text-rose-400 font-bold' : 'text-slate-800 dark:text-slate-100 font-mono'}>
                             {toPersianDigits(v.stock)} {variantPickerProduct.unit}
                           </strong>
                         </span>
                         <span className="text-slate-300">|</span>
-                        <span className="font-extrabold text-emerald-700 font-mono">
+                        <span className="font-extrabold text-emerald-700 dark:text-emerald-300 font-mono">
                           {formatPrice(price, '')} {settings.currency}
                         </span>
                       </div>
@@ -4936,7 +4936,7 @@ export const InvoiceBuilder: React.FC<InvoiceBuilderProps> = ({
                           <span>{toPersianDigits(inInvoice.quantity)}</span>
                         </div>
                       ) : (
-                        <div className="w-8 h-8 rounded-xl bg-purple-100 text-purple-700 flex items-center justify-center hover:bg-purple-600 hover:text-white transition-colors">
+                        <div className="w-8 h-8 rounded-xl bg-purple-100 dark:bg-purple-950/70 text-purple-700 dark:text-purple-300 flex items-center justify-center hover:bg-purple-600 hover:text-white transition-colors">
                           <Plus className="w-4 h-4 stroke-[2.5]" />
                         </div>
                       )}
@@ -4946,14 +4946,14 @@ export const InvoiceBuilder: React.FC<InvoiceBuilderProps> = ({
               })}
             </div>
 
-            <div className="pt-2.5 border-t border-slate-100 flex items-center justify-between gap-2">
-              <span className="text-[11px] sm:text-xs text-slate-500">
-                موجودی کل کالا: <strong className="text-slate-800 font-mono">{toPersianDigits(getProductEffectiveStock(variantPickerProduct))} {variantPickerProduct.unit}</strong>
+            <div className="pt-2.5 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between gap-2">
+              <span className="text-[11px] sm:text-xs text-slate-500 dark:text-slate-400">
+                موجودی کل کالا: <strong className="text-slate-800 dark:text-slate-100 font-mono">{toPersianDigits(getProductEffectiveStock(variantPickerProduct))} {variantPickerProduct.unit}</strong>
               </span>
               <button
                 type="button"
                 onClick={() => setVariantPickerProduct(null)}
-                className="px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs rounded-xl transition-colors cursor-pointer"
+                className="px-4 py-2 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 font-bold text-xs rounded-xl transition-colors cursor-pointer"
               >
                 بستن
               </button>
@@ -4965,23 +4965,23 @@ export const InvoiceBuilder: React.FC<InvoiceBuilderProps> = ({
       {/* MODAL 2: SERVICE / CUSTOM ITEM (آیتم خدماتی بدون کالا) */}
       {isServiceModalOpen && (
         <div className="fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-3">
-          <div className="bg-white rounded-3xl w-full max-w-md p-5 shadow-2xl space-y-4 animate-in zoom-in-95">
-            <div className="flex items-center justify-between pb-3 border-b border-slate-100">
+          <div className="bg-white dark:bg-slate-900 rounded-3xl w-full max-w-md p-5 shadow-2xl space-y-4 animate-in zoom-in-95">
+            <div className="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-slate-800">
               <div className="flex items-center gap-2">
-                <div className="flex items-center gap-0.5 text-blue-600 font-black text-sm bg-blue-50 p-2 rounded-xl border border-blue-200">
+                <div className="flex items-center gap-0.5 text-blue-600 dark:text-blue-400 font-black text-sm bg-blue-50 dark:bg-blue-950/50 p-2 rounded-xl border border-blue-200 dark:border-blue-800/70">
                   <span>▲</span>
                   <span>■</span>
                   <span>●</span>
                 </div>
                 <div>
-                  <h3 className="font-extrabold text-slate-900 text-base">افزودن آیتم خدماتی / بدون کالا</h3>
+                  <h3 className="font-extrabold text-slate-900 dark:text-slate-100 text-base">افزودن آیتم خدماتی / بدون کالا</h3>
                   <span className="text-[11px] text-slate-400 font-medium">خدمات، حمل و نقل، یا اقلام سفارشی بدون کسر از موجودی</span>
                 </div>
               </div>
               <button
                 type="button"
                 onClick={() => setIsServiceModalOpen(false)}
-                className="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-500 flex items-center justify-center"
+                className="w-8 h-8 rounded-full bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-500 dark:text-slate-400 flex items-center justify-center"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -4989,7 +4989,7 @@ export const InvoiceBuilder: React.FC<InvoiceBuilderProps> = ({
 
             <div className="space-y-3">
               <div>
-                <label className="block text-xs font-bold text-slate-700 mb-1">
+                <label className="block text-xs font-bold text-slate-700 dark:text-slate-200 mb-1">
                   شرح خدمات یا نام آیتم:
                 </label>
                 <input
@@ -4997,14 +4997,14 @@ export const InvoiceBuilder: React.FC<InvoiceBuilderProps> = ({
                   value={serviceName}
                   onChange={(e) => setServiceName(e.target.value)}
                   placeholder="مثلاً: هزینه حمل و ارسال، نصب و راه‌اندازی، بسته بندی..."
-                  className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                  className="w-full bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700/80 rounded-xl px-3 py-2 text-xs font-bold text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-blue-500"
                   autoFocus
                 />
               </div>
 
               <div className="grid grid-cols-2 gap-2.5">
                 <div>
-                  <label className="block text-xs font-bold text-slate-700 mb-1">
+                  <label className="block text-xs font-bold text-slate-700 dark:text-slate-200 mb-1">
                     قیمت واحد ({settings.currency}):
                   </label>
                   <NumericInput
@@ -5013,12 +5013,12 @@ export const InvoiceBuilder: React.FC<InvoiceBuilderProps> = ({
                     onChange={(num) => setServicePrice(num)}
                     placeholder="مبلغ"
                     currency={settings.currency}
-                    className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500 text-left"
+                    className="w-full bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700/80 rounded-xl px-3 py-2 text-xs font-bold text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-blue-500 text-left"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-slate-700 mb-1">
+                  <label className="block text-xs font-bold text-slate-700 dark:text-slate-200 mb-1">
                     واحد:
                   </label>
                   <input
@@ -5026,13 +5026,13 @@ export const InvoiceBuilder: React.FC<InvoiceBuilderProps> = ({
                     value={serviceUnit}
                     onChange={(e) => setServiceUnit(e.target.value)}
                     placeholder="موردی، ساعت، سرویس..."
-                    className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                    className="w-full bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700/80 rounded-xl px-3 py-2 text-xs font-bold text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-blue-500"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-slate-700 mb-1">
+                <label className="block text-xs font-bold text-slate-700 dark:text-slate-200 mb-1">
                   تعداد / مقدار:
                 </label>
                 <NumericInput
@@ -5040,13 +5040,13 @@ export const InvoiceBuilder: React.FC<InvoiceBuilderProps> = ({
                   value={serviceQuantity}
                   onChange={(num) => setServiceQuantity(num || 1)}
                   textAlign="center"
-                  className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500 text-center"
+                  className="w-full bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700/80 rounded-xl px-3 py-2 text-xs font-bold text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-blue-500 text-center"
                 />
               </div>
 
               {/* توضیحات اختصاصی خدمات (نمایش زیر ردیف در چاپ و PDF) */}
               <div>
-                <label className="block text-xs font-bold text-slate-700 mb-1">
+                <label className="block text-xs font-bold text-slate-700 dark:text-slate-200 mb-1">
                   توضیحات خدمات (جهت نمایش در چاپ و فایل PDF زیر ردیف):
                 </label>
                 <textarea
@@ -5054,31 +5054,31 @@ export const InvoiceBuilder: React.FC<InvoiceBuilderProps> = ({
                   onChange={(e) => setServiceDescription(e.target.value)}
                   placeholder="مثلاً: شرایط ارائه خدمت، مدت زمان پشتیبانی یا گارانتی، جزئیات سفارش..."
                   rows={2}
-                  className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:bg-white resize-none"
+                  className="w-full bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700/80 rounded-xl px-3 py-2 text-xs font-medium text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:bg-white dark:focus:bg-slate-900 resize-none"
                 />
               </div>
 
               {/* کد اختصاصی خدمات تعیین‌شده توسط سیستم */}
-              <div className="bg-blue-50/70 border border-blue-200/80 rounded-2xl p-3 space-y-2">
+              <div className="bg-blue-50/70 dark:bg-blue-950/45 border border-blue-200/80 dark:border-blue-800/70 rounded-2xl p-3 space-y-2">
                 <div className="flex items-center justify-between text-xs">
-                  <span className="font-bold text-blue-900 flex items-center gap-1.5">
-                    <Sparkles className="w-3.5 h-3.5 text-blue-600" />
+                  <span className="font-bold text-blue-900 dark:text-blue-200 flex items-center gap-1.5">
+                    <Sparkles className="w-3.5 h-3.5 text-blue-600 dark:text-blue-400" />
                     <span>شناسه و کد اختصاصی خدمات (سیستم خودکار):</span>
                   </span>
-                  <span className="text-[10px] font-bold bg-blue-100 text-blue-800 px-2 py-0.5 rounded-full">
+                  <span className="text-[10px] font-bold bg-blue-100 dark:bg-blue-950/70 text-blue-800 dark:text-blue-300 px-2 py-0.5 rounded-full">
                     سیستم هوشمند
                   </span>
                 </div>
                 <div className="text-xs">
-                  <div className="bg-white p-2.5 rounded-xl border border-blue-100 flex items-center justify-between">
-                    <span className="text-xs text-slate-500">کد خدمات:</span>
-                    <span className="font-mono font-bold text-blue-950 text-sm">{toPersianDigits(generateNextServiceCode(items))}</span>
+                  <div className="bg-white dark:bg-slate-900 p-2.5 rounded-xl border border-blue-100 dark:border-blue-900/50 flex items-center justify-between">
+                    <span className="text-xs text-slate-500 dark:text-slate-400">کد خدمات:</span>
+                    <span className="font-mono font-bold text-blue-950 dark:text-blue-200 text-sm">{toPersianDigits(generateNextServiceCode(items))}</span>
                   </div>
                 </div>
               </div>
             </div>
 
-            <div className="pt-2 border-t border-slate-100 flex items-center gap-2">
+            <div className="pt-2 border-t border-slate-100 dark:border-slate-800 flex items-center gap-2">
               <button
                 type="button"
                 onClick={handleAddServiceItem}
@@ -5089,7 +5089,7 @@ export const InvoiceBuilder: React.FC<InvoiceBuilderProps> = ({
               <button
                 type="button"
                 onClick={() => setIsServiceModalOpen(false)}
-                className="px-4 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs rounded-xl transition-colors"
+                className="px-4 py-2.5 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 font-bold text-xs rounded-xl transition-colors"
               >
                 انصراف
               </button>
@@ -5101,14 +5101,14 @@ export const InvoiceBuilder: React.FC<InvoiceBuilderProps> = ({
       {/* MODAL 3: CUSTOMER SELECTOR (انتخاب مشتری) */}
       {isCustomerModalOpen && (
         <div className="fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-3">
-          <div className="bg-white rounded-3xl w-full max-w-md lg:max-w-xl p-5 shadow-2xl space-y-4 max-h-[85vh] flex flex-col animate-in zoom-in-95">
-            <div className="flex items-center justify-between pb-3 border-b border-slate-100">
+          <div className="bg-white dark:bg-slate-900 rounded-3xl w-full max-w-md lg:max-w-xl p-5 shadow-2xl space-y-4 max-h-[85vh] flex flex-col animate-in zoom-in-95">
+            <div className="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-slate-800">
               <div className="flex items-center gap-2">
-                <div className="w-9 h-9 rounded-xl bg-slate-900 text-white flex items-center justify-center">
+                <div className="w-9 h-9 rounded-xl bg-slate-900 dark:bg-slate-800 text-white flex items-center justify-center">
                   <Contact className="w-5 h-5 stroke-[2]" />
                 </div>
                 <div>
-                  <h3 className="font-extrabold text-slate-900 text-base">انتخاب طرف حساب / خریدار</h3>
+                  <h3 className="font-extrabold text-slate-900 dark:text-slate-100 text-base">انتخاب طرف حساب / خریدار</h3>
                   <span className="text-[11px] text-slate-400 font-medium">مشتری مورد نظر را انتخاب یا جدید تعریف کنید</span>
                 </div>
               </div>
@@ -5118,7 +5118,7 @@ export const InvoiceBuilder: React.FC<InvoiceBuilderProps> = ({
                   setIsCustomerModalOpen(false);
                   setIsNewCustomerFormOpen(false);
                 }}
-                className="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-500 flex items-center justify-center"
+                className="w-8 h-8 rounded-full bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-500 dark:text-slate-400 flex items-center justify-center"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -5134,7 +5134,7 @@ export const InvoiceBuilder: React.FC<InvoiceBuilderProps> = ({
                     value={customerSearchQuery}
                     onChange={(e) => setCustomerSearchQuery(e.target.value)}
                     placeholder="جستجوی نام یا شماره تماس مشتری..."
-                    className="w-full bg-slate-50 border border-slate-200 rounded-xl pr-9 pl-3 py-2 text-xs sm:text-sm font-medium focus:bg-white focus:ring-2 focus:ring-emerald-500 focus:outline-none"
+                    className="w-full bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700/80 rounded-xl pr-9 pl-3 py-2 text-xs sm:text-sm font-medium focus:bg-white dark:focus:bg-slate-900 focus:ring-2 focus:ring-emerald-500 focus:outline-none"
                     autoFocus
                   />
                 </div>
@@ -5144,22 +5144,22 @@ export const InvoiceBuilder: React.FC<InvoiceBuilderProps> = ({
                   onClick={() => handleSelectCustomer(null)}
                   className={`p-3 rounded-2xl border transition-all cursor-pointer flex items-center justify-between ${
                     !selectedCustomerId
-                      ? 'border-emerald-500 bg-emerald-50/50'
-                      : 'border-slate-200 hover:border-slate-300'
+                      ? 'border-emerald-500 bg-emerald-50/50 dark:bg-emerald-950/35'
+                      : 'border-slate-200 dark:border-slate-700/80 hover:border-slate-300'
                   }`}
                 >
                   <div className="flex items-center gap-2.5">
-                    <div className="w-8 h-8 rounded-full bg-slate-200 text-slate-700 flex items-center justify-center font-bold text-xs">
+                    <div className="w-8 h-8 rounded-full bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-200 flex items-center justify-center font-bold text-xs">
                       م
                     </div>
                     <div>
-                      <span className="font-extrabold text-slate-900 text-xs sm:text-sm block">
+                      <span className="font-extrabold text-slate-900 dark:text-slate-100 text-xs sm:text-sm block">
                         مشتری متفرقه / گذری
                       </span>
                       <span className="text-[11px] text-slate-400">فروش بدون نیاز به ثبت حساب مشتری</span>
                     </div>
                   </div>
-                  {!selectedCustomerId && <Check className="w-4 h-4 text-emerald-600" />}
+                  {!selectedCustomerId && <Check className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />}
                 </div>
 
                 {/* Customer List (Sorted Alphabetically in Persian) */}
@@ -5172,21 +5172,21 @@ export const InvoiceBuilder: React.FC<InvoiceBuilderProps> = ({
                           onClick={() => handleSelectCustomer(cust)}
                           className={`p-3 rounded-2xl border transition-all cursor-pointer flex items-center justify-between ${
                             isSelected
-                              ? 'border-emerald-500 bg-emerald-50/50'
-                              : 'border-slate-200 hover:border-slate-300'
+                              ? 'border-emerald-500 bg-emerald-50/50 dark:bg-emerald-950/35'
+                              : 'border-slate-200 dark:border-slate-700/80 hover:border-slate-300'
                           }`}
                         >
                           <div className="flex items-center gap-2.5">
-                            <div className="w-8 h-8 rounded-full bg-emerald-100 text-emerald-800 flex items-center justify-center font-bold text-xs">
+                            <div className="w-8 h-8 rounded-full bg-emerald-100 dark:bg-emerald-950/70 text-emerald-800 dark:text-emerald-300 flex items-center justify-center font-bold text-xs">
                               {cust.name.slice(0, 1)}
                             </div>
                             <div>
                               <div className="flex items-center gap-1.5 flex-wrap">
-                                <span className="font-extrabold text-slate-900 text-xs sm:text-sm">
+                                <span className="font-extrabold text-slate-900 dark:text-slate-100 text-xs sm:text-sm">
                                   {cust.name}
                                 </span>
                                 {cust.customerType === 'colleague' && (
-                                  <span className="px-2 py-0.5 rounded-md bg-indigo-50 text-indigo-700 border border-indigo-200 text-[10px] font-bold">
+                                  <span className="px-2 py-0.5 rounded-md bg-indigo-50 dark:bg-indigo-950/50 text-indigo-700 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800/70 text-[10px] font-bold">
                                     همکار / عمده
                                   </span>
                                 )}
@@ -5198,18 +5198,18 @@ export const InvoiceBuilder: React.FC<InvoiceBuilderProps> = ({
                               )}
                             </div>
                           </div>
-                          {isSelected && <Check className="w-4 h-4 text-emerald-600" />}
+                          {isSelected && <Check className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />}
                         </div>
                       );
                     })}
                 </div>
 
                 {/* Bottom: Add New Customer Button */}
-                <div className="pt-2 border-t border-slate-100">
+                <div className="pt-2 border-t border-slate-100 dark:border-slate-800">
                   <button
                     type="button"
                     onClick={() => setIsNewCustomerFormOpen(true)}
-                    className="w-full bg-slate-900 hover:bg-slate-800 text-white font-extrabold text-xs py-2.5 rounded-xl transition-colors flex items-center justify-center gap-2 shadow-xs"
+                    className="w-full bg-slate-900 dark:bg-slate-800 hover:bg-slate-800 text-white font-extrabold text-xs py-2.5 rounded-xl transition-colors flex items-center justify-center gap-2 shadow-xs"
                   >
                     <UserPlus className="w-4 h-4" />
                     <span>تعریف و ثبت مشتری جدید</span>
@@ -5220,7 +5220,7 @@ export const InvoiceBuilder: React.FC<InvoiceBuilderProps> = ({
               /* New Customer Form */
               <div className="space-y-3">
                 <div>
-                  <label className="block text-xs font-bold text-slate-700 mb-1">
+                  <label className="block text-xs font-bold text-slate-700 dark:text-slate-200 mb-1">
                     نام و نام خانوادگی خریدار: *
                   </label>
                   <input
@@ -5228,13 +5228,13 @@ export const InvoiceBuilder: React.FC<InvoiceBuilderProps> = ({
                     value={newCustName}
                     onChange={(e) => setNewCustName(e.target.value)}
                     placeholder="مثلاً: علی رضایی"
-                    className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs font-bold text-slate-800 focus:ring-2 focus:ring-emerald-500 focus:outline-none"
+                    className="w-full bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700/80 rounded-xl px-3 py-2 text-xs font-bold text-slate-800 dark:text-slate-100 focus:ring-2 focus:ring-emerald-500 focus:outline-none"
                     autoFocus
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-slate-700 mb-1">
+                  <label className="block text-xs font-bold text-slate-700 dark:text-slate-200 mb-1">
                     نوع مشتری و سطح قیمت‌گذاری پیش‌فرض:
                   </label>
                   <div className="grid grid-cols-2 gap-2">
@@ -5243,8 +5243,8 @@ export const InvoiceBuilder: React.FC<InvoiceBuilderProps> = ({
                       onClick={() => setNewCustType('regular')}
                       className={`py-2 px-3 rounded-xl text-xs font-bold border transition-all cursor-pointer ${
                         newCustType === 'regular'
-                          ? 'bg-emerald-50 border-emerald-500 text-emerald-900 font-black'
-                          : 'bg-slate-50 border-slate-200 text-slate-600 hover:bg-slate-100'
+                          ? 'bg-emerald-50 dark:bg-emerald-950/50 border-emerald-500 text-emerald-900 dark:text-emerald-200 font-black'
+                          : 'bg-slate-50 dark:bg-slate-800/70 border-slate-200 dark:border-slate-700/80 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'
                       }`}
                     >
                       مشتری عادی (نرخ پایه)
@@ -5254,8 +5254,8 @@ export const InvoiceBuilder: React.FC<InvoiceBuilderProps> = ({
                       onClick={() => setNewCustType('colleague')}
                       className={`py-2 px-3 rounded-xl text-xs font-bold border transition-all cursor-pointer ${
                         newCustType === 'colleague'
-                          ? 'bg-indigo-50 border-indigo-500 text-indigo-900 font-black'
-                          : 'bg-slate-50 border-slate-200 text-slate-600 hover:bg-slate-100'
+                          ? 'bg-indigo-50 dark:bg-indigo-950/50 border-indigo-500 text-indigo-900 dark:text-indigo-200 font-black'
+                          : 'bg-slate-50 dark:bg-slate-800/70 border-slate-200 dark:border-slate-700/80 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'
                       }`}
                     >
                       همکار / عمده (نرخ همکار)
@@ -5264,7 +5264,7 @@ export const InvoiceBuilder: React.FC<InvoiceBuilderProps> = ({
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-slate-700 mb-1">
+                  <label className="block text-xs font-bold text-slate-700 dark:text-slate-200 mb-1">
                     شماره تماس / موبایل:
                   </label>
                   <input
@@ -5272,12 +5272,12 @@ export const InvoiceBuilder: React.FC<InvoiceBuilderProps> = ({
                     value={newCustPhone}
                     onChange={(e) => setNewCustPhone(e.target.value)}
                     placeholder="۰۹۱۲۳۴۵۶۷۸۹"
-                    className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs font-bold text-slate-800 focus:ring-2 focus:ring-emerald-500 focus:outline-none text-left"
+                    className="w-full bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700/80 rounded-xl px-3 py-2 text-xs font-bold text-slate-800 dark:text-slate-100 focus:ring-2 focus:ring-emerald-500 focus:outline-none text-left"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-slate-700 mb-1">
+                  <label className="block text-xs font-bold text-slate-700 dark:text-slate-200 mb-1">
                     آدرس خریدار:
                   </label>
                   <input
@@ -5285,12 +5285,12 @@ export const InvoiceBuilder: React.FC<InvoiceBuilderProps> = ({
                     value={newCustAddress}
                     onChange={(e) => setNewCustAddress(e.target.value)}
                     placeholder="نشانی کامل جهت درج در پیش‌فاکتور یا فاکتور..."
-                    className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs font-bold text-slate-800 focus:ring-2 focus:ring-emerald-500 focus:outline-none"
+                    className="w-full bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700/80 rounded-xl px-3 py-2 text-xs font-bold text-slate-800 dark:text-slate-100 focus:ring-2 focus:ring-emerald-500 focus:outline-none"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-slate-700 mb-1">
+                  <label className="block text-xs font-bold text-slate-700 dark:text-slate-200 mb-1">
                     کد ملی / شناسه ملی:
                   </label>
                   <input
@@ -5298,11 +5298,11 @@ export const InvoiceBuilder: React.FC<InvoiceBuilderProps> = ({
                     value={newCustNationalId}
                     onChange={(e) => setNewCustNationalId(e.target.value)}
                     placeholder="۱۰ رقمی"
-                    className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs font-bold text-slate-800 focus:ring-2 focus:ring-emerald-500 focus:outline-none text-left"
+                    className="w-full bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700/80 rounded-xl px-3 py-2 text-xs font-bold text-slate-800 dark:text-slate-100 focus:ring-2 focus:ring-emerald-500 focus:outline-none text-left"
                   />
                 </div>
 
-                <div className="pt-2 border-t border-slate-100 flex items-center gap-2">
+                <div className="pt-2 border-t border-slate-100 dark:border-slate-800 flex items-center gap-2">
                   <button
                     type="button"
                     onClick={handleCreateCustomer}
@@ -5313,7 +5313,7 @@ export const InvoiceBuilder: React.FC<InvoiceBuilderProps> = ({
                   <button
                     type="button"
                     onClick={() => setIsNewCustomerFormOpen(false)}
-                    className="px-4 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs rounded-xl transition-colors"
+                    className="px-4 py-2.5 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 font-bold text-xs rounded-xl transition-colors"
                   >
                     بازگشت
                   </button>
@@ -5327,21 +5327,21 @@ export const InvoiceBuilder: React.FC<InvoiceBuilderProps> = ({
       {/* MODAL 5: SETTINGS & DETAILS (تنظیمات فاکتور و سربرگ) */}
       {isSettingsModalOpen && (
         <div className="fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-3">
-          <div className="bg-white rounded-3xl w-full max-w-md p-5 shadow-2xl space-y-4 animate-in zoom-in-95">
-            <div className="flex items-center justify-between pb-3 border-b border-slate-100">
+          <div className="bg-white dark:bg-slate-900 rounded-3xl w-full max-w-md p-5 shadow-2xl space-y-4 animate-in zoom-in-95">
+            <div className="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-slate-800">
               <div className="flex items-center gap-2">
-                <div className="w-9 h-9 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center">
+                <div className="w-9 h-9 rounded-xl bg-amber-100 dark:bg-amber-950/70 text-amber-700 dark:text-amber-300 flex items-center justify-center">
                   <GraduationCap className="w-5 h-5 stroke-[2.2]" />
                 </div>
                 <div>
-                  <h3 className="font-extrabold text-slate-900 text-base">مشخصات سند و نوع فاکتور</h3>
+                  <h3 className="font-extrabold text-slate-900 dark:text-slate-100 text-base">مشخصات سند و نوع فاکتور</h3>
                   <span className="text-[11px] text-slate-400 font-medium">شماره فاکتور، تاریخ، قالب و پیش‌فاکتور</span>
                 </div>
               </div>
               <button
                 type="button"
                 onClick={() => setIsSettingsModalOpen(false)}
-                className="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-500 flex items-center justify-center"
+                className="w-8 h-8 rounded-full bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-500 dark:text-slate-400 flex items-center justify-center"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -5350,10 +5350,10 @@ export const InvoiceBuilder: React.FC<InvoiceBuilderProps> = ({
             <div className="space-y-3">
               {/* Proforma Switcher */}
               {settings.enableProforma !== false && (
-                <div className="p-3 bg-slate-50 rounded-2xl border border-slate-200 flex items-center justify-between">
+                <div className="p-3 bg-slate-50 dark:bg-slate-800/70 rounded-2xl border border-slate-200 dark:border-slate-700/80 flex items-center justify-between">
                   <div>
-                    <span className="text-xs font-extrabold text-slate-900 block">حالت پیش‌فاکتور</span>
-                    <span className="text-[10px] text-slate-500">عدم کسر از موجودی انبار تا تایید مشتری</span>
+                    <span className="text-xs font-extrabold text-slate-900 dark:text-slate-100 block">حالت پیش‌فاکتور</span>
+                    <span className="text-[10px] text-slate-500 dark:text-slate-400">عدم کسر از موجودی انبار تا تایید مشتری</span>
                   </div>
                   <button
                     type="button"
@@ -5361,7 +5361,7 @@ export const InvoiceBuilder: React.FC<InvoiceBuilderProps> = ({
                     className={`px-3 py-1.5 rounded-xl font-extrabold text-xs transition-colors ${
                       isProforma
                         ? 'bg-indigo-600 text-white'
-                        : 'bg-slate-200 text-slate-700 hover:bg-slate-300'
+                        : 'bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-300'
                     }`}
                   >
                     {isProforma ? 'فعال (پیش‌فاکتور)' : 'فاکتور قطعی فروش'}
@@ -5372,28 +5372,28 @@ export const InvoiceBuilder: React.FC<InvoiceBuilderProps> = ({
               {/* Number and Date */}
               <div className="grid grid-cols-2 gap-2.5">
                 <div>
-                  <label className="block text-xs font-bold text-slate-700 mb-1">
+                  <label className="block text-xs font-bold text-slate-700 dark:text-slate-200 mb-1">
                     شماره فاکتور:
                   </label>
                   <input
                     type="text"
                     value={invoiceNumber}
                     onChange={(e) => setInvoiceNumber(e.target.value)}
-                    className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs font-bold text-slate-800 text-center focus:ring-2 focus:ring-emerald-500 focus:outline-none"
+                    className="w-full bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700/80 rounded-xl px-3 py-2 text-xs font-bold text-slate-800 dark:text-slate-100 text-center focus:ring-2 focus:ring-emerald-500 focus:outline-none"
                   />
                 </div>
 
                 <div>
                   <div className="flex items-center justify-between mb-1">
-                    <label className="block text-xs font-bold text-slate-700">
+                    <label className="block text-xs font-bold text-slate-700 dark:text-slate-200">
                       تاریخ صدور:
                     </label>
                     <button
                       type="button"
                       onClick={() => setIsDateModalOpen(true)}
-                      className="text-[10px] text-emerald-700 hover:text-emerald-800 font-bold flex items-center gap-1 cursor-pointer"
+                      className="text-[10px] text-emerald-700 dark:text-emerald-300 hover:text-emerald-800 dark:hover:text-emerald-200 font-bold flex items-center gap-1 cursor-pointer"
                     >
-                      <Calendar className="w-3 h-3 text-emerald-600" />
+                      <Calendar className="w-3 h-3 text-emerald-600 dark:text-emerald-400" />
                       <span>تقویم شمسی</span>
                     </button>
                   </div>
@@ -5402,12 +5402,12 @@ export const InvoiceBuilder: React.FC<InvoiceBuilderProps> = ({
                       type="text"
                       value={invoiceDate}
                       onChange={(e) => setInvoiceDate(e.target.value)}
-                      className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs font-bold text-slate-800 text-center focus:ring-2 focus:ring-emerald-500 focus:outline-none font-mono"
+                      className="w-full bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700/80 rounded-xl px-3 py-2 text-xs font-bold text-slate-800 dark:text-slate-100 text-center focus:ring-2 focus:ring-emerald-500 focus:outline-none font-mono"
                     />
                     <button
                       type="button"
                       onClick={() => setIsDateModalOpen(true)}
-                      className="h-9 px-2.5 bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 rounded-xl flex items-center justify-center cursor-pointer transition-colors shrink-0"
+                      className="h-9 px-2.5 bg-emerald-50 dark:bg-emerald-950/50 hover:bg-emerald-100 dark:hover:bg-emerald-900/60 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800/70 rounded-xl flex items-center justify-center cursor-pointer transition-colors shrink-0"
                       title="انتخاب از تقویم"
                     >
                       <Calendar className="w-4 h-4" />
@@ -5418,7 +5418,7 @@ export const InvoiceBuilder: React.FC<InvoiceBuilderProps> = ({
 
               {/* Template Choice */}
               <div>
-                <label className="block text-xs font-bold text-slate-700 mb-1">
+                <label className="block text-xs font-bold text-slate-700 dark:text-slate-200 mb-1">
                   قالب چاپ فاکتور:
                 </label>
                 {(() => {
@@ -5439,8 +5439,8 @@ export const InvoiceBuilder: React.FC<InvoiceBuilderProps> = ({
                           onClick={() => handleSelectInvoiceType(tpl.id)}
                           className={`py-2 px-1 text-center rounded-xl text-xs font-bold border transition-colors cursor-pointer ${
                             invoiceType === tpl.id
-                              ? 'border-emerald-500 bg-emerald-50 text-emerald-800'
-                              : 'border-slate-200 bg-white text-slate-600 hover:bg-slate-50'
+                              ? 'border-emerald-500 bg-emerald-50 dark:bg-emerald-950/50 text-emerald-800 dark:text-emerald-300'
+                              : 'border-slate-200 dark:border-slate-700/80 bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800/70'
                           }`}
                         >
                           {tpl.label}
@@ -5453,11 +5453,11 @@ export const InvoiceBuilder: React.FC<InvoiceBuilderProps> = ({
                 {invoiceType === 'official' && (
                   <div className={`mt-2 p-2.5 border rounded-xl text-xs flex items-center justify-between gap-2 ${
                     autoApplyOfficialTax && taxEnabled
-                      ? 'bg-emerald-50 border-emerald-200 text-emerald-950'
-                      : 'bg-slate-50 border-slate-200 text-slate-700'
+                      ? 'bg-emerald-50 dark:bg-emerald-950/50 border-emerald-200 dark:border-emerald-800/70 text-emerald-950 dark:text-emerald-200'
+                      : 'bg-slate-50 dark:bg-slate-800/70 border-slate-200 dark:border-slate-700/80 text-slate-700 dark:text-slate-200'
                   }`}>
                     <div className="flex items-center gap-1.5 font-bold">
-                      <CheckCircle2 className={`w-4 h-4 shrink-0 ${autoApplyOfficialTax && taxEnabled ? 'text-emerald-600' : 'text-slate-400'}`} />
+                      <CheckCircle2 className={`w-4 h-4 shrink-0 ${autoApplyOfficialTax && taxEnabled ? 'text-emerald-600 dark:text-emerald-400' : 'text-slate-400'}`} />
                       <span>
                         {autoApplyOfficialTax && taxEnabled
                           ? 'قالب رسمی: مالیات بر ارزش افزوده به صورت خودکار به فاکتور افزوده شد.'
@@ -5467,7 +5467,7 @@ export const InvoiceBuilder: React.FC<InvoiceBuilderProps> = ({
                       </span>
                     </div>
                     <span className={`text-[11px] font-black px-2 py-0.5 rounded-md shrink-0 ${
-                      taxEnabled ? 'bg-emerald-600 text-white' : 'bg-slate-200 text-slate-700'
+                      taxEnabled ? 'bg-emerald-600 text-white' : 'bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-200'
                     }`}>
                       {taxEnabled ? `${toPersianDigits(safeTaxRate)}٪` : '۰٪'}
                     </span>
@@ -5476,11 +5476,11 @@ export const InvoiceBuilder: React.FC<InvoiceBuilderProps> = ({
               </div>
 
               {/* Tax Toggle */}
-              <div className="space-y-2 p-3 bg-slate-50 rounded-2xl border border-slate-200">
+              <div className="space-y-2 p-3 bg-slate-50 dark:bg-slate-800/70 rounded-2xl border border-slate-200 dark:border-slate-700/80">
                 <div className="flex items-center justify-between">
                   <div>
-                    <span className="text-xs font-extrabold text-slate-900 block">مالیات بر ارزش افزوده</span>
-                    <span className="text-[10px] text-slate-500">
+                    <span className="text-xs font-extrabold text-slate-900 dark:text-slate-100 block">مالیات بر ارزش افزوده</span>
+                    <span className="text-[10px] text-slate-500 dark:text-slate-400">
                       {taxEnabled ? `نرخ اعمال شده: ${toPersianDigits(safeTaxRate)}٪` : 'غیرفعال'}
                     </span>
                   </div>
@@ -5494,13 +5494,13 @@ export const InvoiceBuilder: React.FC<InvoiceBuilderProps> = ({
                       }}
                       className="sr-only peer"
                     />
-                    <div className="w-11 h-6 bg-slate-300 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-emerald-600"></div>
+                    <div className="w-11 h-6 bg-slate-300 dark:bg-slate-700 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-emerald-600"></div>
                   </label>
                 </div>
 
                 {taxEnabled && (
-                  <div className="pt-2 border-t border-slate-200/80 flex items-center justify-between">
-                    <label className="text-xs font-bold text-slate-700">درصد مالیات ارزش افزوده:</label>
+                  <div className="pt-2 border-t border-slate-200/80 dark:border-slate-700/80 flex items-center justify-between">
+                    <label className="text-xs font-bold text-slate-700 dark:text-slate-200">درصد مالیات ارزش افزوده:</label>
                     <div className="flex items-center gap-1.5">
                       <input
                         type="number"
@@ -5514,9 +5514,9 @@ export const InvoiceBuilder: React.FC<InvoiceBuilderProps> = ({
                           setTaxRate(next);
                           setWasAutoTaxApplied(false);
                         }}
-                        className="w-16 bg-white border border-slate-300 rounded-lg px-2 py-1 text-center font-black text-xs text-slate-900 outline-none focus:border-emerald-500"
+                        className="w-16 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-600 rounded-lg px-2 py-1 text-center font-black text-xs text-slate-900 dark:text-slate-100 outline-none focus:border-emerald-500"
                       />
-                      <span className="text-xs font-bold text-slate-600">٪</span>
+                      <span className="text-xs font-bold text-slate-600 dark:text-slate-300">٪</span>
                       {safeTaxRate !== officialTaxPercent && (
                         <button
                           type="button"
@@ -5524,7 +5524,7 @@ export const InvoiceBuilder: React.FC<InvoiceBuilderProps> = ({
                             setTaxRate(officialTaxPercent);
                             setWasAutoTaxApplied(false);
                           }}
-                          className="text-[10px] text-emerald-700 bg-emerald-50 border border-emerald-200 px-1.5 py-1 rounded hover:bg-emerald-100 cursor-pointer"
+                          className="text-[10px] text-emerald-700 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200 dark:border-emerald-800/70 px-1.5 py-1 rounded hover:bg-emerald-100 dark:hover:bg-emerald-900/60 cursor-pointer"
                           title={`بازنشانی به درصد رسمی مصوب (${toPersianDigits(officialTaxPercent)}٪)`}
                         >
                           نرخ مصوب ({toPersianDigits(officialTaxPercent)}٪)
@@ -5536,11 +5536,11 @@ export const InvoiceBuilder: React.FC<InvoiceBuilderProps> = ({
               </div>
             </div>
 
-            <div className="pt-2 border-t border-slate-100">
+            <div className="pt-2 border-t border-slate-100 dark:border-slate-800">
               <button
                 type="button"
                 onClick={() => setIsSettingsModalOpen(false)}
-                className="w-full bg-slate-900 hover:bg-slate-800 text-white font-extrabold text-xs py-2.5 rounded-xl transition-colors"
+                className="w-full bg-slate-900 dark:bg-slate-800 hover:bg-slate-800 text-white font-extrabold text-xs py-2.5 rounded-xl transition-colors"
               >
                 تایید و بستن
               </button>
@@ -5552,57 +5552,57 @@ export const InvoiceBuilder: React.FC<InvoiceBuilderProps> = ({
       {/* MODAL 6: CHECKOUT / SETTLEMENT & PRINT (تسویه و ثبت نهایی) */}
       {isCheckoutModalOpen && (
         <div className="fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-3">
-          <div className="bg-white rounded-3xl w-full max-w-lg lg:max-w-2xl p-5 shadow-2xl space-y-4 max-h-[90vh] overflow-y-auto animate-in zoom-in-95">
-            <div className="flex items-center justify-between pb-3 border-b border-slate-100">
+          <div className="bg-white dark:bg-slate-900 rounded-3xl w-full max-w-lg lg:max-w-2xl p-5 shadow-2xl space-y-4 max-h-[90vh] overflow-y-auto animate-in zoom-in-95">
+            <div className="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-slate-800">
               <div className="flex items-center gap-2">
-                <div className="w-9 h-9 rounded-xl bg-blue-100 text-blue-600 flex items-center justify-center">
+                <div className="w-9 h-9 rounded-xl bg-blue-100 dark:bg-blue-950/70 text-blue-600 dark:text-blue-400 flex items-center justify-center">
                   <FileText className="w-5 h-5 stroke-[2.2]" />
                 </div>
                 <div>
-                  <h3 className="font-extrabold text-slate-900 text-base">تسویه حساب و ثبت فاکتور</h3>
+                  <h3 className="font-extrabold text-slate-900 dark:text-slate-100 text-base">تسویه حساب و ثبت فاکتور</h3>
                   <span className="text-[11px] text-slate-400 font-medium">روش تسویه و ثبت نهایی سند</span>
                 </div>
               </div>
               <button
                 type="button"
                 onClick={() => setIsCheckoutModalOpen(false)}
-                className="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-500 flex items-center justify-center"
+                className="w-8 h-8 rounded-full bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-500 dark:text-slate-400 flex items-center justify-center"
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
 
             {/* Financial Summary Card */}
-            <div className="bg-slate-50 rounded-2xl p-3.5 border border-slate-200 space-y-2 text-xs">
-              <div className="flex items-center justify-between text-slate-600">
+            <div className="bg-slate-50 dark:bg-slate-800/70 rounded-2xl p-3.5 border border-slate-200 dark:border-slate-700/80 space-y-2 text-xs">
+              <div className="flex items-center justify-between text-slate-600 dark:text-slate-300">
                 <span>جمع اقلام ({toPersianDigits(items.length)} قلم):</span>
                 <span className="font-bold">{formatPrice(subtotal)}</span>
               </div>
 
               {totalDiscount > 0 && (
-                <div className="flex items-center justify-between text-rose-600 font-bold">
+                <div className="flex items-center justify-between text-rose-600 dark:text-rose-400 font-bold">
                   <span>تخفیف کل:</span>
                   <span>- {formatPrice(totalDiscount)}</span>
                 </div>
               )}
 
               {taxEnabled && (
-                <div className="flex items-center justify-between text-slate-600">
+                <div className="flex items-center justify-between text-slate-600 dark:text-slate-300">
                   <span>مالیات بر ارزش افزوده ({toPersianDigits(taxRate)}٪):</span>
                   <span className="font-bold">+ {formatPrice(taxAmount)}</span>
                 </div>
               )}
 
-              <div className="pt-2 border-t border-slate-200 flex items-center justify-between text-sm font-black text-slate-900">
+              <div className="pt-2 border-t border-slate-200 dark:border-slate-700/80 flex items-center justify-between text-sm font-black text-slate-900 dark:text-slate-100">
                 <span>مبلغ قابل پرداخت نهایی:</span>
-                <span className="text-emerald-700 text-base">{formatPrice(finalTotal)}</span>
+                <span className="text-emerald-700 dark:text-emerald-300 text-base">{formatPrice(finalTotal)}</span>
               </div>
             </div>
 
             {/* Extra Discount Input */}
             {settings.enableInvoiceDiscount !== false && (
               <div>
-                <label className="block text-xs font-bold text-slate-700 mb-1">
+                <label className="block text-xs font-bold text-slate-700 dark:text-slate-200 mb-1">
                   تخفیف کلی مازاد روی فاکتور:
                 </label>
                 <NumericInput
@@ -5611,14 +5611,14 @@ export const InvoiceBuilder: React.FC<InvoiceBuilderProps> = ({
                   onChange={(num) => setExtraDiscount(num)}
                   placeholder="مبلغ تخفیف مازاد"
                   currency={settings.currency}
-                  className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs font-bold text-slate-800 text-left focus:ring-2 focus:ring-blue-500 focus:outline-none"
+                  className="w-full bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700/80 rounded-xl px-3 py-2 text-xs font-bold text-slate-800 dark:text-slate-100 text-left focus:ring-2 focus:ring-blue-500 focus:outline-none"
                 />
               </div>
             )}
 
             {/* Payment Method Selector */}
             <div>
-              <label className="block text-xs font-bold text-slate-700 mb-2">
+              <label className="block text-xs font-bold text-slate-700 dark:text-slate-200 mb-2">
                 روش پرداخت / تسویه:
               </label>
               <div id="checkout-payment-methods-grid" className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -5628,8 +5628,8 @@ export const InvoiceBuilder: React.FC<InvoiceBuilderProps> = ({
                     onClick={() => setPaymentMethod('cash')}
                     className={`group p-3 rounded-2xl border text-right transition-all flex items-center justify-between gap-3 cursor-pointer select-none active:scale-[0.99] ${
                       paymentMethod === 'cash'
-                        ? 'border-blue-600 bg-blue-50/80 text-blue-950 shadow-xs ring-1 ring-blue-500/20'
-                        : 'border-slate-200 bg-white text-slate-700 hover:border-slate-300 hover:bg-slate-50/70'
+                        ? 'border-blue-600 bg-blue-50/80 dark:bg-blue-950/50 text-blue-950 dark:text-blue-200 shadow-xs ring-1 ring-blue-500/20'
+                        : 'border-slate-200 dark:border-slate-700/80 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 hover:border-slate-300 hover:bg-slate-50/70 dark:hover:bg-slate-800/60'
                     }`}
                   >
                     <div className="flex items-center gap-3 min-w-0">
@@ -5637,21 +5637,21 @@ export const InvoiceBuilder: React.FC<InvoiceBuilderProps> = ({
                         className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 transition-colors ${
                           paymentMethod === 'cash'
                             ? 'bg-blue-600 text-white shadow-xs'
-                            : 'bg-slate-100 text-slate-600 group-hover:bg-slate-200'
+                            : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 group-hover:bg-slate-200'
                         }`}
                       >
                         <Banknote className="w-5 h-5" />
                       </div>
                       <div className="flex flex-col min-w-0">
-                        <span className="text-xs sm:text-sm font-bold text-slate-900 truncate">پرداخت نقدی</span>
-                        <span className="text-[11px] text-slate-500 font-medium truncate">دریافت وجه نقد فوری</span>
+                        <span className="text-xs sm:text-sm font-bold text-slate-900 dark:text-slate-100 truncate">پرداخت نقدی</span>
+                        <span className="text-[11px] text-slate-500 dark:text-slate-400 font-medium truncate">دریافت وجه نقد فوری</span>
                       </div>
                     </div>
                     <div
                       className={`w-4 h-4 rounded-full border flex items-center justify-center shrink-0 transition-all ${
                         paymentMethod === 'cash'
                           ? 'border-blue-600 bg-blue-600 text-white'
-                          : 'border-slate-300 bg-slate-50'
+                          : 'border-slate-300 dark:border-slate-600 bg-slate-50 dark:bg-slate-800/70'
                       }`}
                     >
                       {paymentMethod === 'cash' && <Check className="w-2.5 h-2.5 stroke-[3]" />}
@@ -5665,8 +5665,8 @@ export const InvoiceBuilder: React.FC<InvoiceBuilderProps> = ({
                     onClick={() => setPaymentMethod('pos')}
                     className={`group p-3 rounded-2xl border text-right transition-all flex items-center justify-between gap-3 cursor-pointer select-none active:scale-[0.99] ${
                       paymentMethod === 'pos'
-                        ? 'border-blue-600 bg-blue-50/80 text-blue-950 shadow-xs ring-1 ring-blue-500/20'
-                        : 'border-slate-200 bg-white text-slate-700 hover:border-slate-300 hover:bg-slate-50/70'
+                        ? 'border-blue-600 bg-blue-50/80 dark:bg-blue-950/50 text-blue-950 dark:text-blue-200 shadow-xs ring-1 ring-blue-500/20'
+                        : 'border-slate-200 dark:border-slate-700/80 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 hover:border-slate-300 hover:bg-slate-50/70 dark:hover:bg-slate-800/60'
                     }`}
                   >
                     <div className="flex items-center gap-3 min-w-0">
@@ -5674,21 +5674,21 @@ export const InvoiceBuilder: React.FC<InvoiceBuilderProps> = ({
                         className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 transition-colors ${
                           paymentMethod === 'pos'
                             ? 'bg-blue-600 text-white shadow-xs'
-                            : 'bg-slate-100 text-slate-600 group-hover:bg-slate-200'
+                            : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 group-hover:bg-slate-200'
                         }`}
                       >
                         <CreditCard className="w-5 h-5" />
                       </div>
                       <div className="flex flex-col min-w-0">
-                        <span className="text-xs sm:text-sm font-bold text-slate-900 truncate">کارتخوان (POS)</span>
-                        <span className="text-[11px] text-slate-500 font-medium truncate">پایانه فروشگاهی</span>
+                        <span className="text-xs sm:text-sm font-bold text-slate-900 dark:text-slate-100 truncate">کارتخوان (POS)</span>
+                        <span className="text-[11px] text-slate-500 dark:text-slate-400 font-medium truncate">پایانه فروشگاهی</span>
                       </div>
                     </div>
                     <div
                       className={`w-4 h-4 rounded-full border flex items-center justify-center shrink-0 transition-all ${
                         paymentMethod === 'pos'
                           ? 'border-blue-600 bg-blue-600 text-white'
-                          : 'border-slate-300 bg-slate-50'
+                          : 'border-slate-300 dark:border-slate-600 bg-slate-50 dark:bg-slate-800/70'
                       }`}
                     >
                       {paymentMethod === 'pos' && <Check className="w-2.5 h-2.5 stroke-[3]" />}
@@ -5702,8 +5702,8 @@ export const InvoiceBuilder: React.FC<InvoiceBuilderProps> = ({
                     onClick={() => setPaymentMethod('cheque')}
                     className={`group p-3 rounded-2xl border text-right transition-all flex items-center justify-between gap-3 cursor-pointer select-none active:scale-[0.99] ${
                       paymentMethod === 'cheque'
-                        ? 'border-blue-600 bg-blue-50/80 text-blue-950 shadow-xs ring-1 ring-blue-500/20'
-                        : 'border-slate-200 bg-white text-slate-700 hover:border-slate-300 hover:bg-slate-50/70'
+                        ? 'border-blue-600 bg-blue-50/80 dark:bg-blue-950/50 text-blue-950 dark:text-blue-200 shadow-xs ring-1 ring-blue-500/20'
+                        : 'border-slate-200 dark:border-slate-700/80 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 hover:border-slate-300 hover:bg-slate-50/70 dark:hover:bg-slate-800/60'
                     }`}
                   >
                     <div className="flex items-center gap-3 min-w-0">
@@ -5711,21 +5711,21 @@ export const InvoiceBuilder: React.FC<InvoiceBuilderProps> = ({
                         className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 transition-colors ${
                           paymentMethod === 'cheque'
                             ? 'bg-blue-600 text-white shadow-xs'
-                            : 'bg-slate-100 text-slate-600 group-hover:bg-slate-200'
+                            : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 group-hover:bg-slate-200'
                         }`}
                       >
                         <Landmark className="w-5 h-5" />
                       </div>
                       <div className="flex flex-col min-w-0">
-                        <span className="text-xs sm:text-sm font-bold text-slate-900 truncate">چک صیادی</span>
-                        <span className="text-[11px] text-slate-500 font-medium truncate">ثبت مشخصات و سررسید</span>
+                        <span className="text-xs sm:text-sm font-bold text-slate-900 dark:text-slate-100 truncate">چک صیادی</span>
+                        <span className="text-[11px] text-slate-500 dark:text-slate-400 font-medium truncate">ثبت مشخصات و سررسید</span>
                       </div>
                     </div>
                     <div
                       className={`w-4 h-4 rounded-full border flex items-center justify-center shrink-0 transition-all ${
                         paymentMethod === 'cheque'
                           ? 'border-blue-600 bg-blue-600 text-white'
-                          : 'border-slate-300 bg-slate-50'
+                          : 'border-slate-300 dark:border-slate-600 bg-slate-50 dark:bg-slate-800/70'
                       }`}
                     >
                       {paymentMethod === 'cheque' && <Check className="w-2.5 h-2.5 stroke-[3]" />}
@@ -5739,8 +5739,8 @@ export const InvoiceBuilder: React.FC<InvoiceBuilderProps> = ({
                     onClick={() => setPaymentMethod('transfer')}
                     className={`group p-3 rounded-2xl border text-right transition-all flex items-center justify-between gap-3 cursor-pointer select-none active:scale-[0.99] ${
                       paymentMethod === 'transfer'
-                        ? 'border-blue-600 bg-blue-50/80 text-blue-950 shadow-xs ring-1 ring-blue-500/20'
-                        : 'border-slate-200 bg-white text-slate-700 hover:border-slate-300 hover:bg-slate-50/70'
+                        ? 'border-blue-600 bg-blue-50/80 dark:bg-blue-950/50 text-blue-950 dark:text-blue-200 shadow-xs ring-1 ring-blue-500/20'
+                        : 'border-slate-200 dark:border-slate-700/80 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 hover:border-slate-300 hover:bg-slate-50/70 dark:hover:bg-slate-800/60'
                     }`}
                   >
                     <div className="flex items-center gap-3 min-w-0">
@@ -5748,21 +5748,21 @@ export const InvoiceBuilder: React.FC<InvoiceBuilderProps> = ({
                         className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 transition-colors ${
                           paymentMethod === 'transfer'
                             ? 'bg-blue-600 text-white shadow-xs'
-                            : 'bg-slate-100 text-slate-600 group-hover:bg-slate-200'
+                            : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 group-hover:bg-slate-200'
                         }`}
                       >
                         <ArrowUpDown className="w-5 h-5" />
                       </div>
                       <div className="flex flex-col min-w-0">
-                        <span className="text-xs sm:text-sm font-bold text-slate-900 truncate">کارت به کارت / حواله</span>
-                        <span className="text-[11px] text-slate-500 font-medium truncate">انتقال وجه و شماره پیگیری</span>
+                        <span className="text-xs sm:text-sm font-bold text-slate-900 dark:text-slate-100 truncate">کارت به کارت / حواله</span>
+                        <span className="text-[11px] text-slate-500 dark:text-slate-400 font-medium truncate">انتقال وجه و شماره پیگیری</span>
                       </div>
                     </div>
                     <div
                       className={`w-4 h-4 rounded-full border flex items-center justify-center shrink-0 transition-all ${
                         paymentMethod === 'transfer'
                           ? 'border-blue-600 bg-blue-600 text-white'
-                          : 'border-slate-300 bg-slate-50'
+                          : 'border-slate-300 dark:border-slate-600 bg-slate-50 dark:bg-slate-800/70'
                       }`}
                     >
                       {paymentMethod === 'transfer' && <Check className="w-2.5 h-2.5 stroke-[3]" />}
@@ -5782,8 +5782,8 @@ export const InvoiceBuilder: React.FC<InvoiceBuilderProps> = ({
                     }}
                     className={`group p-3 rounded-2xl border text-right transition-all flex items-center justify-between gap-3 cursor-pointer select-none active:scale-[0.99] ${
                       paymentMethod === 'credit'
-                        ? 'border-blue-600 bg-blue-50/80 text-blue-950 shadow-xs ring-1 ring-blue-500/20'
-                        : 'border-slate-200 bg-white text-slate-700 hover:border-slate-300 hover:bg-slate-50/70'
+                        ? 'border-blue-600 bg-blue-50/80 dark:bg-blue-950/50 text-blue-950 dark:text-blue-200 shadow-xs ring-1 ring-blue-500/20'
+                        : 'border-slate-200 dark:border-slate-700/80 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 hover:border-slate-300 hover:bg-slate-50/70 dark:hover:bg-slate-800/60'
                     }`}
                   >
                     <div className="flex items-center gap-3 min-w-0">
@@ -5791,21 +5791,21 @@ export const InvoiceBuilder: React.FC<InvoiceBuilderProps> = ({
                         className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 transition-colors ${
                           paymentMethod === 'credit'
                             ? 'bg-blue-600 text-white shadow-xs'
-                            : 'bg-slate-100 text-slate-600 group-hover:bg-slate-200'
+                            : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 group-hover:bg-slate-200'
                         }`}
                       >
                         <Calendar className="w-5 h-5" />
                       </div>
                       <div className="flex flex-col min-w-0">
-                        <span className="text-xs sm:text-sm font-bold text-slate-900 truncate">حساب دفتری / نسیه</span>
-                        <span className="text-[11px] text-slate-500 font-medium truncate">ثبت در حساب مشتری و تسویه آتی</span>
+                        <span className="text-xs sm:text-sm font-bold text-slate-900 dark:text-slate-100 truncate">حساب دفتری / نسیه</span>
+                        <span className="text-[11px] text-slate-500 dark:text-slate-400 font-medium truncate">ثبت در حساب مشتری و تسویه آتی</span>
                       </div>
                     </div>
                     <div
                       className={`w-4 h-4 rounded-full border flex items-center justify-center shrink-0 transition-all ${
                         paymentMethod === 'credit'
                           ? 'border-blue-600 bg-blue-600 text-white'
-                          : 'border-slate-300 bg-slate-50'
+                          : 'border-slate-300 dark:border-slate-600 bg-slate-50 dark:bg-slate-800/70'
                       }`}
                     >
                       {paymentMethod === 'credit' && <Check className="w-2.5 h-2.5 stroke-[3]" />}
@@ -5817,7 +5817,7 @@ export const InvoiceBuilder: React.FC<InvoiceBuilderProps> = ({
 
             {/* Payment Status (Paid / Unpaid / Partial) */}
             <div>
-              <label className="block text-xs font-bold text-slate-700 mb-1.5">
+              <label className="block text-xs font-bold text-slate-700 dark:text-slate-200 mb-1.5">
                 وضعیت پرداخت:
               </label>
               <div className="grid grid-cols-3 gap-2">
@@ -5832,8 +5832,8 @@ export const InvoiceBuilder: React.FC<InvoiceBuilderProps> = ({
                   }}
                   className={`py-2 text-center rounded-xl text-xs font-bold border transition-colors ${
                     paymentStatus === 'paid'
-                      ? 'border-emerald-500 bg-emerald-50 text-emerald-800'
-                      : 'border-slate-200 bg-white text-slate-600'
+                      ? 'border-emerald-500 bg-emerald-50 dark:bg-emerald-950/50 text-emerald-800 dark:text-emerald-300'
+                      : 'border-slate-200 dark:border-slate-700/80 bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300'
                   }`}
                 >
                   تسویه کامل
@@ -5852,8 +5852,8 @@ export const InvoiceBuilder: React.FC<InvoiceBuilderProps> = ({
                   }}
                   className={`py-2 text-center rounded-xl text-xs font-bold border transition-colors ${
                     paymentStatus === 'partial'
-                      ? 'border-amber-500 bg-amber-50 text-amber-800'
-                      : 'border-slate-200 bg-white text-slate-600'
+                      ? 'border-amber-500 bg-amber-50 dark:bg-amber-950/50 text-amber-800 dark:text-amber-300'
+                      : 'border-slate-200 dark:border-slate-700/80 bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300'
                   }`}
                 >
                   بیعانه / بخشی
@@ -5868,8 +5868,8 @@ export const InvoiceBuilder: React.FC<InvoiceBuilderProps> = ({
                   }}
                   className={`py-2 text-center rounded-xl text-xs font-bold border transition-colors ${
                     paymentStatus === 'unpaid'
-                      ? 'border-rose-500 bg-rose-50 text-rose-800'
-                      : 'border-slate-200 bg-white text-slate-600'
+                      ? 'border-rose-500 bg-rose-50 dark:bg-rose-950/50 text-rose-800 dark:text-rose-300'
+                      : 'border-slate-200 dark:border-slate-700/80 bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300'
                   }`}
                 >
                   نسیه / مانده حساب
@@ -5880,7 +5880,7 @@ export const InvoiceBuilder: React.FC<InvoiceBuilderProps> = ({
             {/* If Partial: Paid Amount input */}
             {paymentStatus === 'partial' && (
               <div>
-                <label className="block text-xs font-bold text-slate-700 mb-1">
+                <label className="block text-xs font-bold text-slate-700 dark:text-slate-200 mb-1">
                   مبلغ پرداخت شده نقدی / علی‌الحساب:
                 </label>
                 <NumericInput
@@ -5890,7 +5890,7 @@ export const InvoiceBuilder: React.FC<InvoiceBuilderProps> = ({
                   placeholder="مبلغ پرداختی"
                   currency={settings.currency}
                   showWords={true}
-                  className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs font-bold text-slate-800 text-left focus:ring-2 focus:ring-blue-500 focus:outline-none"
+                  className="w-full bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700/80 rounded-xl px-3 py-2 text-xs font-bold text-slate-800 dark:text-slate-100 text-left focus:ring-2 focus:ring-blue-500 focus:outline-none"
                 />
               </div>
             )}
@@ -5898,7 +5898,7 @@ export const InvoiceBuilder: React.FC<InvoiceBuilderProps> = ({
             {/* Invoice Due Date (if enableDueDate !== false) */}
             {settings.enableDueDate !== false && (
               <div>
-                <label className="block text-xs font-bold text-slate-700 mb-1">
+                <label className="block text-xs font-bold text-slate-700 dark:text-slate-200 mb-1">
                   تاریخ سررسید تسویه فاکتور (اختیاری):
                 </label>
                 <input
@@ -5906,29 +5906,29 @@ export const InvoiceBuilder: React.FC<InvoiceBuilderProps> = ({
                   value={dueDate}
                   onChange={(e) => setDueDate(e.target.value)}
                   placeholder="مثلاً ۱۴۰۵/۰۹/۳۰"
-                  className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs font-bold text-slate-800 text-center focus:ring-2 focus:ring-blue-500 focus:outline-none"
+                  className="w-full bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700/80 rounded-xl px-3 py-2 text-xs font-bold text-slate-800 dark:text-slate-100 text-center focus:ring-2 focus:ring-blue-500 focus:outline-none"
                 />
               </div>
             )}
 
             {/* If Cheque: Cheque Details */}
             {paymentMethod === 'cheque' && (
-              <div className="p-3 bg-amber-50/70 border border-amber-200 rounded-2xl space-y-2">
-                <span className="text-xs font-extrabold text-amber-900 block">مشخصات چک صیادی:</span>
+              <div className="p-3 bg-amber-50/70 dark:bg-amber-950/45 border border-amber-200 dark:border-amber-800/70 rounded-2xl space-y-2">
+                <span className="text-xs font-extrabold text-amber-900 dark:text-amber-200 block">مشخصات چک صیادی:</span>
                 <div className="grid grid-cols-2 gap-2">
                   <input
                     type="text"
                     value={chequeNumber}
                     onChange={(e) => setChequeNumber(e.target.value)}
                     placeholder="شماره صیادی ۱۶ رقمی"
-                    className="w-full bg-white border border-amber-300 rounded-xl px-2.5 py-1.5 text-xs text-slate-800"
+                    className="w-full bg-white dark:bg-slate-900 border border-amber-300 dark:border-amber-700/80 rounded-xl px-2.5 py-1.5 text-xs text-slate-800 dark:text-slate-100"
                   />
                   <input
                     type="text"
                     value={chequeDueDate}
                     onChange={(e) => setChequeDueDate(e.target.value)}
                     placeholder="تاریخ سررسید (۱۴۰۳/۰۵/۰۱)"
-                    className="w-full bg-white border border-amber-300 rounded-xl px-2.5 py-1.5 text-xs text-slate-800 text-center"
+                    className="w-full bg-white dark:bg-slate-900 border border-amber-300 dark:border-amber-700/80 rounded-xl px-2.5 py-1.5 text-xs text-slate-800 dark:text-slate-100 text-center"
                   />
                 </div>
                 <input
@@ -5936,7 +5936,7 @@ export const InvoiceBuilder: React.FC<InvoiceBuilderProps> = ({
                   value={chequeName}
                   onChange={(e) => setChequeName(e.target.value)}
                   placeholder="نام صاحب حساب / بانک صادرکننده"
-                  className="w-full bg-white border border-amber-300 rounded-xl px-2.5 py-1.5 text-xs text-slate-800"
+                  className="w-full bg-white dark:bg-slate-900 border border-amber-300 dark:border-amber-700/80 rounded-xl px-2.5 py-1.5 text-xs text-slate-800 dark:text-slate-100"
                 />
               </div>
             )}
@@ -5945,13 +5945,13 @@ export const InvoiceBuilder: React.FC<InvoiceBuilderProps> = ({
             {settings.enableInvoiceNotes !== false && (
               <div>
                 <div className="flex items-center justify-between mb-1">
-                  <label className="block text-xs font-bold text-slate-700">
+                  <label className="block text-xs font-bold text-slate-700 dark:text-slate-200">
                     توضیحات و یادداشت فاکتور:
                   </label>
                   <button
                     type="button"
                     onClick={handleFormatAllLinesWithBullet}
-                    className="text-[10px] text-indigo-600 hover:text-indigo-800 font-bold flex items-center gap-1 cursor-pointer hover:underline"
+                    className="text-[10px] text-indigo-600 dark:text-indigo-400 hover:text-indigo-800 dark:hover:text-indigo-200 font-bold flex items-center gap-1 cursor-pointer hover:underline"
                     title="افزودن بولت (•) به تمام خطوط توضیحات"
                   >
                     <span>• بولت‌گذاری خطوط</span>
@@ -5964,7 +5964,7 @@ export const InvoiceBuilder: React.FC<InvoiceBuilderProps> = ({
                   onFocus={handleNotesFocus}
                   rows={3}
                   placeholder="• هر توضیح را بنویسید؛ با زدن Enter در آغاز هر خط بولت (•) قرار داده می‌شود..."
-                  className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs text-slate-800 focus:ring-2 focus:ring-blue-500 focus:outline-none leading-relaxed"
+                  className="w-full bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700/80 rounded-xl px-3 py-2 text-xs text-slate-800 dark:text-slate-100 focus:ring-2 focus:ring-blue-500 focus:outline-none leading-relaxed"
                 />
                 <p className="mt-1 text-[10px] text-slate-400">
                   💡 با فشردن کلید Enter، به طور خودکار در اول هر خط یک بولت (•) گذاشته می‌شود.
@@ -5973,7 +5973,7 @@ export const InvoiceBuilder: React.FC<InvoiceBuilderProps> = ({
             )}
 
             {/* Actions: Save & Print vs Save */}
-            <div className="pt-3 border-t border-slate-100 flex flex-col sm:flex-row gap-2">
+            <div className="pt-3 border-t border-slate-100 dark:border-slate-800 flex flex-col sm:flex-row gap-2">
               <button
                 type="button"
                 id="btn-save-and-print"
@@ -6014,18 +6014,18 @@ export const InvoiceBuilder: React.FC<InvoiceBuilderProps> = ({
               e.preventDefault();
               handleSaveMobileEditItem();
             }}
-            className="bg-white rounded-3xl w-full max-w-sm p-5 shadow-2xl space-y-4 animate-in zoom-in-95"
+            className="bg-white dark:bg-slate-900 rounded-3xl w-full max-w-sm p-5 shadow-2xl space-y-4 animate-in zoom-in-95"
           >
-            <div className="flex items-center justify-between pb-3 border-b border-slate-100">
+            <div className="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-slate-800">
               <div className="flex items-center gap-2.5 min-w-0">
-                <div className="w-9 h-9 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0 border border-emerald-100">
+                <div className="w-9 h-9 rounded-2xl bg-emerald-50 dark:bg-emerald-950/50 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0 border border-emerald-100 dark:border-emerald-900/50">
                   <Pencil className="w-4 h-4" />
                 </div>
                 <div className="min-w-0">
-                  <h3 className="text-sm font-black text-slate-900 truncate">
+                  <h3 className="text-sm font-black text-slate-900 dark:text-slate-100 truncate">
                     ویرایش ردیف فاکتور (قیمت، تخفیف و توضیحات)
                   </h3>
-                  <div className="text-[11px] text-slate-500 font-medium truncate">
+                  <div className="text-[11px] text-slate-500 dark:text-slate-400 font-medium truncate">
                     {mobileEditingItem.productName} ({toPersianDigits(mobileEditingItem.quantity)} {mobileEditingItem.unit || 'عدد'})
                   </div>
                 </div>
@@ -6033,7 +6033,7 @@ export const InvoiceBuilder: React.FC<InvoiceBuilderProps> = ({
               <button
                 type="button"
                 onClick={() => setMobileEditingItem(null)}
-                className="w-8 h-8 rounded-xl text-slate-400 hover:text-slate-600 hover:bg-slate-100 flex items-center justify-center shrink-0 cursor-pointer transition-colors"
+                className="w-8 h-8 rounded-xl text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center justify-center shrink-0 cursor-pointer transition-colors"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -6042,14 +6042,14 @@ export const InvoiceBuilder: React.FC<InvoiceBuilderProps> = ({
             {/* Row-specific Description Input (توضیحات اختصاصی ردیف جهت چاپ و PDF) */}
             <div className="space-y-1">
               <div className="flex items-center justify-between">
-                <label className="block text-xs font-bold text-slate-700">
+                <label className="block text-xs font-bold text-slate-700 dark:text-slate-200">
                   توضیح اختصاصی این ردیف (نمایش در چاپ و PDF):
                 </label>
                 {mobileEditDescription && (
                   <button
                     type="button"
                     onClick={() => setMobileEditDescription('')}
-                    className="text-[10px] text-rose-500 hover:text-rose-700 font-bold cursor-pointer"
+                    className="text-[10px] text-rose-500 hover:text-rose-700 dark:hover:text-rose-300 font-bold cursor-pointer"
                   >
                     پاک کردن
                   </button>
@@ -6060,7 +6060,7 @@ export const InvoiceBuilder: React.FC<InvoiceBuilderProps> = ({
                 onChange={(e) => setMobileEditDescription(e.target.value)}
                 placeholder="توضیح این کالا یا خدمت که زیر ردیف در چاپ و فایل PDF نشان داده می‌شود (مثلاً: گارانتی، مدل، رنگ، مشخصات، شماره سریال...)"
                 rows={2}
-                className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 focus:bg-white resize-none transition-all"
+                className="w-full bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700/80 rounded-xl px-3 py-2 text-xs font-medium text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 focus:bg-white dark:focus:bg-slate-900 resize-none transition-all"
               />
               <span className="text-[10px] text-slate-400 block">
                 این توضیح در زیر نام کالا/خدمت در نسخه چاپی و خروجی PDF با قلم کوچک چاپ می‌شود.
@@ -6070,7 +6070,7 @@ export const InvoiceBuilder: React.FC<InvoiceBuilderProps> = ({
             {/* Price Input */}
             <div className="space-y-1.5">
               <div className="flex items-center justify-between">
-                <label className="block text-xs font-bold text-slate-700">
+                <label className="block text-xs font-bold text-slate-700 dark:text-slate-200">
                   قیمت واحد جدید:
                 </label>
                 {(() => {
@@ -6095,7 +6095,7 @@ export const InvoiceBuilder: React.FC<InvoiceBuilderProps> = ({
                       <button
                         type="button"
                         onClick={() => setMobileEditUnitPrice(baseWarehousePrice)}
-                        className="text-[10px] text-indigo-600 hover:text-indigo-800 font-bold underline cursor-pointer"
+                        className="text-[10px] text-indigo-600 dark:text-indigo-400 hover:text-indigo-800 dark:hover:text-indigo-200 font-bold underline cursor-pointer"
                         title="بازگردانی به قیمت پیش‌فرض انبار"
                       >
                         قیمت پایه انبار: {formatPrice(baseWarehousePrice)}
@@ -6122,7 +6122,7 @@ export const InvoiceBuilder: React.FC<InvoiceBuilderProps> = ({
                     }
                   }}
                   onFocus={(e) => e.target.select()}
-                  className="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm font-bold text-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 text-left font-mono"
+                  className="w-full bg-slate-50 dark:bg-slate-800/70 border border-slate-300 dark:border-slate-600 rounded-xl px-3.5 py-2.5 text-sm font-bold text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 text-left font-mono"
                   dir="ltr"
                   placeholder="۰"
                 />
@@ -6135,7 +6135,7 @@ export const InvoiceBuilder: React.FC<InvoiceBuilderProps> = ({
             {/* Discount Input */}
             {settings.enableItemDiscount !== false && (
               <div className="space-y-1">
-                <label className="block text-xs font-bold text-slate-700">
+                <label className="block text-xs font-bold text-slate-700 dark:text-slate-200">
                   تخفیف این ردیف (اختیاری):
                 </label>
                 <div className="relative">
@@ -6155,7 +6155,7 @@ export const InvoiceBuilder: React.FC<InvoiceBuilderProps> = ({
                     }}
                     onFocus={(e) => e.target.select()}
                     placeholder="۰"
-                    className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs font-bold text-rose-600 focus:outline-none focus:ring-2 focus:ring-rose-500/20 focus:border-rose-500 text-left font-mono"
+                    className="w-full bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700/80 rounded-xl px-3 py-2 text-xs font-bold text-rose-600 dark:text-rose-400 focus:outline-none focus:ring-2 focus:ring-rose-500/20 focus:border-rose-500 text-left font-mono"
                     dir="ltr"
                   />
                   <span className="absolute right-3 top-1/2 -translate-y-1/2 text-[10px] text-slate-400 font-bold pointer-events-none">
@@ -6166,9 +6166,9 @@ export const InvoiceBuilder: React.FC<InvoiceBuilderProps> = ({
             )}
 
             {/* Total Preview */}
-            <div className="p-3 bg-slate-50 rounded-2xl border border-slate-100 flex items-center justify-between text-xs">
-              <span className="font-bold text-slate-500">مجموع پس از کسر تخفیف:</span>
-              <span className="font-black text-emerald-600 font-mono" dir="ltr">
+            <div className="p-3 bg-slate-50 dark:bg-slate-800/70 rounded-2xl border border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs">
+              <span className="font-bold text-slate-500 dark:text-slate-400">مجموع پس از کسر تخفیف:</span>
+              <span className="font-black text-emerald-600 dark:text-emerald-400 font-mono" dir="ltr">
                 {formatPrice(
                   Math.max(
                     0,
@@ -6183,7 +6183,7 @@ export const InvoiceBuilder: React.FC<InvoiceBuilderProps> = ({
               <button
                 type="button"
                 onClick={() => setMobileEditingItem(null)}
-                className="flex-1 py-2.5 rounded-xl border border-slate-200 text-slate-600 font-bold text-xs hover:bg-slate-50 cursor-pointer transition-colors"
+                className="flex-1 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700/80 text-slate-600 dark:text-slate-300 font-bold text-xs hover:bg-slate-50 dark:hover:bg-slate-800/70 cursor-pointer transition-colors"
               >
                 انصراف
               </button>
@@ -6210,18 +6210,18 @@ export const InvoiceBuilder: React.FC<InvoiceBuilderProps> = ({
             }
           }}
         >
-          <div className="bg-white rounded-3xl w-full max-w-md p-5 shadow-2xl border border-slate-100 space-y-4 animate-in zoom-in-95 duration-150">
+          <div className="bg-white dark:bg-slate-900 rounded-3xl w-full max-w-md p-5 shadow-2xl border border-slate-100 dark:border-slate-800 space-y-4 animate-in zoom-in-95 duration-150">
             {/* Header */}
-            <div className="flex items-center justify-between pb-3 border-b border-slate-100">
+            <div className="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-slate-800">
               <div className="flex items-center gap-2.5 min-w-0">
-                <div className="w-10 h-10 rounded-2xl bg-amber-50 text-amber-700 flex items-center justify-center shrink-0 border border-amber-200/80 shadow-2xs">
+                <div className="w-10 h-10 rounded-2xl bg-amber-50 dark:bg-amber-950/50 text-amber-700 dark:text-amber-300 flex items-center justify-center shrink-0 border border-amber-200/80 dark:border-amber-800/70 shadow-2xs">
                   <Pencil className="w-5 h-5 stroke-[2.2]" />
                 </div>
                 <div className="min-w-0">
-                  <h3 className="text-sm font-black text-slate-900 truncate">
+                  <h3 className="text-sm font-black text-slate-900 dark:text-slate-100 truncate">
                     توضیحات اختصاصی ردیف
                   </h3>
-                  <div className="text-xs text-slate-500 font-bold truncate mt-0.5">
+                  <div className="text-xs text-slate-500 dark:text-slate-400 font-bold truncate mt-0.5">
                     {descriptionModalItem.productName}
                   </div>
                 </div>
@@ -6229,7 +6229,7 @@ export const InvoiceBuilder: React.FC<InvoiceBuilderProps> = ({
               <button
                 type="button"
                 onClick={() => setDescriptionModalItem(null)}
-                className="w-8 h-8 rounded-xl text-slate-400 hover:text-slate-600 hover:bg-slate-100 flex items-center justify-center shrink-0 cursor-pointer transition-colors"
+                className="w-8 h-8 rounded-xl text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center justify-center shrink-0 cursor-pointer transition-colors"
                 title="بستن (ESC)"
               >
                 <X className="w-4 h-4" />
@@ -6238,7 +6238,7 @@ export const InvoiceBuilder: React.FC<InvoiceBuilderProps> = ({
 
             {/* Body */}
             <div className="space-y-2">
-              <label className="block text-xs font-bold text-slate-700">
+              <label className="block text-xs font-bold text-slate-700 dark:text-slate-200">
                 متن توضیح ردیف (نمایش در پیش‌نمایش، چاپ و فایل PDF فاکتور):
               </label>
               <textarea
@@ -6253,10 +6253,10 @@ export const InvoiceBuilder: React.FC<InvoiceBuilderProps> = ({
                 }}
                 rows={3}
                 placeholder="توضیحات این ردیف (مثلاً: شماره سریال، گارانتی، مدل، رنگ، مشخصات فنی و...)"
-                className="w-full bg-slate-50 border border-slate-300 rounded-2xl p-3 text-xs font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 focus:bg-white resize-none transition-all leading-relaxed"
+                className="w-full bg-slate-50 dark:bg-slate-800/70 border border-slate-300 dark:border-slate-600 rounded-2xl p-3 text-xs font-medium text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 focus:bg-white dark:focus:bg-slate-900 resize-none transition-all leading-relaxed"
               />
-              <p className="text-[11px] text-slate-500 leading-normal">
-                💡 این توضیح مستقیماً در زیر عنوان کالا یا خدمت در فاکتور رسمی، پیش‌فاکتور و برگه خروج انبار چاپ خواهد شد. (کلید میانبر ذخیره: <kbd className="font-mono bg-slate-100 px-1 py-0.5 rounded border border-slate-200 text-slate-700">Ctrl+Enter</kbd>)
+              <p className="text-[11px] text-slate-500 dark:text-slate-400 leading-normal">
+                💡 این توضیح مستقیماً در زیر عنوان کالا یا خدمت در فاکتور رسمی، پیش‌فاکتور و برگه خروج انبار چاپ خواهد شد. (کلید میانبر ذخیره: <kbd className="font-mono bg-slate-100 dark:bg-slate-800 px-1 py-0.5 rounded border border-slate-200 dark:border-slate-700/80 text-slate-700 dark:text-slate-200">Ctrl+Enter</kbd>)
               </p>
             </div>
 
@@ -6275,7 +6275,7 @@ export const InvoiceBuilder: React.FC<InvoiceBuilderProps> = ({
                   onClick={() => {
                     setRowDescriptionInput((prev) => (prev ? `${prev} - ${chip}` : chip));
                   }}
-                  className="text-[10px] bg-slate-100 hover:bg-emerald-50 text-slate-600 hover:text-emerald-700 border border-slate-200/80 rounded-lg px-2 py-1 transition-colors cursor-pointer font-medium"
+                  className="text-[10px] bg-slate-100 dark:bg-slate-800 hover:bg-emerald-50 dark:hover:bg-emerald-950/60 text-slate-600 dark:text-slate-300 hover:text-emerald-700 dark:hover:text-emerald-300 border border-slate-200/80 dark:border-slate-700/80 rounded-lg px-2 py-1 transition-colors cursor-pointer font-medium"
                 >
                   + {chip}
                 </button>
@@ -6283,11 +6283,11 @@ export const InvoiceBuilder: React.FC<InvoiceBuilderProps> = ({
             </div>
 
             {/* Footer Buttons */}
-            <div className="flex items-center gap-2 pt-2 border-t border-slate-100">
+            <div className="flex items-center gap-2 pt-2 border-t border-slate-100 dark:border-slate-800">
               <button
                 type="button"
                 onClick={() => setDescriptionModalItem(null)}
-                className="py-2.5 px-4 rounded-xl border border-slate-200 text-slate-600 font-bold text-xs hover:bg-slate-50 cursor-pointer transition-colors"
+                className="py-2.5 px-4 rounded-xl border border-slate-200 dark:border-slate-700/80 text-slate-600 dark:text-slate-300 font-bold text-xs hover:bg-slate-50 dark:hover:bg-slate-800/70 cursor-pointer transition-colors"
               >
                 انصراف
               </button>
@@ -6296,7 +6296,7 @@ export const InvoiceBuilder: React.FC<InvoiceBuilderProps> = ({
                 <button
                   type="button"
                   onClick={handleDeleteRowDescription}
-                  className="py-2.5 px-3 rounded-xl border border-rose-200 text-rose-600 hover:bg-rose-50 font-bold text-xs cursor-pointer transition-colors inline-flex items-center gap-1"
+                  className="py-2.5 px-3 rounded-xl border border-rose-200 dark:border-rose-800/70 text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/60 font-bold text-xs cursor-pointer transition-colors inline-flex items-center gap-1"
                   title="حذف توضیح این ردیف"
                 >
                   <Trash2 className="w-3.5 h-3.5" />
@@ -6320,14 +6320,14 @@ export const InvoiceBuilder: React.FC<InvoiceBuilderProps> = ({
       {/* ================= MODAL: DIRECT ROW MOVE & SWAP DIALOG ================= */}
       {moveItemDialog.isOpen && items[moveItemDialog.fromIndex] && (
         <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-3 animate-in fade-in duration-150">
-          <div className="bg-white rounded-3xl max-w-sm w-full p-5 shadow-2xl border border-slate-100 space-y-4">
-            <div className="flex items-center justify-between border-b border-slate-100 pb-3">
+          <div className="bg-white dark:bg-slate-900 rounded-3xl max-w-sm w-full p-5 shadow-2xl border border-slate-100 dark:border-slate-800 space-y-4">
+            <div className="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-3">
               <div className="flex items-center gap-2.5">
-                <div className="w-9 h-9 rounded-2xl bg-indigo-50 text-indigo-600 flex items-center justify-center shadow-2xs">
+                <div className="w-9 h-9 rounded-2xl bg-indigo-50 dark:bg-indigo-950/50 text-indigo-600 dark:text-indigo-400 flex items-center justify-center shadow-2xs">
                   <ArrowUpDown className="w-4 h-4 stroke-[2.5]" />
                 </div>
                 <div>
-                  <h3 className="font-black text-sm text-slate-800">
+                  <h3 className="font-black text-sm text-slate-800 dark:text-slate-100">
                     جابجایی ردیف {toPersianDigits(moveItemDialog.fromIndex + 1)}
                   </h3>
                   <p className="text-[11px] text-slate-400 font-medium truncate max-w-[200px]">
@@ -6338,21 +6338,21 @@ export const InvoiceBuilder: React.FC<InvoiceBuilderProps> = ({
               <button
                 type="button"
                 onClick={() => setMoveItemDialog((prev) => ({ ...prev, isOpen: false }))}
-                className="w-8 h-8 rounded-xl text-slate-400 hover:text-slate-600 hover:bg-slate-100 flex items-center justify-center transition-colors cursor-pointer"
+                className="w-8 h-8 rounded-xl text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center justify-center transition-colors cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
 
             {/* Mode Selector Tabs: انتقال ردیف (Move) یا تعویض جایگاه (Swap) */}
-            <div className="grid grid-cols-2 p-1 bg-slate-100 rounded-2xl gap-1">
+            <div className="grid grid-cols-2 p-1 bg-slate-100 dark:bg-slate-800 rounded-2xl gap-1">
               <button
                 type="button"
                 onClick={() => setMoveItemDialog((prev) => ({ ...prev, mode: 'move' }))}
                 className={`py-2 text-xs font-black rounded-xl transition-all cursor-pointer ${
                   moveItemDialog.mode === 'move'
-                    ? 'bg-white text-indigo-700 shadow-xs'
-                    : 'text-slate-600 hover:text-slate-900'
+                    ? 'bg-white dark:bg-slate-900 text-indigo-700 dark:text-indigo-300 shadow-xs'
+                    : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
                 }`}
               >
                 انتقال به ردیف جدید
@@ -6362,8 +6362,8 @@ export const InvoiceBuilder: React.FC<InvoiceBuilderProps> = ({
                 onClick={() => setMoveItemDialog((prev) => ({ ...prev, mode: 'swap' }))}
                 className={`py-2 text-xs font-black rounded-xl transition-all cursor-pointer ${
                   moveItemDialog.mode === 'swap'
-                    ? 'bg-white text-indigo-700 shadow-xs'
-                    : 'text-slate-600 hover:text-slate-900'
+                    ? 'bg-white dark:bg-slate-900 text-indigo-700 dark:text-indigo-300 shadow-xs'
+                    : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
                 }`}
               >
                 تعویض جایگاه (Swap)
@@ -6372,15 +6372,15 @@ export const InvoiceBuilder: React.FC<InvoiceBuilderProps> = ({
 
             {moveItemDialog.mode === 'move' ? (
               <div className="space-y-3">
-                <div className="text-xs text-slate-700 font-bold flex items-center justify-between">
+                <div className="text-xs text-slate-700 dark:text-slate-200 font-bold flex items-center justify-between">
                   <span>انتقال ردیف {toPersianDigits(moveItemDialog.fromIndex + 1)} به شماره ردیف:</span>
-                  <span className="text-indigo-600 font-black text-sm font-mono">
+                  <span className="text-indigo-600 dark:text-indigo-400 font-black text-sm font-mono">
                     ردیف {toPersianDigits(moveItemDialog.targetPosition)}
                   </span>
                 </div>
 
                 {/* Quick Number Selector Grid */}
-                <div className="grid grid-cols-5 gap-1.5 max-h-40 overflow-y-auto p-1.5 bg-slate-50 rounded-2xl border border-slate-100">
+                <div className="grid grid-cols-5 gap-1.5 max-h-40 overflow-y-auto p-1.5 bg-slate-50 dark:bg-slate-800/70 rounded-2xl border border-slate-100 dark:border-slate-800">
                   {items.map((_, i) => {
                     const pos = i + 1;
                     const isCurrent = moveItemDialog.fromIndex === i;
@@ -6395,8 +6395,8 @@ export const InvoiceBuilder: React.FC<InvoiceBuilderProps> = ({
                           isSelected
                             ? 'bg-indigo-600 text-white shadow-xs scale-105'
                             : isCurrent
-                            ? 'bg-slate-200/60 text-slate-400 cursor-not-allowed opacity-60'
-                            : 'bg-white hover:bg-indigo-50 text-slate-700 border border-slate-200/80 active:scale-95'
+                            ? 'bg-slate-200/60 dark:bg-slate-700/60 text-slate-400 cursor-not-allowed opacity-60'
+                            : 'bg-white dark:bg-slate-900 hover:bg-indigo-50 dark:hover:bg-indigo-950/60 text-slate-700 dark:text-slate-200 border border-slate-200/80 dark:border-slate-700/80 active:scale-95'
                         }`}
                       >
                         <span>{toPersianDigits(pos)}</span>
@@ -6406,8 +6406,8 @@ export const InvoiceBuilder: React.FC<InvoiceBuilderProps> = ({
                   })}
                 </div>
 
-                <div className="text-[11px] text-slate-500 leading-relaxed bg-indigo-50/70 p-2.5 rounded-xl border border-indigo-100 space-y-1">
-                  <div className="font-bold text-indigo-900">نحوه عملکرد جابجایی:</div>
+                <div className="text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed bg-indigo-50/70 dark:bg-indigo-950/45 p-2.5 rounded-xl border border-indigo-100 dark:border-indigo-900/50 space-y-1">
+                  <div className="font-bold text-indigo-900 dark:text-indigo-200">نحوه عملکرد جابجایی:</div>
                   <div>
                     ردیف {toPersianDigits(moveItemDialog.fromIndex + 1)} برداشته شده و در جایگاه ردیف {toPersianDigits(moveItemDialog.targetPosition)} قرار می‌گیرد و سایر ردیف‌ها به طور خودکار جابجا می‌شوند.
                   </div>
@@ -6415,12 +6415,12 @@ export const InvoiceBuilder: React.FC<InvoiceBuilderProps> = ({
               </div>
             ) : (
               <div className="space-y-3">
-                <div className="text-xs text-slate-700 font-bold">
-                  تعویض جایگاه ردیف <span className="text-indigo-600 font-black">{toPersianDigits(moveItemDialog.fromIndex + 1)}</span> با کدام ردیف؟
+                <div className="text-xs text-slate-700 dark:text-slate-200 font-bold">
+                  تعویض جایگاه ردیف <span className="text-indigo-600 dark:text-indigo-400 font-black">{toPersianDigits(moveItemDialog.fromIndex + 1)}</span> با کدام ردیف؟
                 </div>
 
                 {/* Select target item to swap with */}
-                <div className="space-y-1.5 max-h-44 overflow-y-auto p-1 bg-slate-50 rounded-2xl border border-slate-100">
+                <div className="space-y-1.5 max-h-44 overflow-y-auto p-1 bg-slate-50 dark:bg-slate-800/70 rounded-2xl border border-slate-100 dark:border-slate-800">
                   {items.map((it, i) => {
                     const pos = i + 1;
                     const isCurrent = moveItemDialog.fromIndex === i;
@@ -6435,12 +6435,12 @@ export const InvoiceBuilder: React.FC<InvoiceBuilderProps> = ({
                           isSelected
                             ? 'bg-indigo-600 text-white shadow-xs'
                             : isCurrent
-                            ? 'bg-slate-200/50 text-slate-400 cursor-not-allowed opacity-50'
-                            : 'bg-white hover:bg-indigo-50 text-slate-700 border border-slate-200/80'
+                            ? 'bg-slate-200/50 dark:bg-slate-700/50 text-slate-400 cursor-not-allowed opacity-50'
+                            : 'bg-white dark:bg-slate-900 hover:bg-indigo-50 dark:hover:bg-indigo-950/60 text-slate-700 dark:text-slate-200 border border-slate-200/80 dark:border-slate-700/80'
                         }`}
                       >
                         <div className="flex items-center gap-2 truncate">
-                          <span className={`px-2 py-0.5 rounded-md text-[11px] font-black shrink-0 ${isSelected ? 'bg-indigo-700 text-white' : 'bg-slate-100 text-slate-700'}`}>
+                          <span className={`px-2 py-0.5 rounded-md text-[11px] font-black shrink-0 ${isSelected ? 'bg-indigo-700 text-white' : 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200'}`}>
                             ردیف {toPersianDigits(pos)}
                           </span>
                           <span className="truncate">{it.productName}</span>
@@ -6451,8 +6451,8 @@ export const InvoiceBuilder: React.FC<InvoiceBuilderProps> = ({
                   })}
                 </div>
 
-                <div className="text-[11px] text-slate-500 leading-relaxed bg-indigo-50/70 p-2.5 rounded-xl border border-indigo-100 space-y-1">
-                  <div className="font-bold text-indigo-900">نحوه عملکرد تعویض (Swap):</div>
+                <div className="text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed bg-indigo-50/70 dark:bg-indigo-950/45 p-2.5 rounded-xl border border-indigo-100 dark:border-indigo-900/50 space-y-1">
+                  <div className="font-bold text-indigo-900 dark:text-indigo-200">نحوه عملکرد تعویض (Swap):</div>
                   <div>
                     جایگاه ردیف {toPersianDigits(moveItemDialog.fromIndex + 1)} و ردیف {toPersianDigits(moveItemDialog.targetPosition)} با هم عوض می‌شود (مثلاً ردیف ۱ به ۲ و ردیف ۲ به ۱ منتقل می‌گردد).
                   </div>
@@ -6461,11 +6461,11 @@ export const InvoiceBuilder: React.FC<InvoiceBuilderProps> = ({
             )}
 
             {/* Actions */}
-            <div className="flex items-center gap-2 pt-2 border-t border-slate-100">
+            <div className="flex items-center gap-2 pt-2 border-t border-slate-100 dark:border-slate-800">
               <button
                 type="button"
                 onClick={() => setMoveItemDialog((prev) => ({ ...prev, isOpen: false }))}
-                className="flex-1 py-2.5 rounded-xl border border-slate-200 text-slate-600 font-bold text-xs hover:bg-slate-50 cursor-pointer transition-colors"
+                className="flex-1 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700/80 text-slate-600 dark:text-slate-300 font-bold text-xs hover:bg-slate-50 dark:hover:bg-slate-800/70 cursor-pointer transition-colors"
               >
                 انصراف
               </button>
@@ -6489,15 +6489,15 @@ export const InvoiceBuilder: React.FC<InvoiceBuilderProps> = ({
       {/* ================= MODAL: REORDER ALL ITEMS MODAL ================= */}
       {isReorderModalOpen && (
         <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-3 animate-in fade-in duration-150">
-          <div className="bg-white rounded-3xl max-w-lg w-full p-5 sm:p-6 shadow-2xl border border-slate-100 flex flex-col max-h-[85vh] space-y-4">
+          <div className="bg-white dark:bg-slate-900 rounded-3xl max-w-lg w-full p-5 sm:p-6 shadow-2xl border border-slate-100 dark:border-slate-800 flex flex-col max-h-[85vh] space-y-4">
             {/* Header */}
-            <div className="flex items-center justify-between border-b border-slate-100 pb-3">
+            <div className="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-3">
               <div className="flex items-center gap-2.5">
-                <div className="w-10 h-10 rounded-2xl bg-indigo-50 text-indigo-600 flex items-center justify-center shadow-2xs">
+                <div className="w-10 h-10 rounded-2xl bg-indigo-50 dark:bg-indigo-950/50 text-indigo-600 dark:text-indigo-400 flex items-center justify-center shadow-2xs">
                   <ArrowUpDown className="w-5 h-5 stroke-[2.5]" />
                 </div>
                 <div>
-                  <h3 className="font-black text-base text-slate-800">
+                  <h3 className="font-black text-base text-slate-800 dark:text-slate-100">
                     مدیریت و ترتیب ردیف‌های کالاها
                   </h3>
                   <p className="text-xs text-slate-400">
@@ -6508,21 +6508,21 @@ export const InvoiceBuilder: React.FC<InvoiceBuilderProps> = ({
               <button
                 type="button"
                 onClick={() => setIsReorderModalOpen(false)}
-                className="w-8 h-8 rounded-xl text-slate-400 hover:text-slate-600 hover:bg-slate-100 flex items-center justify-center transition-colors cursor-pointer"
+                className="w-8 h-8 rounded-xl text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center justify-center transition-colors cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
 
             {/* Quick Helper Banner */}
-            <div className="bg-indigo-50/70 border border-indigo-100 rounded-2xl p-3 flex items-center justify-between gap-2 text-xs">
-              <span className="text-indigo-800 font-bold leading-relaxed">
+            <div className="bg-indigo-50/70 dark:bg-indigo-950/45 border border-indigo-100 dark:border-indigo-900/50 rounded-2xl p-3 flex items-center justify-between gap-2 text-xs">
+              <span className="text-indigo-800 dark:text-indigo-300 font-bold leading-relaxed">
                 می‌توانید با دکمه‌های بالا/پایین، درگ و رها کردن، یا انتخاب شماره ردیف جدید، جایگاه اقلام را تغییر دهید.
               </span>
               <button
                 type="button"
                 onClick={handleReverseItems}
-                className="px-2.5 py-1.5 rounded-lg bg-white hover:bg-indigo-100 text-indigo-700 font-black text-[11px] border border-indigo-200/80 shrink-0 cursor-pointer active:scale-95 transition-all shadow-2xs"
+                className="px-2.5 py-1.5 rounded-lg bg-white dark:bg-slate-900 hover:bg-indigo-100 dark:hover:bg-indigo-900/60 text-indigo-700 dark:text-indigo-300 font-black text-[11px] border border-indigo-200/80 dark:border-indigo-800/70 shrink-0 cursor-pointer active:scale-95 transition-all shadow-2xs"
                 title="معکوس کردن کامل ترتیب اقلام فاکتور"
               >
                 معکوس کردن ترتیب
@@ -6544,30 +6544,30 @@ export const InvoiceBuilder: React.FC<InvoiceBuilderProps> = ({
                     onDragEnd={handleDragEnd}
                     className={`flex items-center justify-between gap-2 p-2.5 rounded-2xl border transition-all ${
                       isDragging
-                        ? 'opacity-40 border-dashed border-2 border-indigo-400 bg-indigo-50'
+                        ? 'opacity-40 border-dashed border-2 border-indigo-400 bg-indigo-50 dark:bg-indigo-950/50'
                         : isOver
-                        ? 'border-t-2 border-indigo-500 bg-indigo-50/50'
-                        : 'bg-white hover:bg-slate-50 border-slate-200'
+                        ? 'border-t-2 border-indigo-500 bg-indigo-50/50 dark:bg-indigo-950/35'
+                        : 'bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800/70 border-slate-200 dark:border-slate-700/80'
                     }`}
                   >
                     {/* Drag Handle & Row Badge */}
                     <div className="flex items-center gap-2 min-w-0 flex-1">
-                      <span className="text-slate-300 hover:text-slate-600 cursor-grab active:cursor-grabbing p-1 rounded hover:bg-slate-100">
+                      <span className="text-slate-300 hover:text-slate-600 dark:hover:text-slate-200 cursor-grab active:cursor-grabbing p-1 rounded hover:bg-slate-100 dark:hover:bg-slate-800">
                         <GripVertical className="w-4 h-4" />
                       </span>
 
-                      <span className="min-w-14 text-center px-2 py-1 rounded-lg bg-indigo-50 text-indigo-700 font-black text-xs border border-indigo-100 font-mono">
+                      <span className="min-w-14 text-center px-2 py-1 rounded-lg bg-indigo-50 dark:bg-indigo-950/50 text-indigo-700 dark:text-indigo-300 font-black text-xs border border-indigo-100 dark:border-indigo-900/50 font-mono">
                         ردیف {toPersianDigits(idx + 1)}
                       </span>
 
                       <div className="min-w-0 flex-1">
-                        <div className="font-black text-xs text-slate-800 truncate">
+                        <div className="font-black text-xs text-slate-800 dark:text-slate-100 truncate">
                           {item.productName}
                         </div>
                         <div className="text-[10px] text-slate-400 flex items-center gap-2 mt-0.5">
                           <span>{toPersianDigits(item.quantity)} {item.unit}</span>
                           <span>•</span>
-                          <span className="font-mono text-emerald-600 font-bold" dir="ltr">{formatPrice(item.total)}</span>
+                          <span className="font-mono text-emerald-600 dark:text-emerald-400 font-bold" dir="ltr">{formatPrice(item.total)}</span>
                         </div>
                       </div>
                     </div>
@@ -6579,7 +6579,7 @@ export const InvoiceBuilder: React.FC<InvoiceBuilderProps> = ({
                         type="button"
                         disabled={idx === 0}
                         onClick={() => handleMoveItemUp(idx)}
-                        className="w-7 h-7 rounded-lg bg-slate-100 hover:bg-indigo-50 text-slate-600 hover:text-indigo-600 disabled:opacity-20 flex items-center justify-center transition-colors cursor-pointer"
+                        className="w-7 h-7 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-indigo-50 dark:hover:bg-indigo-950/60 text-slate-600 dark:text-slate-300 hover:text-indigo-600 disabled:opacity-20 flex items-center justify-center transition-colors cursor-pointer"
                         title="انتقال به یک ردیف بالاتر"
                       >
                         <ChevronUp className="w-4 h-4" />
@@ -6590,7 +6590,7 @@ export const InvoiceBuilder: React.FC<InvoiceBuilderProps> = ({
                         type="button"
                         disabled={idx === items.length - 1}
                         onClick={() => handleMoveItemDown(idx)}
-                        className="w-7 h-7 rounded-lg bg-slate-100 hover:bg-indigo-50 text-slate-600 hover:text-indigo-600 disabled:opacity-20 flex items-center justify-center transition-colors cursor-pointer"
+                        className="w-7 h-7 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-indigo-50 dark:hover:bg-indigo-950/60 text-slate-600 dark:text-slate-300 hover:text-indigo-600 disabled:opacity-20 flex items-center justify-center transition-colors cursor-pointer"
                         title="انتقال به یک ردیف پایین‌تر"
                       >
                         <ChevronDown className="w-4 h-4" />
@@ -6604,7 +6604,7 @@ export const InvoiceBuilder: React.FC<InvoiceBuilderProps> = ({
                             const targetPos = parseInt(e.target.value, 10);
                             handleMoveItemToPosition(idx, targetPos - 1);
                           }}
-                          className="bg-slate-100 hover:bg-indigo-50 text-slate-700 font-bold text-xs rounded-lg px-2 py-1.5 border border-slate-200 hover:border-indigo-300 outline-none cursor-pointer transition-colors"
+                          className="bg-slate-100 dark:bg-slate-800 hover:bg-indigo-50 dark:hover:bg-indigo-950/60 text-slate-700 dark:text-slate-200 font-bold text-xs rounded-lg px-2 py-1.5 border border-slate-200 dark:border-slate-700/80 hover:border-indigo-300 dark:hover:border-indigo-700 outline-none cursor-pointer transition-colors"
                           title="انتقال مستقیم به شماره ردیف دلخواه (مثلاً ردیف ۱ به ۳)"
                         >
                           {items.map((_, pIdx) => (
@@ -6621,11 +6621,11 @@ export const InvoiceBuilder: React.FC<InvoiceBuilderProps> = ({
             </div>
 
             {/* Footer */}
-            <div className="flex items-center justify-end gap-2 pt-2 border-t border-slate-100">
+            <div className="flex items-center justify-end gap-2 pt-2 border-t border-slate-100 dark:border-slate-800">
               <button
                 type="button"
                 onClick={() => setIsReorderModalOpen(false)}
-                className="px-5 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-black text-xs shadow-xs cursor-pointer active:scale-95 transition-all flex items-center gap-1.5"
+                className="px-5 py-2.5 rounded-xl bg-slate-900 dark:bg-slate-800 hover:bg-slate-800 text-white font-black text-xs shadow-xs cursor-pointer active:scale-95 transition-all flex items-center gap-1.5"
               >
                 <Check className="w-4 h-4 text-emerald-400" />
                 <span>تایید و بازگشت به فاکتور</span>
@@ -6638,15 +6638,15 @@ export const InvoiceBuilder: React.FC<InvoiceBuilderProps> = ({
       {/* ================= MODAL: OFFICIAL SELLER QUICK EDIT MODAL ================= */}
       {isOfficialSellerModalOpen && (
         <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-3 animate-in fade-in duration-150">
-          <div className="bg-white rounded-3xl max-w-lg w-full p-5 sm:p-6 shadow-2xl border border-slate-100 space-y-4">
+          <div className="bg-white dark:bg-slate-900 rounded-3xl max-w-lg w-full p-5 sm:p-6 shadow-2xl border border-slate-100 dark:border-slate-800 space-y-4">
             {/* Header */}
-            <div className="flex items-center justify-between border-b border-slate-100 pb-3">
+            <div className="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-3">
               <div className="flex items-center gap-2.5">
-                <div className="w-10 h-10 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center shadow-2xs">
+                <div className="w-10 h-10 rounded-2xl bg-emerald-50 dark:bg-emerald-950/50 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shadow-2xs">
                   <Building2 className="w-5 h-5 stroke-[2.5]" />
                 </div>
                 <div>
-                  <h3 className="font-black text-base text-slate-800">
+                  <h3 className="font-black text-base text-slate-800 dark:text-slate-100">
                     مشخصات فروشنده رسمی (فاکتور دارایی)
                   </h3>
                   <p className="text-xs text-slate-400">
@@ -6657,7 +6657,7 @@ export const InvoiceBuilder: React.FC<InvoiceBuilderProps> = ({
               <button
                 type="button"
                 onClick={() => setIsOfficialSellerModalOpen(false)}
-                className="w-8 h-8 rounded-xl text-slate-400 hover:text-slate-600 hover:bg-slate-100 flex items-center justify-center transition-colors cursor-pointer"
+                className="w-8 h-8 rounded-xl text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center justify-center transition-colors cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -6666,7 +6666,7 @@ export const InvoiceBuilder: React.FC<InvoiceBuilderProps> = ({
             {/* Form Fields */}
             <div className="space-y-3 text-xs">
               <div>
-                <label className="block text-slate-700 font-bold mb-1">
+                <label className="block text-slate-700 dark:text-slate-200 font-bold mb-1">
                   ۱. نام فروشنده / نام شرکت و شخص حقوقی <span className="text-rose-500">*</span>
                 </label>
                 <input
@@ -6674,13 +6674,13 @@ export const InvoiceBuilder: React.FC<InvoiceBuilderProps> = ({
                   value={officialSellerName}
                   onChange={(e) => setOfficialSellerName(e.target.value)}
                   placeholder="مثال: شرکت تجارت گستر ایرانیان"
-                  className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs font-bold text-slate-800 focus:bg-white focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 outline-none"
+                  className="w-full bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700/80 rounded-xl px-3 py-2 text-xs font-bold text-slate-800 dark:text-slate-100 focus:bg-white dark:focus:bg-slate-900 focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 outline-none"
                 />
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-slate-700 font-bold mb-1">
+                  <label className="block text-slate-700 dark:text-slate-200 font-bold mb-1">
                     ۲. شماره اقتصادی (کد اقتصادی دارایی) <span className="text-rose-500">*</span>
                   </label>
                   <input
@@ -6688,13 +6688,13 @@ export const InvoiceBuilder: React.FC<InvoiceBuilderProps> = ({
                     value={officialEconomicCode}
                     onChange={(e) => setOfficialEconomicCode(e.target.value)}
                     placeholder="۱۲ رقم کد اقتصادی"
-                    className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs font-mono font-bold text-slate-800 text-left focus:bg-white focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 outline-none"
+                    className="w-full bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700/80 rounded-xl px-3 py-2 text-xs font-mono font-bold text-slate-800 dark:text-slate-100 text-left focus:bg-white dark:focus:bg-slate-900 focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 outline-none"
                     dir="ltr"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-slate-700 font-bold mb-1">
+                  <label className="block text-slate-700 dark:text-slate-200 font-bold mb-1">
                     ۳. شماره ثبت شرکت یا پروانه کسب <span className="text-rose-500">*</span>
                   </label>
                   <input
@@ -6702,14 +6702,14 @@ export const InvoiceBuilder: React.FC<InvoiceBuilderProps> = ({
                     value={officialRegistrationNumber}
                     onChange={(e) => setOfficialRegistrationNumber(e.target.value)}
                     placeholder="شماره ثبت رسمی"
-                    className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs font-mono font-bold text-slate-800 text-left focus:bg-white focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 outline-none"
+                    className="w-full bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700/80 rounded-xl px-3 py-2 text-xs font-mono font-bold text-slate-800 dark:text-slate-100 text-left focus:bg-white dark:focus:bg-slate-900 focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 outline-none"
                     dir="ltr"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block text-slate-700 font-bold mb-1">
+                <label className="block text-slate-700 dark:text-slate-200 font-bold mb-1">
                   ۴. شماره تلفن رسمی فروشنده <span className="text-rose-500">*</span>
                 </label>
                 <input
@@ -6717,13 +6717,13 @@ export const InvoiceBuilder: React.FC<InvoiceBuilderProps> = ({
                   value={officialPhone}
                   onChange={(e) => setOfficialPhone(e.target.value)}
                   placeholder="تلفن ثابت یا همراه"
-                  className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs font-mono font-bold text-slate-800 text-left focus:bg-white focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 outline-none"
+                  className="w-full bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700/80 rounded-xl px-3 py-2 text-xs font-mono font-bold text-slate-800 dark:text-slate-100 text-left focus:bg-white dark:focus:bg-slate-900 focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 outline-none"
                   dir="ltr"
                 />
               </div>
 
               <div>
-                <label className="block text-slate-700 font-bold mb-1">
+                <label className="block text-slate-700 dark:text-slate-200 font-bold mb-1">
                   ۵. نشانی و آدرس دقیق فروشنده رسمی <span className="text-rose-500">*</span>
                 </label>
                 <textarea
@@ -6731,13 +6731,13 @@ export const InvoiceBuilder: React.FC<InvoiceBuilderProps> = ({
                   onChange={(e) => setOfficialAddress(e.target.value)}
                   rows={2}
                   placeholder="نشانی کامل جهت درج در سربرگ بالای فاکتور رسمی..."
-                  className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs text-slate-800 focus:bg-white focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 outline-none leading-relaxed"
+                  className="w-full bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700/80 rounded-xl px-3 py-2 text-xs text-slate-800 dark:text-slate-100 focus:bg-white dark:focus:bg-slate-900 focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 outline-none leading-relaxed"
                 />
               </div>
             </div>
 
             {/* Actions */}
-            <div className="pt-2 border-t border-slate-100 flex flex-col sm:flex-row gap-2">
+            <div className="pt-2 border-t border-slate-100 dark:border-slate-800 flex flex-col sm:flex-row gap-2">
               <button
                 type="button"
                 onClick={() => handleSaveOfficialSellerInfo(true)}
@@ -6750,7 +6750,7 @@ export const InvoiceBuilder: React.FC<InvoiceBuilderProps> = ({
               <button
                 type="button"
                 onClick={() => handleSaveOfficialSellerInfo(false)}
-                className="py-2.5 px-4 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs cursor-pointer active:scale-95 transition-all"
+                className="py-2.5 px-4 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 font-bold text-xs cursor-pointer active:scale-95 transition-all"
               >
                 <span>فقط اعمال در این فاکتور</span>
               </button>
@@ -6782,18 +6782,18 @@ export const InvoiceBuilder: React.FC<InvoiceBuilderProps> = ({
             }
           }}
         >
-          <div className="bg-white rounded-3xl w-full max-w-md p-5 sm:p-6 shadow-2xl border border-slate-100 space-y-4 animate-in zoom-in-95 duration-150">
+          <div className="bg-white dark:bg-slate-900 rounded-3xl w-full max-w-md p-5 sm:p-6 shadow-2xl border border-slate-100 dark:border-slate-800 space-y-4 animate-in zoom-in-95 duration-150">
             {/* Header */}
-            <div className="flex items-center justify-between pb-3 border-b border-slate-100">
+            <div className="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-slate-800">
               <div className="flex items-center gap-3 min-w-0">
-                <div className="w-10 h-10 rounded-2xl bg-blue-50 text-blue-600 flex items-center justify-center shrink-0 border border-blue-100 shadow-2xs">
+                <div className="w-10 h-10 rounded-2xl bg-blue-50 dark:bg-blue-950/50 text-blue-600 dark:text-blue-400 flex items-center justify-center shrink-0 border border-blue-100 dark:border-blue-900/50 shadow-2xs">
                   <FileText className="w-5 h-5 stroke-[2.2]" />
                 </div>
                 <div className="min-w-0">
-                  <h3 className="text-base font-black text-slate-900 leading-tight">
+                  <h3 className="text-base font-black text-slate-900 dark:text-slate-100 leading-tight">
                     انتخاب نوع ثبت سند
                   </h3>
-                  <p className="text-[11px] text-slate-500 font-medium truncate mt-0.5">
+                  <p className="text-[11px] text-slate-500 dark:text-slate-400 font-medium truncate mt-0.5">
                     مایلید این سند به چه صورت در سیستم ثبت گردد؟
                   </p>
                 </div>
@@ -6801,7 +6801,7 @@ export const InvoiceBuilder: React.FC<InvoiceBuilderProps> = ({
               <button
                 type="button"
                 onClick={() => setSaveTypePromptModal({ isOpen: false, shouldPrint: false })}
-                className="w-8 h-8 rounded-xl text-slate-400 hover:text-slate-600 hover:bg-slate-100 flex items-center justify-center shrink-0 cursor-pointer transition-colors"
+                className="w-8 h-8 rounded-xl text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center justify-center shrink-0 cursor-pointer transition-colors"
                 title="بستن (ESC)"
               >
                 <X className="w-4 h-4" />
@@ -6816,8 +6816,8 @@ export const InvoiceBuilder: React.FC<InvoiceBuilderProps> = ({
                 onClick={() => handleConfirmSaveWithType(false, saveTypePromptModal.shouldPrint)}
                 className={`w-full text-right p-4 rounded-2xl border-2 transition-all flex items-center justify-between gap-3 group cursor-pointer shadow-xs active:scale-[0.99] ${
                   !isProforma
-                    ? 'border-emerald-500 bg-emerald-50/80 hover:bg-emerald-100/90'
-                    : 'border-slate-200 bg-white hover:border-emerald-400 hover:bg-emerald-50/40'
+                    ? 'border-emerald-500 bg-emerald-50/80 dark:bg-emerald-950/50 hover:bg-emerald-100/90 dark:hover:bg-emerald-900/60'
+                    : 'border-slate-200 dark:border-slate-700/80 bg-white dark:bg-slate-900 hover:border-emerald-400 dark:hover:border-emerald-600 hover:bg-emerald-50/40'
                 }`}
               >
                 <div className="flex items-center gap-3 min-w-0">
@@ -6826,7 +6826,7 @@ export const InvoiceBuilder: React.FC<InvoiceBuilderProps> = ({
                   </div>
                   <div className="min-w-0">
                     <div className="flex items-center gap-2 flex-wrap">
-                      <span className="font-black text-slate-900 text-sm sm:text-base">
+                      <span className="font-black text-slate-900 dark:text-slate-100 text-sm sm:text-base">
                         ثبت به عنوان فاکتور فروش
                       </span>
                       {!isProforma && (
@@ -6835,12 +6835,12 @@ export const InvoiceBuilder: React.FC<InvoiceBuilderProps> = ({
                         </span>
                       )}
                     </div>
-                    <p className="text-xs text-slate-500 mt-1 leading-relaxed">
+                    <p className="text-xs text-slate-500 dark:text-slate-400 mt-1 leading-relaxed">
                       ثبت فاکتور رسمی قطعی، ثبت در مانده و گردش حسابداری طرف‌حساب و کسر موجودی انبار
                     </p>
                   </div>
                 </div>
-                <ChevronLeft className="w-5 h-5 text-emerald-700 shrink-0 group-hover:-translate-x-1 transition-transform" />
+                <ChevronLeft className="w-5 h-5 text-emerald-700 dark:text-emerald-300 shrink-0 group-hover:-translate-x-1 transition-transform" />
               </button>
 
               {/* Option 2: پیش‌فاکتور (پیش‌نویس) */}
@@ -6850,8 +6850,8 @@ export const InvoiceBuilder: React.FC<InvoiceBuilderProps> = ({
                   onClick={() => handleConfirmSaveWithType(true, saveTypePromptModal.shouldPrint)}
                   className={`w-full text-right p-4 rounded-2xl border-2 transition-all flex items-center justify-between gap-3 group cursor-pointer shadow-xs active:scale-[0.99] ${
                     isProforma
-                      ? 'border-indigo-500 bg-indigo-50/80 hover:bg-indigo-100/90'
-                      : 'border-slate-200 bg-white hover:border-indigo-400 hover:bg-indigo-50/40'
+                      ? 'border-indigo-500 bg-indigo-50/80 dark:bg-indigo-950/50 hover:bg-indigo-100/90 dark:hover:bg-indigo-900/60'
+                      : 'border-slate-200 dark:border-slate-700/80 bg-white dark:bg-slate-900 hover:border-indigo-400 dark:hover:border-indigo-600 hover:bg-indigo-50/40'
                   }`}
                 >
                   <div className="flex items-center gap-3 min-w-0">
@@ -6860,7 +6860,7 @@ export const InvoiceBuilder: React.FC<InvoiceBuilderProps> = ({
                     </div>
                     <div className="min-w-0">
                       <div className="flex items-center gap-2 flex-wrap">
-                        <span className="font-black text-slate-900 text-sm sm:text-base">
+                        <span className="font-black text-slate-900 dark:text-slate-100 text-sm sm:text-base">
                           ثبت به عنوان پیش‌فاکتور
                         </span>
                         {isProforma && (
@@ -6869,22 +6869,22 @@ export const InvoiceBuilder: React.FC<InvoiceBuilderProps> = ({
                           </span>
                         )}
                       </div>
-                      <p className="text-xs text-slate-500 mt-1 leading-relaxed">
+                      <p className="text-xs text-slate-500 dark:text-slate-400 mt-1 leading-relaxed">
                         پیش‌نویس استعلام قیمت؛ بدون اعمال در حسابداری و بدون کسر از موجودی انبار
                       </p>
                     </div>
                   </div>
-                  <ChevronLeft className="w-5 h-5 text-indigo-700 shrink-0 group-hover:-translate-x-1 transition-transform" />
+                  <ChevronLeft className="w-5 h-5 text-indigo-700 dark:text-indigo-300 shrink-0 group-hover:-translate-x-1 transition-transform" />
                 </button>
               )}
             </div>
 
             {/* Cancel Button */}
-            <div className="pt-2 border-t border-slate-100">
+            <div className="pt-2 border-t border-slate-100 dark:border-slate-800">
               <button
                 type="button"
                 onClick={() => setSaveTypePromptModal({ isOpen: false, shouldPrint: false })}
-                className="w-full py-2.5 rounded-xl border border-slate-200 text-slate-600 hover:text-slate-800 hover:bg-slate-100 text-xs font-bold transition-colors cursor-pointer"
+                className="w-full py-2.5 rounded-xl border border-slate-200 dark:border-slate-700/80 text-slate-600 dark:text-slate-300 hover:text-slate-800 dark:hover:text-slate-100 hover:bg-slate-100 dark:hover:bg-slate-800 text-xs font-bold transition-colors cursor-pointer"
               >
                 انصراف و بازگشت
               </button>

@@ -87,15 +87,15 @@ export const DirectTransferPrintModal: React.FC<DirectTransferPrintModalProps> =
   const getTypeBadge = () => {
     switch (transfer.type) {
       case 'repair':
-        return { label: 'اعزام به تعمیرگاه و سرویس فنی', color: 'bg-amber-100 text-amber-900 border-amber-300' };
+        return { label: 'اعزام به تعمیرگاه و سرویس فنی', color: 'bg-amber-100 dark:bg-amber-950/70 text-amber-900 dark:text-amber-200 border-amber-300 dark:border-amber-700/80' };
       case 'temporary_loan':
-        return { label: 'خروج امانی و تست کالا', color: 'bg-blue-100 text-blue-900 border-blue-300' };
+        return { label: 'خروج امانی و تست کالا', color: 'bg-blue-100 dark:bg-blue-950/70 text-blue-900 dark:text-blue-200 border-blue-300 dark:border-blue-700/80' };
       case 'internal_use':
-        return { label: 'مصرف داخلی و کارگاه', color: 'bg-slate-100 text-slate-800 border-slate-300' };
+        return { label: 'مصرف داخلی و کارگاه', color: 'bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-100 border-slate-300 dark:border-slate-600' };
       case 'sample':
-        return { label: 'نمونه‌گیری و آزمایشگاهی', color: 'bg-purple-100 text-purple-900 border-purple-300' };
+        return { label: 'نمونه‌گیری و آزمایشگاهی', color: 'bg-purple-100 dark:bg-purple-950/70 text-purple-900 dark:text-purple-200 border-purple-300 dark:border-purple-700/80' };
       default:
-        return { label: 'خروج مستقیم بدون فاکتور', color: 'bg-slate-100 text-slate-800 border-slate-300' };
+        return { label: 'خروج مستقیم بدون فاکتور', color: 'bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-100 border-slate-300 dark:border-slate-600' };
     }
   };
 
@@ -202,10 +202,10 @@ export const DirectTransferPrintModal: React.FC<DirectTransferPrintModalProps> =
     <div className="fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-4 bg-slate-900/80 backdrop-blur-sm overflow-y-auto print:p-0 print:bg-white print:static">
       <div 
         id="direct-transfer-print-modal"
-        className="bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-5xl max-h-[96vh] flex flex-col overflow-hidden my-auto print:max-h-none print:w-full print:shadow-none print:border-none print:rounded-none"
+        className="bg-white dark:bg-slate-900 rounded-2xl shadow-2xl border border-slate-200 dark:border-slate-700/80 w-full max-w-5xl max-h-[96vh] flex flex-col overflow-hidden my-auto print:max-h-none print:w-full print:shadow-none print:border-none print:rounded-none"
       >
         {/* Actions Bar (Hidden in Print) */}
-        <div className="bg-slate-900 text-white px-3 sm:px-5 py-2.5 sm:py-3 flex flex-wrap items-center justify-between gap-2.5 shadow-sm print:hidden shrink-0 border-b border-slate-800">
+        <div className="bg-slate-900 dark:bg-slate-800 text-white px-3 sm:px-5 py-2.5 sm:py-3 flex flex-wrap items-center justify-between gap-2.5 shadow-sm print:hidden shrink-0 border-b border-slate-800">
           
           {/* Left Title */}
           <div className="flex items-center gap-2 min-w-0">
@@ -229,7 +229,7 @@ export const DirectTransferPrintModal: React.FC<DirectTransferPrintModalProps> =
                 onClick={() => setPageSize('a4')}
                 className={`px-2.5 py-1 rounded-lg font-bold transition-all cursor-pointer ${
                   pageSize === 'a4' 
-                    ? 'bg-amber-500 text-slate-950 shadow-xs' 
+                    ? 'bg-amber-500 text-slate-950 dark:text-slate-50 shadow-xs' 
                     : 'text-slate-300 hover:text-white'
                 }`}
               >
@@ -240,7 +240,7 @@ export const DirectTransferPrintModal: React.FC<DirectTransferPrintModalProps> =
                 onClick={() => setPageSize('a5')}
                 className={`px-2.5 py-1 rounded-lg font-bold transition-all cursor-pointer ${
                   pageSize === 'a5' 
-                    ? 'bg-amber-500 text-slate-950 shadow-xs' 
+                    ? 'bg-amber-500 text-slate-950 dark:text-slate-50 shadow-xs' 
                     : 'text-slate-300 hover:text-white'
                 }`}
               >
@@ -316,7 +316,7 @@ export const DirectTransferPrintModal: React.FC<DirectTransferPrintModalProps> =
               <button
                 type="button"
                 onClick={handlePrintNewWindow}
-                className="flex items-center gap-1.5 px-3 py-1.5 bg-amber-500 hover:bg-amber-600 active:bg-amber-700 text-slate-950 font-bold rounded-r-xl text-xs transition-all cursor-pointer"
+                className="flex items-center gap-1.5 px-3 py-1.5 bg-amber-500 hover:bg-amber-600 active:bg-amber-700 text-slate-950 dark:text-slate-50 font-bold rounded-r-xl text-xs transition-all cursor-pointer"
                 title="چاپ برگه در پنجره جدید پرینتر"
               >
                 <Printer className="w-4 h-4" />
@@ -325,7 +325,7 @@ export const DirectTransferPrintModal: React.FC<DirectTransferPrintModalProps> =
               <button
                 type="button"
                 onClick={handlePrintDirect}
-                className="px-2 py-1.5 bg-amber-600 hover:bg-amber-700 text-slate-950 font-bold rounded-l-xl text-xs border-r border-amber-600 transition-all cursor-pointer"
+                className="px-2 py-1.5 bg-amber-600 hover:bg-amber-700 text-slate-950 dark:text-slate-50 font-bold rounded-l-xl text-xs border-r border-amber-600 transition-all cursor-pointer"
                 title="چاپ مستقیم در همین صفحه"
               >
                 مستقیم
@@ -372,7 +372,7 @@ export const DirectTransferPrintModal: React.FC<DirectTransferPrintModalProps> =
         )}
 
         {/* Document Scroll Viewport */}
-        <div className="flex-1 overflow-y-auto p-3 sm:p-6 bg-slate-100 flex justify-center items-start print:p-0 print:bg-white print:overflow-visible">
+        <div className="flex-1 overflow-y-auto p-3 sm:p-6 bg-slate-100 dark:bg-slate-800 flex justify-center items-start print:p-0 print:bg-white print:overflow-visible">
           
           {/* Printable Document Sheet */}
           <div 
@@ -692,26 +692,26 @@ export const DirectTransferPrintModal: React.FC<DirectTransferPrintModalProps> =
         {/* Share Modal Popover */}
         {showShareModal && (
           <div className="fixed inset-0 z-60 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs">
-            <div className="bg-white rounded-2xl p-5 max-w-md w-full shadow-2xl border border-slate-200 space-y-4">
-              <div className="flex items-center justify-between border-b border-slate-100 pb-3">
-                <div className="flex items-center gap-2 text-slate-900 font-bold text-sm">
+            <div className="bg-white dark:bg-slate-900 rounded-2xl p-5 max-w-md w-full shadow-2xl border border-slate-200 dark:border-slate-700/80 space-y-4">
+              <div className="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-3">
+                <div className="flex items-center gap-2 text-slate-900 dark:text-slate-100 font-bold text-sm">
                   <Share2 className="w-5 h-5 text-amber-500" />
                   <span>اشتراک‌گذاری حواله خروج دستگاه</span>
                 </div>
                 <button
                   type="button"
                   onClick={() => setShowShareModal(false)}
-                  className="text-slate-400 hover:text-slate-600 p-1 rounded-lg"
+                  className="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 p-1 rounded-lg"
                 >
                   <X className="w-4 h-4" />
                 </button>
               </div>
 
-              <div className="text-xs text-slate-600">
+              <div className="text-xs text-slate-600 dark:text-slate-300">
                 می‌توانید خلاصه این حواله را در پیام‌رسان‌ها ارسال فرمایید یا متن آن را کپی کنید:
               </div>
 
-              <div className="bg-slate-50 p-3 rounded-xl border border-slate-200 text-xs font-mono text-slate-700 max-h-48 overflow-y-auto whitespace-pre-wrap leading-relaxed">
+              <div className="bg-slate-50 dark:bg-slate-800/70 p-3 rounded-xl border border-slate-200 dark:border-slate-700/80 text-xs font-mono text-slate-700 dark:text-slate-200 max-h-48 overflow-y-auto whitespace-pre-wrap leading-relaxed">
                 {getShareText()}
               </div>
 

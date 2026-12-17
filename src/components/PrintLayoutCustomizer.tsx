@@ -883,7 +883,7 @@ export const PrintLayoutCustomizer: React.FC<PrintLayoutCustomizerProps> = ({
   ];
 
   return (
-    <div className="space-y-6 text-slate-800">
+    <div className="space-y-6 text-slate-800 dark:text-slate-100">
       {/* Top Banner and Quick Actions - Optimized Layout: Line 1 Title, Line 2 Description, Line 3 Buttons */}
       <div className="bg-gradient-to-br from-slate-900 via-slate-850 to-slate-900 text-white p-4 sm:p-5 rounded-2xl shadow-lg border border-slate-700/80 flex flex-col gap-3">
         {/* Line 1: Title & Badge */}
@@ -986,10 +986,10 @@ export const PrintLayoutCustomizer: React.FC<PrintLayoutCustomizerProps> = ({
               type="button"
               id="btn-auto-optimize-layout"
               onClick={handleAutoOptimizeLayout}
-              className="flex-1 sm:flex-initial px-4 py-2.5 bg-gradient-to-r from-amber-400 via-amber-300 to-emerald-400 hover:from-amber-300 hover:to-emerald-300 text-slate-950 font-black text-xs rounded-xl flex items-center justify-center gap-2 shadow-md shadow-amber-500/25 border border-amber-300/60 transition-all cursor-pointer active:scale-95 group"
+              className="flex-1 sm:flex-initial px-4 py-2.5 bg-gradient-to-r from-amber-400 via-amber-300 to-emerald-400 hover:from-amber-300 hover:to-emerald-300 text-slate-950 dark:text-slate-50 font-black text-xs rounded-xl flex items-center justify-center gap-2 shadow-md shadow-amber-500/25 border border-amber-300/60 transition-all cursor-pointer active:scale-95 group"
               title="تنظیم خودکار تمام ابعاد، ستون‌ها، فونت‌ها و حاشیه‌ها به بهترین و بهینه‌ترین حالت استاندارد"
             >
-              <Sparkles className="w-4 h-4 text-slate-950 group-hover:rotate-12 transition-transform" />
+              <Sparkles className="w-4 h-4 text-slate-950 dark:text-slate-50 group-hover:rotate-12 transition-transform" />
               <span>بهترین چیدمان خودکار</span>
             </button>
 
@@ -1013,26 +1013,26 @@ export const PrintLayoutCustomizer: React.FC<PrintLayoutCustomizerProps> = ({
         <div
           className={`p-3 rounded-xl text-xs font-bold flex items-center gap-2 animate-in fade-in duration-200 border ${
             toastVariant === 'error'
-              ? 'bg-rose-50 text-rose-900 border-rose-300'
-              : 'bg-emerald-50 text-emerald-900 border-emerald-300'
+              ? 'bg-rose-50 dark:bg-rose-950/50 text-rose-900 dark:text-rose-200 border-rose-300 dark:border-rose-700/80'
+              : 'bg-emerald-50 dark:bg-emerald-950/50 text-emerald-900 dark:text-emerald-200 border-emerald-300 dark:border-emerald-700/80'
           }`}
         >
-          <CheckCircle2 className={`w-4 h-4 shrink-0 ${toastVariant === 'error' ? 'text-rose-600' : 'text-emerald-600'}`} />
+          <CheckCircle2 className={`w-4 h-4 shrink-0 ${toastVariant === 'error' ? 'text-rose-600 dark:text-rose-400' : 'text-emerald-600 dark:text-emerald-400'}`} />
           <span>{toastText}</span>
         </div>
       )}
 
       {/* Live Preview Bar */}
-      <div className="bg-white p-3 rounded-2xl border border-slate-200 shadow-xs flex items-center justify-between gap-3 flex-wrap">
+      <div className="bg-white dark:bg-slate-900 p-3 rounded-2xl border border-slate-200 dark:border-slate-700/80 shadow-xs flex items-center justify-between gap-3 flex-wrap">
         <div className="flex items-center gap-2.5">
-          <span className="p-2 bg-emerald-500/10 text-emerald-600 rounded-xl">
+          <span className="p-2 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 rounded-xl">
             <Eye className="w-4 h-4" />
           </span>
           <div>
-            <h4 className="text-xs font-black text-slate-800">
+            <h4 className="text-xs font-black text-slate-800 dark:text-slate-100">
               پیش‌نمایش زنده در پنجره مستقل و شناور
             </h4>
-            <p className="text-[11px] text-slate-500">
+            <p className="text-[11px] text-slate-500 dark:text-slate-400">
               تغییرات اسلایدرها و مقادیر زیر به صورت بلادرنگ در پنجره جداگانه همگام‌سازی می‌شود.
             </p>
           </div>
@@ -1046,7 +1046,7 @@ export const PrintLayoutCustomizer: React.FC<PrintLayoutCustomizerProps> = ({
             className={`px-3 py-1.5 rounded-xl border text-xs font-bold flex items-center gap-1.5 transition-colors cursor-pointer ${
               detachedWindow.isOpen
                 ? 'bg-emerald-600 text-white border-emerald-700 shadow-2xs'
-                : 'bg-emerald-50 text-emerald-800 border-emerald-300 hover:bg-emerald-100'
+                : 'bg-emerald-50 dark:bg-emerald-950/50 text-emerald-800 dark:text-emerald-300 border-emerald-300 dark:border-emerald-700/80 hover:bg-emerald-100 dark:hover:bg-emerald-900/60'
             }`}
             title="مشاهده همزمان پیش‌نمایش زنده در پنجره شناور جداگانه"
           >
@@ -1059,7 +1059,7 @@ export const PrintLayoutCustomizer: React.FC<PrintLayoutCustomizerProps> = ({
             href={previewUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="px-3 py-1.5 bg-slate-900 hover:bg-slate-800 text-white rounded-xl border border-slate-800 text-xs font-bold flex items-center gap-1.5 transition-colors cursor-pointer"
+            className="px-3 py-1.5 bg-slate-900 dark:bg-slate-800 hover:bg-slate-800 text-white rounded-xl border border-slate-800 text-xs font-bold flex items-center gap-1.5 transition-colors cursor-pointer"
             title="باز کردن پیش‌نمایش در برگه/پنجره جدید مرورگر یا مانیتور دوم"
           >
             <ExternalLink className="w-3.5 h-3.5 text-emerald-400" />
@@ -1070,7 +1070,7 @@ export const PrintLayoutCustomizer: React.FC<PrintLayoutCustomizerProps> = ({
           <button
             type="button"
             onClick={() => setIsFullscreenModal(true)}
-            className="px-3 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl border border-slate-200 text-xs font-bold flex items-center gap-1.5 transition-colors cursor-pointer"
+            className="px-3 py-1.5 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 rounded-xl border border-slate-200 dark:border-slate-700/80 text-xs font-bold flex items-center gap-1.5 transition-colors cursor-pointer"
             title="مشاهده تمام‌صفحه"
           >
             <Maximize2 className="w-3.5 h-3.5" />
@@ -1082,14 +1082,14 @@ export const PrintLayoutCustomizer: React.FC<PrintLayoutCustomizerProps> = ({
       {/* Settings Controls (Full Width) */}
       <div className="w-full space-y-4">
         {/* Navigation Sub-Tabs */}
-            <div className="bg-slate-100 p-1.5 rounded-2xl flex items-center gap-1 border border-slate-200 overflow-x-auto">
+            <div className="bg-slate-100 dark:bg-slate-800 p-1.5 rounded-2xl flex items-center gap-1 border border-slate-200 dark:border-slate-700/80 overflow-x-auto">
               <button
                 type="button"
                 onClick={() => setActiveTab('table')}
                 className={`flex-1 min-w-[105px] py-2 px-2.5 rounded-xl text-xs font-extrabold flex items-center justify-center gap-1.5 transition-all cursor-pointer ${
                   activeTab === 'table'
-                    ? 'bg-white text-emerald-700 shadow-xs border border-slate-200/80'
-                    : 'text-slate-600 hover:text-slate-900 hover:bg-white/50'
+                    ? 'bg-white dark:bg-slate-900 text-emerald-700 dark:text-emerald-300 shadow-xs border border-slate-200/80 dark:border-slate-700/80'
+                    : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-white/50'
                 }`}
               >
                 <Table className="w-4 h-4" />
@@ -1101,8 +1101,8 @@ export const PrintLayoutCustomizer: React.FC<PrintLayoutCustomizerProps> = ({
                 onClick={() => setActiveTab('footer')}
                 className={`flex-1 min-w-[105px] py-2 px-2.5 rounded-xl text-xs font-extrabold flex items-center justify-center gap-1.5 transition-all cursor-pointer ${
                   activeTab === 'footer'
-                    ? 'bg-white text-emerald-700 shadow-xs border border-slate-200/80'
-                    : 'text-slate-600 hover:text-slate-900 hover:bg-white/50'
+                    ? 'bg-white dark:bg-slate-900 text-emerald-700 dark:text-emerald-300 shadow-xs border border-slate-200/80 dark:border-slate-700/80'
+                    : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-white/50'
                 }`}
               >
                 <Maximize2 className="w-4 h-4" />
@@ -1114,8 +1114,8 @@ export const PrintLayoutCustomizer: React.FC<PrintLayoutCustomizerProps> = ({
                 onClick={() => setActiveTab('logo')}
                 className={`flex-1 min-w-[105px] py-2 px-2.5 rounded-xl text-xs font-extrabold flex items-center justify-center gap-1.5 transition-all cursor-pointer ${
                   activeTab === 'logo'
-                    ? 'bg-white text-emerald-700 shadow-xs border border-slate-200/80'
-                    : 'text-slate-600 hover:text-slate-900 hover:bg-white/50'
+                    ? 'bg-white dark:bg-slate-900 text-emerald-700 dark:text-emerald-300 shadow-xs border border-slate-200/80 dark:border-slate-700/80'
+                    : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-white/50'
                 }`}
               >
                 <Image className="w-4 h-4" />
@@ -1127,8 +1127,8 @@ export const PrintLayoutCustomizer: React.FC<PrintLayoutCustomizerProps> = ({
                 onClick={() => setActiveTab('notes')}
                 className={`flex-1 min-w-[105px] py-2 px-2.5 rounded-xl text-xs font-extrabold flex items-center justify-center gap-1.5 transition-all cursor-pointer ${
                   activeTab === 'notes'
-                    ? 'bg-white text-emerald-700 shadow-xs border border-slate-200/80'
-                    : 'text-slate-600 hover:text-slate-900 hover:bg-white/50'
+                    ? 'bg-white dark:bg-slate-900 text-emerald-700 dark:text-emerald-300 shadow-xs border border-slate-200/80 dark:border-slate-700/80'
+                    : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-white/50'
                 }`}
               >
                 <FileText className="w-4 h-4" />
@@ -1140,8 +1140,8 @@ export const PrintLayoutCustomizer: React.FC<PrintLayoutCustomizerProps> = ({
                 onClick={() => setActiveTab('fonts')}
                 className={`flex-1 min-w-[105px] py-2 px-2.5 rounded-xl text-xs font-extrabold flex items-center justify-center gap-1.5 transition-all cursor-pointer ${
                   activeTab === 'fonts'
-                    ? 'bg-white text-emerald-700 shadow-xs border border-slate-200/80'
-                    : 'text-slate-600 hover:text-slate-900 hover:bg-white/50'
+                    ? 'bg-white dark:bg-slate-900 text-emerald-700 dark:text-emerald-300 shadow-xs border border-slate-200/80 dark:border-slate-700/80'
+                    : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-white/50'
                 }`}
               >
                 <Type className="w-4 h-4" />
@@ -1151,26 +1151,26 @@ export const PrintLayoutCustomizer: React.FC<PrintLayoutCustomizerProps> = ({
 
             {/* TAB 1: TABLE & COLUMNS (Including prominent Wide Total Column) */}
             {activeTab === 'table' && (
-              <div className="bg-white p-5 rounded-2xl border border-slate-200 shadow-xs space-y-5 animate-in fade-in">
-                <div className="border-b border-slate-100 pb-3 flex items-center justify-between flex-wrap gap-2">
+              <div className="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-700/80 shadow-xs space-y-5 animate-in fade-in">
+                <div className="border-b border-slate-100 dark:border-slate-800 pb-3 flex items-center justify-between flex-wrap gap-2">
                   <div>
-                    <h4 className="font-extrabold text-sm text-slate-900 flex items-center gap-2">
-                      <Table className="w-4 h-4 text-emerald-600" />
+                    <h4 className="font-extrabold text-sm text-slate-900 dark:text-slate-100 flex items-center gap-2">
+                      <Table className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
                       <span>ابعاد جدول، ردیف‌ها و تنظیم ستون مبلغ کل</span>
                     </h4>
-                    <p className="text-[11px] text-slate-500 mt-1">
+                    <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-1">
                       تنظیم سبک خطوط، ضخامت، ارتفاع ردیف‌ها، تراکم و عرض دقیق ستون‌های جدول فاکتور.
                     </p>
                   </div>
                   <div className="flex items-center gap-1.5 text-xs">
-                    <span className="text-[11px] text-slate-500">تراکم:</span>
+                    <span className="text-[11px] text-slate-500 dark:text-slate-400">تراکم:</span>
                     <button
                       type="button"
                       onClick={() => update('compactMode', !config.compactMode)}
                       className={`px-2.5 py-1 rounded-lg font-bold border transition-colors cursor-pointer ${
                         config.compactMode
                           ? 'bg-emerald-600 text-white border-emerald-700'
-                          : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100'
+                          : 'bg-slate-50 dark:bg-slate-800/70 text-slate-700 dark:text-slate-200 border-slate-200 dark:border-slate-700/80 hover:bg-slate-100 dark:hover:bg-slate-800'
                       }`}
                     >
                       {config.compactMode ? 'حالت فوق‌فشرده فعال' : 'حالت عادی'}
@@ -1179,17 +1179,17 @@ export const PrintLayoutCustomizer: React.FC<PrintLayoutCustomizerProps> = ({
                 </div>
 
                 {/* PROMINENT: Total Column Width Slider & Presets */}
-                <div className="p-4 bg-gradient-to-r from-emerald-50 to-teal-50 rounded-2xl border border-emerald-200 space-y-3">
+                <div className="p-4 bg-gradient-to-r from-emerald-50 dark:from-emerald-950/50 to-teal-50 dark:to-teal-950/40 rounded-2xl border border-emerald-200 dark:border-emerald-800/70 space-y-3">
                   <div className="flex items-center justify-between">
                     <div className="flex items-center gap-2">
                       <span className="p-1.5 bg-emerald-600 text-white rounded-lg text-xs font-black">
                         مبلغ کل
                       </span>
-                      <span className="font-black text-sm text-emerald-950">عرض ستون مبلغ کل:</span>
+                      <span className="font-black text-sm text-emerald-950 dark:text-emerald-200">عرض ستون مبلغ کل:</span>
                     </div>
-                    <div className="flex items-center gap-1 font-mono font-black text-emerald-700 text-sm bg-white px-3 py-1 rounded-lg border border-emerald-300">
+                    <div className="flex items-center gap-1 font-mono font-black text-emerald-700 dark:text-emerald-300 text-sm bg-white dark:bg-slate-900 px-3 py-1 rounded-lg border border-emerald-300 dark:border-emerald-700/80">
                       <span>{toPersianDigits(config.colWidthTotal)}</span>
-                      <span className="text-xs text-slate-500">px</span>
+                      <span className="text-xs text-slate-500 dark:text-slate-400">px</span>
                     </div>
                   </div>
 
@@ -1205,7 +1205,7 @@ export const PrintLayoutCustomizer: React.FC<PrintLayoutCustomizerProps> = ({
 
                   {/* Preset Chips */}
                   <div className="flex items-center gap-1.5 flex-wrap pt-1">
-                    <span className="text-[10px] text-emerald-800 font-bold">اندازه‌های پیشنهادی:</span>
+                    <span className="text-[10px] text-emerald-800 dark:text-emerald-300 font-bold">اندازه‌های پیشنهادی:</span>
                     {[
                       { label: 'عادی (۱۴۰px)', val: 140 },
                       { label: 'عریض استاندارد (۱۶۵px)', val: 165 },
@@ -1219,7 +1219,7 @@ export const PrintLayoutCustomizer: React.FC<PrintLayoutCustomizerProps> = ({
                         className={`text-[10px] font-bold px-2 py-1 rounded-lg border transition-all cursor-pointer ${
                           config.colWidthTotal === p.val
                             ? 'bg-emerald-600 text-white border-emerald-700 shadow-2xs'
-                            : 'bg-white hover:bg-emerald-100/60 text-slate-700 border-slate-300'
+                            : 'bg-white dark:bg-slate-900 hover:bg-emerald-100/60 text-slate-700 dark:text-slate-200 border-slate-300 dark:border-slate-600'
                         }`}
                       >
                         {p.label}
@@ -1231,8 +1231,8 @@ export const PrintLayoutCustomizer: React.FC<PrintLayoutCustomizerProps> = ({
                 {/* 1. Row Height (Padding Y) */}
                 <div className="space-y-1.5">
                   <div className="flex justify-between items-center text-xs">
-                    <span className="font-bold text-slate-700">ارتفاع ردیف‌ها (پدینگ عمودی):</span>
-                    <span className="font-mono text-emerald-600 font-bold bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200">
+                    <span className="font-bold text-slate-700 dark:text-slate-200">ارتفاع ردیف‌ها (پدینگ عمودی):</span>
+                    <span className="font-mono text-emerald-600 dark:text-emerald-400 font-bold bg-emerald-50 dark:bg-emerald-950/50 px-2 py-0.5 rounded border border-emerald-200 dark:border-emerald-800/70">
                       {toPersianDigits(config.tableRowPaddingY)} px
                     </span>
                   </div>
@@ -1243,7 +1243,7 @@ export const PrintLayoutCustomizer: React.FC<PrintLayoutCustomizerProps> = ({
                     step={1}
                     value={config.tableRowPaddingY}
                     onChange={(e) => update('tableRowPaddingY', Number(e.target.value))}
-                    className="w-full h-1.5 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-emerald-600"
+                    className="w-full h-1.5 bg-slate-200 dark:bg-slate-700 rounded-lg appearance-none cursor-pointer accent-emerald-600"
                   />
                   <div className="flex justify-between text-[10px] text-slate-400">
                     <span>فوق فشرده (جا شدن اقلام بیشتر)</span>
@@ -1255,8 +1255,8 @@ export const PrintLayoutCustomizer: React.FC<PrintLayoutCustomizerProps> = ({
                 {/* 2. Cell Padding X */}
                 <div className="space-y-1.5">
                   <div className="flex justify-between items-center text-xs">
-                    <span className="font-bold text-slate-700">فاصله افقی سلول‌ها (پدینگ افقی):</span>
-                    <span className="font-mono text-emerald-600 font-bold bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200">
+                    <span className="font-bold text-slate-700 dark:text-slate-200">فاصله افقی سلول‌ها (پدینگ افقی):</span>
+                    <span className="font-mono text-emerald-600 dark:text-emerald-400 font-bold bg-emerald-50 dark:bg-emerald-950/50 px-2 py-0.5 rounded border border-emerald-200 dark:border-emerald-800/70">
                       {toPersianDigits(config.tableCellPaddingX)} px
                     </span>
                   </div>
@@ -1267,14 +1267,14 @@ export const PrintLayoutCustomizer: React.FC<PrintLayoutCustomizerProps> = ({
                     step={1}
                     value={config.tableCellPaddingX}
                     onChange={(e) => update('tableCellPaddingX', Number(e.target.value))}
-                    className="w-full h-1.5 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-emerald-600"
+                    className="w-full h-1.5 bg-slate-200 dark:bg-slate-700 rounded-lg appearance-none cursor-pointer accent-emerald-600"
                   />
                 </div>
 
                 {/* 3. Table Column Widths Grid */}
-                <div className="pt-2 border-t border-slate-100">
+                <div className="pt-2 border-t border-slate-100 dark:border-slate-800">
                   <div className="flex items-center justify-between mb-2 flex-wrap gap-1.5">
-                    <h5 className="font-bold text-xs text-slate-800">عرض ستون‌های جدول (پیکسل):</h5>
+                    <h5 className="font-bold text-xs text-slate-800 dark:text-slate-100">عرض ستون‌های جدول (پیکسل):</h5>
                     <button
                       type="button"
                       onClick={() => {
@@ -1292,98 +1292,98 @@ export const PrintLayoutCustomizer: React.FC<PrintLayoutCustomizerProps> = ({
                         setShowSavedToast(true);
                         setTimeout(() => setShowSavedToast(false), 2500);
                       }}
-                      className="text-[11px] font-bold text-emerald-700 bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 px-2.5 py-1 rounded-lg flex items-center gap-1 transition-colors cursor-pointer active:scale-95"
+                      className="text-[11px] font-bold text-emerald-700 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-950/50 hover:bg-emerald-100 dark:hover:bg-emerald-900/60 border border-emerald-200 dark:border-emerald-800/70 px-2.5 py-1 rounded-lg flex items-center gap-1 transition-colors cursor-pointer active:scale-95"
                       title="تنظیم خودکار ابعاد ستون‌ها بر اساس تناسب استاندارد طلایی فاکتور"
                     >
-                      <Sparkles className="w-3 h-3 text-emerald-600" />
+                      <Sparkles className="w-3 h-3 text-emerald-600 dark:text-emerald-400" />
                       <span>تنظیم خودکار تناسب ستون‌ها</span>
                     </button>
                   </div>
                   <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5 text-xs">
                     {/* Col: Index */}
-                    <div className="bg-slate-50 p-2.5 rounded-xl border border-slate-200 flex items-center justify-between">
-                      <span className="text-slate-600 font-bold">ردیف:</span>
+                    <div className="bg-slate-50 dark:bg-slate-800/70 p-2.5 rounded-xl border border-slate-200 dark:border-slate-700/80 flex items-center justify-between">
+                      <span className="text-slate-600 dark:text-slate-300 font-bold">ردیف:</span>
                       <input
                         type="number"
                         min={24}
                         max={60}
                         value={config.colWidthIndex}
                         onChange={(e) => update('colWidthIndex', Number(e.target.value))}
-                        className="w-14 bg-white border border-slate-300 rounded px-1.5 py-0.5 text-center font-mono font-bold text-xs"
+                        className="w-14 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-600 rounded px-1.5 py-0.5 text-center font-mono font-bold text-xs"
                       />
                     </div>
 
                     {/* Col: Code */}
-                    <div className="bg-slate-50 p-2.5 rounded-xl border border-slate-200 flex items-center justify-between">
-                      <span className="text-slate-600 font-bold">کد کالا:</span>
+                    <div className="bg-slate-50 dark:bg-slate-800/70 p-2.5 rounded-xl border border-slate-200 dark:border-slate-700/80 flex items-center justify-between">
+                      <span className="text-slate-600 dark:text-slate-300 font-bold">کد کالا:</span>
                       <input
                         type="number"
                         min={40}
                         max={120}
                         value={config.colWidthCode}
                         onChange={(e) => update('colWidthCode', Number(e.target.value))}
-                        className="w-14 bg-white border border-slate-300 rounded px-1.5 py-0.5 text-center font-mono font-bold text-xs"
+                        className="w-14 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-600 rounded px-1.5 py-0.5 text-center font-mono font-bold text-xs"
                       />
                     </div>
 
                     {/* Col: Qty */}
-                    <div className="bg-slate-50 p-2.5 rounded-xl border border-slate-200 flex items-center justify-between">
-                      <span className="text-slate-600 font-bold">تعداد:</span>
+                    <div className="bg-slate-50 dark:bg-slate-800/70 p-2.5 rounded-xl border border-slate-200 dark:border-slate-700/80 flex items-center justify-between">
+                      <span className="text-slate-600 dark:text-slate-300 font-bold">تعداد:</span>
                       <input
                         type="number"
                         min={35}
                         max={90}
                         value={config.colWidthQty}
                         onChange={(e) => update('colWidthQty', Number(e.target.value))}
-                        className="w-14 bg-white border border-slate-300 rounded px-1.5 py-0.5 text-center font-mono font-bold text-xs"
+                        className="w-14 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-600 rounded px-1.5 py-0.5 text-center font-mono font-bold text-xs"
                       />
                     </div>
 
                     {/* Col: Unit */}
-                    <div className="bg-slate-50 p-2.5 rounded-xl border border-slate-200 flex items-center justify-between">
-                      <span className="text-slate-600 font-bold">واحد:</span>
+                    <div className="bg-slate-50 dark:bg-slate-800/70 p-2.5 rounded-xl border border-slate-200 dark:border-slate-700/80 flex items-center justify-between">
+                      <span className="text-slate-600 dark:text-slate-300 font-bold">واحد:</span>
                       <input
                         type="number"
                         min={35}
                         max={90}
                         value={config.colWidthUnit}
                         onChange={(e) => update('colWidthUnit', Number(e.target.value))}
-                        className="w-14 bg-white border border-slate-300 rounded px-1.5 py-0.5 text-center font-mono font-bold text-xs"
+                        className="w-14 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-600 rounded px-1.5 py-0.5 text-center font-mono font-bold text-xs"
                       />
                     </div>
 
                     {/* Col: Price */}
-                    <div className="bg-slate-50 p-2.5 rounded-xl border border-slate-200 flex items-center justify-between">
-                      <span className="text-slate-600 font-bold">قیمت واحد:</span>
+                    <div className="bg-slate-50 dark:bg-slate-800/70 p-2.5 rounded-xl border border-slate-200 dark:border-slate-700/80 flex items-center justify-between">
+                      <span className="text-slate-600 dark:text-slate-300 font-bold">قیمت واحد:</span>
                       <input
                         type="number"
                         min={70}
                         max={150}
                         value={config.colWidthPrice}
                         onChange={(e) => update('colWidthPrice', Number(e.target.value))}
-                        className="w-14 bg-white border border-slate-300 rounded px-1.5 py-0.5 text-center font-mono font-bold text-xs"
+                        className="w-14 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-600 rounded px-1.5 py-0.5 text-center font-mono font-bold text-xs"
                       />
                     </div>
 
                     {/* Col: Discount */}
-                    <div className="bg-slate-50 p-2.5 rounded-xl border border-slate-200 flex items-center justify-between">
-                      <span className="text-slate-600 font-bold">تخفیف:</span>
+                    <div className="bg-slate-50 dark:bg-slate-800/70 p-2.5 rounded-xl border border-slate-200 dark:border-slate-700/80 flex items-center justify-between">
+                      <span className="text-slate-600 dark:text-slate-300 font-bold">تخفیف:</span>
                       <input
                         type="number"
                         min={50}
                         max={120}
                         value={config.colWidthDiscount}
                         onChange={(e) => update('colWidthDiscount', Number(e.target.value))}
-                        className="w-14 bg-white border border-slate-300 rounded px-1.5 py-0.5 text-center font-mono font-bold text-xs"
+                        className="w-14 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-600 rounded px-1.5 py-0.5 text-center font-mono font-bold text-xs"
                       />
                     </div>
                   </div>
                 </div>
 
                 {/* 4. Table Border Style, Width & Min Row Height */}
-                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2 border-t border-slate-100">
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2 border-t border-slate-100 dark:border-slate-800">
                   <div className="space-y-1.5">
-                    <span className="text-xs font-bold text-slate-700 block">سبک خطوط جدول:</span>
+                    <span className="text-xs font-bold text-slate-700 dark:text-slate-200 block">سبک خطوط جدول:</span>
                     <div className="grid grid-cols-2 gap-1.5 text-[11px]">
                       {[
                         { id: 'bordered', label: 'کادر کامل' },
@@ -1398,7 +1398,7 @@ export const PrintLayoutCustomizer: React.FC<PrintLayoutCustomizerProps> = ({
                           className={`py-1.5 px-2 rounded-lg border font-bold cursor-pointer transition-colors ${
                             (config.tableBorderStyle || 'bordered') === st.id
                               ? 'bg-emerald-600 text-white border-emerald-700'
-                              : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100'
+                              : 'bg-slate-50 dark:bg-slate-800/70 text-slate-700 dark:text-slate-200 border-slate-200 dark:border-slate-700/80 hover:bg-slate-100 dark:hover:bg-slate-800'
                           }`}
                         >
                           {st.label}
@@ -1408,7 +1408,7 @@ export const PrintLayoutCustomizer: React.FC<PrintLayoutCustomizerProps> = ({
                   </div>
 
                   <div className="space-y-1.5">
-                    <span className="text-xs font-bold text-slate-700 block">ضخامت خطوط جدول:</span>
+                    <span className="text-xs font-bold text-slate-700 dark:text-slate-200 block">ضخامت خطوط جدول:</span>
                     <div className="grid grid-cols-4 gap-1.5 text-[11px]">
                       {[0.5, 1, 1.5, 2].map((w) => (
                         <button
@@ -1418,7 +1418,7 @@ export const PrintLayoutCustomizer: React.FC<PrintLayoutCustomizerProps> = ({
                           className={`py-1.5 rounded-lg border font-mono font-bold cursor-pointer transition-colors ${
                             (config.tableBorderWidth ?? 1) === w
                               ? 'bg-emerald-600 text-white border-emerald-700'
-                              : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100'
+                              : 'bg-slate-50 dark:bg-slate-800/70 text-slate-700 dark:text-slate-200 border-slate-200 dark:border-slate-700/80 hover:bg-slate-100 dark:hover:bg-slate-800'
                           }`}
                         >
                           {toPersianDigits(w)}px
@@ -1429,8 +1429,8 @@ export const PrintLayoutCustomizer: React.FC<PrintLayoutCustomizerProps> = ({
 
                   <div className="space-y-1.5">
                     <div className="flex justify-between items-center text-xs">
-                      <span className="font-bold text-slate-700">حداقل ارتفاع هر ردیف:</span>
-                      <span className="font-mono text-emerald-600 font-bold bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200">
+                      <span className="font-bold text-slate-700 dark:text-slate-200">حداقل ارتفاع هر ردیف:</span>
+                      <span className="font-mono text-emerald-600 dark:text-emerald-400 font-bold bg-emerald-50 dark:bg-emerald-950/50 px-2 py-0.5 rounded border border-emerald-200 dark:border-emerald-800/70">
                         {toPersianDigits(config.tableRowMinHeight || 34)} px
                       </span>
                     </div>
@@ -1441,22 +1441,22 @@ export const PrintLayoutCustomizer: React.FC<PrintLayoutCustomizerProps> = ({
                       step={2}
                       value={config.tableRowMinHeight || 34}
                       onChange={(e) => update('tableRowMinHeight', Number(e.target.value))}
-                      className="w-full h-1.5 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-emerald-600"
+                      className="w-full h-1.5 bg-slate-200 dark:bg-slate-700 rounded-lg appearance-none cursor-pointer accent-emerald-600"
                     />
                   </div>
                 </div>
 
                 {/* 5. Zebra Striping */}
-                <label className="flex items-center justify-between p-3 bg-slate-50 hover:bg-slate-100/80 rounded-xl border border-slate-200 cursor-pointer transition-colors text-xs">
+                <label className="flex items-center justify-between p-3 bg-slate-50 dark:bg-slate-800/70 hover:bg-slate-100/80 dark:hover:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700/80 cursor-pointer transition-colors text-xs">
                   <div>
-                    <span className="font-bold text-slate-800 block">سطرهای یک‌درمیان رنگی (Zebra Striping)</span>
-                    <span className="text-[10px] text-slate-500">برای خوانایی بهتر ردیف‌های جدول در فاکتورهای پر از قلم کالا</span>
+                    <span className="font-bold text-slate-800 dark:text-slate-100 block">سطرهای یک‌درمیان رنگی (Zebra Striping)</span>
+                    <span className="text-[10px] text-slate-500 dark:text-slate-400">برای خوانایی بهتر ردیف‌های جدول در فاکتورهای پر از قلم کالا</span>
                   </div>
                   <input
                     type="checkbox"
                     checked={config.tableZebraStriping !== false}
                     onChange={(e) => update('tableZebraStriping', e.target.checked)}
-                    className="w-4 h-4 text-emerald-600 rounded cursor-pointer"
+                    className="w-4 h-4 text-emerald-600 dark:text-emerald-400 rounded cursor-pointer"
                   />
                 </label>
               </div>
@@ -1464,23 +1464,23 @@ export const PrintLayoutCustomizer: React.FC<PrintLayoutCustomizerProps> = ({
 
             {/* TAB 2: FOOTER, TOTALS DECK & SIGNATURES */}
             {activeTab === 'footer' && (
-              <div className="bg-white p-5 rounded-2xl border border-slate-200 shadow-xs space-y-5 animate-in fade-in">
-                <div className="border-b border-slate-100 pb-3 flex items-center justify-between">
+              <div className="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-700/80 shadow-xs space-y-5 animate-in fade-in">
+                <div className="border-b border-slate-100 dark:border-slate-800 pb-3 flex items-center justify-between">
                   <div>
-                    <h4 className="font-extrabold text-sm text-slate-900 flex items-center gap-2">
-                      <Maximize2 className="w-4 h-4 text-emerald-600" />
+                    <h4 className="font-extrabold text-sm text-slate-900 dark:text-slate-100 flex items-center gap-2">
+                      <Maximize2 className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
                       <span>فضای پایین صفحه، کاغذ پیش‌فرض و خروجی PDF</span>
                     </h4>
-                    <p className="text-[11px] text-slate-500 mt-1">
+                    <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-1">
                       تنظیم سایز و جهت پیش‌فرض کاغذ، کادر مبالغ، امضاها و رفتار PDF در فاکتورهای چندصفحه‌ای.
                     </p>
                   </div>
                 </div>
 
                 {/* Structure Explanation Banner */}
-                <div className="p-3 bg-slate-50 rounded-xl border border-slate-200 text-xs text-slate-600 space-y-1.5">
-                  <div className="font-bold text-slate-800 flex items-center gap-1.5">
-                    <Sparkles className="w-3.5 h-3.5 text-emerald-600" />
+                <div className="p-3 bg-slate-50 dark:bg-slate-800/70 rounded-xl border border-slate-200 dark:border-slate-700/80 text-xs text-slate-600 dark:text-slate-300 space-y-1.5">
+                  <div className="font-bold text-slate-800 dark:text-slate-100 flex items-center gap-1.5">
+                    <Sparkles className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
                     <span>بهینه‌سازی فضای پایین در اندازه A4 و A5:</span>
                   </div>
                   <p className="text-[11px] leading-relaxed">
@@ -1493,8 +1493,8 @@ export const PrintLayoutCustomizer: React.FC<PrintLayoutCustomizerProps> = ({
                 {/* 1. Totals Font Size */}
                 <div className="space-y-1.5">
                   <div className="flex justify-between items-center text-xs">
-                    <span className="font-bold text-slate-700">سایز قلم مبالغ کل و جمع نهایی:</span>
-                    <span className="font-mono text-emerald-600 font-bold bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200">
+                    <span className="font-bold text-slate-700 dark:text-slate-200">سایز قلم مبالغ کل و جمع نهایی:</span>
+                    <span className="font-mono text-emerald-600 dark:text-emerald-400 font-bold bg-emerald-50 dark:bg-emerald-950/50 px-2 py-0.5 rounded border border-emerald-200 dark:border-emerald-800/70">
                       {toPersianDigits(config.totalsSize)} px
                     </span>
                   </div>
@@ -1505,15 +1505,15 @@ export const PrintLayoutCustomizer: React.FC<PrintLayoutCustomizerProps> = ({
                     step={1}
                     value={config.totalsSize}
                     onChange={(e) => update('totalsSize', Number(e.target.value))}
-                    className="w-full h-1.5 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-emerald-600"
+                    className="w-full h-1.5 bg-slate-200 dark:bg-slate-700 rounded-lg appearance-none cursor-pointer accent-emerald-600"
                   />
                 </div>
 
                 {/* 2. Signature Box Height */}
                 <div className="space-y-1.5">
                   <div className="flex justify-between items-center text-xs">
-                    <span className="font-bold text-slate-700">ارتفاع کادر مهر و امضای طرفین:</span>
-                    <span className="font-mono text-emerald-600 font-bold bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200">
+                    <span className="font-bold text-slate-700 dark:text-slate-200">ارتفاع کادر مهر و امضای طرفین:</span>
+                    <span className="font-mono text-emerald-600 dark:text-emerald-400 font-bold bg-emerald-50 dark:bg-emerald-950/50 px-2 py-0.5 rounded border border-emerald-200 dark:border-emerald-800/70">
                       {toPersianDigits(config.signatureBoxHeight)} px
                     </span>
                   </div>
@@ -1524,7 +1524,7 @@ export const PrintLayoutCustomizer: React.FC<PrintLayoutCustomizerProps> = ({
                     step={5}
                     value={config.signatureBoxHeight}
                     onChange={(e) => update('signatureBoxHeight', Number(e.target.value))}
-                    className="w-full h-1.5 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-emerald-600"
+                    className="w-full h-1.5 bg-slate-200 dark:bg-slate-700 rounded-lg appearance-none cursor-pointer accent-emerald-600"
                   />
                   <div className="flex justify-between text-[10px] text-slate-400">
                     <span>فشرده (۳۰px)</span>
@@ -1536,8 +1536,8 @@ export const PrintLayoutCustomizer: React.FC<PrintLayoutCustomizerProps> = ({
                 {/* 3. Page Margin MM */}
                 <div className="space-y-1.5">
                   <div className="flex justify-between items-center text-xs">
-                    <span className="font-bold text-slate-700">حاشیه کاغذ چاپ (میلی‌متر):</span>
-                    <span className="font-mono text-emerald-600 font-bold bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200">
+                    <span className="font-bold text-slate-700 dark:text-slate-200">حاشیه کاغذ چاپ (میلی‌متر):</span>
+                    <span className="font-mono text-emerald-600 dark:text-emerald-400 font-bold bg-emerald-50 dark:bg-emerald-950/50 px-2 py-0.5 rounded border border-emerald-200 dark:border-emerald-800/70">
                       {toPersianDigits(config.pageMarginMm)} mm
                     </span>
                   </div>
@@ -1548,7 +1548,7 @@ export const PrintLayoutCustomizer: React.FC<PrintLayoutCustomizerProps> = ({
                     step={1}
                     value={config.pageMarginMm}
                     onChange={(e) => update('pageMarginMm', Number(e.target.value))}
-                    className="w-full h-1.5 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-emerald-600"
+                    className="w-full h-1.5 bg-slate-200 dark:bg-slate-700 rounded-lg appearance-none cursor-pointer accent-emerald-600"
                   />
                   <div className="flex justify-between text-[10px] text-slate-400">
                     <span>کمترین حاشیه (۲mm)</span>
@@ -1558,9 +1558,9 @@ export const PrintLayoutCustomizer: React.FC<PrintLayoutCustomizerProps> = ({
                 </div>
 
                 {/* 4. Default Paper Size, Orientation & Section Spacing */}
-                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2 border-t border-slate-100">
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2 border-t border-slate-100 dark:border-slate-800">
                   <div className="space-y-1.5">
-                    <span className="text-xs font-bold text-slate-700 block">سایز کاغذ پیش‌فرض:</span>
+                    <span className="text-xs font-bold text-slate-700 dark:text-slate-200 block">سایز کاغذ پیش‌فرض:</span>
                     <div className="grid grid-cols-2 gap-1.5 text-xs">
                       {(['a4', 'a5'] as const).map((sz) => (
                         <button
@@ -1573,7 +1573,7 @@ export const PrintLayoutCustomizer: React.FC<PrintLayoutCustomizerProps> = ({
                           className={`py-1.5 rounded-lg border font-bold cursor-pointer transition-colors ${
                             (config.defaultPageSize || 'a4') === sz
                               ? 'bg-emerald-600 text-white border-emerald-700'
-                              : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100'
+                              : 'bg-slate-50 dark:bg-slate-800/70 text-slate-700 dark:text-slate-200 border-slate-200 dark:border-slate-700/80 hover:bg-slate-100 dark:hover:bg-slate-800'
                           }`}
                         >
                           {sz.toUpperCase()}
@@ -1583,7 +1583,7 @@ export const PrintLayoutCustomizer: React.FC<PrintLayoutCustomizerProps> = ({
                   </div>
 
                   <div className="space-y-1.5">
-                    <span className="text-xs font-bold text-slate-700 block">جهت کاغذ پیش‌فرض:</span>
+                    <span className="text-xs font-bold text-slate-700 dark:text-slate-200 block">جهت کاغذ پیش‌فرض:</span>
                     <div className="grid grid-cols-2 gap-1.5 text-xs">
                       <button
                         type="button"
@@ -1594,7 +1594,7 @@ export const PrintLayoutCustomizer: React.FC<PrintLayoutCustomizerProps> = ({
                         className={`py-1.5 rounded-lg border font-bold cursor-pointer transition-colors ${
                           (config.defaultOrientation || 'portrait') === 'portrait'
                             ? 'bg-emerald-600 text-white border-emerald-700'
-                            : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100'
+                            : 'bg-slate-50 dark:bg-slate-800/70 text-slate-700 dark:text-slate-200 border-slate-200 dark:border-slate-700/80 hover:bg-slate-100 dark:hover:bg-slate-800'
                         }`}
                       >
                         عمودی
@@ -1608,7 +1608,7 @@ export const PrintLayoutCustomizer: React.FC<PrintLayoutCustomizerProps> = ({
                         className={`py-1.5 rounded-lg border font-bold cursor-pointer transition-colors ${
                           config.defaultOrientation === 'landscape'
                             ? 'bg-emerald-600 text-white border-emerald-700'
-                            : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100'
+                            : 'bg-slate-50 dark:bg-slate-800/70 text-slate-700 dark:text-slate-200 border-slate-200 dark:border-slate-700/80 hover:bg-slate-100 dark:hover:bg-slate-800'
                         }`}
                       >
                         افقی
@@ -1617,7 +1617,7 @@ export const PrintLayoutCustomizer: React.FC<PrintLayoutCustomizerProps> = ({
                   </div>
 
                   <div className="space-y-1.5">
-                    <span className="text-xs font-bold text-slate-700 block">فاصله‌گذاری بین بخش‌ها:</span>
+                    <span className="text-xs font-bold text-slate-700 dark:text-slate-200 block">فاصله‌گذاری بین بخش‌ها:</span>
                     <div className="grid grid-cols-3 gap-1 text-[11px]">
                       {[
                         { id: 'compact', label: 'فشرده' },
@@ -1631,7 +1631,7 @@ export const PrintLayoutCustomizer: React.FC<PrintLayoutCustomizerProps> = ({
                           className={`py-1.5 rounded-lg border font-bold cursor-pointer transition-colors ${
                             (config.sectionSpacing || 'normal') === sp.id
                               ? 'bg-emerald-600 text-white border-emerald-700'
-                              : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100'
+                              : 'bg-slate-50 dark:bg-slate-800/70 text-slate-700 dark:text-slate-200 border-slate-200 dark:border-slate-700/80 hover:bg-slate-100 dark:hover:bg-slate-800'
                           }`}
                         >
                           {sp.label}
@@ -1642,57 +1642,57 @@ export const PrintLayoutCustomizer: React.FC<PrintLayoutCustomizerProps> = ({
                 </div>
 
                 {/* 5. Toggles for Signatures, Terms & Multi-page PDF */}
-                <div className="space-y-2 pt-2 border-t border-slate-100">
-                  <label className="flex items-center justify-between p-3 bg-slate-50 hover:bg-slate-100/80 rounded-xl border border-slate-200 cursor-pointer transition-colors text-xs">
+                <div className="space-y-2 pt-2 border-t border-slate-100 dark:border-slate-800">
+                  <label className="flex items-center justify-between p-3 bg-slate-50 dark:bg-slate-800/70 hover:bg-slate-100/80 dark:hover:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700/80 cursor-pointer transition-colors text-xs">
                     <div>
-                      <span className="font-bold text-slate-800 block">نمایش کادر مهر و امضای طرفین در پایین فاکتور</span>
-                      <span className="text-[10px] text-slate-500">کادر امضای خریدار و مهر و امضای فروشگاه</span>
+                      <span className="font-bold text-slate-800 dark:text-slate-100 block">نمایش کادر مهر و امضای طرفین در پایین فاکتور</span>
+                      <span className="text-[10px] text-slate-500 dark:text-slate-400">کادر امضای خریدار و مهر و امضای فروشگاه</span>
                     </div>
                     <input
                       type="checkbox"
                       checked={config.showSignaturesBlock !== false}
                       onChange={(e) => update('showSignaturesBlock', e.target.checked)}
-                      className="w-4 h-4 text-emerald-600 rounded cursor-pointer"
+                      className="w-4 h-4 text-emerald-600 dark:text-emerald-400 rounded cursor-pointer"
                     />
                   </label>
 
-                  <label className="flex items-center justify-between p-3 bg-slate-50 hover:bg-slate-100/80 rounded-xl border border-slate-200 cursor-pointer transition-colors text-xs">
+                  <label className="flex items-center justify-between p-3 bg-slate-50 dark:bg-slate-800/70 hover:bg-slate-100/80 dark:hover:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700/80 cursor-pointer transition-colors text-xs">
                     <div>
-                      <span className="font-bold text-slate-800 block">نمایش کادر شروط و توضیحات پایانی</span>
-                      <span className="text-[10px] text-slate-500">متن ضمانت، شرایط تسویه و پیام سپاسگزاری</span>
+                      <span className="font-bold text-slate-800 dark:text-slate-100 block">نمایش کادر شروط و توضیحات پایانی</span>
+                      <span className="text-[10px] text-slate-500 dark:text-slate-400">متن ضمانت، شرایط تسویه و پیام سپاسگزاری</span>
                     </div>
                     <input
                       type="checkbox"
                       checked={config.showTermsBlock !== false}
                       onChange={(e) => update('showTermsBlock', e.target.checked)}
-                      className="w-4 h-4 text-emerald-600 rounded cursor-pointer"
+                      className="w-4 h-4 text-emerald-600 dark:text-emerald-400 rounded cursor-pointer"
                     />
                   </label>
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                    <label className="flex items-center justify-between p-3 bg-slate-50 hover:bg-slate-100/80 rounded-xl border border-slate-200 cursor-pointer transition-colors text-xs">
+                    <label className="flex items-center justify-between p-3 bg-slate-50 dark:bg-slate-800/70 hover:bg-slate-100/80 dark:hover:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700/80 cursor-pointer transition-colors text-xs">
                       <div>
-                        <span className="font-bold text-slate-800 block">تکرار سربرگ در PDF چندصفحه‌ای</span>
-                        <span className="text-[10px] text-slate-500">تکرار نام فروشگاه و تیتر جدول در صفحات بعدی</span>
+                        <span className="font-bold text-slate-800 dark:text-slate-100 block">تکرار سربرگ در PDF چندصفحه‌ای</span>
+                        <span className="text-[10px] text-slate-500 dark:text-slate-400">تکرار نام فروشگاه و تیتر جدول در صفحات بعدی</span>
                       </div>
                       <input
                         type="checkbox"
                         checked={config.pdfRepeatHeaderOnMultipage !== false}
                         onChange={(e) => update('pdfRepeatHeaderOnMultipage', e.target.checked)}
-                        className="w-4 h-4 text-emerald-600 rounded cursor-pointer"
+                        className="w-4 h-4 text-emerald-600 dark:text-emerald-400 rounded cursor-pointer"
                       />
                     </label>
 
-                    <label className="flex items-center justify-between p-3 bg-slate-50 hover:bg-slate-100/80 rounded-xl border border-slate-200 cursor-pointer transition-colors text-xs">
+                    <label className="flex items-center justify-between p-3 bg-slate-50 dark:bg-slate-800/70 hover:bg-slate-100/80 dark:hover:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700/80 cursor-pointer transition-colors text-xs">
                       <div>
-                        <span className="font-bold text-slate-800 block">درج شماره صفحه در PDF</span>
-                        <span className="text-[10px] text-slate-500">نمایش «صفحه X از Y» در پایین صفحات متعدد</span>
+                        <span className="font-bold text-slate-800 dark:text-slate-100 block">درج شماره صفحه در PDF</span>
+                        <span className="text-[10px] text-slate-500 dark:text-slate-400">نمایش «صفحه X از Y» در پایین صفحات متعدد</span>
                       </div>
                       <input
                         type="checkbox"
                         checked={config.pdfShowPageNumbers !== false}
                         onChange={(e) => update('pdfShowPageNumbers', e.target.checked)}
-                        className="w-4 h-4 text-emerald-600 rounded cursor-pointer"
+                        className="w-4 h-4 text-emerald-600 dark:text-emerald-400 rounded cursor-pointer"
                       />
                     </label>
                   </div>
@@ -1702,43 +1702,43 @@ export const PrintLayoutCustomizer: React.FC<PrintLayoutCustomizerProps> = ({
 
             {/* TAB 3: LOGO & HEADER BRANDING */}
             {activeTab === 'logo' && (
-              <div className="bg-white p-5 rounded-2xl border border-slate-200 shadow-xs space-y-5 animate-in fade-in">
-                <div className="border-b border-slate-100 pb-3 flex items-center justify-between">
+              <div className="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-700/80 shadow-xs space-y-5 animate-in fade-in">
+                <div className="border-b border-slate-100 dark:border-slate-800 pb-3 flex items-center justify-between">
                   <div>
-                    <h4 className="font-extrabold text-sm text-slate-900 flex items-center gap-2">
-                      <Image className="w-4 h-4 text-emerald-600" />
+                    <h4 className="font-extrabold text-sm text-slate-900 dark:text-slate-100 flex items-center gap-2">
+                      <Image className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
                       <span>جایگذاری لوگو، آرم و هویت بصری سربرگ فاکتور</span>
                     </h4>
-                    <p className="text-[11px] text-slate-500 mt-1">
+                    <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-1">
                       می‌توانید تصویر آرم و لوگوی فروشگاه خود را بارگذاری کرده یا از بین نمادهای تجاری آماده انتخاب فرمایید.
                     </p>
                   </div>
                 </div>
 
                 {/* Logo Visibility Toggle */}
-                <label className="flex items-center justify-between p-3 bg-slate-50 hover:bg-slate-100/80 rounded-xl border border-slate-200 cursor-pointer transition-colors text-xs">
+                <label className="flex items-center justify-between p-3 bg-slate-50 dark:bg-slate-800/70 hover:bg-slate-100/80 dark:hover:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700/80 cursor-pointer transition-colors text-xs">
                   <div>
-                    <span className="font-bold text-slate-800 block">نمایش لوگوی فروشگاه در سربرگ فاکتور</span>
-                    <span className="text-[10px] text-slate-500">در صورت غیرفعال بودن، تنها عنوان متنی نمایش داده خواهد شد</span>
+                    <span className="font-bold text-slate-800 dark:text-slate-100 block">نمایش لوگوی فروشگاه در سربرگ فاکتور</span>
+                    <span className="text-[10px] text-slate-500 dark:text-slate-400">در صورت غیرفعال بودن، تنها عنوان متنی نمایش داده خواهد شد</span>
                   </div>
                   <input
                     type="checkbox"
                     checked={config.showStoreLogo !== false}
                     onChange={(e) => update('showStoreLogo', e.target.checked)}
-                    className="w-4 h-4 text-emerald-600 rounded cursor-pointer"
+                    className="w-4 h-4 text-emerald-600 dark:text-emerald-400 rounded cursor-pointer"
                   />
                 </label>
 
                 {/* Current Active Logo Preview & Actions */}
-                <div className="p-4 bg-slate-50 rounded-2xl border border-slate-200 space-y-3">
-                  <span className="text-xs font-bold text-slate-700 block">لوگوی فعال فعلی:</span>
-                  <div className="flex items-center justify-between gap-3 bg-white p-3 rounded-xl border border-slate-200">
+                <div className="p-4 bg-slate-50 dark:bg-slate-800/70 rounded-2xl border border-slate-200 dark:border-slate-700/80 space-y-3">
+                  <span className="text-xs font-bold text-slate-700 dark:text-slate-200 block">لوگوی فعال فعلی:</span>
+                  <div className="flex items-center justify-between gap-3 bg-white dark:bg-slate-900 p-3 rounded-xl border border-slate-200 dark:border-slate-700/80">
                     <div className="flex items-center gap-3">
                       {config.customLogoUrl || settings.logo ? (
                         <img
                           src={config.customLogoUrl || settings.logo}
                           alt="لوگو"
-                          className="h-12 max-h-12 w-auto object-contain rounded-lg border border-slate-200 bg-white p-1"
+                          className="h-12 max-h-12 w-auto object-contain rounded-lg border border-slate-200 dark:border-slate-700/80 bg-white dark:bg-slate-900 p-1"
                         />
                       ) : (
                         <div 
@@ -1749,10 +1749,10 @@ export const PrintLayoutCustomizer: React.FC<PrintLayoutCustomizerProps> = ({
                         </div>
                       )}
                       <div>
-                        <div className="font-bold text-xs text-slate-800">
+                        <div className="font-bold text-xs text-slate-800 dark:text-slate-100">
                           {config.customLogoUrl || settings.logo ? 'تصویر لوگوی اختصاصی بارگذاری شده' : 'نشان پیش‌فرض با حرف اول نام فروشگاه'}
                         </div>
-                        <div className="text-[10px] text-slate-500 mt-0.5">
+                        <div className="text-[10px] text-slate-500 dark:text-slate-400 mt-0.5">
                           ارتفاع فعلی: {toPersianDigits(config.logoHeight || 40)} پیکسل
                         </div>
                       </div>
@@ -1762,7 +1762,7 @@ export const PrintLayoutCustomizer: React.FC<PrintLayoutCustomizerProps> = ({
                       <button
                         type="button"
                         onClick={handleRemoveLogo}
-                        className="px-2.5 py-1.5 bg-rose-50 hover:bg-rose-100 text-rose-700 rounded-lg text-xs font-bold flex items-center gap-1 border border-rose-200 cursor-pointer transition-colors"
+                        className="px-2.5 py-1.5 bg-rose-50 dark:bg-rose-950/50 hover:bg-rose-100 dark:hover:bg-rose-900/60 text-rose-700 dark:text-rose-300 rounded-lg text-xs font-bold flex items-center gap-1 border border-rose-200 dark:border-rose-800/70 cursor-pointer transition-colors"
                         title="حذف لوگو و بازگشت به نشان متنی"
                       >
                         <Trash2 className="w-3.5 h-3.5" />
@@ -1774,7 +1774,7 @@ export const PrintLayoutCustomizer: React.FC<PrintLayoutCustomizerProps> = ({
 
                 {/* Direct File Upload Dropzone */}
                 <div className="space-y-2">
-                  <span className="text-xs font-bold text-slate-800 block">۱. آپلود مستقیم فایل تصویر از کامپیوتر یا موبایل:</span>
+                  <span className="text-xs font-bold text-slate-800 dark:text-slate-100 block">۱. آپلود مستقیم فایل تصویر از کامپیوتر یا موبایل:</span>
                   <input
                     type="file"
                     ref={fileInputRef}
@@ -1785,24 +1785,24 @@ export const PrintLayoutCustomizer: React.FC<PrintLayoutCustomizerProps> = ({
                   <button
                     type="button"
                     onClick={() => fileInputRef.current?.click()}
-                    className="w-full py-4 px-4 bg-emerald-50 hover:bg-emerald-100/70 border-2 border-dashed border-emerald-300 rounded-2xl flex flex-col items-center justify-center gap-2 cursor-pointer transition-all text-emerald-800"
+                    className="w-full py-4 px-4 bg-emerald-50 dark:bg-emerald-950/50 hover:bg-emerald-100/70 dark:hover:bg-emerald-900/50 border-2 border-dashed border-emerald-300 dark:border-emerald-700/80 rounded-2xl flex flex-col items-center justify-center gap-2 cursor-pointer transition-all text-emerald-800 dark:text-emerald-300"
                   >
-                    <Upload className="w-6 h-6 text-emerald-600" />
+                    <Upload className="w-6 h-6 text-emerald-600 dark:text-emerald-400" />
                     <span className="text-xs font-black">انتخاب و بارگذاری تصویر لوگو (PNG, JPG, SVG, WebP)</span>
-                    <span className="text-[10px] text-slate-500">حداکثر حجم ۲ مگابایت — تصویر به صورت خودکار آفلاین ذخیره می‌شود</span>
+                    <span className="text-[10px] text-slate-500 dark:text-slate-400">حداکثر حجم ۲ مگابایت — تصویر به صورت خودکار آفلاین ذخیره می‌شود</span>
                   </button>
                 </div>
 
                 {/* Or Enter Logo URL */}
-                <div className="space-y-1.5 pt-2 border-t border-slate-100">
-                  <span className="text-xs font-bold text-slate-800 block">۲. یا درج آدرس اینترنتی تصویر (Image URL):</span>
+                <div className="space-y-1.5 pt-2 border-t border-slate-100 dark:border-slate-800">
+                  <span className="text-xs font-bold text-slate-800 dark:text-slate-100 block">۲. یا درج آدرس اینترنتی تصویر (Image URL):</span>
                   <div className="flex items-center gap-2">
                     <input
                       type="url"
                       value={urlInput}
                       onChange={(e) => setUrlInput(e.target.value)}
                       placeholder="https://example.com/logo.png"
-                      className="flex-1 bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-xs font-mono text-left focus:ring-2 focus:ring-emerald-500 focus:outline-none"
+                      className="flex-1 bg-slate-50 dark:bg-slate-800/70 border border-slate-300 dark:border-slate-600 rounded-xl px-3 py-2 text-xs font-mono text-left focus:ring-2 focus:ring-emerald-500 focus:outline-none"
                       dir="ltr"
                     />
                     <button
@@ -1817,18 +1817,18 @@ export const PrintLayoutCustomizer: React.FC<PrintLayoutCustomizerProps> = ({
                 </div>
 
                 {/* Ready-made Vector Presets */}
-                <div className="space-y-2 pt-2 border-t border-slate-100">
-                  <span className="text-xs font-bold text-slate-800 block">۳. یا انتخاب از نشان‌های آماده تجاری:</span>
+                <div className="space-y-2 pt-2 border-t border-slate-100 dark:border-slate-800">
+                  <span className="text-xs font-bold text-slate-800 dark:text-slate-100 block">۳. یا انتخاب از نشان‌های آماده تجاری:</span>
                   <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
                     {PRESET_LOGOS.map((item) => (
                       <button
                         key={item.id}
                         type="button"
                         onClick={() => update('customLogoUrl', item.svg)}
-                        className="p-2.5 bg-slate-50 hover:bg-emerald-50 rounded-xl border border-slate-200 hover:border-emerald-300 flex flex-col items-center gap-1.5 transition-all cursor-pointer group"
+                        className="p-2.5 bg-slate-50 dark:bg-slate-800/70 hover:bg-emerald-50 dark:hover:bg-emerald-950/60 rounded-xl border border-slate-200 dark:border-slate-700/80 hover:border-emerald-300 dark:hover:border-emerald-700 flex flex-col items-center gap-1.5 transition-all cursor-pointer group"
                       >
                         <img src={item.svg} alt={item.title} className="w-8 h-8 object-contain" />
-                        <span className="text-[10px] font-bold text-slate-700 group-hover:text-emerald-800 text-center">
+                        <span className="text-[10px] font-bold text-slate-700 dark:text-slate-200 group-hover:text-emerald-800 text-center">
                           {item.title}
                         </span>
                       </button>
@@ -1837,10 +1837,10 @@ export const PrintLayoutCustomizer: React.FC<PrintLayoutCustomizerProps> = ({
                 </div>
 
                 {/* Logo Height Slider */}
-                <div className="space-y-1.5 pt-2 border-t border-slate-100">
+                <div className="space-y-1.5 pt-2 border-t border-slate-100 dark:border-slate-800">
                   <div className="flex justify-between items-center text-xs">
-                    <span className="font-bold text-slate-700">ارتفاع و اندازه نمایش لوگو:</span>
-                    <span className="font-mono text-emerald-600 font-bold bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200">
+                    <span className="font-bold text-slate-700 dark:text-slate-200">ارتفاع و اندازه نمایش لوگو:</span>
+                    <span className="font-mono text-emerald-600 dark:text-emerald-400 font-bold bg-emerald-50 dark:bg-emerald-950/50 px-2 py-0.5 rounded border border-emerald-200 dark:border-emerald-800/70">
                       {toPersianDigits(config.logoHeight || 40)} px
                     </span>
                   </div>
@@ -1851,7 +1851,7 @@ export const PrintLayoutCustomizer: React.FC<PrintLayoutCustomizerProps> = ({
                     step={2}
                     value={config.logoHeight || 40}
                     onChange={(e) => update('logoHeight', Number(e.target.value))}
-                    className="w-full h-1.5 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-emerald-600"
+                    className="w-full h-1.5 bg-slate-200 dark:bg-slate-700 rounded-lg appearance-none cursor-pointer accent-emerald-600"
                   />
                   <div className="flex justify-between text-[10px] text-slate-400">
                     <span>کوچک (۲۴px)</span>
@@ -1864,14 +1864,14 @@ export const PrintLayoutCustomizer: React.FC<PrintLayoutCustomizerProps> = ({
 
             {/* TAB 4: EDIT NOTES & TERMS */}
             {activeTab === 'notes' && (
-              <div className="bg-white p-5 rounded-2xl border border-slate-200 shadow-xs space-y-5 animate-in fade-in">
-                <div className="border-b border-slate-100 pb-3 flex items-center justify-between">
+              <div className="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-700/80 shadow-xs space-y-5 animate-in fade-in">
+                <div className="border-b border-slate-100 dark:border-slate-800 pb-3 flex items-center justify-between">
                   <div>
-                    <h4 className="font-extrabold text-sm text-slate-900 flex items-center gap-2">
-                      <FileText className="w-4 h-4 text-emerald-600" />
+                    <h4 className="font-extrabold text-sm text-slate-900 dark:text-slate-100 flex items-center gap-2">
+                      <FileText className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
                       <span>ویرایش متن توضیحات، شروط فروش و پاورقی فاکتور</span>
                     </h4>
-                    <p className="text-[11px] text-slate-500 mt-1">
+                    <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-1">
                       متن پیش‌فرض شروط و توضیحات پاورقی که در پایین برگه فاکتور چاپ می‌شود را به دلخواه ویرایش فرمایید.
                     </p>
                   </div>
@@ -1880,11 +1880,11 @@ export const PrintLayoutCustomizer: React.FC<PrintLayoutCustomizerProps> = ({
                 {/* Footer Terms Textarea */}
                 <div className="space-y-1.5">
                   <div className="flex justify-between items-center text-xs">
-                    <label className="font-bold text-slate-700">متن شروط و ضوابط پیش‌فرض فاکتور:</label>
+                    <label className="font-bold text-slate-700 dark:text-slate-200">متن شروط و ضوابط پیش‌فرض فاکتور:</label>
                     <button
                       type="button"
                       onClick={() => update('customFooterNotes', DEFAULT_PRINT_LAYOUT.customFooterNotes || '')}
-                      className="text-[10px] text-slate-500 hover:text-emerald-700 flex items-center gap-1 cursor-pointer"
+                      className="text-[10px] text-slate-500 dark:text-slate-400 hover:text-emerald-700 dark:hover:text-emerald-300 flex items-center gap-1 cursor-pointer"
                     >
                       <RefreshCw className="w-3 h-3" />
                       <span>بازنشانی به متن اولیه</span>
@@ -1895,33 +1895,33 @@ export const PrintLayoutCustomizer: React.FC<PrintLayoutCustomizerProps> = ({
                     onChange={(e) => update('customFooterNotes', e.target.value)}
                     rows={3}
                     placeholder="متن شروط، مهلت تسویه، پیام تشکر..."
-                    className="w-full bg-slate-50 border border-slate-300 rounded-xl p-3 text-xs leading-relaxed text-slate-800 focus:ring-2 focus:ring-emerald-500 focus:outline-none"
+                    className="w-full bg-slate-50 dark:bg-slate-800/70 border border-slate-300 dark:border-slate-600 rounded-xl p-3 text-xs leading-relaxed text-slate-800 dark:text-slate-100 focus:ring-2 focus:ring-emerald-500 focus:outline-none"
                   />
                 </div>
 
                 {/* Ready Presets for Quick Insertion */}
-                <div className="space-y-2 pt-2 border-t border-slate-100">
-                  <span className="text-xs font-bold text-slate-800 block">عبارات آماده تجاری (کلیک جهت درج سریع):</span>
+                <div className="space-y-2 pt-2 border-t border-slate-100 dark:border-slate-800">
+                  <span className="text-xs font-bold text-slate-800 dark:text-slate-100 block">عبارات آماده تجاری (کلیک جهت درج سریع):</span>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                     {FOOTER_NOTE_PRESETS.map((p, idx) => (
                       <button
                         key={idx}
                         type="button"
                         onClick={() => update('customFooterNotes', p.text)}
-                        className="p-2.5 bg-slate-50 hover:bg-emerald-50 text-right rounded-xl border border-slate-200 hover:border-emerald-300 transition-all cursor-pointer group"
+                        className="p-2.5 bg-slate-50 dark:bg-slate-800/70 hover:bg-emerald-50 dark:hover:bg-emerald-950/60 text-right rounded-xl border border-slate-200 dark:border-slate-700/80 hover:border-emerald-300 dark:hover:border-emerald-700 transition-all cursor-pointer group"
                       >
-                        <div className="font-bold text-xs text-slate-800 group-hover:text-emerald-900">{p.title}</div>
-                        <div className="text-[10px] text-slate-500 line-clamp-1 mt-0.5">{p.text}</div>
+                        <div className="font-bold text-xs text-slate-800 dark:text-slate-100 group-hover:text-emerald-900">{p.title}</div>
+                        <div className="text-[10px] text-slate-500 dark:text-slate-400 line-clamp-1 mt-0.5">{p.text}</div>
                       </button>
                     ))}
                   </div>
                 </div>
 
                 {/* Notes Font Size */}
-                <div className="space-y-1.5 pt-2 border-t border-slate-100">
+                <div className="space-y-1.5 pt-2 border-t border-slate-100 dark:border-slate-800">
                   <div className="flex justify-between items-center text-xs">
-                    <span className="font-bold text-slate-700">اندازه قلم متن توضیحات و شروط:</span>
-                    <span className="font-mono text-emerald-600 font-bold bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200">
+                    <span className="font-bold text-slate-700 dark:text-slate-200">اندازه قلم متن توضیحات و شروط:</span>
+                    <span className="font-mono text-emerald-600 dark:text-emerald-400 font-bold bg-emerald-50 dark:bg-emerald-950/50 px-2 py-0.5 rounded border border-emerald-200 dark:border-emerald-800/70">
                       {toPersianDigits(config.notesFontSize)} px
                     </span>
                   </div>
@@ -1932,19 +1932,19 @@ export const PrintLayoutCustomizer: React.FC<PrintLayoutCustomizerProps> = ({
                     step={1}
                     value={config.notesFontSize}
                     onChange={(e) => update('notesFontSize', Number(e.target.value))}
-                    className="w-full h-1.5 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-emerald-600"
+                    className="w-full h-1.5 bg-slate-200 dark:bg-slate-700 rounded-lg appearance-none cursor-pointer accent-emerald-600"
                   />
                 </div>
 
                 {/* Sample Note in Live Preview */}
-                <div className="space-y-1.5 pt-2 border-t border-slate-100">
-                  <label className="text-xs font-bold text-slate-800 block">آزمایش متن یادداشت فاکتور در پیش‌نمایش زنده:</label>
+                <div className="space-y-1.5 pt-2 border-t border-slate-100 dark:border-slate-800">
+                  <label className="text-xs font-bold text-slate-800 dark:text-slate-100 block">آزمایش متن یادداشت فاکتور در پیش‌نمایش زنده:</label>
                   <input
                     type="text"
                     value={sampleLiveNote}
                     onChange={(e) => setSampleLiveNote(e.target.value)}
                     placeholder="یادداشت فاکتور تستی برای مشاهده در پیش‌نمایش..."
-                    className="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-xs text-slate-800 focus:ring-2 focus:ring-emerald-500 focus:outline-none"
+                    className="w-full bg-slate-50 dark:bg-slate-800/70 border border-slate-300 dark:border-slate-600 rounded-xl px-3 py-2 text-xs text-slate-800 dark:text-slate-100 focus:ring-2 focus:ring-emerald-500 focus:outline-none"
                   />
                 </div>
               </div>
@@ -1952,14 +1952,14 @@ export const PrintLayoutCustomizer: React.FC<PrintLayoutCustomizerProps> = ({
 
             {/* TAB 5: FONTS & COLOR THEME */}
             {activeTab === 'fonts' && (
-              <div className="bg-white p-5 rounded-2xl border border-slate-200 shadow-xs space-y-5 animate-in fade-in">
-                <div className="border-b border-slate-100 pb-3 flex items-center justify-between">
+              <div className="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-700/80 shadow-xs space-y-5 animate-in fade-in">
+                <div className="border-b border-slate-100 dark:border-slate-800 pb-3 flex items-center justify-between">
                   <div>
-                    <h4 className="font-extrabold text-sm text-slate-900 flex items-center gap-2">
-                      <Type className="w-4 h-4 text-emerald-600" />
+                    <h4 className="font-extrabold text-sm text-slate-900 dark:text-slate-100 flex items-center gap-2">
+                      <Type className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
                       <span>تنظیم مقیاس قلم‌ها و رنگ‌بندی تم و جدول فاکتور</span>
                     </h4>
-                    <p className="text-[11px] text-slate-500 mt-1">
+                    <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-1">
                       سایز متن‌ها و رنگ پس‌زمینه/خطوط هر بخش را متناسب با نوع چاپگر (لیزری، جوهرافشان یا حرارتی) تنظیم فرمایید.
                     </p>
                   </div>
@@ -1967,7 +1967,7 @@ export const PrintLayoutCustomizer: React.FC<PrintLayoutCustomizerProps> = ({
 
                 {/* Theme Color Selector */}
                 <div className="space-y-2">
-                  <span className="font-bold text-xs text-slate-700 block">رنگ تم و کادرهای فاکتور:</span>
+                  <span className="font-bold text-xs text-slate-700 dark:text-slate-200 block">رنگ تم و کادرهای فاکتور:</span>
                   <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
                     {themeColors.map((t) => (
                       <button
@@ -1976,8 +1976,8 @@ export const PrintLayoutCustomizer: React.FC<PrintLayoutCustomizerProps> = ({
                         onClick={() => update('themeColor', t.color)}
                         className={`p-2 rounded-xl border text-xs font-bold flex items-center gap-2 transition-all cursor-pointer ${
                           config.themeColor === t.color
-                            ? 'border-emerald-600 bg-emerald-50/50 shadow-2xs'
-                            : 'border-slate-200 hover:bg-slate-50'
+                            ? 'border-emerald-600 bg-emerald-50/50 dark:bg-emerald-950/35 shadow-2xs'
+                            : 'border-slate-200 dark:border-slate-700/80 hover:bg-slate-50 dark:hover:bg-slate-800/70'
                         }`}
                       >
                         <span className="w-4 h-4 rounded-full border border-black/10 shrink-0" style={{ backgroundColor: t.color }}></span>
@@ -1990,8 +1990,8 @@ export const PrintLayoutCustomizer: React.FC<PrintLayoutCustomizerProps> = ({
                 {/* Base Font Size */}
                 <div className="space-y-1.5">
                   <div className="flex justify-between items-center text-xs">
-                    <span className="font-bold text-slate-700">سایز فونت پایه کل برگه:</span>
-                    <span className="font-mono text-emerald-600 font-bold bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200">
+                    <span className="font-bold text-slate-700 dark:text-slate-200">سایز فونت پایه کل برگه:</span>
+                    <span className="font-mono text-emerald-600 dark:text-emerald-400 font-bold bg-emerald-50 dark:bg-emerald-950/50 px-2 py-0.5 rounded border border-emerald-200 dark:border-emerald-800/70">
                       {toPersianDigits(config.baseFontSize)} px
                     </span>
                   </div>
@@ -2002,15 +2002,15 @@ export const PrintLayoutCustomizer: React.FC<PrintLayoutCustomizerProps> = ({
                     step={1}
                     value={config.baseFontSize}
                     onChange={(e) => update('baseFontSize', Number(e.target.value))}
-                    className="w-full h-1.5 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-emerald-600"
+                    className="w-full h-1.5 bg-slate-200 dark:bg-slate-700 rounded-lg appearance-none cursor-pointer accent-emerald-600"
                   />
                 </div>
 
                 {/* Header Title Size */}
                 <div className="space-y-1.5">
                   <div className="flex justify-between items-center text-xs">
-                    <span className="font-bold text-slate-700">سایز نام فروشگاه و سربرگ:</span>
-                    <span className="font-mono text-emerald-600 font-bold bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200">
+                    <span className="font-bold text-slate-700 dark:text-slate-200">سایز نام فروشگاه و سربرگ:</span>
+                    <span className="font-mono text-emerald-600 dark:text-emerald-400 font-bold bg-emerald-50 dark:bg-emerald-950/50 px-2 py-0.5 rounded border border-emerald-200 dark:border-emerald-800/70">
                       {toPersianDigits(config.headerTitleSize)} px
                     </span>
                   </div>
@@ -2021,15 +2021,15 @@ export const PrintLayoutCustomizer: React.FC<PrintLayoutCustomizerProps> = ({
                     step={1}
                     value={config.headerTitleSize}
                     onChange={(e) => update('headerTitleSize', Number(e.target.value))}
-                    className="w-full h-1.5 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-emerald-600"
+                    className="w-full h-1.5 bg-slate-200 dark:bg-slate-700 rounded-lg appearance-none cursor-pointer accent-emerald-600"
                   />
                 </div>
 
                 {/* Header Meta Size */}
                 <div className="space-y-1.5">
                   <div className="flex justify-between items-center text-xs">
-                    <span className="font-bold text-slate-700">سایز مشخصات خریدار و تاریخ:</span>
-                    <span className="font-mono text-emerald-600 font-bold bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200">
+                    <span className="font-bold text-slate-700 dark:text-slate-200">سایز مشخصات خریدار و تاریخ:</span>
+                    <span className="font-mono text-emerald-600 dark:text-emerald-400 font-bold bg-emerald-50 dark:bg-emerald-950/50 px-2 py-0.5 rounded border border-emerald-200 dark:border-emerald-800/70">
                       {toPersianDigits(config.headerMetaSize)} px
                     </span>
                   </div>
@@ -2040,15 +2040,15 @@ export const PrintLayoutCustomizer: React.FC<PrintLayoutCustomizerProps> = ({
                     step={1}
                     value={config.headerMetaSize}
                     onChange={(e) => update('headerMetaSize', Number(e.target.value))}
-                    className="w-full h-1.5 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-emerald-600"
+                    className="w-full h-1.5 bg-slate-200 dark:bg-slate-700 rounded-lg appearance-none cursor-pointer accent-emerald-600"
                   />
                 </div>
 
                 {/* Table Header Size */}
                 <div className="space-y-1.5">
                   <div className="flex justify-between items-center text-xs">
-                    <span className="font-bold text-slate-700">سایز عناوین سرستون‌های جدول:</span>
-                    <span className="font-mono text-emerald-600 font-bold bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200">
+                    <span className="font-bold text-slate-700 dark:text-slate-200">سایز عناوین سرستون‌های جدول:</span>
+                    <span className="font-mono text-emerald-600 dark:text-emerald-400 font-bold bg-emerald-50 dark:bg-emerald-950/50 px-2 py-0.5 rounded border border-emerald-200 dark:border-emerald-800/70">
                       {toPersianDigits(config.tableHeaderSize)} px
                     </span>
                   </div>
@@ -2059,15 +2059,15 @@ export const PrintLayoutCustomizer: React.FC<PrintLayoutCustomizerProps> = ({
                     step={1}
                     value={config.tableHeaderSize}
                     onChange={(e) => update('tableHeaderSize', Number(e.target.value))}
-                    className="w-full h-1.5 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-emerald-600"
+                    className="w-full h-1.5 bg-slate-200 dark:bg-slate-700 rounded-lg appearance-none cursor-pointer accent-emerald-600"
                   />
                 </div>
 
                 {/* Table Body Text Size */}
                 <div className="space-y-1.5">
                   <div className="flex justify-between items-center text-xs">
-                    <span className="font-bold text-slate-700">سایز متن ردیف‌های اقلام جدول:</span>
-                    <span className="font-mono text-emerald-600 font-bold bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200">
+                    <span className="font-bold text-slate-700 dark:text-slate-200">سایز متن ردیف‌های اقلام جدول:</span>
+                    <span className="font-mono text-emerald-600 dark:text-emerald-400 font-bold bg-emerald-50 dark:bg-emerald-950/50 px-2 py-0.5 rounded border border-emerald-200 dark:border-emerald-800/70">
                       {toPersianDigits(config.tableBodySize)} px
                     </span>
                   </div>
@@ -2078,48 +2078,48 @@ export const PrintLayoutCustomizer: React.FC<PrintLayoutCustomizerProps> = ({
                     step={1}
                     value={config.tableBodySize}
                     onChange={(e) => update('tableBodySize', Number(e.target.value))}
-                    className="w-full h-1.5 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-emerald-600"
+                    className="w-full h-1.5 bg-slate-200 dark:bg-slate-700 rounded-lg appearance-none cursor-pointer accent-emerald-600"
                   />
                 </div>
 
                 {/* Custom Color Palette Pickers for Table & Paper */}
-                <div className="pt-3 border-t border-slate-100 space-y-3">
-                  <span className="font-bold text-xs text-slate-800 block">رنگ‌بندی دقیق سرستون، خطوط و زمینه جدول:</span>
+                <div className="pt-3 border-t border-slate-100 dark:border-slate-800 space-y-3">
+                  <span className="font-bold text-xs text-slate-800 dark:text-slate-100 block">رنگ‌بندی دقیق سرستون، خطوط و زمینه جدول:</span>
                   <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-xs">
-                    <label className="p-2.5 bg-slate-50 rounded-xl border border-slate-200 flex items-center justify-between gap-2 cursor-pointer">
-                      <span className="font-bold text-slate-700 text-[11px]">زمینه سرستون</span>
+                    <label className="p-2.5 bg-slate-50 dark:bg-slate-800/70 rounded-xl border border-slate-200 dark:border-slate-700/80 flex items-center justify-between gap-2 cursor-pointer">
+                      <span className="font-bold text-slate-700 dark:text-slate-200 text-[11px]">زمینه سرستون</span>
                       <input
                         type="color"
                         value={config.tableHeaderBg || '#f1f5f9'}
                         onChange={(e) => update('tableHeaderBg', e.target.value)}
-                        className="w-7 h-7 rounded border border-slate-300 cursor-pointer p-0"
+                        className="w-7 h-7 rounded border border-slate-300 dark:border-slate-600 cursor-pointer p-0"
                       />
                     </label>
-                    <label className="p-2.5 bg-slate-50 rounded-xl border border-slate-200 flex items-center justify-between gap-2 cursor-pointer">
-                      <span className="font-bold text-slate-700 text-[11px]">متن سرستون</span>
+                    <label className="p-2.5 bg-slate-50 dark:bg-slate-800/70 rounded-xl border border-slate-200 dark:border-slate-700/80 flex items-center justify-between gap-2 cursor-pointer">
+                      <span className="font-bold text-slate-700 dark:text-slate-200 text-[11px]">متن سرستون</span>
                       <input
                         type="color"
                         value={config.tableHeaderTextColor || '#0f172a'}
                         onChange={(e) => update('tableHeaderTextColor', e.target.value)}
-                        className="w-7 h-7 rounded border border-slate-300 cursor-pointer p-0"
+                        className="w-7 h-7 rounded border border-slate-300 dark:border-slate-600 cursor-pointer p-0"
                       />
                     </label>
-                    <label className="p-2.5 bg-slate-50 rounded-xl border border-slate-200 flex items-center justify-between gap-2 cursor-pointer">
-                      <span className="font-bold text-slate-700 text-[11px]">رنگ خطوط جدول</span>
+                    <label className="p-2.5 bg-slate-50 dark:bg-slate-800/70 rounded-xl border border-slate-200 dark:border-slate-700/80 flex items-center justify-between gap-2 cursor-pointer">
+                      <span className="font-bold text-slate-700 dark:text-slate-200 text-[11px]">رنگ خطوط جدول</span>
                       <input
                         type="color"
                         value={config.tableBorderColor || '#cbd5e1'}
                         onChange={(e) => update('tableBorderColor', e.target.value)}
-                        className="w-7 h-7 rounded border border-slate-300 cursor-pointer p-0"
+                        className="w-7 h-7 rounded border border-slate-300 dark:border-slate-600 cursor-pointer p-0"
                       />
                     </label>
-                    <label className="p-2.5 bg-slate-50 rounded-xl border border-slate-200 flex items-center justify-between gap-2 cursor-pointer">
-                      <span className="font-bold text-slate-700 text-[11px]">سطر یک‌درمیان</span>
+                    <label className="p-2.5 bg-slate-50 dark:bg-slate-800/70 rounded-xl border border-slate-200 dark:border-slate-700/80 flex items-center justify-between gap-2 cursor-pointer">
+                      <span className="font-bold text-slate-700 dark:text-slate-200 text-[11px]">سطر یک‌درمیان</span>
                       <input
                         type="color"
                         value={config.tableZebraBg || '#f8fafc'}
                         onChange={(e) => update('tableZebraBg', e.target.value)}
-                        className="w-7 h-7 rounded border border-slate-300 cursor-pointer p-0"
+                        className="w-7 h-7 rounded border border-slate-300 dark:border-slate-600 cursor-pointer p-0"
                       />
                     </label>
                   </div>
@@ -2128,45 +2128,45 @@ export const PrintLayoutCustomizer: React.FC<PrintLayoutCustomizerProps> = ({
             )}
 
         {/* Inline Live Preview Workspace (Always mounts printable sheet for direct test Print & PDF) */}
-        <div className="bg-white rounded-2xl border border-slate-200 overflow-hidden">
-          <div className="px-4 py-3 bg-slate-50 border-b border-slate-200 flex items-center justify-between gap-2 flex-wrap">
+        <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-700/80 overflow-hidden">
+          <div className="px-4 py-3 bg-slate-50 dark:bg-slate-800/70 border-b border-slate-200 dark:border-slate-700/80 flex items-center justify-between gap-2 flex-wrap">
             <div className="flex items-center gap-2">
-              <Eye className="w-4 h-4 text-emerald-600" />
-              <span className="text-xs font-extrabold text-slate-800">
+              <Eye className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
+              <span className="text-xs font-extrabold text-slate-800 dark:text-slate-100">
                 پیش‌نمایش زنده برگه چاپ ({previewPageSize.toUpperCase()} · {previewOrientation === 'landscape' ? 'افقی' : 'عمودی'})
               </span>
             </div>
 
             <div className="flex items-center gap-1.5 flex-wrap">
-              <div className="flex items-center bg-white rounded-lg p-0.5 border border-slate-200 text-[11px]">
+              <div className="flex items-center bg-white dark:bg-slate-900 rounded-lg p-0.5 border border-slate-200 dark:border-slate-700/80 text-[11px]">
                 <button
                   type="button"
                   onClick={() => setPreviewPageSize('a4')}
-                  className={`px-2 py-1 rounded font-bold cursor-pointer ${previewPageSize === 'a4' ? 'bg-emerald-600 text-white' : 'text-slate-600'}`}
+                  className={`px-2 py-1 rounded font-bold cursor-pointer ${previewPageSize === 'a4' ? 'bg-emerald-600 text-white' : 'text-slate-600 dark:text-slate-300'}`}
                 >
                   A4
                 </button>
                 <button
                   type="button"
                   onClick={() => setPreviewPageSize('a5')}
-                  className={`px-2 py-1 rounded font-bold cursor-pointer ${previewPageSize === 'a5' ? 'bg-emerald-600 text-white' : 'text-slate-600'}`}
+                  className={`px-2 py-1 rounded font-bold cursor-pointer ${previewPageSize === 'a5' ? 'bg-emerald-600 text-white' : 'text-slate-600 dark:text-slate-300'}`}
                 >
                   A5
                 </button>
               </div>
 
-              <div className="flex items-center bg-white rounded-lg p-0.5 border border-slate-200 text-[11px]">
+              <div className="flex items-center bg-white dark:bg-slate-900 rounded-lg p-0.5 border border-slate-200 dark:border-slate-700/80 text-[11px]">
                 <button
                   type="button"
                   onClick={() => setPreviewOrientation('portrait')}
-                  className={`px-2 py-1 rounded font-bold cursor-pointer ${previewOrientation === 'portrait' ? 'bg-emerald-600 text-white' : 'text-slate-600'}`}
+                  className={`px-2 py-1 rounded font-bold cursor-pointer ${previewOrientation === 'portrait' ? 'bg-emerald-600 text-white' : 'text-slate-600 dark:text-slate-300'}`}
                 >
                   عمودی
                 </button>
                 <button
                   type="button"
                   onClick={() => setPreviewOrientation('landscape')}
-                  className={`px-2 py-1 rounded font-bold cursor-pointer ${previewOrientation === 'landscape' ? 'bg-emerald-600 text-white' : 'text-slate-600'}`}
+                  className={`px-2 py-1 rounded font-bold cursor-pointer ${previewOrientation === 'landscape' ? 'bg-emerald-600 text-white' : 'text-slate-600 dark:text-slate-300'}`}
                 >
                   افقی
                 </button>
@@ -2176,7 +2176,7 @@ export const PrintLayoutCustomizer: React.FC<PrintLayoutCustomizerProps> = ({
                 type="button"
                 onClick={() => setShowMarginGuide((v) => !v)}
                 className={`px-2.5 py-1 rounded-lg border text-[11px] font-bold cursor-pointer ${
-                  showMarginGuide ? 'bg-emerald-50 text-emerald-700 border-emerald-200' : 'bg-white text-slate-600 border-slate-200'
+                  showMarginGuide ? 'bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-300 border-emerald-200 dark:border-emerald-800/70' : 'bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700/80'
                 }`}
               >
                 راهنمای حاشیه
@@ -2185,18 +2185,18 @@ export const PrintLayoutCustomizer: React.FC<PrintLayoutCustomizerProps> = ({
               <button
                 type="button"
                 onClick={() => setZoomLevel((z) => Math.max(0.6, Number((z - 0.1).toFixed(2))))}
-                className="p-1.5 bg-white border border-slate-200 rounded-lg text-slate-600 hover:bg-slate-100 cursor-pointer"
+                className="p-1.5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700/80 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer"
                 title="کوچک‌نمایی"
               >
                 <ZoomOut className="w-3.5 h-3.5" />
               </button>
-              <span className="text-[11px] font-mono text-slate-600 min-w-[36px] text-center">
+              <span className="text-[11px] font-mono text-slate-600 dark:text-slate-300 min-w-[36px] text-center">
                 {toPersianDigits(Math.round(zoomLevel * 100))}٪
               </span>
               <button
                 type="button"
                 onClick={() => setZoomLevel((z) => Math.min(1.15, Number((z + 0.1).toFixed(2))))}
-                className="p-1.5 bg-white border border-slate-200 rounded-lg text-slate-600 hover:bg-slate-100 cursor-pointer"
+                className="p-1.5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700/80 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer"
                 title="بزرگ‌نمایی"
               >
                 <ZoomIn className="w-3.5 h-3.5" />
@@ -2205,7 +2205,7 @@ export const PrintLayoutCustomizer: React.FC<PrintLayoutCustomizerProps> = ({
               <button
                 type="button"
                 onClick={() => setShowInlinePreview((v) => !v)}
-                className="px-2.5 py-1 bg-white hover:bg-slate-100 border border-slate-200 rounded-lg text-[11px] font-bold text-slate-700 cursor-pointer"
+                className="px-2.5 py-1 bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-700/80 rounded-lg text-[11px] font-bold text-slate-700 dark:text-slate-200 cursor-pointer"
               >
                 {showInlinePreview ? 'جمع کردن پیش‌نمایش' : 'نمایش پیش‌نمایش'}
               </button>
@@ -2215,7 +2215,7 @@ export const PrintLayoutCustomizer: React.FC<PrintLayoutCustomizerProps> = ({
           <div
             className={
               showInlinePreview
-                ? 'bg-slate-100 p-4 sm:p-6 overflow-auto max-h-[680px]'
+                ? 'bg-slate-100 dark:bg-slate-800 p-4 sm:p-6 overflow-auto max-h-[680px]'
                 : 'sr-only pointer-events-none'
             }
           >
@@ -2244,7 +2244,7 @@ export const PrintLayoutCustomizer: React.FC<PrintLayoutCustomizerProps> = ({
       {/* DRAGGABLE & RESIZABLE FLOATING DETACHED WINDOW (مشاهده در پنجره جداگانه شناور) */}
       {detachedWindow.isOpen && (
         <div
-          className="fixed z-50 bg-slate-900 text-white rounded-2xl shadow-2xl border border-slate-700 flex flex-col overflow-hidden transition-shadow select-none"
+          className="fixed z-50 bg-slate-900 dark:bg-slate-800 text-white rounded-2xl shadow-2xl border border-slate-700 flex flex-col overflow-hidden transition-shadow select-none"
           style={{
             left: `${detachedWindow.x}px`,
             top: `${detachedWindow.y}px`,
@@ -2408,7 +2408,7 @@ export const PrintLayoutCustomizer: React.FC<PrintLayoutCustomizerProps> = ({
                 <div
                   onMouseDown={handleResizeStart}
                   onTouchStart={handleTouchResizeStart}
-                  className="absolute bottom-1 left-1 w-5 h-5 cursor-nwse-resize text-slate-500 hover:text-emerald-400 flex items-center justify-center p-1"
+                  className="absolute bottom-1 left-1 w-5 h-5 cursor-nwse-resize text-slate-500 dark:text-slate-400 hover:text-emerald-400 flex items-center justify-center p-1"
                   title="برای تغییر اندازه بکشید (Drag to resize)"
                 >
                   <div className="w-2.5 h-2.5 border-b-2 border-l-2 border-slate-400"></div>
@@ -2438,7 +2438,7 @@ export const PrintLayoutCustomizer: React.FC<PrintLayoutCustomizerProps> = ({
       {isFullscreenModal && (
         <div className="fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex flex-col p-4 sm:p-6 overflow-hidden animate-in fade-in duration-200">
           {/* Modal Header */}
-          <div className="bg-slate-900 text-white p-3.5 rounded-2xl flex items-center justify-between gap-3 shadow-lg border border-slate-800 shrink-0 mb-4">
+          <div className="bg-slate-900 dark:bg-slate-800 text-white p-3.5 rounded-2xl flex items-center justify-between gap-3 shadow-lg border border-slate-800 shrink-0 mb-4">
             <div className="flex items-center gap-2.5">
               <span className="p-2 bg-emerald-500/20 text-emerald-400 rounded-xl">
                 <Eye className="w-5 h-5" />

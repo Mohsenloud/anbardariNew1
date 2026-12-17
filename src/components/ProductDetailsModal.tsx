@@ -156,7 +156,7 @@ export const ProductDetailsModal: React.FC<ProductDetailsModalProps> = ({
       role="dialog"
       aria-modal="true"
     >
-      <div className="bg-white rounded-3xl max-w-2xl w-full max-h-[92vh] flex flex-col shadow-2xl border border-slate-200 overflow-hidden text-right">
+      <div className="bg-white dark:bg-slate-900 rounded-3xl max-w-2xl w-full max-h-[92vh] flex flex-col shadow-2xl border border-slate-200 dark:border-slate-700/80 overflow-hidden text-right">
         {/* Header */}
         <div className="p-4 sm:p-5 bg-gradient-to-r from-slate-900 via-slate-800 to-slate-900 text-white flex items-center justify-between gap-3 shrink-0">
           <div className="flex items-center gap-3">
@@ -191,14 +191,14 @@ export const ProductDetailsModal: React.FC<ProductDetailsModalProps> = ({
         {/* Scrollable Body */}
         <div className="flex-1 overflow-y-auto p-4 sm:p-6 space-y-4 text-xs">
           {/* Main Status & Stock Card */}
-          <div className="bg-slate-50 border border-slate-200 rounded-2xl p-4 flex flex-col sm:flex-row items-center justify-between gap-4">
+          <div className="bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700/80 rounded-2xl p-4 flex flex-col sm:flex-row items-center justify-between gap-4">
             <div className="space-y-1 text-center sm:text-right">
-              <span className="text-slate-500 text-[11px] block">موجودی فیزیکی کل در انبار:</span>
+              <span className="text-slate-500 dark:text-slate-400 text-[11px] block">موجودی فیزیکی کل در انبار:</span>
               <div className="flex items-center justify-center sm:justify-start gap-2">
-                <span className="text-2xl font-black font-mono text-slate-900">
+                <span className="text-2xl font-black font-mono text-slate-900 dark:text-slate-100">
                   {formatNumber(product.stock)}
                 </span>
-                <span className="text-sm font-bold text-slate-600">{product.unit}</span>
+                <span className="text-sm font-bold text-slate-600 dark:text-slate-300">{product.unit}</span>
               </div>
             </div>
 
@@ -206,41 +206,41 @@ export const ProductDetailsModal: React.FC<ProductDetailsModalProps> = ({
               <span
                 className={`px-3 py-1 rounded-full font-bold text-xs flex items-center gap-1.5 border ${
                   isOut
-                    ? 'bg-rose-100 text-rose-800 border-rose-300'
+                    ? 'bg-rose-100 dark:bg-rose-950/70 text-rose-800 dark:text-rose-300 border-rose-300 dark:border-rose-700/80'
                     : isLow
-                    ? 'bg-amber-100 text-amber-800 border-amber-300'
-                    : 'bg-emerald-100 text-emerald-800 border-emerald-300'
+                    ? 'bg-amber-100 dark:bg-amber-950/70 text-amber-800 dark:text-amber-300 border-amber-300 dark:border-amber-700/80'
+                    : 'bg-emerald-100 dark:bg-emerald-950/70 text-emerald-800 dark:text-emerald-300 border-emerald-300 dark:border-emerald-700/80'
                 }`}
               >
                 {isOut && <span className="w-2 h-2 rounded-full bg-rose-600"></span>}
-                {isLow && <AlertTriangle className="w-4 h-4 text-amber-600" />}
+                {isLow && <AlertTriangle className="w-4 h-4 text-amber-600 dark:text-amber-400" />}
                 <span>
                   {isOut ? 'اتمام موجودی' : isLow ? 'هشدار کسری موجودی' : 'موجودی کافی در انبار'}
                 </span>
               </span>
 
-              <span className="text-[11px] text-slate-500 font-medium">
-                حداقل موجودی (نقطه هشدار): <strong className="font-mono text-slate-700">{formatNumber(product.minStockAlert)}</strong> {product.unit}
+              <span className="text-[11px] text-slate-500 dark:text-slate-400 font-medium">
+                حداقل موجودی (نقطه هشدار): <strong className="font-mono text-slate-700 dark:text-slate-200">{formatNumber(product.minStockAlert)}</strong> {product.unit}
               </span>
             </div>
           </div>
 
           {/* Pricing & Financial Info */}
           <div className={`grid grid-cols-1 ${canViewBuyPrices ? 'sm:grid-cols-3' : 'sm:grid-cols-2'} gap-3`}>
-            <div className="bg-white border border-slate-200 rounded-xl p-3">
-              <span className="text-slate-500 text-[11px] block mb-1">قیمت فروش عادی:</span>
-              <div className="flex items-center gap-1 text-emerald-700 font-mono font-bold text-sm">
-                <DollarSign className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
+            <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700/80 rounded-xl p-3">
+              <span className="text-slate-500 dark:text-slate-400 text-[11px] block mb-1">قیمت فروش عادی:</span>
+              <div className="flex items-center gap-1 text-emerald-700 dark:text-emerald-300 font-mono font-bold text-sm">
+                <DollarSign className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400 shrink-0" />
                 <span>{formatPrice(product.sellPrice || 0, settings.currency)}</span>
               </div>
             </div>
 
-            <div className="bg-indigo-50/50 border border-indigo-200 rounded-xl p-3">
-              <span className="text-indigo-700 text-[11px] font-bold block mb-1 flex items-center gap-1">
-                <Users className="w-3.5 h-3.5 text-indigo-600 shrink-0" />
+            <div className="bg-indigo-50/50 dark:bg-indigo-950/35 border border-indigo-200 dark:border-indigo-800/70 rounded-xl p-3">
+              <span className="text-indigo-700 dark:text-indigo-300 text-[11px] font-bold block mb-1 flex items-center gap-1">
+                <Users className="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400 shrink-0" />
                 <span>قیمت فروش همکار / عمده:</span>
               </span>
-              <div className="flex items-center gap-1 text-indigo-900 font-mono font-black text-sm">
+              <div className="flex items-center gap-1 text-indigo-900 dark:text-indigo-200 font-mono font-black text-sm">
                 {product.wholesalePrice && product.wholesalePrice > 0 ? (
                   <span>{formatPrice(product.wholesalePrice, settings.currency)}</span>
                 ) : (
@@ -250,15 +250,15 @@ export const ProductDetailsModal: React.FC<ProductDetailsModalProps> = ({
             </div>
 
             {canViewBuyPrices && (
-              <div className="bg-white border border-slate-200 rounded-xl p-3">
+              <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700/80 rounded-xl p-3">
                 <div className="flex items-center justify-between mb-1">
-                  <span className="text-slate-500 text-[11px]">آخرین قیمت خرید (تأمین):</span>
+                  <span className="text-slate-500 dark:text-slate-400 text-[11px]">آخرین قیمت خرید (تأمین):</span>
                   {product.buyPrice > 0 && product.sellPrice > 0 && (
                     <span
                       className={`text-[10px] font-black px-1.5 py-0.5 rounded-md font-mono ${
                         product.sellPrice >= product.buyPrice
-                          ? 'bg-emerald-50 text-emerald-700 border border-emerald-200'
-                          : 'bg-rose-50 text-rose-700 border border-rose-200'
+                          ? 'bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800/70'
+                          : 'bg-rose-50 dark:bg-rose-950/50 text-rose-700 dark:text-rose-300 border border-rose-200 dark:border-rose-800/70'
                       }`}
                       title="حاشیه سود ناخالص"
                     >
@@ -266,8 +266,8 @@ export const ProductDetailsModal: React.FC<ProductDetailsModalProps> = ({
                     </span>
                   )}
                 </div>
-                <div className="flex items-center gap-1 text-slate-900 font-mono font-bold text-sm">
-                  <Tag className="w-3.5 h-3.5 text-blue-600 shrink-0" />
+                <div className="flex items-center gap-1 text-slate-900 dark:text-slate-100 font-mono font-bold text-sm">
+                  <Tag className="w-3.5 h-3.5 text-blue-600 dark:text-blue-400 shrink-0" />
                   <span>{formatPrice(product.buyPrice || 0, settings.currency)}</span>
                 </div>
               </div>
@@ -276,34 +276,34 @@ export const ProductDetailsModal: React.FC<ProductDetailsModalProps> = ({
 
           {/* Variants / Color / Size Breakdown */}
           {product.hasVariants && product.variants && product.variants.length > 0 && (
-            <div className="border border-purple-200 bg-purple-50/50 rounded-2xl p-3.5 space-y-2.5">
+            <div className="border border-purple-200 dark:border-purple-800/70 bg-purple-50/50 dark:bg-purple-950/35 rounded-2xl p-3.5 space-y-2.5">
               <div className="flex items-center justify-between">
-                <div className="flex items-center gap-1.5 font-bold text-purple-900 text-xs">
-                  <Layers className="w-4 h-4 text-purple-600" />
+                <div className="flex items-center gap-1.5 font-bold text-purple-900 dark:text-purple-200 text-xs">
+                  <Layers className="w-4 h-4 text-purple-600 dark:text-purple-400" />
                   <span>تنوع‌های رنگ، مدل و سایز ({toPersianDigits(product.variants.length)} مورد)</span>
                 </div>
               </div>
 
-              <div className="divide-y divide-purple-100 bg-white rounded-xl border border-purple-200/80 overflow-hidden">
+              <div className="divide-y divide-purple-100 bg-white dark:bg-slate-900 rounded-xl border border-purple-200/80 dark:border-purple-800/70 overflow-hidden">
                 {product.variants.map((v) => (
                   <div key={v.id} className="p-2.5 flex flex-wrap items-center justify-between gap-2 text-xs">
                     <div className="flex items-center gap-2">
                       <span className="w-2 h-2 rounded-full bg-purple-500"></span>
-                      <span className="font-bold text-slate-800">{v.name}</span>
+                      <span className="font-bold text-slate-800 dark:text-slate-100">{v.name}</span>
                       {v.code && (
-                        <span className="text-[10px] text-slate-400 font-mono bg-slate-100 px-1.5 py-0.5 rounded">
+                        <span className="text-[10px] text-slate-400 font-mono bg-slate-100 dark:bg-slate-800 px-1.5 py-0.5 rounded">
                           کد: {toPersianDigits(v.code)}
                         </span>
                       )}
                     </div>
                     <div className="flex items-center gap-2 font-mono flex-wrap">
                       {v.wholesalePrice && v.wholesalePrice > 0 ? (
-                        <span className="text-[10px] text-indigo-700 bg-indigo-50 border border-indigo-200 px-1.5 py-0.5 rounded font-bold">
+                        <span className="text-[10px] text-indigo-700 dark:text-indigo-300 bg-indigo-50 dark:bg-indigo-950/50 border border-indigo-200 dark:border-indigo-800/70 px-1.5 py-0.5 rounded font-bold">
                           همکار: {formatPrice(v.wholesalePrice, settings.currency)}
                         </span>
                       ) : null}
-                      <span className="text-slate-500 text-[11px]">موجودی:</span>
-                      <span className="font-black text-purple-900 bg-purple-50 border border-purple-200 px-2 py-0.5 rounded-lg text-xs">
+                      <span className="text-slate-500 dark:text-slate-400 text-[11px]">موجودی:</span>
+                      <span className="font-black text-purple-900 dark:text-purple-200 bg-purple-50 dark:bg-purple-950/50 border border-purple-200 dark:border-purple-800/70 px-2 py-0.5 rounded-lg text-xs">
                         {formatNumber(v.stock)} {product.unit}
                       </span>
                     </div>
@@ -315,43 +315,43 @@ export const ProductDetailsModal: React.FC<ProductDetailsModalProps> = ({
 
           {/* Purchase Price History Timeline (تاریخچه تغییرات قیمت خرید کالا در طول زمان) */}
           {canViewBuyPrices && (
-            <div className="border border-slate-200 bg-slate-50/80 rounded-2xl p-3.5 space-y-2.5">
+            <div className="border border-slate-200 dark:border-slate-700/80 bg-slate-50/80 dark:bg-slate-800/70 rounded-2xl p-3.5 space-y-2.5">
               <div className="flex items-center justify-between">
-                <div className="flex items-center gap-1.5 font-black text-slate-800 text-xs">
-                  <History className="w-4 h-4 text-blue-600" />
+                <div className="flex items-center gap-1.5 font-black text-slate-800 dark:text-slate-100 text-xs">
+                  <History className="w-4 h-4 text-blue-600 dark:text-blue-400" />
                   <span>تاریخچه تغییرات قیمت خرید در طول زمان</span>
                 </div>
-                <span className="text-[10px] font-bold text-slate-500 bg-white px-2 py-0.5 rounded-md border border-slate-200">
+                <span className="text-[10px] font-bold text-slate-500 dark:text-slate-400 bg-white dark:bg-slate-900 px-2 py-0.5 rounded-md border border-slate-200 dark:border-slate-700/80">
                   {toPersianDigits(combinedPriceHistory.length)} سابقه ثبت‌شده
                 </span>
               </div>
 
               {combinedPriceHistory.length === 0 ? (
-                <div className="text-center py-4 text-slate-400 text-xs bg-white rounded-xl border border-slate-200/70">
+                <div className="text-center py-4 text-slate-400 text-xs bg-white dark:bg-slate-900 rounded-xl border border-slate-200/70 dark:border-slate-700/70">
                   هنوز سابقه تغییری برای قیمت خرید این کالا ثبت نشده است.
                 </div>
               ) : (
-                <div className="bg-white rounded-xl border border-slate-200 overflow-hidden max-h-48 overflow-y-auto divide-y divide-slate-100">
+                <div className="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-700/80 overflow-hidden max-h-48 overflow-y-auto divide-y divide-slate-100 dark:divide-slate-800">
                   {combinedPriceHistory.map((item, idx) => (
-                    <div key={item.id || idx} className="p-2.5 flex flex-wrap items-center justify-between gap-2 hover:bg-slate-50/80 transition-colors">
+                    <div key={item.id || idx} className="p-2.5 flex flex-wrap items-center justify-between gap-2 hover:bg-slate-50/80 dark:hover:bg-slate-800/70 transition-colors">
                       <div className="flex flex-col gap-0.5">
                         <div className="flex items-center gap-2">
-                          <span className="font-mono font-bold text-slate-700 text-[11px] bg-slate-100 px-1.5 py-0.5 rounded">
+                          <span className="font-mono font-bold text-slate-700 dark:text-slate-200 text-[11px] bg-slate-100 dark:bg-slate-800 px-1.5 py-0.5 rounded">
                             {toPersianDigits(item.date)}
                           </span>
                           {item.supplierName && (
-                            <span className="font-bold text-slate-800 text-xs">
+                            <span className="font-bold text-slate-800 dark:text-slate-100 text-xs">
                               تامین‌کننده: {item.supplierName}
                             </span>
                           )}
                           {item.invoiceNumber && (
-                            <span className="text-[10px] font-mono text-blue-700 bg-blue-50 border border-blue-200 px-1.5 py-0.5 rounded">
+                            <span className="text-[10px] font-mono text-blue-700 dark:text-blue-300 bg-blue-50 dark:bg-blue-950/50 border border-blue-200 dark:border-blue-800/70 px-1.5 py-0.5 rounded">
                               سند: {toPersianDigits(item.invoiceNumber)}
                             </span>
                           )}
                         </div>
                         {item.note && (
-                          <span className="text-[10px] text-slate-500 pr-1">{item.note}</span>
+                          <span className="text-[10px] text-slate-500 dark:text-slate-400 pr-1">{item.note}</span>
                         )}
                       </div>
 
@@ -360,8 +360,8 @@ export const ProductDetailsModal: React.FC<ProductDetailsModalProps> = ({
                           <span
                             className={`inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded text-[10px] font-bold ${
                               item.diff > 0
-                                ? 'bg-rose-50 text-rose-700 border border-rose-200'
-                                : 'bg-emerald-50 text-emerald-700 border border-emerald-200'
+                                ? 'bg-rose-50 dark:bg-rose-950/50 text-rose-700 dark:text-rose-300 border border-rose-200 dark:border-rose-800/70'
+                                : 'bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800/70'
                             }`}
                             title={item.diff > 0 ? 'افزایش قیمت خرید نسبت به خرید قبلی' : 'کاهش قیمت خرید نسبت به خرید قبلی'}
                           >
@@ -372,7 +372,7 @@ export const ProductDetailsModal: React.FC<ProductDetailsModalProps> = ({
                             </span>
                           </span>
                         )}
-                        <span className="font-black text-slate-900 text-xs bg-slate-50 border border-slate-200 px-2.5 py-1 rounded-lg">
+                        <span className="font-black text-slate-900 dark:text-slate-100 text-xs bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700/80 px-2.5 py-1 rounded-lg">
                           {formatPrice(item.buyPrice, settings.currency)}
                         </span>
                       </div>
@@ -384,26 +384,26 @@ export const ProductDetailsModal: React.FC<ProductDetailsModalProps> = ({
           )}
 
           {/* Barcode & Extra Technical Data */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs text-slate-600">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs text-slate-600 dark:text-slate-300">
             {product.barcode && (
-              <div className="bg-slate-50 border border-slate-200 rounded-xl p-3 flex items-center justify-between">
+              <div className="bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700/80 rounded-xl p-3 flex items-center justify-between">
                 <div className="flex items-center gap-1.5">
                   <Barcode className="w-4 h-4 text-slate-400" />
                   <span>بارکد کالا:</span>
                 </div>
-                <span className="font-mono font-bold text-slate-800 bg-white px-2 py-0.5 rounded border border-slate-200 text-xs">
+                <span className="font-mono font-bold text-slate-800 dark:text-slate-100 bg-white dark:bg-slate-900 px-2 py-0.5 rounded border border-slate-200 dark:border-slate-700/80 text-xs">
                   {toPersianDigits(product.barcode)}
                 </span>
               </div>
             )}
 
             {product.updatedAt && (
-              <div className="bg-slate-50 border border-slate-200 rounded-xl p-3 flex items-center justify-between">
+              <div className="bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700/80 rounded-xl p-3 flex items-center justify-between">
                 <div className="flex items-center gap-1.5">
                   <Calendar className="w-4 h-4 text-slate-400" />
                   <span>آخرین بروزرسانی:</span>
                 </div>
-                <span className="font-mono text-slate-700">
+                <span className="font-mono text-slate-700 dark:text-slate-200">
                   {toPersianDigits(product.updatedAt)}
                 </span>
               </div>
@@ -412,12 +412,12 @@ export const ProductDetailsModal: React.FC<ProductDetailsModalProps> = ({
 
           {/* Description / Notes */}
           {product.description && (
-            <div className="bg-slate-50 border border-slate-200 rounded-xl p-3 space-y-1">
-              <div className="flex items-center gap-1.5 text-slate-500 font-bold text-[11px]">
+            <div className="bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700/80 rounded-xl p-3 space-y-1">
+              <div className="flex items-center gap-1.5 text-slate-500 dark:text-slate-400 font-bold text-[11px]">
                 <FileText className="w-3.5 h-3.5 text-slate-400" />
                 <span>توضیحات و مشخصات تکمیلی:</span>
               </div>
-              <p className="text-slate-700 leading-relaxed text-xs pr-5 whitespace-pre-line">
+              <p className="text-slate-700 dark:text-slate-200 leading-relaxed text-xs pr-5 whitespace-pre-line">
                 {product.description}
               </p>
             </div>
@@ -425,7 +425,7 @@ export const ProductDetailsModal: React.FC<ProductDetailsModalProps> = ({
         </div>
 
         {/* Footer Actions */}
-        <div className="p-3.5 sm:p-4 bg-slate-50 border-t border-slate-200 flex flex-wrap items-center justify-between gap-2 shrink-0">
+        <div className="p-3.5 sm:p-4 bg-slate-50 dark:bg-slate-800/70 border-t border-slate-200 dark:border-slate-700/80 flex flex-wrap items-center justify-between gap-2 shrink-0">
           <div className="flex items-center gap-2 flex-wrap">
             {canMutate && (
               <>
@@ -462,9 +462,9 @@ export const ProductDetailsModal: React.FC<ProductDetailsModalProps> = ({
                     onClose();
                     onOpenEdit(product);
                   }}
-                  className="px-3 py-2 bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 rounded-xl text-xs font-bold flex items-center gap-1.5 transition-colors cursor-pointer shadow-2xs"
+                  className="px-3 py-2 bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-300 dark:border-slate-600 rounded-xl text-xs font-bold flex items-center gap-1.5 transition-colors cursor-pointer shadow-2xs"
                 >
-                  <Pencil className="w-3.5 h-3.5 text-slate-500" />
+                  <Pencil className="w-3.5 h-3.5 text-slate-500 dark:text-slate-400" />
                   <span>ویرایش مشخصات</span>
                 </button>
               </>
@@ -479,7 +479,7 @@ export const ProductDetailsModal: React.FC<ProductDetailsModalProps> = ({
                   onClose();
                   onDelete(product);
                 }}
-                className="p-2 text-rose-600 hover:bg-rose-50 border border-rose-200 rounded-xl transition-colors cursor-pointer"
+                className="p-2 text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/60 border border-rose-200 dark:border-rose-800/70 rounded-xl transition-colors cursor-pointer"
                 title="حذف کالا از سیستم"
               >
                 <Trash2 className="w-4 h-4" />
@@ -489,7 +489,7 @@ export const ProductDetailsModal: React.FC<ProductDetailsModalProps> = ({
             <button
               type="button"
               onClick={onClose}
-              className="px-4 py-2 bg-slate-200 hover:bg-slate-300 text-slate-700 rounded-xl text-xs font-bold transition-colors cursor-pointer"
+              className="px-4 py-2 bg-slate-200 dark:bg-slate-700 hover:bg-slate-300 text-slate-700 dark:text-slate-200 rounded-xl text-xs font-bold transition-colors cursor-pointer"
             >
               بستن
             </button>

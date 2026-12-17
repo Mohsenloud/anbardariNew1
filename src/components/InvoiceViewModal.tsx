@@ -449,11 +449,11 @@ export const InvoiceViewModal: React.FC<InvoiceViewModalProps> = ({
       )}
 
       {/* Modal Dialog Card */}
-      <div className="bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-4xl my-auto overflow-hidden flex flex-col max-h-[95vh]">
+      <div className="bg-white dark:bg-slate-900 rounded-2xl shadow-2xl border border-slate-200 dark:border-slate-700/80 w-full max-w-4xl my-auto overflow-hidden flex flex-col max-h-[95vh]">
         {/* Modal Top Control Bar (Hidden on Print) */}
         <div className="no-print shrink-0 flex flex-col">
           {/* Tier 1: Main Document Header Bar (Title, Number & Essential Action Tools) */}
-          <div className="bg-slate-900 text-white px-3 sm:px-5 py-2.5 flex items-center justify-between gap-2 border-b border-slate-800">
+          <div className="bg-slate-900 dark:bg-slate-800 text-white px-3 sm:px-5 py-2.5 flex items-center justify-between gap-2 border-b border-slate-800">
             {/* Title & Document Badges */}
             <div className="flex items-center gap-2 min-w-0">
               <span className={`p-1.5 rounded-lg ${currentInvoice.isProforma ? 'bg-indigo-500/20 text-indigo-400 border border-indigo-500/30' : 'bg-emerald-500/20 text-emerald-400 border border-emerald-500/30'} shrink-0`}>
@@ -962,11 +962,11 @@ export const InvoiceViewModal: React.FC<InvoiceViewModalProps> = ({
         )}
 
         {/* Printable Paper Area */}
-        <div className="overflow-x-auto overflow-y-auto p-2 sm:p-8 bg-slate-100/60 print:p-0 print:bg-white flex flex-col items-center">
+        <div className="overflow-x-auto overflow-y-auto p-2 sm:p-8 bg-slate-100/60 dark:bg-slate-800/60 print:p-0 print:bg-white flex flex-col items-center">
           {/* Quick interactive toolbar right above paper in preview */}
           {currentTemplate !== 'thermal' && (
             <div className="no-print max-w-[840px] w-full mb-2.5 flex flex-wrap items-center justify-between gap-2 text-xs px-1">
-              <span className="text-slate-500 text-[11px] font-medium flex items-center gap-1.5">
+              <span className="text-slate-500 dark:text-slate-400 text-[11px] font-medium flex items-center gap-1.5">
                 <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
                 <span>پیش‌نمایش چاپ ({pageSize.toUpperCase()} {orientation === 'portrait' ? 'عمودی' : 'افقی'})</span>
               </span>
@@ -974,8 +974,8 @@ export const InvoiceViewModal: React.FC<InvoiceViewModalProps> = ({
               {/* Quick dimension & font action buttons right above sheet */}
               <div className="flex items-center gap-1.5 flex-wrap">
                 {/* Quick Font Size Controls */}
-                <div className="inline-flex items-center gap-1 bg-white border border-slate-300 rounded-lg px-2 py-0.5 shadow-3xs text-[11px]">
-                  <span className="text-slate-500 font-medium">سایز قلم:</span>
+                <div className="inline-flex items-center gap-1 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-600 rounded-lg px-2 py-0.5 shadow-3xs text-[11px]">
+                  <span className="text-slate-500 dark:text-slate-400 font-medium">سایز قلم:</span>
                   <button
                     type="button"
                     onClick={() => {
@@ -984,12 +984,12 @@ export const InvoiceViewModal: React.FC<InvoiceViewModalProps> = ({
                       const nextBase = Math.max(8, (currentPrintLayout.baseFontSize || 12) - 1);
                       setCurrentPrintLayout((prev) => ({ ...prev, tableBodySize: nextBody, tableHeaderSize: nextHdr, baseFontSize: nextBase }));
                     }}
-                    className="w-5 h-5 flex items-center justify-center rounded bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold cursor-pointer"
+                    className="w-5 h-5 flex items-center justify-center rounded bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 font-bold cursor-pointer"
                     title="کاهش سایز فونت جدول"
                   >
                     -
                   </button>
-                  <span className="font-mono font-bold text-slate-800 px-1">
+                  <span className="font-mono font-bold text-slate-800 dark:text-slate-100 px-1">
                     {toPersianDigits(currentPrintLayout.tableBodySize || 11)}
                   </span>
                   <button
@@ -1000,7 +1000,7 @@ export const InvoiceViewModal: React.FC<InvoiceViewModalProps> = ({
                       const nextBase = Math.min(18, (currentPrintLayout.baseFontSize || 12) + 1);
                       setCurrentPrintLayout((prev) => ({ ...prev, tableBodySize: nextBody, tableHeaderSize: nextHdr, baseFontSize: nextBase }));
                     }}
-                    className="w-5 h-5 flex items-center justify-center rounded bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold cursor-pointer"
+                    className="w-5 h-5 flex items-center justify-center rounded bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 font-bold cursor-pointer"
                     title="افزایش سایز فونت جدول"
                   >
                     +
@@ -1008,8 +1008,8 @@ export const InvoiceViewModal: React.FC<InvoiceViewModalProps> = ({
                 </div>
 
                 {/* Quick Row Height Controls */}
-                <div className="inline-flex items-center gap-1 bg-white border border-slate-300 rounded-lg px-2 py-0.5 shadow-3xs text-[11px]">
-                  <span className="text-slate-500 font-medium">ارتفاع ردیف:</span>
+                <div className="inline-flex items-center gap-1 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-600 rounded-lg px-2 py-0.5 shadow-3xs text-[11px]">
+                  <span className="text-slate-500 dark:text-slate-400 font-medium">ارتفاع ردیف:</span>
                   <button
                     type="button"
                     onClick={() => {
@@ -1017,12 +1017,12 @@ export const InvoiceViewModal: React.FC<InvoiceViewModalProps> = ({
                       const nextPy = Math.max(0, Math.min(22, Math.round((nextH - 18) * 0.35)));
                       setCurrentPrintLayout((prev) => ({ ...prev, tableRowMinHeight: nextH, tableRowPaddingY: nextPy }));
                     }}
-                    className="w-5 h-5 flex items-center justify-center rounded bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold cursor-pointer"
+                    className="w-5 h-5 flex items-center justify-center rounded bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 font-bold cursor-pointer"
                     title="کاهش ارتفاع و فشرده‌سازی ردیف‌ها"
                   >
                     -
                   </button>
-                  <span className="font-mono font-bold text-slate-800 px-1">
+                  <span className="font-mono font-bold text-slate-800 dark:text-slate-100 px-1">
                     {toPersianDigits(currentPrintLayout.tableRowMinHeight || 34)}
                   </span>
                   <button
@@ -1032,7 +1032,7 @@ export const InvoiceViewModal: React.FC<InvoiceViewModalProps> = ({
                       const nextPy = Math.max(0, Math.min(22, Math.round((nextH - 18) * 0.35)));
                       setCurrentPrintLayout((prev) => ({ ...prev, tableRowMinHeight: nextH, tableRowPaddingY: nextPy }));
                     }}
-                    className="w-5 h-5 flex items-center justify-center rounded bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold cursor-pointer"
+                    className="w-5 h-5 flex items-center justify-center rounded bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 font-bold cursor-pointer"
                     title="افزایش ارتفاع ردیف‌های جدول"
                   >
                     +
@@ -1046,11 +1046,11 @@ export const InvoiceViewModal: React.FC<InvoiceViewModalProps> = ({
                   className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-lg border font-bold text-xs transition-all cursor-pointer shadow-2xs ${
                     isDimensionsPanelOpen
                       ? 'bg-emerald-600 border-emerald-500 text-white shadow-xs'
-                      : 'bg-white hover:bg-emerald-50 border-slate-300 hover:border-emerald-400 text-slate-700 hover:text-emerald-700'
+                      : 'bg-white dark:bg-slate-900 hover:bg-emerald-50 dark:hover:bg-emerald-950/60 border-slate-300 dark:border-slate-600 hover:border-emerald-400 dark:hover:border-emerald-600 text-slate-700 dark:text-slate-200 hover:text-emerald-700 dark:hover:text-emerald-300'
                   }`}
                   title="باز کردن پنل کامل تنظیم ارتفاع، ابعاد و فونت‌ها"
                 >
-                  <SlidersHorizontal className={`w-3.5 h-3.5 ${isDimensionsPanelOpen ? 'text-white' : 'text-emerald-600'}`} />
+                  <SlidersHorizontal className={`w-3.5 h-3.5 ${isDimensionsPanelOpen ? 'text-white' : 'text-emerald-600 dark:text-emerald-400'}`} />
                   <span>{isDimensionsPanelOpen ? 'بستن تنظیمات ابعاد' : 'تنظیمات پیشرفته ابعاد و فونت'}</span>
                 </button>
               </div>
@@ -1877,15 +1877,15 @@ export const InvoiceViewModal: React.FC<InvoiceViewModalProps> = ({
         </div>
 
         {/* Modal Bottom Actions (Hidden on Print) */}
-        <div className="no-print bg-slate-50 border-t border-slate-200 px-6 py-3 flex items-center justify-between shrink-0">
-          <span className="text-xs text-slate-500">
+        <div className="no-print bg-slate-50 dark:bg-slate-800/70 border-t border-slate-200 dark:border-slate-700/80 px-6 py-3 flex items-center justify-between shrink-0">
+          <span className="text-xs text-slate-500 dark:text-slate-400">
             برای ذخیره فایل PDF، در پنجره چاپگر مقصد را بر روی <strong>Save as PDF</strong> قرار دهید.
           </span>
           <div className="flex items-center gap-2">
             <button
               id="modal-bottom-cancel-btn"
               onClick={onClose}
-              className="px-4 py-1.5 text-xs text-slate-700 bg-white border border-slate-300 rounded-lg hover:bg-slate-50 cursor-pointer"
+              className="px-4 py-1.5 text-xs text-slate-700 dark:text-slate-200 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-600 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-800/70 cursor-pointer"
             >
               بستن
             </button>
@@ -1904,9 +1904,9 @@ export const InvoiceViewModal: React.FC<InvoiceViewModalProps> = ({
       {/* SOCIAL MEDIA & MESSENGERS MODAL */}
       {showSocialModal && (
         <div className="fixed inset-0 z-60 flex items-center justify-center p-3 sm:p-4 bg-slate-950/70 backdrop-blur-xs font-['Vazirmatn']">
-          <div className="bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-lg overflow-hidden animate-in fade-in zoom-in-95 duration-150">
+          <div className="bg-white dark:bg-slate-900 rounded-2xl shadow-2xl border border-slate-200 dark:border-slate-700/80 w-full max-w-lg overflow-hidden animate-in fade-in zoom-in-95 duration-150">
             {/* Social Modal Header */}
-            <div className="bg-slate-900 text-white px-5 py-3.5 flex items-center justify-between">
+            <div className="bg-slate-900 dark:bg-slate-800 text-white px-5 py-3.5 flex items-center justify-between">
               <div className="flex items-center gap-2">
                 <Share2 className="w-4 h-4 text-sky-400" />
                 <h3 className="font-bold text-sm">ارسال فاکتور به شبکه‌های اجتماعی و پیام‌رسان‌ها</h3>
@@ -1922,22 +1922,22 @@ export const InvoiceViewModal: React.FC<InvoiceViewModalProps> = ({
 
             <div className="p-5 space-y-4 max-h-[80vh] overflow-y-auto">
               {/* PRIMARY OPTION: ONLINE WEB INVOICE (RECOMMENDED - ZERO DOWNLOAD REQUIRED) */}
-              <div className="bg-gradient-to-r from-indigo-50 via-sky-50 to-indigo-50 border-2 border-indigo-200/90 rounded-2xl p-4 space-y-3 shadow-2xs">
+              <div className="bg-gradient-to-r from-indigo-50 dark:from-indigo-950/50 via-sky-50 dark:via-sky-950/40 to-indigo-50 dark:to-indigo-950/40 border-2 border-indigo-200/90 rounded-2xl p-4 space-y-3 shadow-2xs">
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-2.5">
                     <div className="w-8 h-8 rounded-xl bg-indigo-600 text-white flex items-center justify-center shadow-xs">
                       <Globe className="w-4 h-4" />
                     </div>
                     <div>
-                      <h4 className="text-xs font-black text-slate-900">
+                      <h4 className="text-xs font-black text-slate-900 dark:text-slate-100">
                         نسخه تحت وب فاکتور برای مشتری
                       </h4>
-                      <p className="text-[11px] text-slate-500">
+                      <p className="text-[11px] text-slate-500 dark:text-slate-400">
                         مشاهده فوری و آنلاین فاکتور در مرورگر مشتری بدون نیاز به دانلود فایل
                       </p>
                     </div>
                   </div>
-                  <span className="text-[10px] bg-emerald-100 text-emerald-800 font-bold px-2 py-0.5 rounded-full border border-emerald-300 shrink-0">
+                  <span className="text-[10px] bg-emerald-100 dark:bg-emerald-950/70 text-emerald-800 dark:text-emerald-300 font-bold px-2 py-0.5 rounded-full border border-emerald-300 dark:border-emerald-700/80 shrink-0">
                     ویژه مشتریان
                   </span>
                 </div>
@@ -1967,29 +1967,29 @@ export const InvoiceViewModal: React.FC<InvoiceViewModalProps> = ({
                         setIsShareLinkModalOpen(true);
                       }
                     }}
-                    className="flex items-center justify-center gap-1.5 bg-white hover:bg-slate-50 active:scale-98 text-slate-800 border border-slate-300 py-2.5 px-3 rounded-xl text-xs font-bold transition-all shadow-2xs cursor-pointer"
+                    className="flex items-center justify-center gap-1.5 bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800/70 active:scale-98 text-slate-800 dark:text-slate-100 border border-slate-300 dark:border-slate-600 py-2.5 px-3 rounded-xl text-xs font-bold transition-all shadow-2xs cursor-pointer"
                   >
-                    <Copy className="w-3.5 h-3.5 text-slate-500" />
+                    <Copy className="w-3.5 h-3.5 text-slate-500 dark:text-slate-400" />
                     <span>کپی مستقیم لینک مشتری</span>
                   </button>
                 </div>
               </div>
 
               {/* PRIMARY: DIRECT PDF SHARE & DOWNLOAD (REMAINS EXACTLY AS PDF) */}
-              <div className="bg-sky-50 border border-sky-200 rounded-xl p-3.5 space-y-2.5">
+              <div className="bg-sky-50 dark:bg-sky-950/50 border border-sky-200 dark:border-sky-800/70 rounded-xl p-3.5 space-y-2.5">
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-2">
-                    <FileDown className="w-4 h-4 text-sky-700 shrink-0" />
-                    <span className="text-xs font-bold text-sky-950">
+                    <FileDown className="w-4 h-4 text-sky-700 dark:text-sky-300 shrink-0" />
+                    <span className="text-xs font-bold text-sky-950 dark:text-sky-200">
                       ارسال فاکتور به صورت فایل PDF
                     </span>
                   </div>
-                  <span className="text-[10px] bg-sky-100 text-sky-800 font-bold px-2 py-0.5 rounded">
+                  <span className="text-[10px] bg-sky-100 dark:bg-sky-950/70 text-sky-800 dark:text-sky-300 font-bold px-2 py-0.5 rounded">
                     سند رسمی دیجیتال
                   </span>
                 </div>
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1.5 bg-white/90 p-2 rounded-lg border border-sky-200 text-[11px]">
-                  <span className="text-slate-700 font-medium">قالب اعمال شده روی فایل PDF:</span>
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1.5 bg-white/90 dark:bg-slate-900/90 p-2 rounded-lg border border-sky-200 dark:border-sky-800/70 text-[11px]">
+                  <span className="text-slate-700 dark:text-slate-200 font-medium">قالب اعمال شده روی فایل PDF:</span>
                   <div className="flex items-center gap-1">
                     <button
                       type="button"
@@ -1997,7 +1997,7 @@ export const InvoiceViewModal: React.FC<InvoiceViewModalProps> = ({
                       className={`px-2 py-0.5 rounded text-[11px] font-bold cursor-pointer transition-all ${
                         template === 'simple'
                           ? 'bg-emerald-600 text-white shadow-2xs'
-                          : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
+                          : 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700'
                       }`}
                     >
                       ساده و خوانا
@@ -2008,7 +2008,7 @@ export const InvoiceViewModal: React.FC<InvoiceViewModalProps> = ({
                       className={`px-2 py-0.5 rounded text-[11px] font-bold cursor-pointer transition-all ${
                         template === 'standard'
                           ? 'bg-emerald-600 text-white shadow-2xs'
-                          : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
+                          : 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700'
                       }`}
                     >
                       فروشگاهی
@@ -2019,7 +2019,7 @@ export const InvoiceViewModal: React.FC<InvoiceViewModalProps> = ({
                       className={`px-2 py-0.5 rounded text-[11px] font-bold cursor-pointer transition-all ${
                         template === 'official'
                           ? 'bg-emerald-600 text-white shadow-2xs'
-                          : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
+                          : 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700'
                       }`}
                     >
                       رسمی
@@ -2053,16 +2053,16 @@ export const InvoiceViewModal: React.FC<InvoiceViewModalProps> = ({
                     id="invoice-modal-download-pdf-btn"
                     onClick={handleExportPdf}
                     disabled={isExportingPdf}
-                    className="flex items-center justify-center gap-2 bg-white hover:bg-slate-100 active:scale-98 disabled:opacity-60 text-slate-700 border border-slate-300 py-2.5 px-3 rounded-xl text-xs font-bold transition-all shadow-2xs cursor-pointer"
+                    className="flex items-center justify-center gap-2 bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 active:scale-98 disabled:opacity-60 text-slate-700 dark:text-slate-200 border border-slate-300 dark:border-slate-600 py-2.5 px-3 rounded-xl text-xs font-bold transition-all shadow-2xs cursor-pointer"
                   >
                     {isExportingPdf ? (
                       <>
-                        <Loader2 className="w-4 h-4 animate-spin text-rose-600" />
-                        <span className="text-rose-700 font-bold">در حال ساخت و دانلود PDF...</span>
+                        <Loader2 className="w-4 h-4 animate-spin text-rose-600 dark:text-rose-400" />
+                        <span className="text-rose-700 dark:text-rose-300 font-bold">در حال ساخت و دانلود PDF...</span>
                       </>
                     ) : (
                       <>
-                        <Download className="w-4 h-4 text-slate-500" />
+                        <Download className="w-4 h-4 text-slate-500 dark:text-slate-400" />
                         <span>دانلود مستقیم فایل PDF</span>
                       </>
                     )}
@@ -2084,10 +2084,10 @@ export const InvoiceViewModal: React.FC<InvoiceViewModalProps> = ({
               {/* QUICK MESSENGERS LIST (TEXT ONLY) */}
               <div className="space-y-2">
                 <div className="flex items-center justify-between">
-                  <span className="text-xs font-bold text-slate-700">
+                  <span className="text-xs font-bold text-slate-700 dark:text-slate-200">
                     ارسال اختصاصی به پیام‌رسان‌ها (بصورت متنی):
                   </span>
-                  <span className="text-[10px] text-indigo-700 bg-indigo-50 px-2 py-0.5 rounded-full font-medium border border-indigo-200">
+                  <span className="text-[10px] text-indigo-700 dark:text-indigo-300 bg-indigo-50 dark:bg-indigo-950/50 px-2 py-0.5 rounded-full font-medium border border-indigo-200 dark:border-indigo-800/70">
                     متن آماده و سریع
                   </span>
                 </div>
@@ -2155,25 +2155,25 @@ export const InvoiceViewModal: React.FC<InvoiceViewModalProps> = ({
               </div>
 
               {/* COPY COMPLETE TEXT */}
-              <div className="pt-2 border-t border-slate-100 flex items-center justify-between">
-                <span className="text-xs text-slate-500">کپی متن خلاصه فاکتور در حافظه:</span>
+              <div className="pt-2 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between">
+                <span className="text-xs text-slate-500 dark:text-slate-400">کپی متن خلاصه فاکتور در حافظه:</span>
                 <button
                   type="button"
                   onClick={handleCopyText}
-                  className="flex items-center gap-1.5 bg-slate-100 hover:bg-slate-200 text-slate-800 px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer"
+                  className="flex items-center gap-1.5 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-100 px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer"
                 >
-                  {copied ? <Check className="w-3.5 h-3.5 text-emerald-600" /> : <Copy className="w-3.5 h-3.5" />}
+                  {copied ? <Check className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" /> : <Copy className="w-3.5 h-3.5" />}
                   <span>{copied ? 'کپی شد!' : 'کپی متن فاکتور'}</span>
                 </button>
               </div>
             </div>
 
             {/* Modal Footer */}
-            <div className="bg-slate-50 border-t border-slate-200 px-5 py-3 flex justify-end">
+            <div className="bg-slate-50 dark:bg-slate-800/70 border-t border-slate-200 dark:border-slate-700/80 px-5 py-3 flex justify-end">
               <button
                 type="button"
                 onClick={() => setShowSocialModal(false)}
-                className="px-4 py-1.5 text-xs text-slate-600 hover:bg-slate-200 rounded-xl cursor-pointer"
+                className="px-4 py-1.5 text-xs text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 rounded-xl cursor-pointer"
               >
                 بستن پنجره
               </button>

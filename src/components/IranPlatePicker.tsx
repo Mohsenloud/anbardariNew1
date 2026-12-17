@@ -380,17 +380,17 @@ export const IranPlatePicker: React.FC<IranPlatePickerProps> = ({
   const isYellowPlate = letter === 'ع' || letter === 'ت';
 
   return (
-    <div className="bg-slate-50/70 border border-slate-200/80 rounded-xl p-2 sm:p-2.5 space-y-2 transition-all">
+    <div className="bg-slate-50/70 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-700/80 rounded-xl p-2 sm:p-2.5 space-y-2 transition-all">
       {/* 1. TOP COMPACT BAR: Vehicle Type + Color + Mode Switcher */}
-      <div className="flex flex-wrap items-center justify-between gap-1.5 pb-1.5 border-b border-slate-200/60">
+      <div className="flex flex-wrap items-center justify-between gap-1.5 pb-1.5 border-b border-slate-200/60 dark:border-slate-700/60">
         <div className="flex flex-wrap items-center gap-1.5 flex-1 min-w-[200px]">
           {/* Vehicle Type Dropdown */}
-          <div className="flex items-center gap-1 bg-white border border-slate-200 rounded-lg px-2 py-0.5 shadow-2xs">
-            <Truck className="w-3.5 h-3.5 text-blue-600 shrink-0" />
+          <div className="flex items-center gap-1 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700/80 rounded-lg px-2 py-0.5 shadow-2xs">
+            <Truck className="w-3.5 h-3.5 text-blue-600 dark:text-blue-400 shrink-0" />
             <select
               value={vehicleType}
               onChange={(e) => handleVehicleTypeSelect(e.target.value)}
-              className="text-xs font-bold text-slate-800 bg-transparent border-0 focus:outline-hidden cursor-pointer pr-0.5"
+              className="text-xs font-bold text-slate-800 dark:text-slate-100 bg-transparent border-0 focus:outline-hidden cursor-pointer pr-0.5"
             >
               {VEHICLE_TYPES.map((vt) => (
                 <option key={vt} value={vt}>{vt}</option>
@@ -408,17 +408,17 @@ export const IranPlatePicker: React.FC<IranPlatePickerProps> = ({
                 setCustomVehicleType(e.target.value);
                 emitFormattedValue(vehicleType, part1, letter, part2, iranCode, colorDesc, e.target.value);
               }}
-              className="text-xs font-semibold bg-white border border-slate-200 rounded-lg px-2 py-0.5 text-slate-800 focus:outline-hidden focus:ring-1 focus:ring-blue-500 w-32"
+              className="text-xs font-semibold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700/80 rounded-lg px-2 py-0.5 text-slate-800 dark:text-slate-100 focus:outline-hidden focus:ring-1 focus:ring-blue-500 w-32"
             />
           )}
 
           {/* Color Selector Dropdown */}
-          <div className="flex items-center gap-1 bg-white border border-slate-200 rounded-lg px-2 py-0.5 shadow-2xs">
+          <div className="flex items-center gap-1 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700/80 rounded-lg px-2 py-0.5 shadow-2xs">
             <Palette className="w-3 h-3 text-slate-400 shrink-0" />
             <select
               value={colorDesc}
               onChange={(e) => handleColorToggle(e.target.value)}
-              className="text-xs text-slate-700 bg-transparent border-0 focus:outline-hidden cursor-pointer pr-0.5"
+              className="text-xs text-slate-700 dark:text-slate-200 bg-transparent border-0 focus:outline-hidden cursor-pointer pr-0.5"
             >
               <option value="">رنگ...</option>
               {COLOR_PRESETS.map((col) => (
@@ -440,11 +440,11 @@ export const IranPlatePicker: React.FC<IranPlatePickerProps> = ({
               emitFormattedValue(vehicleType, part1, letter, part2, iranCode, colorDesc, customVehicleType);
             }
           }}
-          className="text-[11px] text-slate-600 hover:text-blue-700 font-medium flex items-center gap-1 cursor-pointer bg-white px-2 py-0.5 rounded-lg border border-slate-200 hover:border-blue-300 transition-all shadow-2xs shrink-0"
+          className="text-[11px] text-slate-600 dark:text-slate-300 hover:text-blue-700 dark:hover:text-blue-300 font-medium flex items-center gap-1 cursor-pointer bg-white dark:bg-slate-900 px-2 py-0.5 rounded-lg border border-slate-200 dark:border-slate-700/80 hover:border-blue-300 dark:hover:border-blue-700 transition-all shadow-2xs shrink-0"
         >
           {isFreeText ? (
             <>
-              <Sparkles className="w-3 h-3 text-blue-600" />
+              <Sparkles className="w-3 h-3 text-blue-600 dark:text-blue-400" />
               <span>پلاک‌ساز گرافیکی</span>
             </>
           ) : (
@@ -467,7 +467,7 @@ export const IranPlatePicker: React.FC<IranPlatePickerProps> = ({
               onChange(e.target.value);
             }}
             placeholder={placeholder || "مثال: وانت نیسان آبی - پلاک ۲۴ ع ۵۶۷ ایران ۶۸"}
-            className="w-full px-3 py-1.5 bg-white border border-slate-300 rounded-lg focus:outline-hidden focus:ring-1 focus:ring-blue-500 text-xs font-medium text-slate-900 shadow-2xs"
+            className="w-full px-3 py-1.5 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-600 rounded-lg focus:outline-hidden focus:ring-1 focus:ring-blue-500 text-xs font-medium text-slate-900 dark:text-slate-100 shadow-2xs"
           />
         </div>
       ) : (
@@ -478,8 +478,8 @@ export const IranPlatePicker: React.FC<IranPlatePickerProps> = ({
             <div 
               className={`w-full max-w-[320px] sm:max-w-[340px] h-[44px] rounded-lg border-2 border-slate-900 shadow-2xs flex items-stretch select-none transition-all ${
                 isYellowPlate 
-                  ? 'bg-amber-400 text-slate-950 ring-1 ring-amber-500/40' 
-                  : 'bg-white text-slate-900'
+                  ? 'bg-amber-400 text-slate-950 dark:text-slate-50 ring-1 ring-amber-500/40' 
+                  : 'bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100'
               }`}
               dir="ltr"
             >
@@ -488,7 +488,7 @@ export const IranPlatePicker: React.FC<IranPlatePickerProps> = ({
                 {/* Miniature Iranian Flag */}
                 <div className="w-4 h-2.5 rounded-[1px] overflow-hidden flex flex-col border border-white/50 shadow-2xs">
                   <div className="bg-emerald-600 h-1/3 w-full" />
-                  <div className="bg-white h-1/3 w-full flex items-center justify-center">
+                  <div className="bg-white dark:bg-slate-900 h-1/3 w-full flex items-center justify-center">
                     <div className="w-0.5 h-0.5 bg-red-600 rounded-full" />
                   </div>
                   <div className="bg-rose-600 h-1/3 w-full" />
@@ -513,8 +513,8 @@ export const IranPlatePicker: React.FC<IranPlatePickerProps> = ({
                   onChange={(e) => handlePart1Change(e.target.value)}
                   className={`w-8 sm:w-9 h-7 rounded text-center font-['Vazirmatn'] font-black text-base sm:text-lg border focus:outline-hidden focus:ring-1 focus:ring-blue-600 shadow-inner ${
                     isYellowPlate 
-                      ? 'bg-amber-300/80 border-amber-600/80 text-slate-950 placeholder:text-amber-700/40' 
-                      : 'bg-slate-50 border-slate-300 text-slate-900 placeholder:text-slate-300'
+                      ? 'bg-amber-300/80 border-amber-600/80 text-slate-950 dark:text-slate-50 placeholder:text-amber-700/40' 
+                      : 'bg-slate-50 dark:bg-slate-800/70 border-slate-300 dark:border-slate-600 text-slate-900 dark:text-slate-100 placeholder:text-slate-300'
                   }`}
                   title="دو رقم اول پلاک"
                 />
@@ -526,8 +526,8 @@ export const IranPlatePicker: React.FC<IranPlatePickerProps> = ({
                     onChange={(e) => handleLetterChange(e.target.value)}
                     className={`h-7 px-1.5 rounded text-center font-['Vazirmatn'] font-black text-sm sm:text-base border focus:outline-hidden focus:ring-1 focus:ring-blue-600 shadow-inner cursor-pointer appearance-none ${
                       isYellowPlate 
-                        ? 'bg-amber-300/90 border-amber-600/90 text-slate-950' 
-                        : 'bg-slate-50 border-slate-300 text-slate-900'
+                        ? 'bg-amber-300/90 border-amber-600/90 text-slate-950 dark:text-slate-50' 
+                        : 'bg-slate-50 dark:bg-slate-800/70 border-slate-300 dark:border-slate-600 text-slate-900 dark:text-slate-100'
                     }`}
                     dir="rtl"
                     title="حرف الفبای پلاک (ع برای باربری و عمومی)"
@@ -551,8 +551,8 @@ export const IranPlatePicker: React.FC<IranPlatePickerProps> = ({
                   onChange={(e) => handlePart2Change(e.target.value)}
                   className={`w-11 sm:w-12 h-7 rounded text-center font-['Vazirmatn'] font-black text-base sm:text-lg border focus:outline-hidden focus:ring-1 focus:ring-blue-600 shadow-inner ${
                     isYellowPlate 
-                      ? 'bg-amber-300/80 border-amber-600/80 text-slate-950 placeholder:text-amber-700/40' 
-                      : 'bg-slate-50 border-slate-300 text-slate-900 placeholder:text-slate-300'
+                      ? 'bg-amber-300/80 border-amber-600/80 text-slate-950 dark:text-slate-50 placeholder:text-amber-700/40' 
+                      : 'bg-slate-50 dark:bg-slate-800/70 border-slate-300 dark:border-slate-600 text-slate-900 dark:text-slate-100 placeholder:text-slate-300'
                   }`}
                   title="سه رقم وسط پلاک"
                 />
@@ -563,7 +563,7 @@ export const IranPlatePicker: React.FC<IranPlatePickerProps> = ({
 
               {/* Right Side: IRAN Code Section */}
               <div className="w-11 sm:w-12 rounded-r-[6px] flex flex-col items-center justify-center py-0.5 px-0.5 shrink-0 select-none" dir="rtl">
-                <span className="text-[8px] font-black text-slate-800 leading-none mb-0.5">
+                <span className="text-[8px] font-black text-slate-800 dark:text-slate-100 leading-none mb-0.5">
                   ایران
                 </span>
                 <input
@@ -576,8 +576,8 @@ export const IranPlatePicker: React.FC<IranPlatePickerProps> = ({
                   onChange={(e) => handleIranCodeChange(e.target.value)}
                   className={`w-8 sm:w-9 h-6 rounded text-center font-['Vazirmatn'] font-black text-xs sm:text-sm border focus:outline-hidden focus:ring-1 focus:ring-blue-600 shadow-inner ${
                     isYellowPlate 
-                      ? 'bg-amber-300/80 border-amber-600/80 text-slate-950 placeholder:text-amber-700/40' 
-                      : 'bg-slate-50 border-slate-300 text-slate-900 placeholder:text-slate-300'
+                      ? 'bg-amber-300/80 border-amber-600/80 text-slate-950 dark:text-slate-50 placeholder:text-amber-700/40' 
+                      : 'bg-slate-50 dark:bg-slate-800/70 border-slate-300 dark:border-slate-600 text-slate-900 dark:text-slate-100 placeholder:text-slate-300'
                   }`}
                   title="کد ۲ رقمی استان (مثلاً ۶۸ برای البرز، ۱۱ برای تهران)"
                 />
@@ -592,8 +592,8 @@ export const IranPlatePicker: React.FC<IranPlatePickerProps> = ({
                 onClick={() => handleLetterChange('ع')}
                 className={`text-[10px] px-2 py-1 rounded-lg border font-bold transition-all cursor-pointer ${
                   letter === 'ع' 
-                    ? 'bg-amber-400 text-slate-950 border-amber-500 font-black' 
-                    : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-50'
+                    ? 'bg-amber-400 text-slate-950 dark:text-slate-50 border-amber-500 font-black' 
+                    : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 border-slate-200 dark:border-slate-700/80 hover:bg-slate-50 dark:hover:bg-slate-800/70'
                 }`}
                 title="پلاک باری و عمومی"
               >
@@ -608,7 +608,7 @@ export const IranPlatePicker: React.FC<IranPlatePickerProps> = ({
                   className={`text-[10px] px-2 py-1 rounded-lg border font-semibold transition-all cursor-pointer flex items-center gap-0.5 ${
                     showCityPicker
                       ? 'bg-blue-600 text-white border-blue-600'
-                      : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-50'
+                      : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 border-slate-200 dark:border-slate-700/80 hover:bg-slate-50 dark:hover:bg-slate-800/70'
                   }`}
                 >
                   <MapPin className="w-2.5 h-2.5 text-blue-500" />
@@ -617,13 +617,13 @@ export const IranPlatePicker: React.FC<IranPlatePickerProps> = ({
 
                 {/* Popover of Quick Cities */}
                 {showCityPicker && (
-                  <div className="absolute left-0 sm:right-0 sm:left-auto top-full mt-1 w-60 bg-white border border-slate-300 rounded-xl shadow-xl z-30 p-2 space-y-1.5 animate-fadeIn">
-                    <div className="flex items-center justify-between pb-1 border-b border-slate-100">
-                      <span className="text-[10px] font-bold text-slate-700">کدهای پرکاربرد:</span>
+                  <div className="absolute left-0 sm:right-0 sm:left-auto top-full mt-1 w-60 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-600 rounded-xl shadow-xl z-30 p-2 space-y-1.5 animate-fadeIn">
+                    <div className="flex items-center justify-between pb-1 border-b border-slate-100 dark:border-slate-800">
+                      <span className="text-[10px] font-bold text-slate-700 dark:text-slate-200">کدهای پرکاربرد:</span>
                       <button
                         type="button"
                         onClick={() => setShowCityPicker(false)}
-                        className="text-slate-400 hover:text-slate-700 p-0.5 cursor-pointer"
+                        className="text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 p-0.5 cursor-pointer"
                       >
                         <X className="w-3 h-3" />
                       </button>
@@ -640,21 +640,21 @@ export const IranPlatePicker: React.FC<IranPlatePickerProps> = ({
                           className={`text-right px-1.5 py-0.5 rounded text-[10px] font-medium transition-all cursor-pointer ${
                             iranCode === pic.code
                               ? 'bg-blue-600 text-white font-bold'
-                              : 'hover:bg-slate-100 text-slate-700'
+                              : 'hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200'
                           }`}
                         >
                           {pic.label}
                         </button>
                       ))}
                     </div>
-                    <div className="pt-1 border-t border-slate-100">
+                    <div className="pt-1 border-t border-slate-100 dark:border-slate-800">
                       <select
                         value={iranCode}
                         onChange={(e) => {
                           handleIranCodeChange(e.target.value);
                           setShowCityPicker(false);
                         }}
-                        className="w-full text-[10px] font-medium text-slate-700 bg-slate-50 border border-slate-200 rounded p-1"
+                        className="w-full text-[10px] font-medium text-slate-700 dark:text-slate-200 bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700/80 rounded p-1"
                       >
                         <option value="">سایر شهرها...</option>
                         {ALL_IRAN_CODES.map((c) => (
@@ -690,7 +690,7 @@ export const MiniIranPlate: React.FC<{ plateInfo: string; hideType?: boolean }> 
   const parsed = parseVehicleInfo(plateInfo);
   if (!parsed || parsed.isFreeText || !parsed.part1 || !parsed.letter || !parsed.part2 || !parsed.iranCode) {
     return (
-      <span className="font-bold text-slate-900 bg-slate-100 px-2 py-0.5 rounded border border-slate-300 font-['Vazirmatn'] text-[11px]">
+      <span className="font-bold text-slate-900 dark:text-slate-100 bg-slate-100 dark:bg-slate-800 px-2 py-0.5 rounded border border-slate-300 dark:border-slate-600 font-['Vazirmatn'] text-[11px]">
         {plateInfo}
       </span>
     );
@@ -702,15 +702,15 @@ export const MiniIranPlate: React.FC<{ plateInfo: string; hideType?: boolean }> 
   return (
     <div className="inline-flex items-center gap-1.5 flex-wrap">
       {!hideType && (displayTypeLabel || parsed.colorDesc) && (
-        <span className="text-[11px] font-bold text-slate-800">
+        <span className="text-[11px] font-bold text-slate-800 dark:text-slate-100">
           {displayTypeLabel}
           {parsed.colorDesc ? `${displayTypeLabel ? ' ' : ''}(${parsed.colorDesc})` : ''}:
         </span>
       )}
       <div 
         dir="ltr"
-        className={`inline-flex items-stretch border border-slate-900 rounded-sm overflow-hidden text-slate-950 font-black shadow-2xs select-none ${
-          isYellow ? 'bg-amber-300' : 'bg-white'
+        className={`inline-flex items-stretch border border-slate-900 rounded-sm overflow-hidden text-slate-950 dark:text-slate-50 font-black shadow-2xs select-none ${
+          isYellow ? 'bg-amber-300' : 'bg-white dark:bg-slate-900'
         }`}
         style={{ height: '22px' }}
       >
@@ -718,7 +718,7 @@ export const MiniIranPlate: React.FC<{ plateInfo: string; hideType?: boolean }> 
         <div className="bg-[#003399] text-white w-3.5 flex flex-col items-center justify-between py-0.5 px-0.5 shrink-0">
           <div className="w-2 h-1 flex flex-col justify-between">
             <span className="h-[0.5px] bg-[#239f40] w-full block"></span>
-            <span className="h-[0.5px] bg-white w-full block"></span>
+            <span className="h-[0.5px] bg-white dark:bg-slate-900 w-full block"></span>
             <span className="h-[0.5px] bg-[#da0000] w-full block"></span>
           </div>
           <span className="text-[5px] font-sans font-bold leading-none">IR</span>
@@ -740,9 +740,9 @@ export const MiniIranPlate: React.FC<{ plateInfo: string; hideType?: boolean }> 
         </div>
 
         {/* Iran code */}
-        <div className="border-r border-slate-900 bg-slate-50/70 px-1 flex flex-col items-center justify-center leading-none">
-          <span className="text-[5px] text-slate-600 font-bold">ایران</span>
-          <span className="font-['Vazirmatn'] text-[10px] font-black text-slate-950">
+        <div className="border-r border-slate-900 bg-slate-50/70 dark:bg-slate-800/60 px-1 flex flex-col items-center justify-center leading-none">
+          <span className="text-[5px] text-slate-600 dark:text-slate-300 font-bold">ایران</span>
+          <span className="font-['Vazirmatn'] text-[10px] font-black text-slate-950 dark:text-slate-50">
             {toPersianDigits(parsed.iranCode)}
           </span>
         </div>

@@ -70,8 +70,10 @@ import { MessagesCenter, ComposeRequestState } from './components/MessagesCenter
 import { LoginMessagesModal } from './components/LoginMessagesModal';
 import { CheckCircle2, ShieldAlert } from 'lucide-react';
 import { isPureServiceInvoice, hasPhysicalGoods, isServiceItem } from './utils/serviceHelper';
+import { useTheme } from './utils/theme';
 
 export default function App() {
+  useTheme();
   // Detection for Public Customer Web Invoice view (/v/:token or ?v=:token or #/v/:token)
   const detectPublicToken = (): string | null => {
     if (typeof window === 'undefined') return null;
@@ -2968,7 +2970,7 @@ export default function App() {
   }
 
   return (
-    <div className="min-h-screen bg-slate-100/70 text-slate-800 flex flex-row selection:bg-emerald-500 selection:text-white">
+    <div className="min-h-screen bg-slate-100/70 dark:bg-slate-950 text-slate-800 dark:text-slate-100 flex flex-row selection:bg-emerald-500 selection:text-white transition-colors duration-200">
       {/* Toast Notification */}
       {toastMessage && (
         <div className="no-print fixed bottom-20 sm:bottom-6 right-4 sm:right-6 z-50 flex items-center gap-2.5 bg-slate-900 text-white text-xs font-semibold px-4 py-3 rounded-xl shadow-xl border border-slate-700 animate-bounce max-w-[90vw]">
@@ -3351,15 +3353,15 @@ export default function App() {
 
         {/* Fallback unauthorized notice if a tab is not permitted for this user */}
         {!isTabPermitted(activeTab, currentUser, settings) && (
-          <div className="bg-white rounded-2xl p-8 border border-amber-200/90 shadow-sm text-center max-w-lg mx-auto my-12">
-            <div className="w-14 h-14 rounded-2xl bg-amber-100 text-amber-700 flex items-center justify-center mx-auto mb-4">
+          <div className="bg-white dark:bg-slate-900 rounded-2xl p-8 border border-amber-200/90 dark:border-amber-800/60 shadow-sm text-center max-w-lg mx-auto my-12">
+            <div className="w-14 h-14 rounded-2xl bg-amber-100 dark:bg-amber-950/60 text-amber-700 dark:text-amber-300 flex items-center justify-center mx-auto mb-4">
               <ShieldAlert className="w-8 h-8" />
             </div>
-            <h2 className="text-base font-bold text-slate-900 mb-1.5">
+            <h2 className="text-base font-bold text-slate-900 dark:text-slate-100 mb-1.5">
               عدم دسترسی به این بخش از سیستم
             </h2>
-            <p className="text-xs text-slate-500 leading-relaxed mb-6">
-              سمت شما در سیستم «<b className="text-slate-800">{currentUser.roleTitle || currentUser.role}</b>» است و دسترسی لازم برای این صفحه تعریف نشده است.
+            <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed mb-6">
+              سمت شما در سیستم «<b className="text-slate-800 dark:text-slate-200">{currentUser.roleTitle || currentUser.role}</b>» است و دسترسی لازم برای این صفحه تعریف نشده است.
             </p>
             <button
               type="button"

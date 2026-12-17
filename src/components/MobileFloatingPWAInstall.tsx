@@ -183,57 +183,57 @@ export const MobileFloatingPWAInstall: React.FC = () => {
 
       {/* Guided Install Modal for iOS & General Browsers */}
       {showGuideModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-xs p-4 animate-in fade-in duration-200">
-          <div className="bg-white rounded-3xl max-w-md w-full p-5 sm:p-6 shadow-2xl border border-slate-100 text-slate-800 relative">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/65 backdrop-blur-xs p-4 animate-in fade-in duration-200">
+          <div className="bg-white dark:bg-slate-900 rounded-3xl max-w-md w-full p-5 sm:p-6 shadow-2xl border border-slate-100 dark:border-slate-800 text-slate-800 dark:text-slate-100 relative">
             <button
               type="button"
               id="close-pwa-guide-modal-btn"
               onClick={() => setShowGuideModal(false)}
-              className="absolute top-4 left-4 p-2 text-slate-400 hover:text-slate-600 rounded-full hover:bg-slate-100 transition-colors cursor-pointer"
+              className="absolute top-4 left-4 p-2 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 rounded-full hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer"
             >
               <X className="w-5 h-5" />
             </button>
 
             <div className="flex items-center gap-3 mb-4">
-              <div className="w-12 h-12 rounded-2xl bg-emerald-600 flex items-center justify-center text-white shadow-md shadow-emerald-200 shrink-0">
+              <div className="w-12 h-12 rounded-2xl bg-emerald-600 flex items-center justify-center text-white shadow-md shadow-emerald-200 dark:shadow-emerald-950/50 shrink-0">
                 <Smartphone className="w-6 h-6" />
               </div>
               <div>
-                <h3 className="text-base sm:text-lg font-bold text-slate-900">
+                <h3 className="text-base sm:text-lg font-bold text-slate-900 dark:text-slate-100">
                   راهنمای نصب برنامه روی گوشی
                 </h3>
-                <p className="text-xs text-slate-500 mt-0.5">
+                <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
                   استفاده تمام‌صفحه و سریع مانند اپلیکیشن‌های بومی
                 </p>
               </div>
             </div>
 
             {isIOS ? (
-              <div className="space-y-4 my-5 bg-slate-50 p-4 rounded-2xl border border-slate-200 text-sm">
-                <div className="text-xs font-semibold text-emerald-800 bg-emerald-100 px-2.5 py-1 rounded-md inline-block">
+              <div className="space-y-4 my-5 bg-slate-50 dark:bg-slate-800/70 p-4 rounded-2xl border border-slate-200 dark:border-slate-700 text-sm">
+                <div className="text-xs font-semibold text-emerald-800 dark:text-emerald-300 bg-emerald-100 dark:bg-emerald-950/70 px-2.5 py-1 rounded-md inline-block">
                   مخصوص مرورگر Safari در گوشی‌های آیفون (iOS):
                 </div>
                 <div className="flex items-start gap-3">
-                  <div className="w-6 h-6 rounded-full bg-slate-200 text-slate-700 font-bold flex items-center justify-center shrink-0 text-xs">
+                  <div className="w-6 h-6 rounded-full bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-200 font-bold flex items-center justify-center shrink-0 text-xs">
                     ۱
                   </div>
                   <div>
                     در نوار پایین مرورگر سافاری روی آیکون <strong>اشتراک‌گذاری (Share)</strong>{' '}
-                    <Share2 className="w-4 h-4 inline text-blue-600 mx-1" /> ضربه بزنید.
+                    <Share2 className="w-4 h-4 inline text-blue-600 dark:text-blue-400 mx-1" /> ضربه بزنید.
                   </div>
                 </div>
                 <div className="flex items-start gap-3">
-                  <div className="w-6 h-6 rounded-full bg-slate-200 text-slate-700 font-bold flex items-center justify-center shrink-0 text-xs">
+                  <div className="w-6 h-6 rounded-full bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-200 font-bold flex items-center justify-center shrink-0 text-xs">
                     ۲
                   </div>
                   <div>
                     صفحه را کمی به پایین اسکرول کرده و گزینه{' '}
                     <strong>افزودن به صفحه اصلی (Add to Home Screen)</strong>{' '}
-                    <PlusSquare className="w-4 h-4 inline text-slate-700 mx-1" /> را لمس کنید.
+                    <PlusSquare className="w-4 h-4 inline text-slate-700 dark:text-slate-300 mx-1" /> را لمس کنید.
                   </div>
                 </div>
                 <div className="flex items-start gap-3">
-                  <div className="w-6 h-6 rounded-full bg-slate-200 text-slate-700 font-bold flex items-center justify-center shrink-0 text-xs">
+                  <div className="w-6 h-6 rounded-full bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-200 font-bold flex items-center justify-center shrink-0 text-xs">
                     ۳
                   </div>
                   <div>
@@ -242,12 +242,12 @@ export const MobileFloatingPWAInstall: React.FC = () => {
                 </div>
               </div>
             ) : (
-              <div className="space-y-4 my-5 bg-slate-50 p-4 rounded-2xl border border-slate-200 text-sm">
-                <div className="text-xs font-semibold text-emerald-800 bg-emerald-100 px-2.5 py-1 rounded-md inline-block">
+              <div className="space-y-4 my-5 bg-slate-50 dark:bg-slate-800/70 p-4 rounded-2xl border border-slate-200 dark:border-slate-700 text-sm">
+                <div className="text-xs font-semibold text-emerald-800 dark:text-emerald-300 bg-emerald-100 dark:bg-emerald-950/70 px-2.5 py-1 rounded-md inline-block">
                   مخصوص مرورگرهای کروم و سامسونگ در گوشی‌های اندروید:
                 </div>
                 <div className="flex items-start gap-3">
-                  <div className="w-6 h-6 rounded-full bg-slate-200 text-slate-700 font-bold flex items-center justify-center shrink-0 text-xs">
+                  <div className="w-6 h-6 rounded-full bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-200 font-bold flex items-center justify-center shrink-0 text-xs">
                     ۱
                   </div>
                   <div>
@@ -255,7 +255,7 @@ export const MobileFloatingPWAInstall: React.FC = () => {
                   </div>
                 </div>
                 <div className="flex items-start gap-3">
-                  <div className="w-6 h-6 rounded-full bg-slate-200 text-slate-700 font-bold flex items-center justify-center shrink-0 text-xs">
+                  <div className="w-6 h-6 rounded-full bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-200 font-bold flex items-center justify-center shrink-0 text-xs">
                     ۲
                   </div>
                   <div>
@@ -263,7 +263,7 @@ export const MobileFloatingPWAInstall: React.FC = () => {
                   </div>
                 </div>
                 <div className="flex items-start gap-3">
-                  <div className="w-6 h-6 rounded-full bg-slate-200 text-slate-700 font-bold flex items-center justify-center shrink-0 text-xs">
+                  <div className="w-6 h-6 rounded-full bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-200 font-bold flex items-center justify-center shrink-0 text-xs">
                     ۳
                   </div>
                   <div>
@@ -273,13 +273,13 @@ export const MobileFloatingPWAInstall: React.FC = () => {
               </div>
             )}
 
-            <div className="grid grid-cols-2 gap-2 my-4 text-xs text-slate-600">
-              <div className="flex items-center gap-1.5 p-2 rounded-xl bg-slate-50">
-                <CheckCircle className="w-4 h-4 text-emerald-600 shrink-0" />
+            <div className="grid grid-cols-2 gap-2 my-4 text-xs text-slate-600 dark:text-slate-300">
+              <div className="flex items-center gap-1.5 p-2 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-transparent dark:border-slate-700/60">
+                <CheckCircle className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0" />
                 <span>اجرای سریع و تمام‌صفحه</span>
               </div>
-              <div className="flex items-center gap-1.5 p-2 rounded-xl bg-slate-50">
-                <Zap className="w-4 h-4 text-amber-500 shrink-0" />
+              <div className="flex items-center gap-1.5 p-2 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-transparent dark:border-slate-700/60">
+                <Zap className="w-4 h-4 text-amber-500 dark:text-amber-400 shrink-0" />
                 <span>کارکرد آفلاین و بدون قطعی</span>
               </div>
             </div>
@@ -288,7 +288,7 @@ export const MobileFloatingPWAInstall: React.FC = () => {
               type="button"
               id="confirm-pwa-guide-btn"
               onClick={() => setShowGuideModal(false)}
-              className="w-full py-2.5 rounded-xl bg-slate-900 text-white font-bold text-sm hover:bg-slate-800 transition-colors cursor-pointer"
+              className="w-full py-2.5 rounded-xl bg-slate-900 dark:bg-emerald-600 text-white font-bold text-sm hover:bg-slate-800 dark:hover:bg-emerald-500 transition-colors cursor-pointer"
             >
               متوجه شدم
             </button>

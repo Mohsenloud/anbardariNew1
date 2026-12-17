@@ -186,15 +186,15 @@ export const DirectTransfersList: React.FC<DirectTransfersListProps> = ({
   const getTypeInfo = (type: DirectTransferType) => {
     switch (type) {
       case 'repair':
-        return { label: 'تعمیرات و سرویس', textClass: 'text-amber-700' };
+        return { label: 'تعمیرات و سرویس', textClass: 'text-amber-700 dark:text-amber-300' };
       case 'temporary_loan':
-        return { label: 'امانی و تست', textClass: 'text-blue-700' };
+        return { label: 'امانی و تست', textClass: 'text-blue-700 dark:text-blue-300' };
       case 'internal_use':
-        return { label: 'مصرف کارگاه', textClass: 'text-slate-600' };
+        return { label: 'مصرف کارگاه', textClass: 'text-slate-600 dark:text-slate-300' };
       case 'sample':
-        return { label: 'نمونه و دمو', textClass: 'text-purple-700' };
+        return { label: 'نمونه و دمو', textClass: 'text-purple-700 dark:text-purple-300' };
       default:
-        return { label: 'خروج مستقیم', textClass: 'text-slate-600' };
+        return { label: 'خروج مستقیم', textClass: 'text-slate-600 dark:text-slate-300' };
     }
   };
 
@@ -204,25 +204,25 @@ export const DirectTransfersList: React.FC<DirectTransfersListProps> = ({
         return {
           label: 'بیرون از انبار',
           dotClass: 'bg-amber-500',
-          textClass: 'text-amber-800 font-bold',
+          textClass: 'text-amber-800 dark:text-amber-300 font-bold',
         };
       case 'partially_returned':
         return {
           label: 'بخشی بازگشته',
           dotClass: 'bg-indigo-500',
-          textClass: 'text-indigo-800 font-bold',
+          textClass: 'text-indigo-800 dark:text-indigo-300 font-bold',
         };
       case 'returned':
         return {
           label: 'بازگشته کامل',
           dotClass: 'bg-emerald-500',
-          textClass: 'text-emerald-800 font-bold',
+          textClass: 'text-emerald-800 dark:text-emerald-300 font-bold',
         };
       case 'completed_no_return':
         return {
           label: 'مختومه (بدون بازگشت)',
           dotClass: 'bg-slate-400',
-          textClass: 'text-slate-600 font-medium',
+          textClass: 'text-slate-600 dark:text-slate-300 font-medium',
         };
     }
   };
@@ -259,19 +259,19 @@ export const DirectTransfersList: React.FC<DirectTransfersListProps> = ({
           onClick={() => setStatusFilter('all')}
           className={`p-3.5 rounded-2xl border text-right transition-all cursor-pointer flex items-center gap-3 ${
             statusFilter === 'all'
-              ? 'bg-slate-900 text-white border-slate-900 shadow-xs'
-              : 'bg-white text-slate-800 border-slate-200 hover:border-slate-300'
+              ? 'bg-slate-900 dark:bg-slate-800 text-white border-slate-900 shadow-xs'
+              : 'bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100 border-slate-200 dark:border-slate-700/80 hover:border-slate-300'
           }`}
         >
           <div
             className={`w-9 h-9 rounded-xl flex items-center justify-center shrink-0 ${
-              statusFilter === 'all' ? 'bg-white/15 text-white' : 'bg-slate-100 text-slate-600'
+              statusFilter === 'all' ? 'bg-white/15 text-white' : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300'
             }`}
           >
             <ArrowLeftRight className="w-4 h-4" />
           </div>
           <div className="min-w-0">
-            <div className={`text-[11px] font-medium ${statusFilter === 'all' ? 'text-slate-300' : 'text-slate-500'}`}>
+            <div className={`text-[11px] font-medium ${statusFilter === 'all' ? 'text-slate-300' : 'text-slate-500 dark:text-slate-400'}`}>
               کل برگه‌ها
             </div>
             <div className="text-base font-black font-mono mt-0.5">
@@ -286,18 +286,18 @@ export const DirectTransfersList: React.FC<DirectTransfersListProps> = ({
           className={`p-3.5 rounded-2xl border text-right transition-all cursor-pointer flex items-center gap-3 ${
             statusFilter === 'active'
               ? 'bg-amber-600 text-white border-amber-600 shadow-xs'
-              : 'bg-white text-slate-800 border-slate-200 hover:border-amber-300'
+              : 'bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100 border-slate-200 dark:border-slate-700/80 hover:border-amber-300 dark:hover:border-amber-700'
           }`}
         >
           <div
             className={`w-9 h-9 rounded-xl flex items-center justify-center shrink-0 ${
-              statusFilter === 'active' ? 'bg-white/20 text-white' : 'bg-amber-50 text-amber-600'
+              statusFilter === 'active' ? 'bg-white/20 text-white' : 'bg-amber-50 dark:bg-amber-950/50 text-amber-600 dark:text-amber-400'
             }`}
           >
             <Clock className="w-4 h-4" />
           </div>
           <div className="min-w-0">
-            <div className={`text-[11px] font-bold ${statusFilter === 'active' ? 'text-amber-100' : 'text-slate-600'}`}>
+            <div className={`text-[11px] font-bold ${statusFilter === 'active' ? 'text-amber-100' : 'text-slate-600 dark:text-slate-300'}`}>
               بیرون انبار (در جریان)
             </div>
             <div className="text-base font-black font-mono mt-0.5 flex items-baseline gap-1.5">
@@ -316,8 +316,8 @@ export const DirectTransfersList: React.FC<DirectTransfersListProps> = ({
             statusFilter === 'overdue'
               ? 'bg-rose-600 text-white border-rose-600 shadow-xs'
               : stats.overdueCount > 0
-              ? 'bg-rose-50/60 text-rose-900 border-rose-200 hover:border-rose-300'
-              : 'bg-white text-slate-800 border-slate-200 hover:border-slate-300'
+              ? 'bg-rose-50/60 dark:bg-rose-950/40 text-rose-900 dark:text-rose-200 border-rose-200 dark:border-rose-800/70 hover:border-rose-300 dark:hover:border-rose-700'
+              : 'bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100 border-slate-200 dark:border-slate-700/80 hover:border-slate-300'
           }`}
         >
           <div
@@ -325,8 +325,8 @@ export const DirectTransfersList: React.FC<DirectTransfersListProps> = ({
               statusFilter === 'overdue'
                 ? 'bg-white/20 text-white'
                 : stats.overdueCount > 0
-                ? 'bg-rose-100 text-rose-600'
-                : 'bg-slate-100 text-slate-500'
+                ? 'bg-rose-100 dark:bg-rose-950/70 text-rose-600 dark:text-rose-400'
+                : 'bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400'
             }`}
           >
             <AlertTriangle className="w-4 h-4" />
@@ -337,8 +337,8 @@ export const DirectTransfersList: React.FC<DirectTransfersListProps> = ({
                 statusFilter === 'overdue'
                   ? 'text-rose-100'
                   : stats.overdueCount > 0
-                  ? 'text-rose-700'
-                  : 'text-slate-500'
+                  ? 'text-rose-700 dark:text-rose-300'
+                  : 'text-slate-500 dark:text-slate-400'
               }`}
             >
               گذشته از موعد
@@ -355,20 +355,20 @@ export const DirectTransfersList: React.FC<DirectTransfersListProps> = ({
           className={`p-3.5 rounded-2xl border text-right transition-all cursor-pointer flex items-center gap-3 ${
             statusFilter === 'returned'
               ? 'bg-emerald-600 text-white border-emerald-600 shadow-xs'
-              : 'bg-white text-slate-800 border-slate-200 hover:border-emerald-300'
+              : 'bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100 border-slate-200 dark:border-slate-700/80 hover:border-emerald-300 dark:hover:border-emerald-700'
           }`}
         >
           <div
             className={`w-9 h-9 rounded-xl flex items-center justify-center shrink-0 ${
               statusFilter === 'returned'
                 ? 'bg-white/20 text-white'
-                : 'bg-emerald-50 text-emerald-600'
+                : 'bg-emerald-50 dark:bg-emerald-950/50 text-emerald-600 dark:text-emerald-400'
             }`}
           >
             <CheckCircle2 className="w-4 h-4" />
           </div>
           <div className="min-w-0">
-            <div className={`text-[11px] font-bold ${statusFilter === 'returned' ? 'text-emerald-100' : 'text-slate-600'}`}>
+            <div className={`text-[11px] font-bold ${statusFilter === 'returned' ? 'text-emerald-100' : 'text-slate-600 dark:text-slate-300'}`}>
               بازگشته کامل
             </div>
             <div className="text-base font-black font-mono mt-0.5">
@@ -385,14 +385,14 @@ export const DirectTransfersList: React.FC<DirectTransfersListProps> = ({
           className={`col-span-2 sm:col-span-1 p-3.5 rounded-2xl border text-right transition-all cursor-pointer flex items-center gap-3 ${
             statusFilter === 'completed_no_return'
               ? 'bg-slate-700 text-white border-slate-700 shadow-xs'
-              : 'bg-white text-slate-800 border-slate-200 hover:border-slate-300'
+              : 'bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100 border-slate-200 dark:border-slate-700/80 hover:border-slate-300'
           }`}
         >
           <div
             className={`w-9 h-9 rounded-xl flex items-center justify-center shrink-0 ${
               statusFilter === 'completed_no_return'
                 ? 'bg-white/15 text-white'
-                : 'bg-slate-100 text-slate-600'
+                : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300'
             }`}
           >
             <Package className="w-4 h-4" />
@@ -400,7 +400,7 @@ export const DirectTransfersList: React.FC<DirectTransfersListProps> = ({
           <div className="min-w-0">
             <div
               className={`text-[11px] font-medium ${
-                statusFilter === 'completed_no_return' ? 'text-slate-200' : 'text-slate-500'
+                statusFilter === 'completed_no_return' ? 'text-slate-200' : 'text-slate-500 dark:text-slate-400'
               }`}
             >
               مصرف / مختومه
@@ -413,9 +413,9 @@ export const DirectTransfersList: React.FC<DirectTransfersListProps> = ({
       </div>
 
       {/* Main Container: Unified Toolbar + Table / Mobile Cards */}
-      <div className="bg-white rounded-2xl border border-slate-200/90 shadow-xs overflow-hidden">
+      <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/90 dark:border-slate-700/80 shadow-xs overflow-hidden">
         {/* Toolbar */}
-        <div className="p-3 sm:p-4 border-b border-slate-200/80 bg-slate-50/50 space-y-3">
+        <div className="p-3 sm:p-4 border-b border-slate-200/80 dark:border-slate-700/80 bg-slate-50/50 dark:bg-slate-800/40 space-y-3">
           <div className="flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-2.5">
             {/* Search & Type Filter */}
             <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 flex-1">
@@ -426,13 +426,13 @@ export const DirectTransfersList: React.FC<DirectTransfersListProps> = ({
                   placeholder="جستجو در شماره برگه، نام کالا، سریال، گیرنده، پلاک خودرو..."
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  className="w-full bg-white border border-slate-200/90 rounded-xl pr-9 pl-8 py-2 text-xs focus:ring-2 focus:ring-amber-500/20 focus:border-amber-500 focus:outline-none transition-all"
+                  className="w-full bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-700/80 rounded-xl pr-9 pl-8 py-2 text-xs focus:ring-2 focus:ring-amber-500/20 focus:border-amber-500 focus:outline-none transition-all"
                 />
                 {searchQuery && (
                   <button
                     type="button"
                     onClick={() => setSearchQuery('')}
-                    className="absolute left-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 p-0.5 cursor-pointer"
+                    className="absolute left-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 p-0.5 cursor-pointer"
                   >
                     <X className="w-3.5 h-3.5" />
                   </button>
@@ -442,7 +442,7 @@ export const DirectTransfersList: React.FC<DirectTransfersListProps> = ({
               <select
                 value={typeFilter}
                 onChange={(e) => setTypeFilter(e.target.value as any)}
-                className="bg-white border border-slate-200/90 rounded-xl px-3 py-2 text-xs font-bold text-slate-700 focus:outline-none focus:border-amber-500 cursor-pointer"
+                className="bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-700/80 rounded-xl px-3 py-2 text-xs font-bold text-slate-700 dark:text-slate-200 focus:outline-none focus:border-amber-500 cursor-pointer"
               >
                 <option value="all">همه انواع خروج</option>
                 <option value="repair">تعمیرات و سرویس</option>
@@ -458,10 +458,10 @@ export const DirectTransfersList: React.FC<DirectTransfersListProps> = ({
                 <button
                   type="button"
                   onClick={() => exportDirectTransfersToExcel(filteredTransfers, settings.currency)}
-                  className="flex items-center justify-center gap-1.5 px-3 py-2 bg-white hover:bg-slate-100 text-slate-700 border border-slate-200/90 rounded-xl text-xs font-bold transition-all cursor-pointer"
+                  className="flex items-center justify-center gap-1.5 px-3 py-2 bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200/90 dark:border-slate-700/80 rounded-xl text-xs font-bold transition-all cursor-pointer"
                   title="دانلود فایل اکسل لیست امانی و تعمیرات"
                 >
-                  <Download className="w-3.5 h-3.5 text-emerald-600" />
+                  <Download className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
                   <span>خروجی اکسل</span>
                 </button>
               )}
@@ -483,7 +483,7 @@ export const DirectTransfersList: React.FC<DirectTransfersListProps> = ({
           </div>
 
           {/* Segmented Filter Tabs */}
-          <div className="flex items-center gap-1 p-1 bg-slate-200/60 rounded-xl overflow-x-auto no-scrollbar text-xs">
+          <div className="flex items-center gap-1 p-1 bg-slate-200/60 dark:bg-slate-700/60 rounded-xl overflow-x-auto no-scrollbar text-xs">
             {[
               { id: 'all', label: `همه (${toPersianDigits(stats.totalCount)})` },
               { id: 'active', label: `بیرون انبار (${toPersianDigits(stats.activeDispatchedCount)})` },
@@ -498,8 +498,8 @@ export const DirectTransfersList: React.FC<DirectTransfersListProps> = ({
                 onClick={() => setStatusFilter(tab.id as any)}
                 className={`px-3 py-1.5 rounded-lg font-bold whitespace-nowrap transition-all cursor-pointer ${
                   statusFilter === tab.id
-                    ? 'bg-white text-slate-900 shadow-2xs'
-                    : 'text-slate-600 hover:text-slate-900'
+                    ? 'bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 shadow-2xs'
+                    : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
                 }`}
               >
                 {tab.label}
@@ -511,10 +511,10 @@ export const DirectTransfersList: React.FC<DirectTransfersListProps> = ({
         {/* Empty State */}
         {filteredTransfers.length === 0 ? (
           <div className="p-12 text-center text-slate-400 space-y-3">
-            <div className="w-14 h-14 rounded-2xl bg-slate-100 text-slate-400 mx-auto flex items-center justify-center">
+            <div className="w-14 h-14 rounded-2xl bg-slate-100 dark:bg-slate-800 text-slate-400 mx-auto flex items-center justify-center">
               <Wrench className="w-7 h-7 stroke-1.5" />
             </div>
-            <div className="text-sm font-bold text-slate-700">
+            <div className="text-sm font-bold text-slate-700 dark:text-slate-200">
               هیچ برگه امانی یا تعمیراتی با این مشخصات یافت نشد
             </div>
             <p className="text-xs text-slate-400 max-w-md mx-auto leading-relaxed">
@@ -537,7 +537,7 @@ export const DirectTransfersList: React.FC<DirectTransfersListProps> = ({
         ) : (
           <>
             {/* Mobile View: Clean Touch Cards */}
-            <div className="block sm:hidden divide-y divide-slate-100">
+            <div className="block sm:hidden divide-y divide-slate-100 dark:divide-slate-800">
               {filteredTransfers.map((transfer) => {
                 const typeInfo = getTypeInfo(transfer.type);
                 const statusInfo = getStatusInfo(transfer.status);
@@ -554,11 +554,11 @@ export const DirectTransfersList: React.FC<DirectTransfersListProps> = ({
                   <div
                     key={transfer.id}
                     onClick={() => setDetailModalTransfer(transfer)}
-                    className="p-3.5 space-y-2.5 bg-white hover:bg-slate-50 transition-colors cursor-pointer"
+                    className="p-3.5 space-y-2.5 bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800/70 transition-colors cursor-pointer"
                   >
                     <div className="flex items-center justify-between gap-2">
                       <div className="flex items-center gap-2 text-xs">
-                        <span className="font-mono font-black text-slate-900">
+                        <span className="font-mono font-black text-slate-900 dark:text-slate-100">
                           {toPersianDigits(transfer.transferNumber)}
                         </span>
                         <span aria-hidden="true" className="text-slate-300">·</span>
@@ -571,24 +571,24 @@ export const DirectTransfersList: React.FC<DirectTransfersListProps> = ({
                       </div>
                     </div>
 
-                    <div className="font-bold text-slate-900 text-xs">{transfer.title}</div>
+                    <div className="font-bold text-slate-900 dark:text-slate-100 text-xs">{transfer.title}</div>
 
-                    <div className="flex items-center justify-between text-[11px] text-slate-500">
-                      <span>تحویل‌گیرنده: <strong className="text-slate-800">{transfer.receiverName}</strong></span>
+                    <div className="flex items-center justify-between text-[11px] text-slate-500 dark:text-slate-400">
+                      <span>تحویل‌گیرنده: <strong className="text-slate-800 dark:text-slate-100">{transfer.receiverName}</strong></span>
                       <span className="font-mono">
                         برگشتی: {toPersianDigits(totalReturned)} از {toPersianDigits(totalOut)}
                       </span>
                     </div>
 
                     {overdue && (
-                      <div className="text-[11px] text-rose-600 font-bold flex items-center gap-1">
+                      <div className="text-[11px] text-rose-600 dark:text-rose-400 font-bold flex items-center gap-1">
                         <AlertTriangle className="w-3.5 h-3.5" />
                         <span>تاخیر در بازگشت (موعد: {toPersianDigits(transfer.expectedReturnDate || '')})</span>
                       </div>
                     )}
 
                     <div
-                      className="flex items-center justify-between gap-2 pt-2 border-t border-slate-100"
+                      className="flex items-center justify-between gap-2 pt-2 border-t border-slate-100 dark:border-slate-800"
                       onClick={(e) => e.stopPropagation()}
                     >
                       <div className="flex items-center gap-1.5">
@@ -605,7 +605,7 @@ export const DirectTransfersList: React.FC<DirectTransfersListProps> = ({
                         <button
                           type="button"
                           onClick={() => setDetailModalTransfer(transfer)}
-                          className="px-2.5 py-1 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg text-[11px] font-bold flex items-center gap-1 cursor-pointer"
+                          className="px-2.5 py-1 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 rounded-lg text-[11px] font-bold flex items-center gap-1 cursor-pointer"
                         >
                           <Eye className="w-3.5 h-3.5" />
                           <span>جزئیات</span>
@@ -620,7 +620,7 @@ export const DirectTransfersList: React.FC<DirectTransfersListProps> = ({
                               setEditingTransfer(transfer);
                               setIsDispatchModalOpen(true);
                             }}
-                            className="p-1.5 text-slate-500 hover:text-amber-700 hover:bg-amber-50 rounded-lg cursor-pointer"
+                            className="p-1.5 text-slate-500 dark:text-slate-400 hover:text-amber-700 dark:hover:text-amber-300 hover:bg-amber-50 dark:hover:bg-amber-950/60 rounded-lg cursor-pointer"
                             title="ویرایش"
                           >
                             <Edit3 className="w-3.5 h-3.5" />
@@ -632,7 +632,7 @@ export const DirectTransfersList: React.FC<DirectTransfersListProps> = ({
                             setAutoExportPdf(false);
                             setPrintModalTransfer(transfer);
                           }}
-                          className="p-1.5 text-slate-500 hover:text-slate-900 hover:bg-slate-100 rounded-lg cursor-pointer"
+                          className="p-1.5 text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg cursor-pointer"
                           title="چاپ و PDF"
                         >
                           <Printer className="w-3.5 h-3.5" />
@@ -641,7 +641,7 @@ export const DirectTransfersList: React.FC<DirectTransfersListProps> = ({
                           <button
                             type="button"
                             onClick={() => setTransferToDelete(transfer)}
-                            className="p-1.5 text-slate-400 hover:text-rose-600 hover:bg-rose-50 rounded-lg cursor-pointer"
+                            className="p-1.5 text-slate-400 hover:text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/60 rounded-lg cursor-pointer"
                             title="حذف"
                           >
                             <Trash2 className="w-3.5 h-3.5" />
@@ -657,7 +657,7 @@ export const DirectTransfersList: React.FC<DirectTransfersListProps> = ({
             {/* Desktop View: Scannable Table */}
             <div className="hidden sm:block overflow-x-auto">
               <table className="w-full text-right text-xs border-collapse">
-                <thead className="bg-slate-100/80 text-slate-700 border-b border-slate-200 font-bold">
+                <thead className="bg-slate-100/80 dark:bg-slate-800/80 text-slate-700 dark:text-slate-200 border-b border-slate-200 dark:border-slate-700/80 font-bold">
                   <tr>
                     <th className="p-3">شماره و موضوع برگه</th>
                     <th className="p-3">اقلام و تجهیزات</th>
@@ -667,7 +667,7 @@ export const DirectTransfersList: React.FC<DirectTransfersListProps> = ({
                     <th className="p-3 text-center w-48">عملیات</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-100">
+                <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
                   {filteredTransfers.map((transfer) => {
                     const typeInfo = getTypeInfo(transfer.type);
                     const statusInfo = getStatusInfo(transfer.status);
@@ -693,12 +693,12 @@ export const DirectTransfersList: React.FC<DirectTransfersListProps> = ({
                       <tr
                         key={transfer.id}
                         onClick={() => setDetailModalTransfer(transfer)}
-                        className="hover:bg-slate-50/90 transition-colors cursor-pointer group"
+                        className="hover:bg-slate-50/90 dark:hover:bg-slate-800/70 transition-colors cursor-pointer group"
                       >
                         {/* 1. Number, Type & Title */}
                         <td className="p-3 align-top">
                           <div className="flex items-center gap-1.5 text-xs">
-                            <span className="font-mono font-black text-slate-900">
+                            <span className="font-mono font-black text-slate-900 dark:text-slate-100">
                               {toPersianDigits(transfer.transferNumber)}
                             </span>
                             <span aria-hidden="true" className="text-slate-300">·</span>
@@ -706,7 +706,7 @@ export const DirectTransfersList: React.FC<DirectTransfersListProps> = ({
                               {typeInfo.label}
                             </span>
                           </div>
-                          <div className="font-bold text-slate-900 mt-1">{transfer.title}</div>
+                          <div className="font-bold text-slate-900 dark:text-slate-100 mt-1">{transfer.title}</div>
                           <div className="text-[11px] text-slate-400 mt-0.5 font-mono">
                             خروج: {toPersianDigits(transfer.dispatchedAt)}
                           </div>
@@ -720,21 +720,21 @@ export const DirectTransfersList: React.FC<DirectTransfersListProps> = ({
                               return (
                                 <div key={item.id} className="text-xs">
                                   <div className="flex items-center justify-between gap-2">
-                                    <span className="font-bold text-slate-800 truncate">
+                                    <span className="font-bold text-slate-800 dark:text-slate-100 truncate">
                                       {item.productName}
                                     </span>
                                     <span
                                       className={`font-mono font-bold shrink-0 ${
-                                        isItemReturned ? 'text-emerald-700' : 'text-slate-700'
+                                        isItemReturned ? 'text-emerald-700 dark:text-emerald-300' : 'text-slate-700 dark:text-slate-200'
                                       }`}
                                     >
                                       {toPersianDigits(item.quantity)} {item.unit}
                                     </span>
                                   </div>
                                   {(item.serialNumber || item.notes) && (
-                                    <div className="text-[10px] text-slate-500 flex items-center gap-1.5 truncate">
+                                    <div className="text-[10px] text-slate-500 dark:text-slate-400 flex items-center gap-1.5 truncate">
                                       {item.serialNumber && (
-                                        <span className="font-mono text-amber-700">
+                                        <span className="font-mono text-amber-700 dark:text-amber-300">
                                           سریال: {item.serialNumber}
                                         </span>
                                       )}
@@ -758,7 +758,7 @@ export const DirectTransfersList: React.FC<DirectTransfersListProps> = ({
                         {/* 3. Receiver & Vehicle */}
                         <td className="p-3 align-top">
                           <div className="space-y-1">
-                            <div className="font-bold text-slate-900 flex items-center gap-1.5">
+                            <div className="font-bold text-slate-900 dark:text-slate-100 flex items-center gap-1.5">
                               <span>{transfer.receiverName}</span>
                               {transfer.receiverPhone && (
                                 <span className="text-[11px] text-slate-400 font-mono font-normal">
@@ -772,7 +772,7 @@ export const DirectTransfersList: React.FC<DirectTransfersListProps> = ({
                               </div>
                             )}
                             {transfer.destination && (
-                              <div className="text-[11px] text-slate-500 truncate max-w-[200px]">
+                              <div className="text-[11px] text-slate-500 dark:text-slate-400 truncate max-w-[200px]">
                                 مقصد: {transfer.destination}
                               </div>
                             )}
@@ -784,15 +784,15 @@ export const DirectTransfersList: React.FC<DirectTransfersListProps> = ({
                           {transfer.isReturnable ? (
                             <div className="space-y-1.5 min-w-[150px]">
                               <div className="flex items-center justify-between text-[11px]">
-                                <span className="text-slate-600 font-medium">
-                                  بازگشته: <strong className="font-mono text-slate-900">{toPersianDigits(totalReturned)}</strong> از{' '}
-                                  <strong className="font-mono text-slate-900">{toPersianDigits(totalOut)}</strong>
+                                <span className="text-slate-600 dark:text-slate-300 font-medium">
+                                  بازگشته: <strong className="font-mono text-slate-900 dark:text-slate-100">{toPersianDigits(totalReturned)}</strong> از{' '}
+                                  <strong className="font-mono text-slate-900 dark:text-slate-100">{toPersianDigits(totalOut)}</strong>
                                 </span>
-                                <span className="font-mono font-bold text-slate-700">
+                                <span className="font-mono font-bold text-slate-700 dark:text-slate-200">
                                   {toPersianDigits(returnPercent)}٪
                                 </span>
                               </div>
-                              <div className="w-full h-1.5 bg-slate-100 rounded-full overflow-hidden">
+                              <div className="w-full h-1.5 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
                                 <div
                                   className={`h-full transition-all ${
                                     returnPercent >= 100
@@ -805,8 +805,8 @@ export const DirectTransfersList: React.FC<DirectTransfersListProps> = ({
                                 />
                               </div>
                               {latestReturn ? (
-                                <div className="text-[10px] text-slate-500">
-                                  آخرین ورود: <span className="text-slate-700 font-bold">{latestReturn.returnerName}</span>{' '}
+                                <div className="text-[10px] text-slate-500 dark:text-slate-400">
+                                  آخرین ورود: <span className="text-slate-700 dark:text-slate-200 font-bold">{latestReturn.returnerName}</span>{' '}
                                   <span className="font-mono">({toPersianDigits(latestReturn.returnedAt.split(' - ')[0])})</span>
                                 </div>
                               ) : (
@@ -833,10 +833,10 @@ export const DirectTransfersList: React.FC<DirectTransfersListProps> = ({
                             <div
                               className={`text-[11px] font-mono mt-1 ${
                                 overdue
-                                  ? 'text-rose-600 font-black'
+                                  ? 'text-rose-600 dark:text-rose-400 font-black'
                                   : dueToday
-                                  ? 'text-amber-600 font-bold'
-                                  : 'text-slate-500'
+                                  ? 'text-amber-600 dark:text-amber-400 font-bold'
+                                  : 'text-slate-500 dark:text-slate-400'
                               }`}
                             >
                               {overdue ? 'گذشته از موعد: ' : dueToday ? 'موعد امروز: ' : 'موعد: '}
@@ -866,10 +866,10 @@ export const DirectTransfersList: React.FC<DirectTransfersListProps> = ({
                               <button
                                 type="button"
                                 onClick={() => setDetailModalTransfer(transfer)}
-                                className="flex-1 flex items-center justify-center gap-1 px-2 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg font-bold text-[11px] transition-colors cursor-pointer"
+                                className="flex-1 flex items-center justify-center gap-1 px-2 py-1.5 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 rounded-lg font-bold text-[11px] transition-colors cursor-pointer"
                                 title="مشاهده جزئیات کامل و تاریخچه بازگشت"
                               >
-                                <Eye className="w-3.5 h-3.5 text-slate-600" />
+                                <Eye className="w-3.5 h-3.5 text-slate-600 dark:text-slate-300" />
                                 <span>جزئیات</span>
                               </button>
 
@@ -880,7 +880,7 @@ export const DirectTransfersList: React.FC<DirectTransfersListProps> = ({
                                     setEditingTransfer(transfer);
                                     setIsDispatchModalOpen(true);
                                   }}
-                                  className="p-1.5 text-slate-500 hover:text-amber-700 hover:bg-amber-50 rounded-lg transition-colors cursor-pointer"
+                                  className="p-1.5 text-slate-500 dark:text-slate-400 hover:text-amber-700 dark:hover:text-amber-300 hover:bg-amber-50 dark:hover:bg-amber-950/60 rounded-lg transition-colors cursor-pointer"
                                   title="ویرایش برگه"
                                 >
                                   <Edit3 className="w-3.5 h-3.5" />
@@ -893,7 +893,7 @@ export const DirectTransfersList: React.FC<DirectTransfersListProps> = ({
                                   setAutoExportPdf(false);
                                   setPrintModalTransfer(transfer);
                                 }}
-                                className="p-1.5 text-slate-500 hover:text-slate-900 hover:bg-slate-100 rounded-lg transition-colors cursor-pointer"
+                                className="p-1.5 text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg transition-colors cursor-pointer"
                                 title="پیش‌نمایش چاپ و PDF"
                               >
                                 <Printer className="w-3.5 h-3.5" />
@@ -903,7 +903,7 @@ export const DirectTransfersList: React.FC<DirectTransfersListProps> = ({
                                 <button
                                   type="button"
                                   onClick={() => setTransferToDelete(transfer)}
-                                  className="p-1.5 text-slate-400 hover:text-rose-600 hover:bg-rose-50 rounded-lg transition-colors cursor-pointer"
+                                  className="p-1.5 text-slate-400 hover:text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/60 rounded-lg transition-colors cursor-pointer"
                                   title="حذف برگه"
                                 >
                                   <Trash2 className="w-3.5 h-3.5" />
@@ -925,9 +925,9 @@ export const DirectTransfersList: React.FC<DirectTransfersListProps> = ({
       {/* DETAILS & RETURN HISTORY TIMELINE MODAL */}
       {activeDetailTransfer && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-4 bg-slate-900/70 backdrop-blur-xs overflow-y-auto">
-          <div className="bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-3xl max-h-[92vh] flex flex-col overflow-hidden my-auto">
+          <div className="bg-white dark:bg-slate-900 rounded-2xl shadow-2xl border border-slate-200 dark:border-slate-700/80 w-full max-w-3xl max-h-[92vh] flex flex-col overflow-hidden my-auto">
             {/* Header */}
-            <div className="bg-slate-900 text-white px-4 sm:px-6 py-4 flex items-center justify-between border-b border-slate-800 shrink-0">
+            <div className="bg-slate-900 dark:bg-slate-800 text-white px-4 sm:px-6 py-4 flex items-center justify-between border-b border-slate-800 shrink-0">
               <div className="flex items-center gap-3 min-w-0">
                 <div className="w-10 h-10 rounded-xl bg-amber-500/20 text-amber-400 flex items-center justify-center border border-amber-500/30 shrink-0">
                   <FileText className="w-5 h-5" />
@@ -953,19 +953,19 @@ export const DirectTransfersList: React.FC<DirectTransfersListProps> = ({
             </div>
 
             {/* Body */}
-            <div className="flex-1 overflow-y-auto p-4 sm:p-6 space-y-5 text-xs text-slate-800">
+            <div className="flex-1 overflow-y-auto p-4 sm:p-6 space-y-5 text-xs text-slate-800 dark:text-slate-100">
               {/* Dispatch Info Grid */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 bg-slate-50 p-4 rounded-2xl border border-slate-200/90">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 bg-slate-50 dark:bg-slate-800/70 p-4 rounded-2xl border border-slate-200/90 dark:border-slate-700/80">
                 <div className="space-y-2">
                   <div className="flex items-center gap-2">
                     <User className="w-4 h-4 text-slate-400 shrink-0" />
-                    <span className="text-slate-500">تحویل‌گیرنده / تعمیرگاه:</span>
-                    <strong className="text-slate-900">{activeDetailTransfer.receiverName}</strong>
+                    <span className="text-slate-500 dark:text-slate-400">تحویل‌گیرنده / تعمیرگاه:</span>
+                    <strong className="text-slate-900 dark:text-slate-100">{activeDetailTransfer.receiverName}</strong>
                   </div>
                   {activeDetailTransfer.receiverPhone && (
                     <div className="flex items-center gap-2">
                       <Phone className="w-4 h-4 text-slate-400 shrink-0" />
-                      <span className="text-slate-500">شماره تماس:</span>
+                      <span className="text-slate-500 dark:text-slate-400">شماره تماس:</span>
                       <span className="font-mono font-bold">
                         {toPersianDigits(activeDetailTransfer.receiverPhone)}
                       </span>
@@ -974,12 +974,12 @@ export const DirectTransfersList: React.FC<DirectTransfersListProps> = ({
                   {activeDetailTransfer.destination && (
                     <div className="flex items-center gap-2">
                       <MapPin className="w-4 h-4 text-slate-400 shrink-0" />
-                      <span className="text-slate-500">مقصد:</span>
+                      <span className="text-slate-500 dark:text-slate-400">مقصد:</span>
                       <span className="font-medium">{activeDetailTransfer.destination}</span>
                     </div>
                   )}
                   <div className="flex items-center gap-2">
-                    <span className="text-slate-500">انباردار صادرکننده:</span>
+                    <span className="text-slate-500 dark:text-slate-400">انباردار صادرکننده:</span>
                     <span className="font-medium">{activeDetailTransfer.dispatchedBy}</span>
                   </div>
                 </div>
@@ -987,7 +987,7 @@ export const DirectTransfersList: React.FC<DirectTransfersListProps> = ({
                 <div className="space-y-2">
                   <div className="flex items-center gap-2">
                     <Calendar className="w-4 h-4 text-slate-400 shrink-0" />
-                    <span className="text-slate-500">زمان خروج:</span>
+                    <span className="text-slate-500 dark:text-slate-400">زمان خروج:</span>
                     <span className="font-mono font-bold">
                       {toPersianDigits(activeDetailTransfer.dispatchedAt)}
                     </span>
@@ -995,16 +995,16 @@ export const DirectTransfersList: React.FC<DirectTransfersListProps> = ({
                   {activeDetailTransfer.expectedReturnDate && (
                     <div className="flex items-center gap-2">
                       <Clock className="w-4 h-4 text-amber-500 shrink-0" />
-                      <span className="text-slate-500">موعد بازگشت:</span>
-                      <span className="font-mono font-bold text-amber-800">
+                      <span className="text-slate-500 dark:text-slate-400">موعد بازگشت:</span>
+                      <span className="font-mono font-bold text-amber-800 dark:text-amber-300">
                         {toPersianDigits(activeDetailTransfer.expectedReturnDate)}
                       </span>
                     </div>
                   )}
                   {activeDetailTransfer.estimatedCost && activeDetailTransfer.estimatedCost > 0 ? (
                     <div className="flex items-center gap-2">
-                      <span className="text-slate-500">برآورد هزینه / ودیعه:</span>
-                      <span className="font-mono font-bold text-slate-900">
+                      <span className="text-slate-500 dark:text-slate-400">برآورد هزینه / ودیعه:</span>
+                      <span className="font-mono font-bold text-slate-900 dark:text-slate-100">
                         {formatPrice(activeDetailTransfer.estimatedCost, settings.currency)}
                       </span>
                     </div>
@@ -1017,8 +1017,8 @@ export const DirectTransfersList: React.FC<DirectTransfersListProps> = ({
                 </div>
 
                 {activeDetailTransfer.dispatchNotes && (
-                  <div className="sm:col-span-2 pt-2 border-t border-slate-200/80 text-slate-600">
-                    <span className="font-bold text-slate-700">توضیحات خروج: </span>
+                  <div className="sm:col-span-2 pt-2 border-t border-slate-200/80 dark:border-slate-700/80 text-slate-600 dark:text-slate-300">
+                    <span className="font-bold text-slate-700 dark:text-slate-200">توضیحات خروج: </span>
                     {activeDetailTransfer.dispatchNotes}
                   </div>
                 )}
@@ -1026,12 +1026,12 @@ export const DirectTransfersList: React.FC<DirectTransfersListProps> = ({
 
               {/* Items Table */}
               <div className="space-y-2">
-                <h4 className="font-black text-slate-800 text-xs sm:text-sm">
+                <h4 className="font-black text-slate-800 dark:text-slate-100 text-xs sm:text-sm">
                   اقلام و دستگاه‌های مندرج در برگه ({toPersianDigits(activeDetailTransfer.items.length)} ردیف)
                 </h4>
-                <div className="border border-slate-200 rounded-xl overflow-hidden">
+                <div className="border border-slate-200 dark:border-slate-700/80 rounded-xl overflow-hidden">
                   <table className="w-full text-right text-xs">
-                    <thead className="bg-slate-100 text-slate-700 border-b border-slate-200 font-bold">
+                    <thead className="bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 border-b border-slate-200 dark:border-slate-700/80 font-bold">
                       <tr>
                         <th className="p-2.5">#</th>
                         <th className="p-2.5">نام کالا / دستگاه</th>
@@ -1041,7 +1041,7 @@ export const DirectTransfersList: React.FC<DirectTransfersListProps> = ({
                         <th className="p-2.5 text-center">مانده</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-slate-100">
+                    <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
                       {activeDetailTransfer.items.map((item, idx) => {
                         const rem = Math.max(0, item.quantity - (item.returnedQuantity || 0));
                         return (
@@ -1050,23 +1050,23 @@ export const DirectTransfersList: React.FC<DirectTransfersListProps> = ({
                               {toPersianDigits(idx + 1)}
                             </td>
                             <td className="p-2.5">
-                              <div className="font-bold text-slate-900">{item.productName}</div>
+                              <div className="font-bold text-slate-900 dark:text-slate-100">{item.productName}</div>
                               {item.notes && (
-                                <div className="text-[10px] text-slate-500 mt-0.5">
+                                <div className="text-[10px] text-slate-500 dark:text-slate-400 mt-0.5">
                                   شرح: {item.notes}
                                 </div>
                               )}
                             </td>
-                            <td className="p-2.5 font-mono text-slate-700">
+                            <td className="p-2.5 font-mono text-slate-700 dark:text-slate-200">
                               {item.serialNumber || '—'}
                             </td>
                             <td className="p-2.5 text-center font-mono font-bold">
                               {toPersianDigits(item.quantity)} {item.unit}
                             </td>
-                            <td className="p-2.5 text-center font-mono text-emerald-700 font-bold">
+                            <td className="p-2.5 text-center font-mono text-emerald-700 dark:text-emerald-300 font-bold">
                               {toPersianDigits(item.returnedQuantity || 0)} {item.unit}
                             </td>
-                            <td className="p-2.5 text-center font-mono font-bold text-amber-700">
+                            <td className="p-2.5 text-center font-mono font-bold text-amber-700 dark:text-amber-300">
                               {toPersianDigits(rem)} {item.unit}
                             </td>
                           </tr>
@@ -1079,14 +1079,14 @@ export const DirectTransfersList: React.FC<DirectTransfersListProps> = ({
 
               {/* Return Records Timeline */}
               <div className="space-y-2.5">
-                <h4 className="font-black text-slate-800 text-xs sm:text-sm">
+                <h4 className="font-black text-slate-800 dark:text-slate-100 text-xs sm:text-sm">
                   سوابق بازگشت و ورود به انبار (
                   {toPersianDigits((activeDetailTransfer.returnRecords || []).length)} نوبت)
                 </h4>
 
                 {!activeDetailTransfer.returnRecords ||
                 activeDetailTransfer.returnRecords.length === 0 ? (
-                  <div className="p-4 bg-slate-50 border border-dashed border-slate-200 rounded-xl text-center text-slate-400">
+                  <div className="p-4 bg-slate-50 dark:bg-slate-800/70 border border-dashed border-slate-200 dark:border-slate-700/80 rounded-xl text-center text-slate-400">
                     هنوز هیچ سابقه بازگشتی برای این برگه ثبت نشده است.
                   </div>
                 ) : (
@@ -1094,24 +1094,24 @@ export const DirectTransfersList: React.FC<DirectTransfersListProps> = ({
                     {activeDetailTransfer.returnRecords.map((rec, rIdx) => (
                       <div
                         key={rec.id || rIdx}
-                        className="p-3.5 rounded-xl border border-emerald-200 bg-emerald-50/40 space-y-2"
+                        className="p-3.5 rounded-xl border border-emerald-200 dark:border-emerald-800/70 bg-emerald-50/40 dark:bg-emerald-950/30 space-y-2"
                       >
                         <div className="flex flex-wrap items-center justify-between gap-2 border-b border-emerald-200/60 pb-2">
-                          <div className="flex items-center gap-2 font-bold text-emerald-950">
-                            <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
+                          <div className="flex items-center gap-2 font-bold text-emerald-950 dark:text-emerald-200">
+                            <CheckCircle2 className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0" />
                             <span>نوبت {toPersianDigits(rIdx + 1)} — آورنده: {rec.returnerName}</span>
                             {rec.returnerPhone && (
-                              <span className="font-mono text-slate-500 font-normal">
+                              <span className="font-mono text-slate-500 dark:text-slate-400 font-normal">
                                 ({toPersianDigits(rec.returnerPhone)})
                               </span>
                             )}
                           </div>
-                          <div className="text-[11px] font-mono text-slate-600">
+                          <div className="text-[11px] font-mono text-slate-600 dark:text-slate-300">
                             {toPersianDigits(rec.returnedAt)} · وضعیت: {getHealthLabel(rec.healthStatus)}
                           </div>
                         </div>
 
-                        <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-700">
+                        <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-700 dark:text-slate-200">
                           <div>
                             اقلام تحویلی:{' '}
                             <strong>
@@ -1121,7 +1121,7 @@ export const DirectTransfersList: React.FC<DirectTransfersListProps> = ({
                             </strong>
                           </div>
                           {rec.repairCost && rec.repairCost > 0 ? (
-                            <div className="font-mono font-bold text-slate-900">
+                            <div className="font-mono font-bold text-slate-900 dark:text-slate-100">
                               هزینه تعمیر: {formatPrice(rec.repairCost, settings.currency)}
                             </div>
                           ) : null}
@@ -1134,7 +1134,7 @@ export const DirectTransfersList: React.FC<DirectTransfersListProps> = ({
                         )}
 
                         {rec.notes && (
-                          <div className="text-[11px] text-slate-600">
+                          <div className="text-[11px] text-slate-600 dark:text-slate-300">
                             گزارش فنی: {rec.notes}
                           </div>
                         )}
@@ -1146,7 +1146,7 @@ export const DirectTransfersList: React.FC<DirectTransfersListProps> = ({
             </div>
 
             {/* Footer Actions */}
-            <div className="bg-slate-50 border-t border-slate-200 px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-2 shrink-0">
+            <div className="bg-slate-50 dark:bg-slate-800/70 border-t border-slate-200 dark:border-slate-700/80 px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-2 shrink-0">
               <div className="flex items-center gap-2 flex-wrap">
                 {!isReadOnly &&
                   (activeDetailTransfer.status === 'dispatched' ||
@@ -1174,9 +1174,9 @@ export const DirectTransfersList: React.FC<DirectTransfersListProps> = ({
                         setCompleteReasonNote('');
                         setTransferToComplete(activeDetailTransfer);
                       }}
-                      className="flex items-center gap-1.5 px-3 py-2 bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 rounded-xl text-xs font-bold cursor-pointer"
+                      className="flex items-center gap-1.5 px-3 py-2 bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-300 dark:border-slate-600 rounded-xl text-xs font-bold cursor-pointer"
                     >
-                      <Archive className="w-3.5 h-3.5 text-slate-500" />
+                      <Archive className="w-3.5 h-3.5 text-slate-500 dark:text-slate-400" />
                       <span>مختومه‌سازی (بدون بازگشت)</span>
                     </button>
                   )}
@@ -1191,7 +1191,7 @@ export const DirectTransfersList: React.FC<DirectTransfersListProps> = ({
                       setDetailModalTransfer(null);
                       setIsDispatchModalOpen(true);
                     }}
-                    className="flex items-center gap-1 px-3 py-2 bg-white hover:bg-amber-50 text-slate-700 hover:text-amber-800 border border-slate-300 rounded-xl text-xs font-bold cursor-pointer"
+                    className="flex items-center gap-1 px-3 py-2 bg-white dark:bg-slate-900 hover:bg-amber-50 dark:hover:bg-amber-950/60 text-slate-700 dark:text-slate-200 hover:text-amber-800 dark:hover:text-amber-200 border border-slate-300 dark:border-slate-600 rounded-xl text-xs font-bold cursor-pointer"
                   >
                     <Edit3 className="w-3.5 h-3.5" />
                     <span>ویرایش</span>
@@ -1218,25 +1218,25 @@ export const DirectTransfersList: React.FC<DirectTransfersListProps> = ({
       {/* Complete Without Return Confirmation Modal */}
       {!isReadOnly && transferToComplete && onCompleteWithoutReturn && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs">
-          <div className="bg-white rounded-2xl p-5 max-w-md w-full shadow-xl border border-slate-200 text-slate-800 space-y-4">
-            <div className="flex items-center gap-3 text-slate-800">
-              <div className="w-10 h-10 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center shrink-0">
+          <div className="bg-white dark:bg-slate-900 rounded-2xl p-5 max-w-md w-full shadow-xl border border-slate-200 dark:border-slate-700/80 text-slate-800 dark:text-slate-100 space-y-4">
+            <div className="flex items-center gap-3 text-slate-800 dark:text-slate-100">
+              <div className="w-10 h-10 rounded-xl bg-amber-100 dark:bg-amber-950/70 text-amber-700 dark:text-amber-300 flex items-center justify-center shrink-0">
                 <Archive className="w-5 h-5" />
               </div>
               <div>
                 <h4 className="font-bold text-sm">مختومه‌سازی برگه بدون بازگشت به انبار</h4>
-                <p className="text-[11px] text-slate-500 mt-0.5">
+                <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">
                   شماره برگه: {toPersianDigits(transferToComplete.transferNumber)}
                 </p>
               </div>
             </div>
 
-            <p className="text-xs text-slate-600 leading-relaxed">
+            <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
               در صورتی که کالای امانی به فروش قطعی تبدیل شده، در پروژه مصرف شده یا دستگاه غیرقابل تعمیر/اسقاط است، می‌توانید این پرونده را مختومه نمایید.
             </p>
 
             <div>
-              <label className="block text-xs font-bold text-slate-700 mb-1">
+              <label className="block text-xs font-bold text-slate-700 dark:text-slate-200 mb-1">
                 علت مختومه‌سازی (اختیاری):
               </label>
               <input
@@ -1244,7 +1244,7 @@ export const DirectTransfersList: React.FC<DirectTransfersListProps> = ({
                 placeholder="مثلاً: تبدیل به فاکتور فروش یا اسقاط قطعه در تعمیرگاه"
                 value={completeReasonNote}
                 onChange={(e) => setCompleteReasonNote(e.target.value)}
-                className="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-xs focus:bg-white focus:border-amber-500 focus:outline-none"
+                className="w-full bg-slate-50 dark:bg-slate-800/70 border border-slate-300 dark:border-slate-600 rounded-xl px-3 py-2 text-xs focus:bg-white dark:focus:bg-slate-900 focus:border-amber-500 focus:outline-none"
               />
             </div>
 
@@ -1252,7 +1252,7 @@ export const DirectTransfersList: React.FC<DirectTransfersListProps> = ({
               <button
                 type="button"
                 onClick={() => setTransferToComplete(null)}
-                className="px-4 py-2 rounded-xl border border-slate-200 text-slate-600 hover:bg-slate-100 text-xs font-bold cursor-pointer"
+                className="px-4 py-2 rounded-xl border border-slate-200 dark:border-slate-700/80 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 text-xs font-bold cursor-pointer"
               >
                 انصراف
               </button>
@@ -1263,7 +1263,7 @@ export const DirectTransfersList: React.FC<DirectTransfersListProps> = ({
                   setTransferToComplete(null);
                   setDetailModalTransfer(null);
                 }}
-                className="px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold shadow-xs cursor-pointer"
+                className="px-4 py-2 rounded-xl bg-slate-900 dark:bg-slate-800 hover:bg-slate-800 text-white text-xs font-bold shadow-xs cursor-pointer"
               >
                 تایید و مختومه‌سازی
               </button>
@@ -1320,17 +1320,17 @@ export const DirectTransfersList: React.FC<DirectTransfersListProps> = ({
       {/* Delete Confirmation Modal */}
       {!isReadOnly && transferToDelete && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs">
-          <div className="bg-white rounded-2xl p-5 max-w-md w-full shadow-xl border border-slate-200 text-slate-800 space-y-4">
-            <div className="flex items-center gap-3 text-rose-600">
-              <div className="w-10 h-10 rounded-xl bg-rose-100 flex items-center justify-center shrink-0">
+          <div className="bg-white dark:bg-slate-900 rounded-2xl p-5 max-w-md w-full shadow-xl border border-slate-200 dark:border-slate-700/80 text-slate-800 dark:text-slate-100 space-y-4">
+            <div className="flex items-center gap-3 text-rose-600 dark:text-rose-400">
+              <div className="w-10 h-10 rounded-xl bg-rose-100 dark:bg-rose-950/70 flex items-center justify-center shrink-0">
                 <AlertTriangle className="w-5 h-5" />
               </div>
               <h4 className="font-bold text-base">حذف برگه امانی / تعمیرات</h4>
             </div>
 
-            <p className="text-xs text-slate-600 leading-relaxed">
+            <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
               آیا از حذف برگه شماره{' '}
-              <strong className="text-slate-900 font-mono">
+              <strong className="text-slate-900 dark:text-slate-100 font-mono">
                 {toPersianDigits(transferToDelete.transferNumber)}
               </strong>{' '}
               با عنوان «{transferToDelete.title}» اطمینان دارید؟
@@ -1339,14 +1339,14 @@ export const DirectTransfersList: React.FC<DirectTransfersListProps> = ({
             {(transferToDelete.status === 'dispatched' ||
               transferToDelete.status === 'partially_returned') &&
               transferToDelete.items.some((i) => !i.isCustomAsset) && (
-                <label className="flex items-center gap-2 text-xs bg-slate-50 p-3 rounded-xl border border-slate-200 cursor-pointer">
+                <label className="flex items-center gap-2 text-xs bg-slate-50 dark:bg-slate-800/70 p-3 rounded-xl border border-slate-200 dark:border-slate-700/80 cursor-pointer">
                   <input
                     type="checkbox"
                     checked={revertStockOnDelete}
                     onChange={(e) => setRevertStockOnDelete(e.target.checked)}
-                    className="w-4 h-4 text-amber-600 rounded focus:ring-amber-500"
+                    className="w-4 h-4 text-amber-600 dark:text-amber-400 rounded focus:ring-amber-500"
                   />
-                  <span className="font-bold text-slate-700">
+                  <span className="font-bold text-slate-700 dark:text-slate-200">
                     موجودی کالاهای بازنگشته مجدداً به انبار اضافه شود
                   </span>
                 </label>
@@ -1356,7 +1356,7 @@ export const DirectTransfersList: React.FC<DirectTransfersListProps> = ({
               <button
                 type="button"
                 onClick={() => setTransferToDelete(null)}
-                className="px-4 py-2 rounded-xl border border-slate-200 text-slate-600 hover:bg-slate-100 text-xs font-bold cursor-pointer"
+                className="px-4 py-2 rounded-xl border border-slate-200 dark:border-slate-700/80 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 text-xs font-bold cursor-pointer"
               >
                 انصراف
               </button>

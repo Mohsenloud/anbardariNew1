@@ -1161,10 +1161,10 @@ export const NewPurchaseInvoiceModal: React.FC<NewPurchaseInvoiceModalProps> = (
 
   return (
     <div className="fixed inset-0 z-50 overflow-y-auto bg-black/60 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4">
-      <div className="bg-white w-full max-w-4xl rounded-none sm:rounded-2xl shadow-2xl overflow-hidden flex flex-col h-[100dvh] sm:h-auto max-h-[100dvh] sm:max-h-[95vh] border-0 sm:border border-slate-200 animate-in fade-in zoom-in-95 duration-150">
+      <div className="bg-white dark:bg-slate-900 w-full max-w-4xl rounded-none sm:rounded-2xl shadow-2xl overflow-hidden flex flex-col h-[100dvh] sm:h-auto max-h-[100dvh] sm:max-h-[95vh] border-0 sm:border border-slate-200 dark:border-slate-700/80 animate-in fade-in zoom-in-95 duration-150">
         
         {/* Compact Header Bar (2 clean rows on mobile, 1 row on desktop) */}
-        <div className="bg-slate-900 text-white px-3.5 sm:px-4 py-2.5 sm:py-3 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 shrink-0 border-b border-slate-800">
+        <div className="bg-slate-900 dark:bg-slate-800 text-white px-3.5 sm:px-4 py-2.5 sm:py-3 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 shrink-0 border-b border-slate-800">
           <div className="flex items-center justify-between gap-2">
             <div className="flex items-center gap-2 min-w-0">
               <div
@@ -1260,12 +1260,12 @@ export const NewPurchaseInvoiceModal: React.FC<NewPurchaseInvoiceModalProps> = (
         <form onSubmit={handleSubmit} className="flex-1 flex flex-col min-h-0 overflow-hidden">
           <div className="flex-1 overflow-y-auto p-3 sm:p-4 space-y-3">
           {validationError && (
-            <div className="p-2.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-800 text-xs font-bold flex items-center justify-between gap-2 animate-in fade-in">
+            <div className="p-2.5 rounded-xl bg-rose-50 dark:bg-rose-950/50 border border-rose-200 dark:border-rose-800/70 text-rose-800 dark:text-rose-300 text-xs font-bold flex items-center justify-between gap-2 animate-in fade-in">
               <div className="flex items-center gap-1.5">
-                <AlertCircle className="w-4 h-4 text-rose-600 shrink-0" />
+                <AlertCircle className="w-4 h-4 text-rose-600 dark:text-rose-400 shrink-0" />
                 <span>{validationError}</span>
               </div>
-              <button type="button" onClick={() => setValidationError(null)} className="text-rose-500 hover:text-rose-800">
+              <button type="button" onClick={() => setValidationError(null)} className="text-rose-500 hover:text-rose-800 dark:hover:text-rose-200">
                 <X className="w-3.5 h-3.5" />
               </button>
             </div>
@@ -1275,8 +1275,8 @@ export const NewPurchaseInvoiceModal: React.FC<NewPurchaseInvoiceModalProps> = (
           <div
             className={`rounded-xl border p-3 space-y-2.5 transition-colors ${
               isCurrentlyPureService
-                ? 'bg-violet-50/40 border-violet-200/80'
-                : 'bg-slate-50/90 border-slate-200/90'
+                ? 'bg-violet-50/40 dark:bg-violet-950/30 border-violet-200/80 dark:border-violet-800/70'
+                : 'bg-slate-50/90 dark:bg-slate-800/70 border-slate-200/90 dark:border-slate-700/80'
             }`}
           >
             <div className="grid grid-cols-1 md:grid-cols-12 gap-2.5 items-start">
@@ -1284,26 +1284,26 @@ export const NewPurchaseInvoiceModal: React.FC<NewPurchaseInvoiceModalProps> = (
               {/* Counterparty Selection Column (6 cols) */}
               <div className="md:col-span-6" ref={supplierDropdownRef}>
                 <div className="flex items-center justify-between mb-1">
-                  <label className="text-xs font-bold text-slate-700 flex items-center gap-1">
+                  <label className="text-xs font-bold text-slate-700 dark:text-slate-200 flex items-center gap-1">
                     {isCurrentlyPureService ? (
-                      <Wrench className="w-3.5 h-3.5 text-violet-600" />
+                      <Wrench className="w-3.5 h-3.5 text-violet-600 dark:text-violet-400" />
                     ) : (
-                      <Building2 className="w-3.5 h-3.5 text-emerald-600" />
+                      <Building2 className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
                     )}
                     <span>
                       {isCurrentlyPureService
                         ? 'مجری خدمات / طرف حساب (دریافت‌کننده وجه)'
                         : 'تامین‌کننده / فروشنده'}
                     </span>
-                    <span className="text-rose-600">*</span>
+                    <span className="text-rose-600 dark:text-rose-400">*</span>
                   </label>
                   <button
                     type="button"
                     onClick={() => setShowOptionalDetails(!showOptionalDetails)}
                     className={`text-[11px] font-bold flex items-center gap-0.5 cursor-pointer ${
                       isCurrentlyPureService
-                        ? 'text-violet-700 hover:text-violet-900'
-                        : 'text-emerald-700 hover:text-emerald-900'
+                        ? 'text-violet-700 dark:text-violet-300 hover:text-violet-900 dark:hover:text-violet-200'
+                        : 'text-emerald-700 dark:text-emerald-300 hover:text-emerald-900 dark:hover:text-emerald-200'
                     }`}
                   >
                     <span>
@@ -1317,17 +1317,17 @@ export const NewPurchaseInvoiceModal: React.FC<NewPurchaseInvoiceModalProps> = (
 
                 {supplierName ? (
                   <div
-                    className={`h-9 bg-white rounded-xl border px-2.5 flex items-center justify-between gap-2 ${
+                    className={`h-9 bg-white dark:bg-slate-900 rounded-xl border px-2.5 flex items-center justify-between gap-2 ${
                       isCurrentlyPureService ? 'border-violet-400' : 'border-emerald-500/50'
                     }`}
                   >
                     <div className="flex items-center gap-1.5 min-w-0">
                       <UserCheck
                         className={`w-3.5 h-3.5 shrink-0 ${
-                          isCurrentlyPureService ? 'text-violet-600' : 'text-emerald-600'
+                          isCurrentlyPureService ? 'text-violet-600 dark:text-violet-400' : 'text-emerald-600 dark:text-emerald-400'
                         }`}
                       />
-                      <span className="font-black text-slate-900 text-xs truncate">
+                      <span className="font-black text-slate-900 dark:text-slate-100 text-xs truncate">
                         {supplierName}
                       </span>
                       {supplierPhone && (
@@ -1340,7 +1340,7 @@ export const NewPurchaseInvoiceModal: React.FC<NewPurchaseInvoiceModalProps> = (
                     <button
                       type="button"
                       onClick={handleClearSupplier}
-                      className="px-2 py-0.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-600 hover:text-slate-900 text-[10px] font-bold transition-all shrink-0 cursor-pointer flex items-center gap-0.5"
+                      className="px-2 py-0.5 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white text-[10px] font-bold transition-all shrink-0 cursor-pointer flex items-center gap-0.5"
                     >
                       <X className="w-3 h-3" />
                       <span>تغییر</span>
@@ -1362,7 +1362,7 @@ export const NewPurchaseInvoiceModal: React.FC<NewPurchaseInvoiceModalProps> = (
                           ? 'جستجو یا تایپ نام مجری خدمات، تعمیرکار، باربری یا شرکت...'
                           : 'جستجو یا تایپ نام فروشنده...'
                       }
-                      className={`w-full h-9 bg-white border border-slate-300 rounded-xl pr-8 pl-7 text-xs text-slate-800 placeholder:text-slate-400 focus:outline-none focus:ring-2 font-medium ${
+                      className={`w-full h-9 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-600 rounded-xl pr-8 pl-7 text-xs text-slate-800 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus:ring-2 font-medium ${
                         isCurrentlyPureService
                           ? 'focus:ring-violet-500/20 focus:border-violet-500'
                           : 'focus:ring-emerald-500/20 focus:border-emerald-500'
@@ -1373,14 +1373,14 @@ export const NewPurchaseInvoiceModal: React.FC<NewPurchaseInvoiceModalProps> = (
                       <button
                         type="button"
                         onClick={() => setSupplierSearchInput('')}
-                        className="absolute left-2 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 p-0.5"
+                        className="absolute left-2 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 p-0.5"
                       >
                         <X className="w-3 h-3" />
                       </button>
                     )}
 
                     {isSupplierDropdownOpen && (
-                      <div className="absolute top-full left-0 right-0 mt-1 bg-white rounded-xl shadow-xl border border-slate-200 max-h-48 overflow-y-auto z-40 p-1 text-xs">
+                      <div className="absolute top-full left-0 right-0 mt-1 bg-white dark:bg-slate-900 rounded-xl shadow-xl border border-slate-200 dark:border-slate-700/80 max-h-48 overflow-y-auto z-40 p-1 text-xs">
                         {supplierSearchInput.trim() && (
                           <div
                             onClick={() => {
@@ -1390,14 +1390,14 @@ export const NewPurchaseInvoiceModal: React.FC<NewPurchaseInvoiceModalProps> = (
                             }}
                             className={`p-2 rounded-lg font-bold flex items-center justify-between cursor-pointer mb-1 border ${
                               isCurrentlyPureService
-                                ? 'bg-violet-50 hover:bg-violet-100 text-violet-900 border-violet-200'
-                                : 'bg-emerald-50 hover:bg-emerald-100 text-emerald-900 border-emerald-200'
+                                ? 'bg-violet-50 dark:bg-violet-950/50 hover:bg-violet-100 dark:hover:bg-violet-900/60 text-violet-900 dark:text-violet-200 border-violet-200 dark:border-violet-800/70'
+                                : 'bg-emerald-50 dark:bg-emerald-950/50 hover:bg-emerald-100 dark:hover:bg-emerald-900/60 text-emerald-900 dark:text-emerald-200 border-emerald-200 dark:border-emerald-800/70'
                             }`}
                           >
                             <span className="flex items-center gap-1.5">
                               <PlusCircle
                                 className={`w-3.5 h-3.5 ${
-                                  isCurrentlyPureService ? 'text-violet-600' : 'text-emerald-600'
+                                  isCurrentlyPureService ? 'text-violet-600 dark:text-violet-400' : 'text-emerald-600 dark:text-emerald-400'
                                 }`}
                               />
                               <span>انتخاب نام جدید: «{supplierSearchInput.trim()}»</span>
@@ -1424,9 +1424,9 @@ export const NewPurchaseInvoiceModal: React.FC<NewPurchaseInvoiceModalProps> = (
                               <div
                                 key={idx}
                                 onClick={() => handleSelectSupplier(s)}
-                                className="px-2.5 py-1.5 rounded-lg hover:bg-slate-100 flex items-center justify-between transition-colors cursor-pointer"
+                                className="px-2.5 py-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center justify-between transition-colors cursor-pointer"
                               >
-                                <span className="font-bold text-slate-800 text-xs truncate">{s.name}</span>
+                                <span className="font-bold text-slate-800 dark:text-slate-100 text-xs truncate">{s.name}</span>
                                 {s.phone && (
                                   <span className="text-[10px] text-slate-400 font-mono">
                                     {toPersianDigits(s.phone)}
@@ -1446,15 +1446,15 @@ export const NewPurchaseInvoiceModal: React.FC<NewPurchaseInvoiceModalProps> = (
               <div className="grid grid-cols-2 gap-2.5 md:col-span-6">
                 <div>
                   <div className="flex items-center justify-between mb-1">
-                    <label className="text-xs font-bold text-slate-700 flex items-center gap-1">
+                    <label className="text-xs font-bold text-slate-700 dark:text-slate-200 flex items-center gap-1">
                       <Hash className="w-3.5 h-3.5 text-slate-400" />
                       <span>{isCurrentlyPureService ? 'شماره فاکتور / سند' : 'شماره فاکتور'}</span>
                     </label>
                     <span
                       className={`text-[9px] font-bold px-1.5 rounded border hidden sm:inline-block ${
                         isCurrentlyPureService
-                          ? 'text-violet-700 bg-violet-50 border-violet-200'
-                          : 'text-emerald-700 bg-emerald-50 border-emerald-200'
+                          ? 'text-violet-700 dark:text-violet-300 bg-violet-50 dark:bg-violet-950/50 border-violet-200 dark:border-violet-800/70'
+                          : 'text-emerald-700 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-950/50 border-emerald-200 dark:border-emerald-800/70'
                       }`}
                     >
                       خودکار
@@ -1466,7 +1466,7 @@ export const NewPurchaseInvoiceModal: React.FC<NewPurchaseInvoiceModalProps> = (
                     value={invoiceNumber}
                     onChange={(e) => setInvoiceNumber(e.target.value)}
                     placeholder="PUR-1002"
-                    className="w-full h-9 bg-white border border-slate-300 rounded-xl px-2.5 text-xs font-mono font-black text-slate-800 text-left focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500"
+                    className="w-full h-9 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-600 rounded-xl px-2.5 text-xs font-mono font-black text-slate-800 dark:text-slate-100 text-left focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500"
                   />
                 </div>
 
@@ -1484,9 +1484,9 @@ export const NewPurchaseInvoiceModal: React.FC<NewPurchaseInvoiceModalProps> = (
 
             {/* Optional Supplier / Service Provider Details Collapsible Panel */}
             {showOptionalDetails && (
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 pt-2.5 border-t border-slate-200/80 text-xs animate-in fade-in">
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 pt-2.5 border-t border-slate-200/80 dark:border-slate-700/80 text-xs animate-in fade-in">
                 <div>
-                  <label className="block text-[11px] font-bold text-slate-600 mb-1">
+                  <label className="block text-[11px] font-bold text-slate-600 dark:text-slate-300 mb-1">
                     {isCurrentlyPureService ? 'تلفن مجری / طرف حساب:' : 'تلفن فروشنده:'}
                   </label>
                   <input
@@ -1494,23 +1494,23 @@ export const NewPurchaseInvoiceModal: React.FC<NewPurchaseInvoiceModalProps> = (
                     value={supplierPhone}
                     onChange={(e) => setSupplierPhone(e.target.value)}
                     placeholder="۰۲۱-۸۸۲۲۳۳۴۴"
-                    className="w-full h-8 bg-white border border-slate-300 rounded-lg px-2.5 font-mono text-xs text-left focus:outline-none focus:ring-1 focus:ring-emerald-500"
+                    className="w-full h-8 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-600 rounded-lg px-2.5 font-mono text-xs text-left focus:outline-none focus:ring-1 focus:ring-emerald-500"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-[11px] font-bold text-slate-600 mb-1">کد اقتصادی / ملی:</label>
+                  <label className="block text-[11px] font-bold text-slate-600 dark:text-slate-300 mb-1">کد اقتصادی / ملی:</label>
                   <input
                     type="text"
                     value={supplierEconomicCode}
                     onChange={(e) => setSupplierEconomicCode(e.target.value)}
                     placeholder="شناسه ۱۰ یا ۱۱ رقمی"
-                    className="w-full h-8 bg-white border border-slate-300 rounded-lg px-2.5 font-mono text-xs text-left focus:outline-none focus:ring-1 focus:ring-emerald-500"
+                    className="w-full h-8 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-600 rounded-lg px-2.5 font-mono text-xs text-left focus:outline-none focus:ring-1 focus:ring-emerald-500"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-[11px] font-bold text-slate-600 mb-1">سررسید تسویه:</label>
+                  <label className="block text-[11px] font-bold text-slate-600 dark:text-slate-300 mb-1">سررسید تسویه:</label>
                   <JalaliDatePicker
                     value={dueDate}
                     onChange={setDueDate}
@@ -1520,7 +1520,7 @@ export const NewPurchaseInvoiceModal: React.FC<NewPurchaseInvoiceModalProps> = (
                 </div>
 
                 <div>
-                  <label className="block text-[11px] font-bold text-slate-600 mb-1">
+                  <label className="block text-[11px] font-bold text-slate-600 dark:text-slate-300 mb-1">
                     {isCurrentlyPureService ? 'آدرس / محل انجام خدمت:' : 'آدرس فروشنده:'}
                   </label>
                   <input
@@ -1528,7 +1528,7 @@ export const NewPurchaseInvoiceModal: React.FC<NewPurchaseInvoiceModalProps> = (
                     value={supplierAddress}
                     onChange={(e) => setSupplierAddress(e.target.value)}
                     placeholder="تهران، خیابان..."
-                    className="w-full h-8 bg-white border border-slate-300 rounded-lg px-2.5 text-xs focus:outline-none focus:ring-1 focus:ring-emerald-500"
+                    className="w-full h-8 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-600 rounded-lg px-2.5 text-xs focus:outline-none focus:ring-1 focus:ring-emerald-500"
                   />
                 </div>
               </div>
@@ -1536,24 +1536,24 @@ export const NewPurchaseInvoiceModal: React.FC<NewPurchaseInvoiceModalProps> = (
           </div>
 
           {/* SECTION 2: ITEMS TABLE (PRODUCTS & SERVICES) */}
-          <div className="bg-white rounded-xl border border-slate-200/90">
+          <div className="bg-white dark:bg-slate-900 rounded-xl border border-slate-200/90 dark:border-slate-700/80">
             {/* Items Toolbar + Live Search Bar */}
-            <div className="bg-slate-50/90 p-2.5 sm:px-3 border-b border-slate-200 rounded-t-xl space-y-2">
+            <div className="bg-slate-50/90 dark:bg-slate-800/70 p-2.5 sm:px-3 border-b border-slate-200 dark:border-slate-700/80 rounded-t-xl space-y-2">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div className="flex items-center gap-1.5 flex-wrap">
                   {isCurrentlyPureService ? (
-                    <Wrench className="w-4 h-4 text-violet-600" />
+                    <Wrench className="w-4 h-4 text-violet-600 dark:text-violet-400" />
                   ) : (
-                    <PackagePlus className="w-4 h-4 text-emerald-600" />
+                    <PackagePlus className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
                   )}
-                  <span className="font-bold text-slate-800 text-xs">
+                  <span className="font-bold text-slate-800 dark:text-slate-100 text-xs">
                     {isCurrentlyPureService ? 'شرح خدمات و هزینه‌های فاکتور' : 'اقلام فاکتور خرید (کالا و خدمات)'}
                   </span>
-                  <span className="text-[10px] font-mono font-bold bg-white text-slate-600 px-1.5 py-0.5 rounded border border-slate-200">
+                  <span className="text-[10px] font-mono font-bold bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 px-1.5 py-0.5 rounded border border-slate-200 dark:border-slate-700/80">
                     {toPersianDigits(items.length)} ردیف
                   </span>
                   {serviceItemsCount > 0 && !isCurrentlyPureService && (
-                    <span className="text-[10px] font-bold bg-violet-100 text-violet-800 px-2 py-0.5 rounded-full border border-violet-200">
+                    <span className="text-[10px] font-bold bg-violet-100 dark:bg-violet-950/70 text-violet-800 dark:text-violet-300 px-2 py-0.5 rounded-full border border-violet-200 dark:border-violet-800/70">
                       {toPersianDigits(serviceItemsCount)} ردیف خدمات
                     </span>
                   )}
@@ -1569,12 +1569,12 @@ export const NewPurchaseInvoiceModal: React.FC<NewPurchaseInvoiceModalProps> = (
                       }}
                       className={`flex items-center gap-1 text-[11px] px-2.5 py-1.5 rounded-lg border font-bold transition-all cursor-pointer active:scale-95 ${
                         isServiceUnitCreatorOpen
-                          ? 'bg-violet-100 text-violet-900 border-violet-400 shadow-2xs'
-                          : 'bg-violet-50 text-violet-800 hover:bg-violet-100 border-violet-200'
+                          ? 'bg-violet-100 dark:bg-violet-950/70 text-violet-900 dark:text-violet-200 border-violet-400 shadow-2xs'
+                          : 'bg-violet-50 dark:bg-violet-950/50 text-violet-800 dark:text-violet-300 hover:bg-violet-100 dark:hover:bg-violet-900/60 border-violet-200 dark:border-violet-800/70'
                       }`}
                       title="تعریف و مدیریت واحدهای اندازه‌گیری خدمات (مانند نفر-ساعت، مترمربع، جلسه و...)"
                     >
-                      <PlusCircle className="w-3.5 h-3.5 text-violet-600" />
+                      <PlusCircle className="w-3.5 h-3.5 text-violet-600 dark:text-violet-400" />
                       <span>تعریف واحد خدمت</span>
                     </button>
                   )}
@@ -1593,10 +1593,10 @@ export const NewPurchaseInvoiceModal: React.FC<NewPurchaseInvoiceModalProps> = (
                       <button
                         type="button"
                         onClick={handleAddItem}
-                        className="flex items-center gap-1 text-[11px] px-2.5 py-1.5 rounded-lg bg-white text-slate-700 hover:bg-slate-100 border border-slate-300 font-bold transition-all cursor-pointer active:scale-95"
+                        className="flex items-center gap-1 text-[11px] px-2.5 py-1.5 rounded-lg bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 border border-slate-300 dark:border-slate-600 font-bold transition-all cursor-pointer active:scale-95"
                         title="در صورتی که همراه با این خدمت، قطعه یا کالایی هم خریداری شده است کلیک کنید"
                       >
-                        <ShoppingBag className="w-3.5 h-3.5 text-emerald-600" />
+                        <ShoppingBag className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
                         <span>+ افزودن کالا / قطعه به این فاکتور</span>
                       </button>
                     </>
@@ -1605,9 +1605,9 @@ export const NewPurchaseInvoiceModal: React.FC<NewPurchaseInvoiceModalProps> = (
                       <button
                         type="button"
                         onClick={() => setIsQuickProductModalOpen(true)}
-                        className="flex items-center gap-1 text-[11px] px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-800 hover:bg-emerald-100 border border-emerald-200 font-bold transition-colors cursor-pointer"
+                        className="flex items-center gap-1 text-[11px] px-2.5 py-1 rounded-lg bg-emerald-50 dark:bg-emerald-950/50 text-emerald-800 dark:text-emerald-300 hover:bg-emerald-100 dark:hover:bg-emerald-900/60 border border-emerald-200 dark:border-emerald-800/70 font-bold transition-colors cursor-pointer"
                       >
-                        <PlusCircle className="w-3.5 h-3.5 text-emerald-600" />
+                        <PlusCircle className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
                         <span>تعریف کالای جدید</span>
                       </button>
 
@@ -1623,7 +1623,7 @@ export const NewPurchaseInvoiceModal: React.FC<NewPurchaseInvoiceModalProps> = (
                       <button
                         type="button"
                         onClick={handleAddItem}
-                        className="flex items-center gap-1 text-[11px] px-2.5 py-1 rounded-lg bg-slate-900 text-white hover:bg-slate-800 font-bold transition-all cursor-pointer active:scale-95"
+                        className="flex items-center gap-1 text-[11px] px-2.5 py-1 rounded-lg bg-slate-900 dark:bg-slate-800 text-white hover:bg-slate-800 font-bold transition-all cursor-pointer active:scale-95"
                       >
                         <Plus className="w-3.5 h-3.5" />
                         <span>+ افزودن ردیف کالا</span>
@@ -1635,10 +1635,10 @@ export const NewPurchaseInvoiceModal: React.FC<NewPurchaseInvoiceModalProps> = (
 
               {/* Inline Service Unit Creator Bar */}
               {isServiceUnitCreatorOpen && (
-                <div className="p-2.5 rounded-xl bg-violet-50/90 border border-violet-200 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2 animate-in fade-in duration-150">
+                <div className="p-2.5 rounded-xl bg-violet-50/90 dark:bg-violet-950/50 border border-violet-200 dark:border-violet-800/70 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2 animate-in fade-in duration-150">
                   <div className="flex items-center gap-2 flex-wrap flex-1">
-                    <span className="text-[11px] font-black text-violet-900 flex items-center gap-1 shrink-0">
-                      <PlusCircle className="w-3.5 h-3.5 text-violet-600" />
+                    <span className="text-[11px] font-black text-violet-900 dark:text-violet-200 flex items-center gap-1 shrink-0">
+                      <PlusCircle className="w-3.5 h-3.5 text-violet-600 dark:text-violet-400" />
                       <span>
                         {targetRowForNewUnit !== null
                           ? `تعریف واحد خدمت جدید (برای ردیف ${toPersianDigits(targetRowForNewUnit + 1)}):`
@@ -1657,7 +1657,7 @@ export const NewPurchaseInvoiceModal: React.FC<NewPurchaseInvoiceModalProps> = (
                         }
                       }}
                       placeholder="نام واحد (مثلاً: نفر-ساعت، مترمربع، جلسه، نوبت، کورس...)"
-                      className="flex-1 min-w-[200px] max-w-xs h-8 px-2.5 rounded-lg border border-violet-300 bg-white text-xs font-bold text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-violet-500/20 focus:border-violet-500"
+                      className="flex-1 min-w-[200px] max-w-xs h-8 px-2.5 rounded-lg border border-violet-300 dark:border-violet-700/80 bg-white dark:bg-slate-900 text-xs font-bold text-slate-900 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-violet-500/20 focus:border-violet-500"
                     />
                     <button
                       type="button"
@@ -1675,7 +1675,7 @@ export const NewPurchaseInvoiceModal: React.FC<NewPurchaseInvoiceModalProps> = (
                         setNewServiceUnitName('');
                         setTargetRowForNewUnit(null);
                       }}
-                      className="h-8 px-2 rounded-lg bg-white hover:bg-slate-100 text-slate-600 border border-slate-200 text-[11px] font-bold transition-colors cursor-pointer shrink-0"
+                      className="h-8 px-2 rounded-lg bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700/80 text-[11px] font-bold transition-colors cursor-pointer shrink-0"
                     >
                       بستن
                     </button>
@@ -1683,14 +1683,14 @@ export const NewPurchaseInvoiceModal: React.FC<NewPurchaseInvoiceModalProps> = (
 
                   {/* Display custom defined units with ability to remove */}
                   {serviceUnits.some((u) => !DEFAULT_SERVICE_UNITS.includes(u)) && (
-                    <div className="flex items-center gap-1 flex-wrap pt-1.5 sm:pt-0 border-t sm:border-t-0 border-violet-200/70">
-                      <span className="text-[10px] font-bold text-violet-700">واحدهای سفارشی:</span>
+                    <div className="flex items-center gap-1 flex-wrap pt-1.5 sm:pt-0 border-t sm:border-t-0 border-violet-200/70 dark:border-violet-800/60">
+                      <span className="text-[10px] font-bold text-violet-700 dark:text-violet-300">واحدهای سفارشی:</span>
                       {serviceUnits
                         .filter((u) => !DEFAULT_SERVICE_UNITS.includes(u))
                         .map((customUnit) => (
                           <span
                             key={customUnit}
-                            className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-white border border-violet-200 text-violet-900 text-[10px] font-bold"
+                            className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-white dark:bg-slate-900 border border-violet-200 dark:border-violet-800/70 text-violet-900 dark:text-violet-200 text-[10px] font-bold"
                           >
                             <span>{customUnit}</span>
                             <button
@@ -1712,7 +1712,7 @@ export const NewPurchaseInvoiceModal: React.FC<NewPurchaseInvoiceModalProps> = (
               {!isCurrentlyPureService && (
                 <div className="relative" ref={quickItemSearchRef}>
                   <div className="relative flex items-center">
-                    <Search className="w-4 h-4 text-emerald-600 absolute right-3 pointer-events-none" />
+                    <Search className="w-4 h-4 text-emerald-600 dark:text-emerald-400 absolute right-3 pointer-events-none" />
                     <input
                       type="text"
                       value={quickItemSearch}
@@ -1722,7 +1722,7 @@ export const NewPurchaseInvoiceModal: React.FC<NewPurchaseInvoiceModalProps> = (
                         setIsQuickItemDropdownOpen(true);
                       }}
                       placeholder="جستجوی زنده کالا (نام، کد یا دسته‌بندی) برای افزودن سریع به فاکتور..."
-                      className="w-full h-9 pr-9 pl-8 rounded-xl border border-emerald-300 bg-white text-xs font-medium text-slate-800 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 shadow-2xs"
+                      className="w-full h-9 pr-9 pl-8 rounded-xl border border-emerald-300 dark:border-emerald-700/80 bg-white dark:bg-slate-900 text-xs font-medium text-slate-800 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 shadow-2xs"
                     />
                     {quickItemSearch && (
                       <button
@@ -1731,7 +1731,7 @@ export const NewPurchaseInvoiceModal: React.FC<NewPurchaseInvoiceModalProps> = (
                           setQuickItemSearch('');
                           setIsQuickItemDropdownOpen(false);
                         }}
-                        className="absolute left-2.5 text-slate-400 hover:text-slate-600 p-0.5 cursor-pointer"
+                        className="absolute left-2.5 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 p-0.5 cursor-pointer"
                       >
                         <X className="w-3.5 h-3.5" />
                       </button>
@@ -1739,7 +1739,7 @@ export const NewPurchaseInvoiceModal: React.FC<NewPurchaseInvoiceModalProps> = (
                   </div>
 
                   {isQuickItemDropdownOpen && (
-                    <div className="absolute top-full left-0 right-0 mt-1 bg-white rounded-xl shadow-2xl border border-slate-200 max-h-60 overflow-y-auto z-50 p-1.5 text-xs animate-in fade-in duration-100">
+                    <div className="absolute top-full left-0 right-0 mt-1 bg-white dark:bg-slate-900 rounded-xl shadow-2xl border border-slate-200 dark:border-slate-700/80 max-h-60 overflow-y-auto z-50 p-1.5 text-xs animate-in fade-in duration-100">
                       {quickItemSearch.trim() && (
                         <div className="grid grid-cols-1 sm:grid-cols-2 gap-1 mb-1">
                           <button
@@ -1750,10 +1750,10 @@ export const NewPurchaseInvoiceModal: React.FC<NewPurchaseInvoiceModalProps> = (
                               setQuickItemSearch('');
                               setIsQuickProductModalOpen(true);
                             }}
-                            className="w-full p-2 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-900 font-bold flex items-center justify-between border border-emerald-200 cursor-pointer transition-colors"
+                            className="w-full p-2 rounded-lg bg-emerald-50 dark:bg-emerald-950/50 hover:bg-emerald-100 dark:hover:bg-emerald-900/60 text-emerald-900 dark:text-emerald-200 font-bold flex items-center justify-between border border-emerald-200 dark:border-emerald-800/70 cursor-pointer transition-colors"
                           >
                             <span className="flex items-center gap-1.5 truncate">
-                              <PlusCircle className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
+                              <PlusCircle className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400 shrink-0" />
                               <span className="truncate">تعریف کالای جدید: «{quickItemSearch.trim()}»</span>
                             </span>
                             <span className="text-[10px] bg-emerald-200/80 px-1.5 py-0.5 rounded shrink-0">کالا</span>
@@ -1765,10 +1765,10 @@ export const NewPurchaseInvoiceModal: React.FC<NewPurchaseInvoiceModalProps> = (
                               setIsQuickItemDropdownOpen(false);
                               setQuickItemSearch('');
                             }}
-                            className="w-full p-2 rounded-lg bg-violet-50 hover:bg-violet-100 text-violet-900 font-bold flex items-center justify-between border border-violet-200 cursor-pointer transition-colors"
+                            className="w-full p-2 rounded-lg bg-violet-50 dark:bg-violet-950/50 hover:bg-violet-100 dark:hover:bg-violet-900/60 text-violet-900 dark:text-violet-200 font-bold flex items-center justify-between border border-violet-200 dark:border-violet-800/70 cursor-pointer transition-colors"
                           >
                             <span className="flex items-center gap-1.5 truncate">
-                              <Wrench className="w-3.5 h-3.5 text-violet-600 shrink-0" />
+                              <Wrench className="w-3.5 h-3.5 text-violet-600 dark:text-violet-400 shrink-0" />
                               <span className="truncate">ثبت به عنوان خدمت: «{quickItemSearch.trim()}»</span>
                             </span>
                             <span className="text-[10px] bg-violet-200/80 px-1.5 py-0.5 rounded shrink-0">خدمات</span>
@@ -1789,28 +1789,28 @@ export const NewPurchaseInvoiceModal: React.FC<NewPurchaseInvoiceModalProps> = (
                                 key={p.id}
                                 type="button"
                                 onClick={() => handleQuickAddProductFromSearch(p)}
-                                className="w-full px-2.5 py-2 rounded-lg hover:bg-emerald-50/80 flex flex-col sm:flex-row sm:items-center justify-between gap-1.5 sm:gap-2 text-right transition-colors cursor-pointer group border border-slate-100 sm:border-transparent hover:border-emerald-200/70"
+                                className="w-full px-2.5 py-2 rounded-lg hover:bg-emerald-50/80 flex flex-col sm:flex-row sm:items-center justify-between gap-1.5 sm:gap-2 text-right transition-colors cursor-pointer group border border-slate-100 dark:border-slate-800 sm:border-transparent hover:border-emerald-200/70"
                               >
                                 <div className="flex items-center gap-1.5 min-w-0 w-full sm:w-auto">
-                                  <span className="font-mono text-[10px] font-bold px-1.5 py-0.5 rounded bg-slate-100 text-slate-600 border border-slate-200 shrink-0">
+                                  <span className="font-mono text-[10px] font-bold px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700/80 shrink-0">
                                     کد {toPersianDigits(p.code)}
                                   </span>
-                                  <span className="font-bold text-slate-900 truncate group-hover:text-emerald-900">
+                                  <span className="font-bold text-slate-900 dark:text-slate-100 truncate group-hover:text-emerald-900">
                                     {p.name}
                                   </span>
                                   {inInvoiceItem && (
-                                    <span className="text-[10px] font-bold px-1.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 shrink-0">
+                                    <span className="text-[10px] font-bold px-1.5 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-950/70 text-emerald-800 dark:text-emerald-300 shrink-0">
                                       در فاکتور ({toPersianDigits(inInvoiceItem.quantity)} {p.unit})
                                     </span>
                                   )}
                                 </div>
 
-                                <div className="flex items-center justify-between sm:justify-end gap-3 shrink-0 text-[11px] w-full sm:w-auto pt-1 sm:pt-0 border-t sm:border-t-0 border-slate-100">
-                                  <span className="text-slate-500">
-                                    موجودی: <strong className="font-mono text-slate-800">{toPersianDigits(getProductEffectiveStock(p))}</strong> {p.unit}
+                                <div className="flex items-center justify-between sm:justify-end gap-3 shrink-0 text-[11px] w-full sm:w-auto pt-1 sm:pt-0 border-t sm:border-t-0 border-slate-100 dark:border-slate-800">
+                                  <span className="text-slate-500 dark:text-slate-400">
+                                    موجودی: <strong className="font-mono text-slate-800 dark:text-slate-100">{toPersianDigits(getProductEffectiveStock(p))}</strong> {p.unit}
                                   </span>
                                   {canViewBuyPrices && (
-                                    <span className="font-mono font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200/60">
+                                    <span className="font-mono font-bold text-emerald-700 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-950/50 px-2 py-0.5 rounded border border-emerald-200/60">
                                       خرید: {toPersianDigits(formatPrice(p.purchasePrice || p.buyPrice || 0, ''))} {currencyLabel}
                                     </span>
                                   )}
@@ -1830,7 +1830,7 @@ export const NewPurchaseInvoiceModal: React.FC<NewPurchaseInvoiceModalProps> = (
             <div className="hidden md:block">
               <table className="w-full text-right text-xs border-collapse">
                 <thead>
-                  <tr className="bg-slate-100/70 text-slate-600 border-b border-slate-200 font-bold text-[11px]">
+                  <tr className="bg-slate-100/70 dark:bg-slate-800/70 text-slate-600 dark:text-slate-300 border-b border-slate-200 dark:border-slate-700/80 font-bold text-[11px]">
                     <th className="py-2 px-2 text-center w-9">#</th>
                     <th className="py-2 px-2 text-center w-24">نوع ردیف</th>
                     <th className="py-2 px-2 min-w-[240px]">
@@ -1847,7 +1847,7 @@ export const NewPurchaseInvoiceModal: React.FC<NewPurchaseInvoiceModalProps> = (
                     <th className="py-2 px-2 text-center w-9">{items.length <= 1 ? 'پاک' : 'حذف'}</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-100">
+                <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
                   {items.map((item, index) => {
                     const rowIsService = Boolean(
                       item.isService || item.itemType === 'service' || isServiceItem(item, allAvailableProducts)
@@ -1864,22 +1864,22 @@ export const NewPurchaseInvoiceModal: React.FC<NewPurchaseInvoiceModalProps> = (
                           rowIsService
                             ? 'bg-violet-50/35 hover:bg-violet-50/60'
                             : index % 2 === 1
-                            ? 'bg-slate-50/40'
-                            : 'bg-white'
+                            ? 'bg-slate-50/40 dark:bg-slate-800/40'
+                            : 'bg-white dark:bg-slate-900'
                         }
                       >
                         <td className="p-1.5 text-center font-mono text-slate-400 font-bold text-[11px]">
                           {toPersianDigits(index + 1)}
                         </td>
                         <td className="p-1.5 text-center">
-                          <div className="inline-flex items-center bg-slate-100 p-0.5 rounded-lg border border-slate-200 text-[10px] font-bold">
+                          <div className="inline-flex items-center bg-slate-100 dark:bg-slate-800 p-0.5 rounded-lg border border-slate-200 dark:border-slate-700/80 text-[10px] font-bold">
                             <button
                               type="button"
                               onClick={() => handleToggleRowType(index, 'product')}
                               className={`px-1.5 py-0.5 rounded-md transition-all cursor-pointer ${
                                 !rowIsService
                                   ? 'bg-emerald-600 text-white shadow-2xs'
-                                  : 'text-slate-500 hover:text-slate-800'
+                                  : 'text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-100'
                               }`}
                             >
                               کالا
@@ -1890,7 +1890,7 @@ export const NewPurchaseInvoiceModal: React.FC<NewPurchaseInvoiceModalProps> = (
                               className={`px-1.5 py-0.5 rounded-md transition-all cursor-pointer ${
                                 rowIsService
                                   ? 'bg-violet-600 text-white shadow-2xs'
-                                  : 'text-slate-500 hover:text-slate-800'
+                                  : 'text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-100'
                               }`}
                             >
                               خدمات
@@ -1900,8 +1900,8 @@ export const NewPurchaseInvoiceModal: React.FC<NewPurchaseInvoiceModalProps> = (
                         <td className="p-1.5 relative">
                           {rowIsService ? (
                             <div className="flex items-center gap-1.5">
-                              <span className="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-violet-100 text-violet-800 border border-violet-200 text-[10px] font-bold shrink-0">
-                                <Wrench className="w-3 h-3 text-violet-600" />
+                              <span className="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-violet-100 dark:bg-violet-950/70 text-violet-800 dark:text-violet-300 border border-violet-200 dark:border-violet-800/70 text-[10px] font-bold shrink-0">
+                                <Wrench className="w-3 h-3 text-violet-600 dark:text-violet-400" />
                                 <span>خدمت</span>
                               </span>
                               <input
@@ -1912,7 +1912,7 @@ export const NewPurchaseInvoiceModal: React.FC<NewPurchaseInvoiceModalProps> = (
                                   setValidationError(null);
                                 }}
                                 placeholder="شرح خدمت یا هزینه (مثلاً: تعمیر دستگاه، حمل و نقل، خدمات فنی...)"
-                                className="w-full px-2.5 py-1.5 rounded-lg border border-violet-300 focus:border-violet-500 focus:ring-2 focus:ring-violet-500/20 bg-white font-bold text-slate-900 text-xs outline-none"
+                                className="w-full px-2.5 py-1.5 rounded-lg border border-violet-300 dark:border-violet-700/80 focus:border-violet-500 focus:ring-2 focus:ring-violet-500/20 bg-white dark:bg-slate-900 font-bold text-slate-900 dark:text-slate-100 text-xs outline-none"
                               />
                             </div>
                           ) : (
@@ -1927,14 +1927,14 @@ export const NewPurchaseInvoiceModal: React.FC<NewPurchaseInvoiceModalProps> = (
                                     setRowSearchQuery('');
                                   }
                                 }}
-                                className="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 hover:border-emerald-500 bg-white font-bold text-slate-800 text-xs flex items-center justify-between gap-2 transition-colors cursor-pointer text-right"
+                                className="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 dark:border-slate-600 hover:border-emerald-500 bg-white dark:bg-slate-900 font-bold text-slate-800 dark:text-slate-100 text-xs flex items-center justify-between gap-2 transition-colors cursor-pointer text-right"
                               >
                                 <div className="flex items-center gap-1.5 min-w-0 truncate">
                                   <Search className="w-3.5 h-3.5 text-slate-400 shrink-0" />
                                   {selectedProd ? (
                                     <span className="truncate">
                                       {selectedProd.name}{' '}
-                                      <span className="text-[10px] font-mono text-slate-500 font-normal">
+                                      <span className="text-[10px] font-mono text-slate-500 dark:text-slate-400 font-normal">
                                         (کد: {toPersianDigits(selectedProd.code)} | موجودی: {toPersianDigits(getProductEffectiveStock(selectedProd))})
                                       </span>
                                     </span>
@@ -1949,7 +1949,7 @@ export const NewPurchaseInvoiceModal: React.FC<NewPurchaseInvoiceModalProps> = (
                                 <select
                                   value={item.variantId || ''}
                                   onChange={(e) => handleVariantSelect(index, e.target.value)}
-                                  className="mt-1 w-full px-2 py-1 rounded-lg border border-purple-200 bg-purple-50/70 text-purple-900 font-bold text-[11px] focus:outline-none focus:border-purple-500 cursor-pointer"
+                                  className="mt-1 w-full px-2 py-1 rounded-lg border border-purple-200 dark:border-purple-800/70 bg-purple-50/70 dark:bg-purple-950/45 text-purple-900 dark:text-purple-200 font-bold text-[11px] focus:outline-none focus:border-purple-500 cursor-pointer"
                                 >
                                   <option value="">-- انتخاب تنوع کالا --</option>
                                   {selectedProd.variants!.map((v) => (
@@ -1961,22 +1961,22 @@ export const NewPurchaseInvoiceModal: React.FC<NewPurchaseInvoiceModalProps> = (
                               )}
 
                               {isRowOpen && (
-                                <div className="absolute top-full right-0 left-0 mt-1 bg-white rounded-xl shadow-2xl border border-slate-200 z-50 p-1.5 min-w-[300px] animate-in fade-in duration-100">
+                                <div className="absolute top-full right-0 left-0 mt-1 bg-white dark:bg-slate-900 rounded-xl shadow-2xl border border-slate-200 dark:border-slate-700/80 z-50 p-1.5 min-w-[300px] animate-in fade-in duration-100">
                                   <div className="relative mb-1.5">
-                                    <Search className="w-3.5 h-3.5 text-emerald-600 absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                                    <Search className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400 absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none" />
                                     <input
                                       type="text"
                                       autoFocus
                                       value={rowSearchQuery}
                                       onChange={(e) => setRowSearchQuery(e.target.value)}
                                       placeholder="تایپ نام یا کد کالا..."
-                                      className="w-full h-8 pr-8 pl-7 rounded-lg border border-emerald-400 bg-slate-50 focus:bg-white text-xs text-slate-800 focus:outline-none"
+                                      className="w-full h-8 pr-8 pl-7 rounded-lg border border-emerald-400 bg-slate-50 dark:bg-slate-800/70 focus:bg-white dark:focus:bg-slate-900 text-xs text-slate-800 dark:text-slate-100 focus:outline-none"
                                     />
                                     {rowSearchQuery && (
                                       <button
                                         type="button"
                                         onClick={() => setRowSearchQuery('')}
-                                        className="absolute left-2 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600"
+                                        className="absolute left-2 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200"
                                       >
                                         <X className="w-3 h-3" />
                                       </button>
@@ -1996,8 +1996,8 @@ export const NewPurchaseInvoiceModal: React.FC<NewPurchaseInvoiceModalProps> = (
                                           onClick={() => handleProductSelect(index, p.id)}
                                           className={`w-full px-2.5 py-1.5 rounded-lg flex items-center justify-between gap-2 text-right text-xs transition-colors cursor-pointer ${
                                             p.id === item.productId
-                                              ? 'bg-emerald-50 text-emerald-900 font-black border border-emerald-200'
-                                              : 'hover:bg-slate-100 text-slate-800 font-bold'
+                                              ? 'bg-emerald-50 dark:bg-emerald-950/50 text-emerald-900 dark:text-emerald-200 font-black border border-emerald-200 dark:border-emerald-800/70'
+                                              : 'hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-800 dark:text-slate-100 font-bold'
                                           }`}
                                         >
                                           <span className="truncate">
@@ -2006,7 +2006,7 @@ export const NewPurchaseInvoiceModal: React.FC<NewPurchaseInvoiceModalProps> = (
                                               (کد {toPersianDigits(p.code)})
                                             </span>
                                           </span>
-                                          <span className="text-[10px] font-mono text-slate-500 shrink-0">
+                                          <span className="text-[10px] font-mono text-slate-500 dark:text-slate-400 shrink-0">
                                             موجودی: {toPersianDigits(getProductEffectiveStock(p))} {p.unit}
                                           </span>
                                         </button>
@@ -2024,7 +2024,7 @@ export const NewPurchaseInvoiceModal: React.FC<NewPurchaseInvoiceModalProps> = (
                             value={item.quantity}
                             onChange={(num) => handleItemChange(index, 'quantity', num || 1)}
                             textAlign="center"
-                            className="w-full px-2 py-1 text-center font-mono font-black text-slate-900 rounded-lg border border-slate-300 text-xs focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 outline-none"
+                            className="w-full px-2 py-1 text-center font-mono font-black text-slate-900 dark:text-slate-100 rounded-lg border border-slate-300 dark:border-slate-600 text-xs focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 outline-none"
                           />
                         </td>
                         <td className="p-1.5 text-center">
@@ -2039,19 +2039,19 @@ export const NewPurchaseInvoiceModal: React.FC<NewPurchaseInvoiceModalProps> = (
                                   handleItemChange(index, 'unit', e.target.value);
                                 }
                               }}
-                              className="w-full px-1 py-1 rounded-lg border border-violet-200 bg-white text-violet-900 font-bold text-[10px] focus:outline-none focus:border-violet-500 cursor-pointer"
+                              className="w-full px-1 py-1 rounded-lg border border-violet-200 dark:border-violet-800/70 bg-white dark:bg-slate-900 text-violet-900 dark:text-violet-200 font-bold text-[10px] focus:outline-none focus:border-violet-500 cursor-pointer"
                             >
                               {Array.from(new Set([...serviceUnits, item.unit || 'سرویس'])).map((u) => (
                                 <option key={u} value={u}>
                                   {u}
                                 </option>
                               ))}
-                              <option value="__custom__" className="font-black text-violet-700">
+                              <option value="__custom__" className="font-black text-violet-700 dark:text-violet-300">
                                 + تعریف واحد جدید...
                               </option>
                             </select>
                           ) : (
-                            <span className="text-slate-600 font-medium bg-slate-100 px-1.5 py-0.5 rounded text-[10px]">
+                            <span className="text-slate-600 dark:text-slate-300 font-medium bg-slate-100 dark:bg-slate-800 px-1.5 py-0.5 rounded text-[10px]">
                               {item.unit || 'عدد'}
                             </span>
                           )}
@@ -2067,19 +2067,19 @@ export const NewPurchaseInvoiceModal: React.FC<NewPurchaseInvoiceModalProps> = (
                             textAlign="center"
                             className={`w-full px-2 py-1 text-center font-mono font-bold rounded-lg border text-xs outline-none ${
                               rowIsService
-                                ? 'border-violet-300 text-violet-900 focus:ring-2 focus:ring-violet-500/20 focus:border-violet-500 bg-white'
-                                : 'border-slate-300 text-slate-800 focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500'
+                                ? 'border-violet-300 dark:border-violet-700/80 text-violet-900 dark:text-violet-200 focus:ring-2 focus:ring-violet-500/20 focus:border-violet-500 bg-white dark:bg-slate-900'
+                                : 'border-slate-300 dark:border-slate-600 text-slate-800 dark:text-slate-100 focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500'
                             }`}
                           />
                         </td>
-                        <td className={`p-1.5 text-center font-mono font-black text-xs ${rowIsService ? 'text-violet-900' : 'text-emerald-900'}`}>
+                        <td className={`p-1.5 text-center font-mono font-black text-xs ${rowIsService ? 'text-violet-900 dark:text-violet-200' : 'text-emerald-900 dark:text-emerald-200'}`}>
                           {toPersianDigits(formatPrice(item.total, ''))}
                         </td>
                         <td className="p-1.5 text-center">
                           <button
                             type="button"
                             onClick={() => handleRemoveItem(index)}
-                            className="p-1 text-slate-400 hover:text-rose-600 rounded-lg hover:bg-rose-50 transition-colors cursor-pointer"
+                            className="p-1 text-slate-400 hover:text-rose-600 rounded-lg hover:bg-rose-50 dark:hover:bg-rose-950/60 transition-colors cursor-pointer"
                             title={items.length <= 1 ? 'پاک کردن مقادیر این ردیف' : 'حذف ردیف'}
                           >
                             <Trash2 className="w-3.5 h-3.5" />
@@ -2108,8 +2108,8 @@ export const NewPurchaseInvoiceModal: React.FC<NewPurchaseInvoiceModalProps> = (
                     key={item.id}
                     className={`p-3 rounded-2xl border space-y-2.5 shadow-2xs ${
                       rowIsService
-                        ? 'bg-violet-50/50 border-violet-200'
-                        : 'bg-slate-50/90 border-slate-200/90'
+                        ? 'bg-violet-50/50 dark:bg-violet-950/35 border-violet-200 dark:border-violet-800/70'
+                        : 'bg-slate-50/90 dark:bg-slate-800/70 border-slate-200/90 dark:border-slate-700/80'
                     }`}
                   >
                     {/* Card Header: Row Index + Type Switcher + Delete */}
@@ -2122,12 +2122,12 @@ export const NewPurchaseInvoiceModal: React.FC<NewPurchaseInvoiceModalProps> = (
                         >
                           {toPersianDigits(index + 1)}
                         </span>
-                        <div className="inline-flex items-center bg-white p-0.5 rounded-xl border border-slate-200 text-[11px] font-bold">
+                        <div className="inline-flex items-center bg-white dark:bg-slate-900 p-0.5 rounded-xl border border-slate-200 dark:border-slate-700/80 text-[11px] font-bold">
                           <button
                             type="button"
                             onClick={() => handleToggleRowType(index, 'product')}
                             className={`px-2.5 py-1 rounded-lg transition-all ${
-                              !rowIsService ? 'bg-emerald-600 text-white shadow-2xs' : 'text-slate-500'
+                              !rowIsService ? 'bg-emerald-600 text-white shadow-2xs' : 'text-slate-500 dark:text-slate-400'
                             }`}
                           >
                             کالا
@@ -2136,7 +2136,7 @@ export const NewPurchaseInvoiceModal: React.FC<NewPurchaseInvoiceModalProps> = (
                             type="button"
                             onClick={() => handleToggleRowType(index, 'service')}
                             className={`px-2.5 py-1 rounded-lg transition-all ${
-                              rowIsService ? 'bg-violet-600 text-white shadow-2xs' : 'text-slate-500'
+                              rowIsService ? 'bg-violet-600 text-white shadow-2xs' : 'text-slate-500 dark:text-slate-400'
                             }`}
                           >
                             خدمات
@@ -2146,7 +2146,7 @@ export const NewPurchaseInvoiceModal: React.FC<NewPurchaseInvoiceModalProps> = (
                       <button
                         type="button"
                         onClick={() => handleRemoveItem(index)}
-                        className="p-1.5 rounded-xl bg-white border border-slate-200 text-slate-400 hover:text-rose-600 hover:border-rose-200 active:scale-95 transition-all"
+                        className="p-1.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700/80 text-slate-400 hover:text-rose-600 hover:border-rose-200 active:scale-95 transition-all"
                         title={items.length <= 1 ? 'پاک کردن ردیف' : 'حذف ردیف'}
                       >
                         <Trash2 className="w-4 h-4" />
@@ -2157,7 +2157,7 @@ export const NewPurchaseInvoiceModal: React.FC<NewPurchaseInvoiceModalProps> = (
                     {rowIsService ? (
                       <div className="grid grid-cols-12 gap-2">
                         <div className="col-span-8">
-                          <label className="text-[10px] font-bold text-violet-800 block mb-1">
+                          <label className="text-[10px] font-bold text-violet-800 dark:text-violet-300 block mb-1">
                             شرح خدمات / عنوان هزینه:
                           </label>
                           <input
@@ -2168,11 +2168,11 @@ export const NewPurchaseInvoiceModal: React.FC<NewPurchaseInvoiceModalProps> = (
                               setValidationError(null);
                             }}
                             placeholder="مثلاً: تعمیر دستگاه، حمل بار..."
-                            className="w-full h-9 px-2.5 rounded-xl border border-violet-300 bg-white font-bold text-slate-900 text-xs focus:outline-none focus:border-violet-500"
+                            className="w-full h-9 px-2.5 rounded-xl border border-violet-300 dark:border-violet-700/80 bg-white dark:bg-slate-900 font-bold text-slate-900 dark:text-slate-100 text-xs focus:outline-none focus:border-violet-500"
                           />
                         </div>
                         <div className="col-span-4">
-                          <label className="text-[10px] font-bold text-violet-800 block mb-1">
+                          <label className="text-[10px] font-bold text-violet-800 dark:text-violet-300 block mb-1">
                             واحد خدمت:
                           </label>
                           <select
@@ -2185,14 +2185,14 @@ export const NewPurchaseInvoiceModal: React.FC<NewPurchaseInvoiceModalProps> = (
                                 handleItemChange(index, 'unit', e.target.value);
                               }
                             }}
-                            className="w-full h-9 px-1.5 rounded-xl border border-violet-200 bg-white text-violet-900 font-bold text-[11px]"
+                            className="w-full h-9 px-1.5 rounded-xl border border-violet-200 dark:border-violet-800/70 bg-white dark:bg-slate-900 text-violet-900 dark:text-violet-200 font-bold text-[11px]"
                           >
                             {Array.from(new Set([...serviceUnits, item.unit || 'سرویس'])).map((u) => (
                               <option key={u} value={u}>
                                 {u}
                               </option>
                             ))}
-                            <option value="__custom__" className="font-black text-violet-700">
+                            <option value="__custom__" className="font-black text-violet-700 dark:text-violet-300">
                               + واحد جدید...
                             </option>
                           </select>
@@ -2200,7 +2200,7 @@ export const NewPurchaseInvoiceModal: React.FC<NewPurchaseInvoiceModalProps> = (
                       </div>
                     ) : (
                       <div className="relative" data-row-dropdown="true">
-                        <label className="text-[10px] font-bold text-slate-600 block mb-1">
+                        <label className="text-[10px] font-bold text-slate-600 dark:text-slate-300 block mb-1">
                           انتخاب کالا از انبار:
                         </label>
                         <button
@@ -2213,7 +2213,7 @@ export const NewPurchaseInvoiceModal: React.FC<NewPurchaseInvoiceModalProps> = (
                               setRowSearchQuery('');
                             }
                           }}
-                          className="w-full h-9 px-3 rounded-xl border border-slate-300 bg-white font-bold text-slate-800 text-xs flex items-center justify-between gap-2 text-right"
+                          className="w-full h-9 px-3 rounded-xl border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 font-bold text-slate-800 dark:text-slate-100 text-xs flex items-center justify-between gap-2 text-right"
                         >
                           <span className="truncate">
                             {selectedProd
@@ -2227,7 +2227,7 @@ export const NewPurchaseInvoiceModal: React.FC<NewPurchaseInvoiceModalProps> = (
                           <select
                             value={item.variantId || ''}
                             onChange={(e) => handleVariantSelect(index, e.target.value)}
-                            className="mt-1.5 w-full h-8 px-2.5 rounded-xl border border-purple-200 bg-purple-50/70 text-purple-900 font-bold text-[11px]"
+                            className="mt-1.5 w-full h-8 px-2.5 rounded-xl border border-purple-200 dark:border-purple-800/70 bg-purple-50/70 dark:bg-purple-950/45 text-purple-900 dark:text-purple-200 font-bold text-[11px]"
                           >
                             <option value="">-- انتخاب تنوع کالا --</option>
                             {selectedProd.variants!.map((v) => (
@@ -2239,14 +2239,14 @@ export const NewPurchaseInvoiceModal: React.FC<NewPurchaseInvoiceModalProps> = (
                         )}
 
                         {isRowOpen && (
-                          <div className="absolute top-full right-0 left-0 mt-1 bg-white rounded-xl shadow-2xl border border-slate-200 z-50 p-2">
+                          <div className="absolute top-full right-0 left-0 mt-1 bg-white dark:bg-slate-900 rounded-xl shadow-2xl border border-slate-200 dark:border-slate-700/80 z-50 p-2">
                             <input
                               type="text"
                               autoFocus
                               value={rowSearchQuery}
                               onChange={(e) => setRowSearchQuery(e.target.value)}
                               placeholder="جستجوی نام یا کد کالا..."
-                              className="w-full h-9 px-2.5 mb-1.5 rounded-lg border border-emerald-400 bg-slate-50 text-xs"
+                              className="w-full h-9 px-2.5 mb-1.5 rounded-lg border border-emerald-400 bg-slate-50 dark:bg-slate-800/70 text-xs"
                             />
                             <div className="max-h-48 overflow-y-auto space-y-1">
                               {filteredRowProducts.length === 0 ? (
@@ -2261,8 +2261,8 @@ export const NewPurchaseInvoiceModal: React.FC<NewPurchaseInvoiceModalProps> = (
                                     onClick={() => handleProductSelect(index, p.id)}
                                     className={`w-full px-2.5 py-2 rounded-lg flex items-center justify-between text-right text-xs font-bold ${
                                       p.id === item.productId
-                                        ? 'bg-emerald-50 text-emerald-900 border border-emerald-200'
-                                        : 'hover:bg-slate-100 text-slate-800'
+                                        ? 'bg-emerald-50 dark:bg-emerald-950/50 text-emerald-900 dark:text-emerald-200 border border-emerald-200 dark:border-emerald-800/70'
+                                        : 'hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-800 dark:text-slate-100'
                                     }`}
                                   >
                                     <span className="truncate">
@@ -2271,7 +2271,7 @@ export const NewPurchaseInvoiceModal: React.FC<NewPurchaseInvoiceModalProps> = (
                                         (کد {toPersianDigits(p.code)})
                                       </span>
                                     </span>
-                                    <span className="text-[10px] font-mono text-slate-500 shrink-0 mr-1">
+                                    <span className="text-[10px] font-mono text-slate-500 dark:text-slate-400 shrink-0 mr-1">
                                       موجودی: {toPersianDigits(getProductEffectiveStock(p))} {p.unit}
                                     </span>
                                   </button>
@@ -2286,14 +2286,14 @@ export const NewPurchaseInvoiceModal: React.FC<NewPurchaseInvoiceModalProps> = (
                     {/* Quantity Stepper + Unit Price Row */}
                     <div className="grid grid-cols-12 gap-2 items-end text-xs">
                       <div className="col-span-5">
-                        <span className="text-[10px] font-bold text-slate-600 block mb-1">
+                        <span className="text-[10px] font-bold text-slate-600 dark:text-slate-300 block mb-1">
                           تعداد ({item.unit || (rowIsService ? 'سرویس' : 'عدد')}):
                         </span>
-                        <div className="flex items-center h-9 rounded-xl border border-slate-300 bg-white overflow-hidden">
+                        <div className="flex items-center h-9 rounded-xl border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 overflow-hidden">
                           <button
                             type="button"
                             onClick={() => handleItemChange(index, 'quantity', (item.quantity || 1) + 1)}
-                            className="w-8 h-full flex items-center justify-center bg-slate-100 hover:bg-emerald-50 text-slate-700 hover:text-emerald-700 font-black text-sm active:bg-slate-200 transition-colors"
+                            className="w-8 h-full flex items-center justify-center bg-slate-100 dark:bg-slate-800 hover:bg-emerald-50 dark:hover:bg-emerald-950/60 text-slate-700 dark:text-slate-200 hover:text-emerald-700 dark:hover:text-emerald-300 font-black text-sm active:bg-slate-200 transition-colors"
                           >
                             +
                           </button>
@@ -2302,12 +2302,12 @@ export const NewPurchaseInvoiceModal: React.FC<NewPurchaseInvoiceModalProps> = (
                             value={item.quantity}
                             onChange={(num) => handleItemChange(index, 'quantity', num || 1)}
                             textAlign="center"
-                            className="w-full h-full px-1 text-center font-mono font-black text-xs bg-white border-x border-slate-200 focus:outline-none"
+                            className="w-full h-full px-1 text-center font-mono font-black text-xs bg-white dark:bg-slate-900 border-x border-slate-200 dark:border-slate-700/80 focus:outline-none"
                           />
                           <button
                             type="button"
                             onClick={() => handleItemChange(index, 'quantity', Math.max(1, (item.quantity || 1) - 1))}
-                            className="w-8 h-full flex items-center justify-center bg-slate-100 hover:bg-rose-50 text-slate-700 hover:text-rose-700 font-black text-sm active:bg-slate-200 transition-colors"
+                            className="w-8 h-full flex items-center justify-center bg-slate-100 dark:bg-slate-800 hover:bg-rose-50 dark:hover:bg-rose-950/60 text-slate-700 dark:text-slate-200 hover:text-rose-700 dark:hover:text-rose-300 font-black text-sm active:bg-slate-200 transition-colors"
                           >
                             -
                           </button>
@@ -2315,7 +2315,7 @@ export const NewPurchaseInvoiceModal: React.FC<NewPurchaseInvoiceModalProps> = (
                       </div>
 
                       <div className="col-span-7">
-                        <span className="text-[10px] font-bold text-slate-600 block mb-1">
+                        <span className="text-[10px] font-bold text-slate-600 dark:text-slate-300 block mb-1">
                           {rowIsService ? `مبلغ واحد / اجرت (${currencyLabel}):` : `قیمت خرید واحد (${currencyLabel}):`}
                         </span>
                         <NumericInput
@@ -2326,10 +2326,10 @@ export const NewPurchaseInvoiceModal: React.FC<NewPurchaseInvoiceModalProps> = (
                             setValidationError(null);
                           }}
                           textAlign="center"
-                          className={`w-full h-9 px-2.5 text-center font-mono font-bold text-xs rounded-xl border bg-white focus:outline-none ${
+                          className={`w-full h-9 px-2.5 text-center font-mono font-bold text-xs rounded-xl border bg-white dark:bg-slate-900 focus:outline-none ${
                             rowIsService
-                              ? 'border-violet-300 text-violet-900 focus:border-violet-500'
-                              : 'border-slate-300 text-slate-900 focus:border-emerald-500'
+                              ? 'border-violet-300 dark:border-violet-700/80 text-violet-900 dark:text-violet-200 focus:border-violet-500'
+                              : 'border-slate-300 dark:border-slate-600 text-slate-900 dark:text-slate-100 focus:border-emerald-500'
                           }`}
                         />
                       </div>
@@ -2339,8 +2339,8 @@ export const NewPurchaseInvoiceModal: React.FC<NewPurchaseInvoiceModalProps> = (
                     <div
                       className={`flex items-center justify-between px-3 py-1.5 rounded-xl border text-xs ${
                         rowIsService
-                          ? 'bg-violet-100/70 border-violet-200 text-violet-900'
-                          : 'bg-emerald-50/90 border-emerald-200/80 text-emerald-900'
+                          ? 'bg-violet-100/70 dark:bg-violet-950/60 border-violet-200 dark:border-violet-800/70 text-violet-900 dark:text-violet-200'
+                          : 'bg-emerald-50/90 dark:bg-emerald-950/50 border-emerald-200/80 dark:border-emerald-800/70 text-emerald-900 dark:text-emerald-200'
                       }`}
                     >
                       <span className="text-[11px] font-bold">جمع کل این ردیف:</span>
@@ -2357,17 +2357,17 @@ export const NewPurchaseInvoiceModal: React.FC<NewPurchaseInvoiceModalProps> = (
                 <button
                   type="button"
                   onClick={handleAddItem}
-                  className="py-2 px-3 rounded-xl border border-dashed border-emerald-400 bg-emerald-50/60 hover:bg-emerald-50 text-emerald-800 font-bold text-xs flex items-center justify-center gap-1.5 active:scale-98 transition-all cursor-pointer"
+                  className="py-2 px-3 rounded-xl border border-dashed border-emerald-400 bg-emerald-50/60 dark:bg-emerald-950/40 hover:bg-emerald-50 dark:hover:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300 font-bold text-xs flex items-center justify-center gap-1.5 active:scale-98 transition-all cursor-pointer"
                 >
-                  <Plus className="w-4 h-4 text-emerald-600" />
+                  <Plus className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
                   <span>افزودن ردیف کالا</span>
                 </button>
                 <button
                   type="button"
                   onClick={() => handleAddServiceItem()}
-                  className="py-2 px-3 rounded-xl border border-dashed border-violet-400 bg-violet-50/60 hover:bg-violet-50 text-violet-800 font-bold text-xs flex items-center justify-center gap-1.5 active:scale-98 transition-all cursor-pointer"
+                  className="py-2 px-3 rounded-xl border border-dashed border-violet-400 bg-violet-50/60 dark:bg-violet-950/40 hover:bg-violet-50 dark:hover:bg-violet-950/60 text-violet-800 dark:text-violet-300 font-bold text-xs flex items-center justify-center gap-1.5 active:scale-98 transition-all cursor-pointer"
                 >
-                  <Wrench className="w-3.5 h-3.5 text-violet-600" />
+                  <Wrench className="w-3.5 h-3.5 text-violet-600 dark:text-violet-400" />
                   <span>افزودن ردیف خدمات</span>
                 </button>
               </div>
@@ -2378,10 +2378,10 @@ export const NewPurchaseInvoiceModal: React.FC<NewPurchaseInvoiceModalProps> = (
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-3">
             
             {/* Payment Configuration (7 cols) */}
-            <div className="lg:col-span-7 bg-slate-50/90 rounded-xl border border-slate-200/90 p-3 space-y-2.5">
+            <div className="lg:col-span-7 bg-slate-50/90 dark:bg-slate-800/70 rounded-xl border border-slate-200/90 dark:border-slate-700/80 p-3 space-y-2.5">
               <div className="flex items-center justify-between">
-                <div className="text-xs font-bold text-slate-800 flex items-center gap-1.5">
-                  <CreditCard className="w-3.5 h-3.5 text-blue-600" />
+                <div className="text-xs font-bold text-slate-800 dark:text-slate-100 flex items-center gap-1.5">
+                  <CreditCard className="w-3.5 h-3.5 text-blue-600 dark:text-blue-400" />
                   <span>
                     {isCurrentlyPureService
                       ? 'وضعیت و روش پرداخت هزینه خدمات'
@@ -2391,7 +2391,7 @@ export const NewPurchaseInvoiceModal: React.FC<NewPurchaseInvoiceModalProps> = (
                 <button
                   type="button"
                   onClick={() => setShowNotesField(!showNotesField)}
-                  className="text-[11px] font-bold text-slate-500 hover:text-slate-800 flex items-center gap-1 cursor-pointer"
+                  className="text-[11px] font-bold text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-100 flex items-center gap-1 cursor-pointer"
                 >
                   <FileText className="w-3 h-3" />
                   <span>{showNotesField ? 'بستن یادداشت' : `+ افزودن یادداشت${notes.trim() ? ' (دارای متن)' : ''}`}</span>
@@ -2399,14 +2399,14 @@ export const NewPurchaseInvoiceModal: React.FC<NewPurchaseInvoiceModalProps> = (
               </div>
 
               {/* Status Segmented Pills */}
-              <div className="grid grid-cols-3 gap-1 bg-slate-200/70 p-1 rounded-xl text-[11px] sm:text-xs font-bold">
+              <div className="grid grid-cols-3 gap-1 bg-slate-200/70 dark:bg-slate-700/70 p-1 rounded-xl text-[11px] sm:text-xs font-bold">
                 <button
                   type="button"
                   onClick={() => handlePaymentStatusChange('paid')}
                   className={`py-1.5 px-1 rounded-lg transition-all cursor-pointer ${
                     paymentStatus === 'paid'
                       ? 'bg-emerald-600 text-white shadow-2xs'
-                      : 'text-slate-600 hover:text-slate-900'
+                      : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
                   }`}
                 >
                   <span className="sm:hidden">تسویه کامل</span>
@@ -2418,7 +2418,7 @@ export const NewPurchaseInvoiceModal: React.FC<NewPurchaseInvoiceModalProps> = (
                   className={`py-1.5 px-1 rounded-lg transition-all cursor-pointer ${
                     paymentStatus === 'partial'
                       ? 'bg-amber-600 text-white shadow-2xs'
-                      : 'text-slate-600 hover:text-slate-900'
+                      : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
                   }`}
                 >
                   بیعانه / بخشی
@@ -2429,7 +2429,7 @@ export const NewPurchaseInvoiceModal: React.FC<NewPurchaseInvoiceModalProps> = (
                   className={`py-1.5 px-1 rounded-lg transition-all cursor-pointer ${
                     paymentStatus === 'unpaid'
                       ? 'bg-rose-600 text-white shadow-2xs'
-                      : 'text-slate-600 hover:text-slate-900'
+                      : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
                   }`}
                 >
                   <span className="sm:hidden">نسیه / دفتری</span>
@@ -2440,8 +2440,8 @@ export const NewPurchaseInvoiceModal: React.FC<NewPurchaseInvoiceModalProps> = (
               {/* Method Selector (Shown when paid or partial) */}
               {paymentStatus !== 'unpaid' && (
                 <div className="flex items-center gap-2 text-xs">
-                  <span className="text-slate-600 font-bold shrink-0 text-[11px]">روش پرداخت:</span>
-                  <div className="flex-1 grid grid-cols-4 gap-1 bg-white p-0.5 rounded-lg border border-slate-200 text-[11px] font-bold">
+                  <span className="text-slate-600 dark:text-slate-300 font-bold shrink-0 text-[11px]">روش پرداخت:</span>
+                  <div className="flex-1 grid grid-cols-4 gap-1 bg-white dark:bg-slate-900 p-0.5 rounded-lg border border-slate-200 dark:border-slate-700/80 text-[11px] font-bold">
                     {[
                       { id: 'transfer', label: 'کارت/شبا' },
                       { id: 'pos', label: 'کارتخوان' },
@@ -2454,8 +2454,8 @@ export const NewPurchaseInvoiceModal: React.FC<NewPurchaseInvoiceModalProps> = (
                         onClick={() => setPaymentMethod(m.id as PaymentMethod)}
                         className={`py-1 rounded-md transition-all cursor-pointer ${
                           paymentMethod === m.id
-                            ? 'bg-slate-900 text-white'
-                            : 'text-slate-600 hover:text-slate-900'
+                            ? 'bg-slate-900 dark:bg-slate-800 text-white'
+                            : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
                         }`}
                       >
                         {m.label}
@@ -2467,9 +2467,9 @@ export const NewPurchaseInvoiceModal: React.FC<NewPurchaseInvoiceModalProps> = (
 
               {/* Conditional Partial Amount + Remaining Balance */}
               {paymentStatus === 'partial' && (
-                <div className="p-2.5 bg-amber-50 rounded-xl border border-amber-200 text-xs space-y-2">
+                <div className="p-2.5 bg-amber-50 dark:bg-amber-950/50 rounded-xl border border-amber-200 dark:border-amber-800/70 text-xs space-y-2">
                   <div className="flex items-center justify-between gap-2 flex-wrap">
-                    <span className="font-bold text-amber-900">مبلغ پرداختی فعلی ({currencyLabel}):</span>
+                    <span className="font-bold text-amber-900 dark:text-amber-200">مبلغ پرداختی فعلی ({currencyLabel}):</span>
                     <NumericInput
                       min={0}
                       max={finalTotal}
@@ -2479,12 +2479,12 @@ export const NewPurchaseInvoiceModal: React.FC<NewPurchaseInvoiceModalProps> = (
                         setValidationError(null);
                       }}
                       textAlign="center"
-                      className="w-40 p-1.5 font-mono font-black rounded-lg border border-amber-300 bg-white text-xs text-amber-950"
+                      className="w-40 p-1.5 font-mono font-black rounded-lg border border-amber-300 dark:border-amber-700/80 bg-white dark:bg-slate-900 text-xs text-amber-950 dark:text-amber-200"
                     />
                   </div>
-                  <div className="flex items-center justify-between pt-1.5 border-t border-amber-200/70 text-[11px]">
-                    <span className="text-amber-800 font-medium">مانده بدهی به طرف حساب:</span>
-                    <span className="font-mono font-black text-rose-700">
+                  <div className="flex items-center justify-between pt-1.5 border-t border-amber-200/70 dark:border-amber-800/60 text-[11px]">
+                    <span className="text-amber-800 dark:text-amber-300 font-medium">مانده بدهی به طرف حساب:</span>
+                    <span className="font-mono font-black text-rose-700 dark:text-rose-300">
                       {toPersianDigits(formatPrice(Math.max(0, finalTotal - paidAmount), ''))} {currencyLabel}
                     </span>
                   </div>
@@ -2493,9 +2493,9 @@ export const NewPurchaseInvoiceModal: React.FC<NewPurchaseInvoiceModalProps> = (
 
               {/* Due Date selector right inside payment box when Unpaid or Partial */}
               {(paymentStatus === 'unpaid' || paymentStatus === 'partial') && (
-                <div className="grid grid-cols-1 sm:grid-cols-12 items-center gap-2 p-2 rounded-xl bg-rose-50/60 border border-rose-200/80 text-xs">
-                  <div className="sm:col-span-6 flex items-center gap-1.5 font-bold text-rose-900">
-                    <Calendar className="w-3.5 h-3.5 text-rose-600 shrink-0" />
+                <div className="grid grid-cols-1 sm:grid-cols-12 items-center gap-2 p-2 rounded-xl bg-rose-50/60 dark:bg-rose-950/40 border border-rose-200/80 dark:border-rose-800/70 text-xs">
+                  <div className="sm:col-span-6 flex items-center gap-1.5 font-bold text-rose-900 dark:text-rose-200">
+                    <Calendar className="w-3.5 h-3.5 text-rose-600 dark:text-rose-400 shrink-0" />
                     <span>تاریخ سررسید تسویه بدهی (اختیاری):</span>
                   </div>
                   <div className="sm:col-span-6">
@@ -2503,7 +2503,7 @@ export const NewPurchaseInvoiceModal: React.FC<NewPurchaseInvoiceModalProps> = (
                       value={dueDate}
                       onChange={setDueDate}
                       placeholder="انتخاب تاریخ سررسید پرداخت..."
-                      buttonClassName="!h-8 !bg-white"
+                      buttonClassName="!h-8 !bg-white dark:!bg-slate-900"
                     />
                   </div>
                 </div>
@@ -2517,39 +2517,39 @@ export const NewPurchaseInvoiceModal: React.FC<NewPurchaseInvoiceModalProps> = (
                     value={transferDescription}
                     onChange={(e) => setTransferDescription(e.target.value)}
                     placeholder="شماره پیگیری پرداخت، چهار رقم کارت، نام بانک یا توضیحات پرداخت هزینه..."
-                    className="w-full h-8 bg-white border border-slate-300 rounded-lg px-2.5 text-xs placeholder:text-slate-400 focus:outline-none focus:border-emerald-500"
+                    className="w-full h-8 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-600 rounded-lg px-2.5 text-xs placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus:border-emerald-500"
                   />
                 </div>
               )}
 
               {/* Conditional Cheque Details */}
               {paymentStatus !== 'unpaid' && paymentMethod === 'cheque' && (
-                <div className="p-2 bg-amber-50 rounded-lg border border-amber-200 text-xs grid grid-cols-1 sm:grid-cols-3 gap-2">
+                <div className="p-2 bg-amber-50 dark:bg-amber-950/50 rounded-lg border border-amber-200 dark:border-amber-800/70 text-xs grid grid-cols-1 sm:grid-cols-3 gap-2">
                   <input
                     type="text"
                     placeholder="شماره صیاد / چک"
                     value={chequeNumber}
                     onChange={(e) => setChequeNumber(e.target.value)}
-                    className="h-8 px-2.5 rounded-lg border border-amber-300 bg-white font-mono text-xs text-left focus:outline-none focus:border-amber-500"
+                    className="h-8 px-2.5 rounded-lg border border-amber-300 dark:border-amber-700/80 bg-white dark:bg-slate-900 font-mono text-xs text-left focus:outline-none focus:border-amber-500"
                   />
                   <input
                     type="text"
                     placeholder="بانک / صاحب حساب چک"
                     value={chequeName}
                     onChange={(e) => setChequeName(e.target.value)}
-                    className="h-8 px-2.5 rounded-lg border border-amber-300 bg-white text-xs focus:outline-none focus:border-amber-500"
+                    className="h-8 px-2.5 rounded-lg border border-amber-300 dark:border-amber-700/80 bg-white dark:bg-slate-900 text-xs focus:outline-none focus:border-amber-500"
                   />
                   <div className="relative flex items-center">
                     <button
                       type="button"
                       onClick={openChequeDateModal}
-                      className="w-full h-8 px-2.5 rounded-lg border border-amber-300 bg-white hover:bg-amber-50/60 transition-colors flex items-center justify-between gap-1.5 text-xs cursor-pointer"
+                      className="w-full h-8 px-2.5 rounded-lg border border-amber-300 dark:border-amber-700/80 bg-white dark:bg-slate-900 hover:bg-amber-50/60 transition-colors flex items-center justify-between gap-1.5 text-xs cursor-pointer"
                       title="انتخاب تاریخ سررسید چک"
                     >
-                      <span className="flex items-center gap-1.5 text-amber-800 font-bold truncate">
-                        <Calendar className="w-3.5 h-3.5 text-amber-600 shrink-0" />
+                      <span className="flex items-center gap-1.5 text-amber-800 dark:text-amber-300 font-bold truncate">
+                        <Calendar className="w-3.5 h-3.5 text-amber-600 dark:text-amber-400 shrink-0" />
                         {chequeDueDate ? (
-                          <span className="font-mono font-black text-slate-900" dir="ltr">
+                          <span className="font-mono font-black text-slate-900 dark:text-slate-100" dir="ltr">
                             {toPersianDigits(chequeDueDate)}
                           </span>
                         ) : (
@@ -2558,7 +2558,7 @@ export const NewPurchaseInvoiceModal: React.FC<NewPurchaseInvoiceModalProps> = (
                           </span>
                         )}
                       </span>
-                      <span className="text-[10px] font-bold text-amber-700 bg-amber-100 px-1.5 py-0.5 rounded shrink-0">
+                      <span className="text-[10px] font-bold text-amber-700 dark:text-amber-300 bg-amber-100 dark:bg-amber-950/70 px-1.5 py-0.5 rounded shrink-0">
                         تقویم
                       </span>
                     </button>
@@ -2591,36 +2591,36 @@ export const NewPurchaseInvoiceModal: React.FC<NewPurchaseInvoiceModalProps> = (
                         ? 'یادداشت، شماره فاکتور مجری خدمات، شرح تکمیلی هزینه یا شرایط گارانتی تعمیر...'
                         : 'یادداشت، شماره بارنامه، شرح تکمیلی خدمات یا شرایط گارانتی...'
                     }
-                    className="w-full bg-white border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs placeholder:text-slate-400 focus:outline-none focus:border-emerald-500"
+                    className="w-full bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-600 rounded-lg px-2.5 py-1.5 text-xs placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus:border-emerald-500"
                   />
                 </div>
               )}
             </div>
 
             {/* Calculations & Totals (5 cols) */}
-            <div className="lg:col-span-5 bg-slate-50/90 rounded-xl border border-slate-200/90 p-3 space-y-2 text-xs flex flex-col justify-between">
+            <div className="lg:col-span-5 bg-slate-50/90 dark:bg-slate-800/70 rounded-xl border border-slate-200/90 dark:border-slate-700/80 p-3 space-y-2 text-xs flex flex-col justify-between">
               <div className="space-y-1.5">
-                <div className="flex items-center justify-between text-slate-700">
+                <div className="flex items-center justify-between text-slate-700 dark:text-slate-200">
                   <span>
                     {isCurrentlyPureService
                       ? `جمع خدمات (${toPersianDigits(items.length)} ردیف):`
                       : `جمع اقلام (${toPersianDigits(items.length)} ردیف):`}
                   </span>
-                  <span className="font-mono font-bold text-slate-900">
+                  <span className="font-mono font-bold text-slate-900 dark:text-slate-100">
                     {toPersianDigits(formatPrice(subtotal, ''))} {currencyLabel}
                   </span>
                 </div>
 
                 {!showExtraFinancials && (overallDiscount > 0 || shippingCost > 0) && (
-                  <div className="space-y-1 text-[11px] pt-1 border-t border-slate-200/60">
+                  <div className="space-y-1 text-[11px] pt-1 border-t border-slate-200/60 dark:border-slate-700/60">
                     {overallDiscount > 0 && (
-                      <div className="flex items-center justify-between text-rose-600">
+                      <div className="flex items-center justify-between text-rose-600 dark:text-rose-400">
                         <span>تخفیف کلی:</span>
                         <span className="font-mono font-bold">-{toPersianDigits(formatPrice(overallDiscount, ''))} {currencyLabel}</span>
                       </div>
                     )}
                     {shippingCost > 0 && (
-                      <div className="flex items-center justify-between text-slate-600">
+                      <div className="flex items-center justify-between text-slate-600 dark:text-slate-300">
                         <span>{isCurrentlyPureService ? 'هزینه ایاب و ذهاب / جانبی:' : 'کرایه حمل:'}</span>
                         <span className="font-mono font-bold">+{toPersianDigits(formatPrice(shippingCost, ''))} {currencyLabel}</span>
                       </div>
@@ -2628,14 +2628,14 @@ export const NewPurchaseInvoiceModal: React.FC<NewPurchaseInvoiceModalProps> = (
                   </div>
                 )}
 
-                <div className="pt-1 border-t border-slate-200/80">
+                <div className="pt-1 border-t border-slate-200/80 dark:border-slate-700/80">
                   <button
                     type="button"
                     onClick={() => setShowExtraFinancials(!showExtraFinancials)}
                     className={`text-[11px] font-bold flex items-center gap-0.5 cursor-pointer ${
                       isCurrentlyPureService
-                        ? 'text-violet-700 hover:text-violet-900'
-                        : 'text-emerald-700 hover:text-emerald-900'
+                        ? 'text-violet-700 dark:text-violet-300 hover:text-violet-900 dark:hover:text-violet-200'
+                        : 'text-emerald-700 dark:text-emerald-300 hover:text-emerald-900 dark:hover:text-emerald-200'
                     }`}
                   >
                     <span>
@@ -2651,18 +2651,18 @@ export const NewPurchaseInvoiceModal: React.FC<NewPurchaseInvoiceModalProps> = (
                   {showExtraFinancials && (
                     <div className="space-y-1.5 pt-2 animate-in fade-in">
                       <div className="flex items-center justify-between">
-                        <span className="text-slate-600 text-[11px]">تخفیف کلی ({currencyLabel}):</span>
+                        <span className="text-slate-600 dark:text-slate-300 text-[11px]">تخفیف کلی ({currencyLabel}):</span>
                         <NumericInput
                           min={0}
                           value={overallDiscount}
                           onChange={(num) => setOverallDiscount(num)}
                           textAlign="center"
-                          className="w-28 px-2 py-1 rounded-lg border border-slate-300 bg-white font-mono font-bold text-rose-600 text-xs"
+                          className="w-28 px-2 py-1 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 font-mono font-bold text-rose-600 dark:text-rose-400 text-xs"
                         />
                       </div>
 
                       <div className="flex items-center justify-between">
-                        <span className="text-slate-600 text-[11px]">
+                        <span className="text-slate-600 dark:text-slate-300 text-[11px]">
                           {isCurrentlyPureService ? `ایاب و ذهاب / حمل (${currencyLabel}):` : `کرایه حمل (${currencyLabel}):`}
                         </span>
                         <NumericInput
@@ -2670,7 +2670,7 @@ export const NewPurchaseInvoiceModal: React.FC<NewPurchaseInvoiceModalProps> = (
                           value={shippingCost}
                           onChange={(num) => setShippingCost(num)}
                           textAlign="center"
-                          className="w-28 px-2 py-1 rounded-lg border border-slate-300 bg-white font-mono font-medium text-slate-800 text-xs"
+                          className="w-28 px-2 py-1 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 font-mono font-medium text-slate-800 dark:text-slate-100 text-xs"
                         />
                       </div>
                     </div>
@@ -2684,10 +2684,10 @@ export const NewPurchaseInvoiceModal: React.FC<NewPurchaseInvoiceModalProps> = (
                   <div
                     className={`px-2.5 py-1.5 rounded-lg border text-[11px] flex items-center justify-between ${
                       paymentStatus === 'paid'
-                        ? 'bg-emerald-50/80 border-emerald-200 text-emerald-800'
+                        ? 'bg-emerald-50/80 dark:bg-emerald-950/50 border-emerald-200 dark:border-emerald-800/70 text-emerald-800 dark:text-emerald-300'
                         : paymentStatus === 'partial'
-                        ? 'bg-amber-50/80 border-amber-200 text-amber-900'
-                        : 'bg-rose-50/80 border-rose-200 text-rose-800'
+                        ? 'bg-amber-50/80 dark:bg-amber-950/50 border-amber-200 dark:border-amber-800/70 text-amber-900 dark:text-amber-200'
+                        : 'bg-rose-50/80 dark:bg-rose-950/50 border-rose-200 dark:border-rose-800/70 text-rose-800 dark:text-rose-300'
                     }`}
                   >
                     <span className="font-bold">
@@ -2727,17 +2727,17 @@ export const NewPurchaseInvoiceModal: React.FC<NewPurchaseInvoiceModalProps> = (
           </div>
 
           {/* Sticky Modal Action Footer Bar */}
-          <div className="shrink-0 bg-white border-t border-slate-200 px-3 sm:px-4 py-2.5 flex items-center justify-between gap-2 shadow-[0_-4px_12px_rgba(0,0,0,0.04)]">
+          <div className="shrink-0 bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-700/80 px-3 sm:px-4 py-2.5 flex items-center justify-between gap-2 shadow-[0_-4px_12px_rgba(0,0,0,0.04)]">
             <div className="flex items-center gap-2">
               <button
                 type="button"
                 onClick={onClose}
-                className="px-3 sm:px-3.5 py-2 rounded-xl border border-slate-200 sm:border-transparent text-slate-600 hover:bg-slate-100 font-bold text-xs transition-colors cursor-pointer"
+                className="px-3 sm:px-3.5 py-2 rounded-xl border border-slate-200 dark:border-slate-700/80 sm:border-transparent text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 font-bold text-xs transition-colors cursor-pointer"
               >
                 انصراف
               </button>
               {settings?.telegramBotEnabled && (
-                <span className="hidden sm:inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-sky-50 border border-sky-200 text-sky-800 text-[10px] font-bold">
+                <span className="hidden sm:inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-sky-50 dark:bg-sky-950/50 border border-sky-200 dark:border-sky-800/70 text-sky-800 dark:text-sky-300 text-[10px] font-bold">
                   <Send className="w-3 h-3 text-[#229ED9]" />
                   <span>ارسال خودکار به تلگرام فعال</span>
                 </span>
@@ -2777,15 +2777,15 @@ export const NewPurchaseInvoiceModal: React.FC<NewPurchaseInvoiceModalProps> = (
         {/* Quick Product Creation Modal */}
         {isQuickProductModalOpen && (
           <div className="fixed inset-0 z-60 bg-black/50 backdrop-blur-xs flex items-center justify-center p-4">
-            <div className="bg-white w-full max-w-md rounded-2xl shadow-xl p-4 border border-slate-200 animate-in zoom-in-95 duration-150">
-              <div className="flex items-center justify-between pb-2.5 border-b border-slate-200 mb-3">
-                <h3 className="font-black text-sm text-slate-900">
+            <div className="bg-white dark:bg-slate-900 w-full max-w-md rounded-2xl shadow-xl p-4 border border-slate-200 dark:border-slate-700/80 animate-in zoom-in-95 duration-150">
+              <div className="flex items-center justify-between pb-2.5 border-b border-slate-200 dark:border-slate-700/80 mb-3">
+                <h3 className="font-black text-sm text-slate-900 dark:text-slate-100">
                   تعریف سریع کالای جدید
                 </h3>
                 <button
                   type="button"
                   onClick={() => setIsQuickProductModalOpen(false)}
-                  className="p-1 text-slate-400 hover:text-slate-600 rounded-lg"
+                  className="p-1 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 rounded-lg"
                 >
                   <X className="w-4 h-4" />
                 </button>
@@ -2793,8 +2793,8 @@ export const NewPurchaseInvoiceModal: React.FC<NewPurchaseInvoiceModalProps> = (
 
               <form onSubmit={handleCreateQuickProduct} className="space-y-3 text-xs">
                 <div>
-                  <label className="block font-bold text-slate-700 mb-1">
-                    نام کالا <span className="text-rose-600">*</span>:
+                  <label className="block font-bold text-slate-700 dark:text-slate-200 mb-1">
+                    نام کالا <span className="text-rose-600 dark:text-rose-400">*</span>:
                   </label>
                   <input
                     type="text"
@@ -2802,59 +2802,59 @@ export const NewPurchaseInvoiceModal: React.FC<NewPurchaseInvoiceModalProps> = (
                     value={newProductName}
                     onChange={(e) => setNewProductName(e.target.value)}
                     placeholder="مثلاً: فیلتر روغن بهران"
-                    className="w-full px-3 py-2 rounded-xl border border-slate-300 focus:ring-2 focus:ring-emerald-500 focus:outline-none"
+                    className="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-600 focus:ring-2 focus:ring-emerald-500 focus:outline-none"
                   />
                 </div>
 
                 <div className="grid grid-cols-2 gap-2.5">
                   <div>
-                    <label className="block font-medium text-slate-600 mb-1">دسته‌بندی:</label>
+                    <label className="block font-medium text-slate-600 dark:text-slate-300 mb-1">دسته‌بندی:</label>
                     <input
                       type="text"
                       value={newProductCategory}
                       onChange={(e) => setNewProductCategory(e.target.value)}
                       placeholder="عمومی"
-                      className="w-full px-3 py-1.5 rounded-xl border border-slate-300"
+                      className="w-full px-3 py-1.5 rounded-xl border border-slate-300 dark:border-slate-600"
                     />
                   </div>
                   <div>
-                    <label className="block font-medium text-slate-600 mb-1">واحد سنجش:</label>
+                    <label className="block font-medium text-slate-600 dark:text-slate-300 mb-1">واحد سنجش:</label>
                     <input
                       type="text"
                       value={newProductUnit}
                       onChange={(e) => setNewProductUnit(e.target.value)}
                       placeholder="عدد / کارتن"
-                      className="w-full px-3 py-1.5 rounded-xl border border-slate-300"
+                      className="w-full px-3 py-1.5 rounded-xl border border-slate-300 dark:border-slate-600"
                     />
                   </div>
                 </div>
 
                 <div className="grid grid-cols-2 gap-2.5">
                   <div>
-                    <label className="block font-bold text-slate-700 mb-1">قیمت خرید ({currencyLabel}):</label>
+                    <label className="block font-bold text-slate-700 dark:text-slate-200 mb-1">قیمت خرید ({currencyLabel}):</label>
                     <NumericInput
                       min={0}
                       value={newProductBuyPrice}
                       onChange={(num) => setNewProductBuyPrice(num)}
-                      className="w-full px-3 py-1.5 font-mono rounded-xl border border-slate-300"
+                      className="w-full px-3 py-1.5 font-mono rounded-xl border border-slate-300 dark:border-slate-600"
                     />
                   </div>
                   <div>
-                    <label className="block font-bold text-slate-700 mb-1">قیمت فروش ({currencyLabel}):</label>
+                    <label className="block font-bold text-slate-700 dark:text-slate-200 mb-1">قیمت فروش ({currencyLabel}):</label>
                     <NumericInput
                       min={0}
                       value={newProductSellPrice}
                       onChange={(num) => setNewProductSellPrice(num)}
-                      className="w-full px-3 py-1.5 font-mono rounded-xl border border-slate-300"
+                      className="w-full px-3 py-1.5 font-mono rounded-xl border border-slate-300 dark:border-slate-600"
                     />
                   </div>
                 </div>
 
-                <div className="flex items-center justify-end gap-2 pt-3 border-t border-slate-200">
+                <div className="flex items-center justify-end gap-2 pt-3 border-t border-slate-200 dark:border-slate-700/80">
                   <button
                     type="button"
                     onClick={() => setIsQuickProductModalOpen(false)}
-                    className="px-3 py-1.5 rounded-lg text-slate-600 hover:bg-slate-100 font-bold"
+                    className="px-3 py-1.5 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 font-bold"
                   >
                     انصراف
                   </button>
@@ -2876,21 +2876,21 @@ export const NewPurchaseInvoiceModal: React.FC<NewPurchaseInvoiceModalProps> = (
             onClick={() => setIsChequeDateModalOpen(false)}
           >
             <div
-              className="bg-white w-full max-w-xs rounded-2xl shadow-2xl border border-slate-200 overflow-hidden animate-in zoom-in-95 duration-150"
+              className="bg-white dark:bg-slate-900 w-full max-w-xs rounded-2xl shadow-2xl border border-slate-200 dark:border-slate-700/80 overflow-hidden animate-in zoom-in-95 duration-150"
               onClick={(e) => e.stopPropagation()}
             >
               {/* Header */}
-              <div className="flex items-center justify-between px-4 py-3 bg-amber-50/80 border-b border-amber-200/70">
+              <div className="flex items-center justify-between px-4 py-3 bg-amber-50/80 dark:bg-amber-950/50 border-b border-amber-200/70 dark:border-amber-800/60">
                 <div className="flex items-center gap-2">
-                  <Calendar className="w-4 h-4 text-amber-600" />
-                  <h3 className="font-black text-xs sm:text-sm text-slate-900">
+                  <Calendar className="w-4 h-4 text-amber-600 dark:text-amber-400" />
+                  <h3 className="font-black text-xs sm:text-sm text-slate-900 dark:text-slate-100">
                     انتخاب تاریخ سررسید چک
                   </h3>
                 </div>
                 <button
                   type="button"
                   onClick={() => setIsChequeDateModalOpen(false)}
-                  className="p-1 text-slate-400 hover:text-slate-700 hover:bg-amber-100/60 rounded-lg transition-colors cursor-pointer"
+                  className="p-1 text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-amber-100/60 rounded-lg transition-colors cursor-pointer"
                 >
                   <X className="w-4 h-4" />
                 </button>
@@ -2920,7 +2920,7 @@ export const NewPurchaseInvoiceModal: React.FC<NewPurchaseInvoiceModalProps> = (
                         className={`py-1.5 px-2 rounded-lg text-[11px] font-bold transition-all cursor-pointer border ${
                           isSelected
                             ? 'bg-amber-500 text-white border-amber-600 shadow-xs'
-                            : 'bg-slate-50 hover:bg-amber-50 text-slate-700 border-slate-200 hover:border-amber-300'
+                            : 'bg-slate-50 dark:bg-slate-800/70 hover:bg-amber-50 dark:hover:bg-amber-950/60 text-slate-700 dark:text-slate-200 border-slate-200 dark:border-slate-700/80 hover:border-amber-300 dark:hover:border-amber-700'
                         }`}
                       >
                         {preset.label}
@@ -2930,7 +2930,7 @@ export const NewPurchaseInvoiceModal: React.FC<NewPurchaseInvoiceModalProps> = (
                 </div>
 
                 {/* Month & Year Navigation */}
-                <div className="flex items-center justify-between bg-slate-50 rounded-xl px-2 py-1.5 border border-slate-200/80">
+                <div className="flex items-center justify-between bg-slate-50 dark:bg-slate-800/70 rounded-xl px-2 py-1.5 border border-slate-200/80 dark:border-slate-700/80">
                   <button
                     type="button"
                     onClick={() => {
@@ -2941,15 +2941,15 @@ export const NewPurchaseInvoiceModal: React.FC<NewPurchaseInvoiceModalProps> = (
                         setChequeCalMonth((m) => m - 1);
                       }
                     }}
-                    className="p-1 text-slate-600 hover:bg-white hover:shadow-2xs rounded-lg transition-all cursor-pointer"
+                    className="p-1 text-slate-600 dark:text-slate-300 hover:bg-white dark:hover:bg-slate-800 hover:shadow-2xs rounded-lg transition-all cursor-pointer"
                     title="ماه قبل"
                   >
                     <ChevronRight className="w-4 h-4" />
                   </button>
 
-                  <div className="flex items-center gap-1.5 text-xs font-black text-slate-800">
+                  <div className="flex items-center gap-1.5 text-xs font-black text-slate-800 dark:text-slate-100">
                     <span>{JALALI_MONTH_NAMES[chequeCalMonth - 1]}</span>
-                    <span className="font-mono text-amber-700">{toPersianDigits(chequeCalYear)}</span>
+                    <span className="font-mono text-amber-700 dark:text-amber-300">{toPersianDigits(chequeCalYear)}</span>
                   </div>
 
                   <button
@@ -2962,7 +2962,7 @@ export const NewPurchaseInvoiceModal: React.FC<NewPurchaseInvoiceModalProps> = (
                         setChequeCalMonth((m) => m + 1);
                       }
                     }}
-                    className="p-1 text-slate-600 hover:bg-white hover:shadow-2xs rounded-lg transition-all cursor-pointer"
+                    className="p-1 text-slate-600 dark:text-slate-300 hover:bg-white dark:hover:bg-slate-800 hover:shadow-2xs rounded-lg transition-all cursor-pointer"
                     title="ماه بعد"
                   >
                     <ChevronLeft className="w-4 h-4" />
@@ -3001,8 +3001,8 @@ export const NewPurchaseInvoiceModal: React.FC<NewPurchaseInvoiceModalProps> = (
                             isSelected
                               ? 'bg-amber-500 text-white font-black shadow-xs scale-105'
                               : isToday
-                              ? 'bg-emerald-50 text-emerald-700 border border-emerald-300 font-black'
-                              : 'hover:bg-amber-50 text-slate-700'
+                              ? 'bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-300 border border-emerald-300 dark:border-emerald-700/80 font-black'
+                              : 'hover:bg-amber-50 dark:hover:bg-amber-950/60 text-slate-700 dark:text-slate-200'
                           }`}
                         >
                           {toPersianDigits(d)}

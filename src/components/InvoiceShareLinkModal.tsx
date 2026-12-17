@@ -396,9 +396,9 @@ export const InvoiceShareLinkModal: React.FC<InvoiceShareLinkModalProps> = ({
       aria-modal="true"
       dir="rtl"
     >
-      <div className="bg-white rounded-3xl max-w-xl w-full max-h-[92vh] flex flex-col shadow-2xl border border-slate-200 overflow-hidden text-right font-['Vazirmatn']">
+      <div className="bg-white dark:bg-slate-900 rounded-3xl max-w-xl w-full max-h-[92vh] flex flex-col shadow-2xl border border-slate-200 dark:border-slate-700/80 overflow-hidden text-right font-['Vazirmatn']">
         {/* Modal Header */}
-        <div className="p-4 sm:p-5 bg-slate-900 text-white flex items-center justify-between gap-3 shrink-0 border-b border-slate-800">
+        <div className="p-4 sm:p-5 bg-slate-900 dark:bg-slate-800 text-white flex items-center justify-between gap-3 shrink-0 border-b border-slate-800">
           <div className="flex items-center gap-3 min-w-0">
             <div className="w-10 h-10 rounded-2xl bg-sky-500/20 text-sky-400 border border-sky-400/30 flex items-center justify-center shrink-0">
               <Globe className="w-5 h-5" />
@@ -431,11 +431,11 @@ export const InvoiceShareLinkModal: React.FC<InvoiceShareLinkModalProps> = ({
         <div className="p-4 sm:p-6 overflow-y-auto space-y-5 text-xs">
           {/* Global Disabled Notice */}
           {isGloballyDisabled && (
-            <div className="p-3.5 rounded-2xl bg-rose-50 border border-rose-200 text-rose-800 flex items-start gap-2.5">
-              <AlertCircle className="w-4 h-4 text-rose-600 shrink-0 mt-0.5" />
+            <div className="p-3.5 rounded-2xl bg-rose-50 dark:bg-rose-950/50 border border-rose-200 dark:border-rose-800/70 text-rose-800 dark:text-rose-300 flex items-start gap-2.5">
+              <AlertCircle className="w-4 h-4 text-rose-600 dark:text-rose-400 shrink-0 mt-0.5" />
               <div className="space-y-0.5">
                 <p className="font-bold">سیستم نسخه آنلاین در تنظیمات کل سامانه غیرفعال شده است</p>
-                <p className="text-[11px] text-rose-700 leading-relaxed">
+                <p className="text-[11px] text-rose-700 dark:text-rose-300 leading-relaxed">
                   در حال حاضر هیچ‌یک از لینک‌های مشتری باز نخواهند شد. برای فعال‌سازی، به «پنل مدیریت ← نسخه آنلاین و لینک مشتری» مراجعه نمایید.
                 </p>
               </div>
@@ -443,17 +443,17 @@ export const InvoiceShareLinkModal: React.FC<InvoiceShareLinkModalProps> = ({
           )}
 
           {/* 1. Primary Public Link & QR Card */}
-          <div className="bg-slate-50 rounded-2xl p-4 border border-slate-200 space-y-3">
+          <div className="bg-slate-50 dark:bg-slate-800/70 rounded-2xl p-4 border border-slate-200 dark:border-slate-700/80 space-y-3">
             <div className="flex items-center justify-between flex-wrap gap-2">
               <div className="flex items-center gap-2">
-                <span className="font-bold text-slate-800">وضعیت پیوند:</span>
+                <span className="font-bold text-slate-800 dark:text-slate-100">وضعیت پیوند:</span>
                 <span
                   className={`px-2.5 py-0.5 rounded-lg text-[11px] font-bold border ${
                     isGloballyDisabled || !enabled
-                      ? 'bg-rose-50 text-rose-700 border-rose-200'
+                      ? 'bg-rose-50 dark:bg-rose-950/50 text-rose-700 dark:text-rose-300 border-rose-200 dark:border-rose-800/70'
                       : isExpired || isLimitReached
-                      ? 'bg-amber-50 text-amber-700 border-amber-200'
-                      : 'bg-emerald-50 text-emerald-700 border-emerald-200'
+                      ? 'bg-amber-50 dark:bg-amber-950/50 text-amber-700 dark:text-amber-300 border-amber-200 dark:border-amber-800/70'
+                      : 'bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-300 border-emerald-200 dark:border-emerald-800/70'
                   }`}
                 >
                   {isGloballyDisabled
@@ -475,8 +475,8 @@ export const InvoiceShareLinkModal: React.FC<InvoiceShareLinkModalProps> = ({
                     onClick={() => setShowQr((prev) => !prev)}
                     className={`flex items-center gap-1 px-2.5 py-1.5 rounded-xl font-bold text-[11px] border transition-colors cursor-pointer ${
                       showQr
-                        ? 'bg-slate-900 text-white border-slate-900'
-                        : 'bg-white hover:bg-slate-100 text-slate-700 border-slate-200'
+                        ? 'bg-slate-900 dark:bg-slate-800 text-white border-slate-900'
+                        : 'bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 border-slate-200 dark:border-slate-700/80'
                     }`}
                   >
                     <QrCode className="w-3.5 h-3.5" />
@@ -490,8 +490,8 @@ export const InvoiceShareLinkModal: React.FC<InvoiceShareLinkModalProps> = ({
                   disabled={isSaving || isGloballyDisabled || !token}
                   className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl font-bold text-[11px] transition-all cursor-pointer disabled:opacity-50 ${
                     enabled
-                      ? 'bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200'
-                      : 'bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200'
+                      ? 'bg-rose-50 dark:bg-rose-950/50 hover:bg-rose-100 dark:hover:bg-rose-900/60 text-rose-700 dark:text-rose-300 border border-rose-200 dark:border-rose-800/70'
+                      : 'bg-emerald-50 dark:bg-emerald-950/50 hover:bg-emerald-100 dark:hover:bg-emerald-900/60 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800/70'
                   }`}
                   title="قطع یا اتصال آنی دسترسی مشتری به لینک"
                 >
@@ -502,12 +502,12 @@ export const InvoiceShareLinkModal: React.FC<InvoiceShareLinkModalProps> = ({
             </div>
 
             {/* URL Display with Native Anchor Previews */}
-            <div className="flex items-center gap-1.5 bg-white rounded-xl border border-slate-300 p-1.5 focus-within:border-sky-500 transition-all">
+            <div className="flex items-center gap-1.5 bg-white dark:bg-slate-900 rounded-xl border border-slate-300 dark:border-slate-600 p-1.5 focus-within:border-sky-500 transition-all">
               <input
                 type="text"
                 readOnly
                 value={publicUrl || (isSaving ? 'در حال صدور پیوند امن...' : 'پیوندی صادر نشده است')}
-                className="w-full text-left font-mono text-xs text-slate-700 px-2 py-1 outline-none select-all bg-transparent truncate"
+                className="w-full text-left font-mono text-xs text-slate-700 dark:text-slate-200 px-2 py-1 outline-none select-all bg-transparent truncate"
                 dir="ltr"
               />
               <button
@@ -525,7 +525,7 @@ export const InvoiceShareLinkModal: React.FC<InvoiceShareLinkModalProps> = ({
                   href={publicUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center gap-1 bg-slate-100 hover:bg-slate-200 text-slate-700 px-2.5 py-1.5 rounded-lg font-bold text-xs transition-colors shrink-0"
+                  className="flex items-center gap-1 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 px-2.5 py-1.5 rounded-lg font-bold text-xs transition-colors shrink-0"
                   title="پیش‌نمایش در برگه جدید"
                 >
                   <ExternalLink className="w-3.5 h-3.5" />
@@ -538,10 +538,10 @@ export const InvoiceShareLinkModal: React.FC<InvoiceShareLinkModalProps> = ({
                   href={statementPreviewUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center gap-1 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 px-2.5 py-1.5 rounded-lg font-bold text-xs transition-colors shrink-0"
+                  className="flex items-center gap-1 bg-emerald-50 dark:bg-emerald-950/50 hover:bg-emerald-100 dark:hover:bg-emerald-900/60 text-emerald-800 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800/70 px-2.5 py-1.5 rounded-lg font-bold text-xs transition-colors shrink-0"
                   title="مشاهده مستقیم صورتحساب مشتری"
                 >
-                  <ExternalLink className="w-3.5 h-3.5 text-emerald-600" />
+                  <ExternalLink className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
                   <span className="hidden sm:inline">صورتحساب</span>
                 </a>
               )}
@@ -549,21 +549,21 @@ export const InvoiceShareLinkModal: React.FC<InvoiceShareLinkModalProps> = ({
 
             {/* Expandable Inline QR Code Panel */}
             {showQr && qrDataUrl && (
-              <div className="bg-white rounded-xl border border-slate-200 p-3.5 flex flex-col sm:flex-row items-center gap-4">
+              <div className="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-700/80 p-3.5 flex flex-col sm:flex-row items-center gap-4">
                 <img
                   src={qrDataUrl}
                   alt="QR Code پیوند فاکتور"
-                  className="w-36 h-36 rounded-xl border border-slate-200 p-1.5 bg-white shrink-0"
+                  className="w-36 h-36 rounded-xl border border-slate-200 dark:border-slate-700/80 p-1.5 bg-white dark:bg-slate-900 shrink-0"
                 />
                 <div className="space-y-2 text-center sm:text-right">
-                  <h5 className="font-bold text-slate-900 text-xs">اسکن سریع با دوربین موبایل مشتری</h5>
-                  <p className="text-[11px] text-slate-500 leading-relaxed">
+                  <h5 className="font-bold text-slate-900 dark:text-slate-100 text-xs">اسکن سریع با دوربین موبایل مشتری</h5>
+                  <p className="text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed">
                     مشتری می‌تواند برای مشاهده فوری فاکتور یا صورتحساب خود، این رمزینه را مستقیماً از روی نمایشگر اسکن کند.
                   </p>
                   <a
                     href={qrDataUrl}
                     download={`QR_${isCustomerPortalOnly ? invoice.customerName : invoice.invoiceNumber}.png`}
-                    className="inline-flex items-center gap-1.5 bg-slate-900 hover:bg-slate-800 text-white px-3 py-1.5 rounded-xl font-bold text-[11px] transition-colors"
+                    className="inline-flex items-center gap-1.5 bg-slate-900 dark:bg-slate-800 hover:bg-slate-800 text-white px-3 py-1.5 rounded-xl font-bold text-[11px] transition-colors"
                   >
                     <Download className="w-3.5 h-3.5 text-emerald-400" />
                     <span>دانلود تصویر QR</span>
@@ -573,12 +573,12 @@ export const InvoiceShareLinkModal: React.FC<InvoiceShareLinkModalProps> = ({
             )}
 
             {/* Metadata strip */}
-            <div className="flex items-center justify-between flex-wrap gap-2 text-[11px] text-slate-500 pt-2 border-t border-slate-200/70 tabular-nums">
+            <div className="flex items-center justify-between flex-wrap gap-2 text-[11px] text-slate-500 dark:text-slate-400 pt-2 border-t border-slate-200/70 dark:border-slate-700/70 tabular-nums">
               <div className="flex items-center gap-1.5">
                 <Eye className="w-3.5 h-3.5 text-slate-400" />
                 <span>
                   بازدید:{' '}
-                  <strong className="text-slate-800 font-mono font-bold">
+                  <strong className="text-slate-800 dark:text-slate-100 font-mono font-bold">
                     {toPersianDigits(currentViewCount)}
                     {isOneTime ? ' / ۱' : maxViews > 0 ? ` / ${toPersianDigits(maxViews)}` : ''}
                   </strong>{' '}
@@ -587,11 +587,11 @@ export const InvoiceShareLinkModal: React.FC<InvoiceShareLinkModalProps> = ({
               </div>
 
               {expiresAtIso && (
-                <div className="flex items-center gap-1 text-slate-500">
+                <div className="flex items-center gap-1 text-slate-500 dark:text-slate-400">
                   <Calendar className="w-3 h-3 text-slate-400" />
                   <span>
                     اعتبار تا:{' '}
-                    <strong className="font-mono text-slate-700">
+                    <strong className="font-mono text-slate-700 dark:text-slate-200">
                       {toPersianDigits(new Date(expiresAtIso).toLocaleDateString('fa-IR'))}
                     </strong>
                   </span>
@@ -599,7 +599,7 @@ export const InvoiceShareLinkModal: React.FC<InvoiceShareLinkModalProps> = ({
               )}
 
               {lastViewedAt && (
-                <div className="flex items-center gap-1 text-slate-500">
+                <div className="flex items-center gap-1 text-slate-500 dark:text-slate-400">
                   <Clock className="w-3 h-3 text-slate-400" />
                   <span>
                     آخرین بازدید:{' '}
@@ -616,20 +616,20 @@ export const InvoiceShareLinkModal: React.FC<InvoiceShareLinkModalProps> = ({
           </div>
 
           {/* 2. Security & Expiration Settings Card */}
-          <div className="bg-slate-50 rounded-2xl p-4 border border-slate-200 space-y-4">
-            <h4 className="font-bold text-slate-800 flex items-center gap-1.5">
-              <ShieldCheck className="w-4 h-4 text-emerald-600" />
+          <div className="bg-slate-50 dark:bg-slate-800/70 rounded-2xl p-4 border border-slate-200 dark:border-slate-700/80 space-y-4">
+            <h4 className="font-bold text-slate-800 dark:text-slate-100 flex items-center gap-1.5">
+              <ShieldCheck className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
               <span>تنظیمات امنیت، انقضا و محدودیت بازدید:</span>
             </h4>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               {/* Expiration Preset */}
               <div className="space-y-1.5">
-                <label className="text-slate-600 font-medium block">مدت اعتبار پیوند:</label>
+                <label className="text-slate-600 dark:text-slate-300 font-medium block">مدت اعتبار پیوند:</label>
                 <select
                   value={expiryPreset}
                   onChange={(e) => setExpiryPreset(e.target.value as ExpiryPreset)}
-                  className="w-full bg-white border border-slate-300 rounded-xl px-3 py-2 text-xs font-bold text-slate-800 outline-none focus:ring-2 focus:ring-sky-500/20 cursor-pointer"
+                  className="w-full bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-600 rounded-xl px-3 py-2 text-xs font-bold text-slate-800 dark:text-slate-100 outline-none focus:ring-2 focus:ring-sky-500/20 cursor-pointer"
                 >
                   <option value="never">نامحدود (همیشه معتبر تا زمان ابطال)</option>
                   <option value="24h">۲۴ ساعت (۱ روز آینده)</option>
@@ -641,12 +641,12 @@ export const InvoiceShareLinkModal: React.FC<InvoiceShareLinkModalProps> = ({
 
               {/* Max Views Limit */}
               <div className="space-y-1.5">
-                <label className="text-slate-600 font-medium block">سقف تعداد بازدید مجاز:</label>
+                <label className="text-slate-600 dark:text-slate-300 font-medium block">سقف تعداد بازدید مجاز:</label>
                 <select
                   value={isOneTime ? 1 : maxViews}
                   disabled={isOneTime}
                   onChange={(e) => setMaxViews(Number(e.target.value))}
-                  className="w-full bg-white border border-slate-300 rounded-xl px-3 py-2 text-xs font-bold text-slate-800 outline-none focus:ring-2 focus:ring-sky-500/20 cursor-pointer disabled:opacity-60"
+                  className="w-full bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-600 rounded-xl px-3 py-2 text-xs font-bold text-slate-800 dark:text-slate-100 outline-none focus:ring-2 focus:ring-sky-500/20 cursor-pointer disabled:opacity-60"
                 >
                   {isOneTime && <option value={1}>۱ بار (حالت یکبارمصرف)</option>}
                   <option value={0}>نامحدود</option>
@@ -658,10 +658,10 @@ export const InvoiceShareLinkModal: React.FC<InvoiceShareLinkModalProps> = ({
               </div>
 
               {/* One-Time Link Mode */}
-              <label className="sm:col-span-2 flex items-center justify-between p-2.5 bg-white rounded-xl border border-slate-200 cursor-pointer hover:bg-slate-50 transition-colors">
+              <label className="sm:col-span-2 flex items-center justify-between p-2.5 bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-700/80 cursor-pointer hover:bg-slate-50 dark:hover:bg-slate-800/70 transition-colors">
                 <div>
-                  <span className="font-bold text-slate-800 block">لینک یکبارمصرف</span>
-                  <span className="text-[11px] text-slate-500">
+                  <span className="font-bold text-slate-800 dark:text-slate-100 block">لینک یکبارمصرف</span>
+                  <span className="text-[11px] text-slate-500 dark:text-slate-400">
                     پس از ۱ بار باز شدن کامل توسط مشتری، دسترسی مجدد مسدود می‌شود
                   </span>
                 </div>
@@ -672,18 +672,18 @@ export const InvoiceShareLinkModal: React.FC<InvoiceShareLinkModalProps> = ({
                     setIsOneTime(e.target.checked);
                     if (e.target.checked) setMaxViews(0);
                   }}
-                  className="w-4 h-4 text-sky-600 rounded cursor-pointer shrink-0 mr-2"
+                  className="w-4 h-4 text-sky-600 dark:text-sky-400 rounded cursor-pointer shrink-0 mr-2"
                 />
               </label>
 
               {/* PIN Code Protection */}
-              <div className="sm:col-span-2 bg-white rounded-xl p-3 border border-slate-200 space-y-2.5">
+              <div className="sm:col-span-2 bg-white dark:bg-slate-900 rounded-xl p-3 border border-slate-200 dark:border-slate-700/80 space-y-2.5">
                 <label className="flex items-center justify-between cursor-pointer">
                   <div className="flex items-center gap-1.5">
-                    <Lock className="w-4 h-4 text-indigo-600 shrink-0" />
+                    <Lock className="w-4 h-4 text-indigo-600 dark:text-indigo-400 shrink-0" />
                     <div>
-                      <span className="font-bold text-slate-800 block">حفاظت با رمز عبور / پین‌کد</span>
-                      <span className="text-[11px] text-slate-500 block">
+                      <span className="font-bold text-slate-800 dark:text-slate-100 block">حفاظت با رمز عبور / پین‌کد</span>
+                      <span className="text-[11px] text-slate-500 dark:text-slate-400 block">
                         مشتری قبل از نمایش اطلاعات مالی باید رمز را وارد کند
                       </span>
                     </div>
@@ -692,25 +692,25 @@ export const InvoiceShareLinkModal: React.FC<InvoiceShareLinkModalProps> = ({
                     type="checkbox"
                     checked={pinRequired}
                     onChange={(e) => setPinRequired(e.target.checked)}
-                    className="w-4 h-4 text-indigo-600 rounded cursor-pointer shrink-0 mr-2"
+                    className="w-4 h-4 text-indigo-600 dark:text-indigo-400 rounded cursor-pointer shrink-0 mr-2"
                   />
                 </label>
 
                 {pinRequired && (
-                  <div className="pt-2 border-t border-slate-100 flex flex-col sm:flex-row items-center gap-2">
+                  <div className="pt-2 border-t border-slate-100 dark:border-slate-800 flex flex-col sm:flex-row items-center gap-2">
                     <input
                       type="text"
                       inputMode="numeric"
                       placeholder="پین ۴ یا ۶ رقمی (مثلاً ۱۲۳۴)"
                       value={pinCode}
                       onChange={(e) => setPinCode(e.target.value)}
-                      className="w-full sm:w-44 px-3 py-1.5 text-center font-mono font-bold text-xs bg-slate-50 border border-slate-300 rounded-xl outline-none focus:ring-2 focus:ring-indigo-500/20"
+                      className="w-full sm:w-44 px-3 py-1.5 text-center font-mono font-bold text-xs bg-slate-50 dark:bg-slate-800/70 border border-slate-300 dark:border-slate-600 rounded-xl outline-none focus:ring-2 focus:ring-indigo-500/20"
                     />
                     {extractLast4Phone(invoice.customerPhone) && (
                       <button
                         type="button"
                         onClick={handleSetPinFromPhone}
-                        className="text-[11px] font-bold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 px-3 py-1.5 rounded-xl transition-colors cursor-pointer whitespace-nowrap"
+                        className="text-[11px] font-bold text-indigo-700 dark:text-indigo-300 bg-indigo-50 dark:bg-indigo-950/50 hover:bg-indigo-100 dark:hover:bg-indigo-900/60 border border-indigo-200 dark:border-indigo-800/70 px-3 py-1.5 rounded-xl transition-colors cursor-pointer whitespace-nowrap"
                       >
                         ۴ رقم آخر موبایل ({toPersianDigits(extractLast4Phone(invoice.customerPhone))})
                       </button>
@@ -720,12 +720,12 @@ export const InvoiceShareLinkModal: React.FC<InvoiceShareLinkModalProps> = ({
               </div>
 
               {/* Include Customer Statement */}
-              <label className="sm:col-span-2 flex items-center justify-between p-2.5 bg-emerald-50/60 rounded-xl border border-emerald-200 cursor-pointer">
+              <label className="sm:col-span-2 flex items-center justify-between p-2.5 bg-emerald-50/60 dark:bg-emerald-950/40 rounded-xl border border-emerald-200 dark:border-emerald-800/70 cursor-pointer">
                 <div>
-                  <span className="font-bold text-emerald-950 block">
+                  <span className="font-bold text-emerald-950 dark:text-emerald-200 block">
                     گنجاندن صورتحساب کامل مشتری (گردش حساب و مانده)
                   </span>
-                  <span className="text-[11px] text-emerald-700">
+                  <span className="text-[11px] text-emerald-700 dark:text-emerald-300">
                     نمایش ریز بدهکار، بستانکار و مانده پس از هر تراکنش همراه با جستجو و فیلتر
                   </span>
                 </div>
@@ -733,17 +733,17 @@ export const InvoiceShareLinkModal: React.FC<InvoiceShareLinkModalProps> = ({
                   type="checkbox"
                   checked={includeCustomerStatement}
                   onChange={(e) => setIncludeCustomerStatement(e.target.checked)}
-                  className="w-4 h-4 text-emerald-600 rounded cursor-pointer shrink-0 mr-2"
+                  className="w-4 h-4 text-emerald-600 dark:text-emerald-400 rounded cursor-pointer shrink-0 mr-2"
                 />
               </label>
 
               {/* Allow PDF Download & Print */}
-              <label className="sm:col-span-2 flex items-center justify-between p-2.5 bg-white rounded-xl border border-slate-200 cursor-pointer hover:bg-slate-50 transition-colors">
+              <label className="sm:col-span-2 flex items-center justify-between p-2.5 bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-700/80 cursor-pointer hover:bg-slate-50 dark:hover:bg-slate-800/70 transition-colors">
                 <div>
-                  <span className="font-bold text-slate-800 block">
+                  <span className="font-bold text-slate-800 dark:text-slate-100 block">
                     اجازه دانلود فایل PDF و چاپ توسط مشتری
                   </span>
-                  <span className="text-[11px] text-slate-500">
+                  <span className="text-[11px] text-slate-500 dark:text-slate-400">
                     در صورت غیرفعال کردن، دکمه‌های چاپ و دانلود PDF در صفحه مشتری مخفی می‌شوند
                   </span>
                 </div>
@@ -751,18 +751,18 @@ export const InvoiceShareLinkModal: React.FC<InvoiceShareLinkModalProps> = ({
                   type="checkbox"
                   checked={allowPdfDownload}
                   onChange={(e) => setAllowPdfDownload(e.target.checked)}
-                  className="w-4 h-4 text-emerald-600 rounded cursor-pointer shrink-0 mr-2"
+                  className="w-4 h-4 text-emerald-600 dark:text-emerald-400 rounded cursor-pointer shrink-0 mr-2"
                 />
               </label>
             </div>
 
             {/* Save Settings Bar */}
-            <div className="flex items-center justify-between flex-wrap gap-2 pt-2 border-t border-slate-200/70">
+            <div className="flex items-center justify-between flex-wrap gap-2 pt-2 border-t border-slate-200/70 dark:border-slate-700/70">
               <button
                 type="button"
                 onClick={() => handleGenerateOrUpdate(true)}
                 disabled={isSaving || isGloballyDisabled}
-                className="text-[11px] font-bold text-slate-600 hover:text-slate-900 disabled:opacity-50 flex items-center gap-1 hover:underline cursor-pointer"
+                className="text-[11px] font-bold text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white disabled:opacity-50 flex items-center gap-1 hover:underline cursor-pointer"
                 title="تولید توکن جدید و باطل کردن نشانی قبلی"
               >
                 <RefreshCw className="w-3.5 h-3.5" />
@@ -773,7 +773,7 @@ export const InvoiceShareLinkModal: React.FC<InvoiceShareLinkModalProps> = ({
                 type="button"
                 onClick={() => handleGenerateOrUpdate(false)}
                 disabled={isSaving || isGloballyDisabled}
-                className="bg-slate-900 hover:bg-slate-800 disabled:opacity-50 text-white px-4 py-2 rounded-xl font-bold text-xs transition-colors cursor-pointer flex items-center gap-1.5"
+                className="bg-slate-900 dark:bg-slate-800 hover:bg-slate-800 disabled:opacity-50 text-white px-4 py-2 rounded-xl font-bold text-xs transition-colors cursor-pointer flex items-center gap-1.5"
               >
                 {isSaving ? (
                   <RefreshCw className="w-3.5 h-3.5 animate-spin" />
@@ -786,19 +786,19 @@ export const InvoiceShareLinkModal: React.FC<InvoiceShareLinkModalProps> = ({
           </div>
 
           {/* 3. Ready-to-Send SMS & Messenger Dispatch (Native Anchor Links) */}
-          <div className="bg-slate-50 rounded-2xl p-4 border border-slate-200 space-y-3">
+          <div className="bg-slate-50 dark:bg-slate-800/70 rounded-2xl p-4 border border-slate-200 dark:border-slate-700/80 space-y-3">
             <div className="flex items-center justify-between gap-2">
-              <span className="font-bold text-slate-800 flex items-center gap-1.5">
-                <Smartphone className="w-4 h-4 text-sky-600" />
+              <span className="font-bold text-slate-800 dark:text-slate-100 flex items-center gap-1.5">
+                <Smartphone className="w-4 h-4 text-sky-600 dark:text-sky-400" />
                 <span>ارسال مستقیم متن و لینک به مشتری:</span>
               </span>
               <button
                 type="button"
                 onClick={handleCopyMessageText}
                 disabled={!shareMessageText}
-                className="flex items-center gap-1 text-[11px] font-bold text-slate-700 bg-white hover:bg-slate-100 disabled:opacity-50 border border-slate-200 px-2.5 py-1 rounded-lg transition-colors cursor-pointer"
+                className="flex items-center gap-1 text-[11px] font-bold text-slate-700 dark:text-slate-200 bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 disabled:opacity-50 border border-slate-200 dark:border-slate-700/80 px-2.5 py-1 rounded-lg transition-colors cursor-pointer"
               >
-                {copiedText ? <Check className="w-3 h-3 text-emerald-600" /> : <Copy className="w-3 h-3" />}
+                {copiedText ? <Check className="w-3 h-3 text-emerald-600 dark:text-emerald-400" /> : <Copy className="w-3 h-3" />}
                 <span>{copiedText ? 'کپی شد' : 'کپی متن پیامک'}</span>
               </button>
             </div>
@@ -871,9 +871,9 @@ export const InvoiceShareLinkModal: React.FC<InvoiceShareLinkModalProps> = ({
         </div>
 
         {/* Modal Footer */}
-        <div className="bg-slate-50 border-t border-slate-200 px-5 py-3 flex items-center justify-between gap-2 shrink-0">
+        <div className="bg-slate-50 dark:bg-slate-800/70 border-t border-slate-200 dark:border-slate-700/80 px-5 py-3 flex items-center justify-between gap-2 shrink-0">
           {toastMessage && (
-            <span className="text-xs text-emerald-800 font-bold bg-emerald-50 px-3 py-1 rounded-xl border border-emerald-200">
+            <span className="text-xs text-emerald-800 dark:text-emerald-300 font-bold bg-emerald-50 dark:bg-emerald-950/50 px-3 py-1 rounded-xl border border-emerald-200 dark:border-emerald-800/70">
               {toastMessage}
             </span>
           )}
@@ -881,7 +881,7 @@ export const InvoiceShareLinkModal: React.FC<InvoiceShareLinkModalProps> = ({
             <button
               type="button"
               onClick={onClose}
-              className="px-4 py-2 text-xs font-bold text-slate-700 hover:bg-slate-200 rounded-xl transition-colors cursor-pointer"
+              className="px-4 py-2 text-xs font-bold text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700 rounded-xl transition-colors cursor-pointer"
             >
               بستن پنجره
             </button>

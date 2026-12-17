@@ -1488,18 +1488,18 @@ export const ReportsDashboard: React.FC<ReportsDashboardProps> = ({
   return (
     <div className="max-w-7xl mx-auto space-y-5 pb-12">
       {/* Top Header & Time Period Controls */}
-      <div className="bg-white p-4 sm:p-5 rounded-2xl border border-slate-200/80 shadow-xs space-y-3.5">
+      <div className="bg-white dark:bg-slate-900 p-4 sm:p-5 rounded-2xl border border-slate-200/80 dark:border-slate-700/80 shadow-xs space-y-3.5">
         {/* Top Row: Title & Excel Export Button */}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div className="flex items-center gap-2.5">
-            <span className="p-2 rounded-xl bg-indigo-50 text-indigo-700 border border-indigo-100 shrink-0">
+            <span className="p-2 rounded-xl bg-indigo-50 dark:bg-indigo-950/50 text-indigo-700 dark:text-indigo-300 border border-indigo-100 dark:border-indigo-900/50 shrink-0">
               <TrendingUp className="w-5 h-5" />
             </span>
             <div>
-              <h2 className="text-lg sm:text-xl font-black text-slate-800">
+              <h2 className="text-lg sm:text-xl font-black text-slate-800 dark:text-slate-100">
                 مرکز پیشرفته گزارشات مالی، فروش کالا به اشخاص و تحلیل انبار
               </h2>
-              <p className="text-xs text-slate-500 mt-0.5">
+              <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
                 گزارش‌گیری دقیق در بازه زمانی دلخواه، رهگیری فروش هر محصول به تفکیک خریدار، سود خالص و سلامت انبار
               </p>
             </div>
@@ -1518,9 +1518,9 @@ export const ReportsDashboard: React.FC<ReportsDashboardProps> = ({
         </div>
 
         {/* Second Row: Period Filter Segmented Control on its own dedicated line */}
-        <div className="pt-2.5 border-t border-slate-100 flex items-center">
-          <div className="flex items-center gap-1 p-1 bg-slate-100 rounded-xl border border-slate-200/70 overflow-x-auto max-w-full">
-            <span className="text-[11px] font-bold text-slate-500 px-2.5 flex items-center gap-1.5 shrink-0">
+        <div className="pt-2.5 border-t border-slate-100 dark:border-slate-800 flex items-center">
+          <div className="flex items-center gap-1 p-1 bg-slate-100 dark:bg-slate-800 rounded-xl border border-slate-200/70 dark:border-slate-700/70 overflow-x-auto max-w-full">
+            <span className="text-[11px] font-bold text-slate-500 dark:text-slate-400 px-2.5 flex items-center gap-1.5 shrink-0">
               <Calendar className="w-3.5 h-3.5 text-indigo-500" />
               بازه زمانی:
             </span>
@@ -1540,8 +1540,8 @@ export const ReportsDashboard: React.FC<ReportsDashboardProps> = ({
                 onClick={() => setPeriodFilter(p.id)}
                 className={`px-3 py-1.5 text-xs font-bold rounded-lg transition-all cursor-pointer shrink-0 ${
                   periodFilter === p.id
-                    ? 'bg-white text-indigo-700 shadow-xs border border-slate-200/80'
-                    : 'text-slate-600 hover:text-slate-900'
+                    ? 'bg-white dark:bg-slate-900 text-indigo-700 dark:text-indigo-300 shadow-xs border border-slate-200/80 dark:border-slate-700/80'
+                    : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
                 }`}
               >
                 {p.label}
@@ -1552,15 +1552,15 @@ export const ReportsDashboard: React.FC<ReportsDashboardProps> = ({
 
         {/* Custom Date Range Picker Bar (Shown when 'custom' is active) */}
         {periodFilter === 'custom' && (
-          <div className="p-3.5 rounded-xl bg-indigo-50/60 border border-indigo-200/80 flex flex-wrap items-center justify-between gap-3">
+          <div className="p-3.5 rounded-xl bg-indigo-50/60 dark:bg-indigo-950/40 border border-indigo-200/80 dark:border-indigo-800/70 flex flex-wrap items-center justify-between gap-3">
             <div className="flex flex-wrap items-center gap-3">
-              <span className="text-xs font-extrabold text-indigo-950 flex items-center gap-1.5">
-                <Calendar className="w-4 h-4 text-indigo-600" />
+              <span className="text-xs font-extrabold text-indigo-950 dark:text-indigo-200 flex items-center gap-1.5">
+                <Calendar className="w-4 h-4 text-indigo-600 dark:text-indigo-400" />
                 انتخاب دوره زمانی دلخواه:
               </span>
 
               <div className="flex items-center gap-2">
-                <span className="text-xs font-bold text-slate-600">از تاریخ:</span>
+                <span className="text-xs font-bold text-slate-600 dark:text-slate-300">از تاریخ:</span>
                 <div className="w-40">
                   <JalaliDatePicker
                     value={customFromDate}
@@ -1571,7 +1571,7 @@ export const ReportsDashboard: React.FC<ReportsDashboardProps> = ({
               </div>
 
               <div className="flex items-center gap-2">
-                <span className="text-xs font-bold text-slate-600">تا تاریخ:</span>
+                <span className="text-xs font-bold text-slate-600 dark:text-slate-300">تا تاریخ:</span>
                 <div className="w-40">
                   <JalaliDatePicker
                     value={customToDate}
@@ -1583,7 +1583,7 @@ export const ReportsDashboard: React.FC<ReportsDashboardProps> = ({
             </div>
 
             <div className="flex items-center gap-2 text-xs">
-              <span className="px-2.5 py-1 rounded-lg bg-white border border-indigo-200 text-indigo-800 font-bold tabular-nums">
+              <span className="px-2.5 py-1 rounded-lg bg-white dark:bg-slate-900 border border-indigo-200 dark:border-indigo-800/70 text-indigo-800 dark:text-indigo-300 font-bold tabular-nums">
                 {toPersianDigits(confirmedInvoices.length)} فاکتور قطعی در این بازه
               </span>
               <button
@@ -1592,7 +1592,7 @@ export const ReportsDashboard: React.FC<ReportsDashboardProps> = ({
                   setCustomFromDate(`${currentJalaliYear}/01/01`);
                   setCustomToDate(getCurrentJalaliDate());
                 }}
-                className="px-2.5 py-1 rounded-lg bg-white hover:bg-indigo-100 text-slate-700 border border-slate-200 font-bold transition-colors cursor-pointer"
+                className="px-2.5 py-1 rounded-lg bg-white dark:bg-slate-900 hover:bg-indigo-100 dark:hover:bg-indigo-900/60 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700/80 font-bold transition-colors cursor-pointer"
               >
                 ابتدای سال تا امروز
               </button>
@@ -1601,7 +1601,7 @@ export const ReportsDashboard: React.FC<ReportsDashboardProps> = ({
         )}
 
         {/* Sub-Navigation Tabs */}
-        <div className="flex items-center gap-1.5 pt-3 border-t border-slate-100 overflow-x-auto">
+        <div className="flex items-center gap-1.5 pt-3 border-t border-slate-100 dark:border-slate-800 overflow-x-auto">
           {(
             [
               { id: 'overview', label: 'نمای کلی و شاخص‌ها', icon: BarChart3, show: true },
@@ -1648,8 +1648,8 @@ export const ReportsDashboard: React.FC<ReportsDashboardProps> = ({
                 onClick={() => setActiveSubTab(tab.id)}
                 className={`flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer shrink-0 ${
                   isActive
-                    ? 'bg-slate-900 text-white shadow-xs'
-                    : 'bg-slate-50 text-slate-600 hover:bg-slate-100 hover:text-slate-900 border border-slate-200/60'
+                    ? 'bg-slate-900 dark:bg-slate-800 text-white shadow-xs'
+                    : 'bg-slate-50 dark:bg-slate-800/70 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-white border border-slate-200/60 dark:border-slate-700/60'
                 }`}
               >
                 <Icon className="w-4 h-4" />
@@ -1663,19 +1663,19 @@ export const ReportsDashboard: React.FC<ReportsDashboardProps> = ({
       {/* Main KPI Cards */}
       <div className={`grid grid-cols-1 sm:grid-cols-2 ${canViewBuyPrices ? 'lg:grid-cols-4' : 'lg:grid-cols-3'} gap-3.5`}>
         {/* 1. Confirmed Sales Revenue */}
-        <div className="bg-white p-4 sm:p-5 rounded-2xl border border-slate-200/80 shadow-xs flex flex-col justify-between">
+        <div className="bg-white dark:bg-slate-900 p-4 sm:p-5 rounded-2xl border border-slate-200/80 dark:border-slate-700/80 shadow-xs flex flex-col justify-between">
           <div>
-            <div className="flex items-center justify-between text-slate-500 mb-2">
+            <div className="flex items-center justify-between text-slate-500 dark:text-slate-400 mb-2">
               <span className="text-xs font-bold">فروش قطعی (درآمد کل)</span>
-              <span className="p-2 rounded-xl bg-emerald-50 text-emerald-600">
+              <span className="p-2 rounded-xl bg-emerald-50 dark:bg-emerald-950/50 text-emerald-600 dark:text-emerald-400">
                 <DollarSign className="w-4 h-4" />
               </span>
             </div>
-            <div className="text-lg sm:text-xl font-black text-slate-900 tabular-nums">
+            <div className="text-lg sm:text-xl font-black text-slate-900 dark:text-slate-100 tabular-nums">
               {formatPrice(financialAnalytics.grossSalesTotal, settings.currency)}
             </div>
           </div>
-          <div className="mt-3 pt-2.5 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-500 tabular-nums">
+          <div className="mt-3 pt-2.5 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-[11px] text-slate-500 dark:text-slate-400 tabular-nums">
             <span>{toPersianDigits(confirmedInvoices.length)} فاکتور قطعی</span>
             <span>·</span>
             <span>خالص: {formatPrice(financialAnalytics.netSalesExclTax, settings.currency)}</span>
@@ -1684,24 +1684,24 @@ export const ReportsDashboard: React.FC<ReportsDashboardProps> = ({
 
         {/* 2. Net Operating Profit & Margin (Only for users with canViewBuyPrices) */}
         {canViewBuyPrices && (
-          <div className="bg-white p-4 sm:p-5 rounded-2xl border border-slate-200/80 shadow-xs flex flex-col justify-between">
+          <div className="bg-white dark:bg-slate-900 p-4 sm:p-5 rounded-2xl border border-slate-200/80 dark:border-slate-700/80 shadow-xs flex flex-col justify-between">
             <div>
-              <div className="flex items-center justify-between text-slate-500 mb-2">
+              <div className="flex items-center justify-between text-slate-500 dark:text-slate-400 mb-2">
                 <span className="text-xs font-bold">سود خالص فروش</span>
-                <span className="p-2 rounded-xl bg-blue-50 text-blue-600">
+                <span className="p-2 rounded-xl bg-blue-50 dark:bg-blue-950/50 text-blue-600 dark:text-blue-400">
                   <TrendingUp className="w-4 h-4" />
                 </span>
               </div>
               <div
                 className={`text-lg sm:text-xl font-black tabular-nums ${
-                  financialAnalytics.netProfit >= 0 ? 'text-emerald-700' : 'text-rose-600'
+                  financialAnalytics.netProfit >= 0 ? 'text-emerald-700 dark:text-emerald-300' : 'text-rose-600 dark:text-rose-400'
                 }`}
               >
                 {formatPrice(financialAnalytics.netProfit, settings.currency)}
               </div>
             </div>
-            <div className="mt-3 pt-2.5 border-t border-slate-100 flex items-center justify-between text-[11px] tabular-nums">
-              <span className="text-emerald-700 font-bold flex items-center gap-0.5">
+            <div className="mt-3 pt-2.5 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-[11px] tabular-nums">
+              <span className="text-emerald-700 dark:text-emerald-300 font-bold flex items-center gap-0.5">
                 <ArrowUpRight className="w-3.5 h-3.5" />
                 حاشیه سود: {toPersianDigits(financialAnalytics.profitMargin)}٪
               </span>
@@ -1713,50 +1713,50 @@ export const ReportsDashboard: React.FC<ReportsDashboardProps> = ({
         )}
 
         {/* 3. Cash Collected vs. Receivables */}
-        <div className="bg-white p-4 sm:p-5 rounded-2xl border border-slate-200/80 shadow-xs flex flex-col justify-between">
+        <div className="bg-white dark:bg-slate-900 p-4 sm:p-5 rounded-2xl border border-slate-200/80 dark:border-slate-700/80 shadow-xs flex flex-col justify-between">
           <div>
-            <div className="flex items-center justify-between text-slate-500 mb-2">
+            <div className="flex items-center justify-between text-slate-500 dark:text-slate-400 mb-2">
               <span className="text-xs font-bold">وصولی و مطالبات فاکتورها</span>
-              <span className="p-2 rounded-xl bg-amber-50 text-amber-600">
+              <span className="p-2 rounded-xl bg-amber-50 dark:bg-amber-950/50 text-amber-600 dark:text-amber-400">
                 <Wallet className="w-4 h-4" />
               </span>
             </div>
-            <div className="text-lg sm:text-xl font-black text-slate-900 tabular-nums">
+            <div className="text-lg sm:text-xl font-black text-slate-900 dark:text-slate-100 tabular-nums">
               {formatPrice(financialAnalytics.totalCollected, settings.currency)}
             </div>
           </div>
-          <div className="mt-3 pt-2.5 border-t border-slate-100 flex items-center justify-between text-[11px] tabular-nums">
-            <span className="text-slate-500">
-              وصولی: <strong className="text-emerald-700">{toPersianDigits(collectionRatePercent)}٪</strong>
+          <div className="mt-3 pt-2.5 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-[11px] tabular-nums">
+            <span className="text-slate-500 dark:text-slate-400">
+              وصولی: <strong className="text-emerald-700 dark:text-emerald-300">{toPersianDigits(collectionRatePercent)}٪</strong>
             </span>
-            <span className="text-rose-600 font-bold">
+            <span className="text-rose-600 dark:text-rose-400 font-bold">
               مانده طلب: {formatPrice(financialAnalytics.totalReceivables, settings.currency)}
             </span>
           </div>
         </div>
 
         {/* 4. Physical Stock Capital Value */}
-        <div className="bg-white p-4 sm:p-5 rounded-2xl border border-slate-200/80 shadow-xs flex flex-col justify-between">
+        <div className="bg-white dark:bg-slate-900 p-4 sm:p-5 rounded-2xl border border-slate-200/80 dark:border-slate-700/80 shadow-xs flex flex-col justify-between">
           <div>
-            <div className="flex items-center justify-between text-slate-500 mb-2">
+            <div className="flex items-center justify-between text-slate-500 dark:text-slate-400 mb-2">
               <span className="text-xs font-bold">
                 {canViewBuyPrices ? 'سرمایه موجودی انبار (خرید)' : 'ارزش موجودی انبار (فروش)'}
               </span>
-              <span className="p-2 rounded-xl bg-purple-50 text-purple-600">
+              <span className="p-2 rounded-xl bg-purple-50 dark:bg-purple-950/50 text-purple-600 dark:text-purple-400">
                 <Boxes className="w-4 h-4" />
               </span>
             </div>
-            <div className="text-lg sm:text-xl font-black text-purple-700 tabular-nums">
+            <div className="text-lg sm:text-xl font-black text-purple-700 dark:text-purple-300 tabular-nums">
               {formatPrice(
                 canViewBuyPrices ? warehouseAnalytics.inventoryCostValue : warehouseAnalytics.inventorySalesValue,
                 settings.currency
               )}
             </div>
           </div>
-          <div className="mt-3 pt-2.5 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-500 tabular-nums">
+          <div className="mt-3 pt-2.5 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-[11px] text-slate-500 dark:text-slate-400 tabular-nums">
             <span>ارزش فروش: {formatPrice(warehouseAnalytics.inventorySalesValue, '')}</span>
             {canViewBuyPrices && (
-              <span className="text-purple-700 font-bold">
+              <span className="text-purple-700 dark:text-purple-300 font-bold">
                 سود انبار: {formatPrice(warehouseAnalytics.potentialInventoryProfit, '')}
               </span>
             )}
@@ -1770,14 +1770,14 @@ export const ReportsDashboard: React.FC<ReportsDashboardProps> = ({
       {activeSubTab === 'overview' && (
         <div className="space-y-5">
           {/* Secondary Operational Strip */}
-          <div className="bg-white p-4 rounded-2xl border border-slate-200/80 shadow-xs grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 divide-y sm:divide-y-0 sm:divide-x sm:divide-x-reverse divide-slate-100">
+          <div className="bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200/80 dark:border-slate-700/80 shadow-xs grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 divide-y sm:divide-y-0 sm:divide-x sm:divide-x-reverse divide-slate-100 dark:divide-slate-800">
             <div className="flex items-center justify-between sm:px-3 pt-2 sm:pt-0">
               <div>
-                <div className="text-[11px] text-slate-500 font-medium">تفکیک فروش کالا و خدمات</div>
-                <div className="text-xs font-bold text-slate-800 mt-1 tabular-nums">
+                <div className="text-[11px] text-slate-500 dark:text-slate-400 font-medium">تفکیک فروش کالا و خدمات</div>
+                <div className="text-xs font-bold text-slate-800 dark:text-slate-100 mt-1 tabular-nums">
                   کالا: {formatPrice(financialAnalytics.goodsRevenue, settings.currency)}
                 </div>
-                <div className="text-[11px] text-indigo-600 font-semibold mt-0.5 tabular-nums">
+                <div className="text-[11px] text-indigo-600 dark:text-indigo-400 font-semibold mt-0.5 tabular-nums">
                   خدمات: {formatPrice(financialAnalytics.serviceRevenue, settings.currency)}
                 </div>
               </div>
@@ -1786,11 +1786,11 @@ export const ReportsDashboard: React.FC<ReportsDashboardProps> = ({
 
             <div className="flex items-center justify-between sm:px-3 pt-2 sm:pt-0">
               <div>
-                <div className="text-[11px] text-slate-500 font-medium">تخفیفات و مالیات دوره</div>
-                <div className="text-xs font-bold text-slate-800 mt-1 tabular-nums">
+                <div className="text-[11px] text-slate-500 dark:text-slate-400 font-medium">تخفیفات و مالیات دوره</div>
+                <div className="text-xs font-bold text-slate-800 dark:text-slate-100 mt-1 tabular-nums">
                   تخفیف: {formatPrice(financialAnalytics.totalDiscountsGiven, settings.currency)}
                 </div>
-                <div className="text-[11px] text-slate-500 mt-0.5 tabular-nums">
+                <div className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5 tabular-nums">
                   مالیات: {formatPrice(financialAnalytics.totalTaxCollected, settings.currency)}
                 </div>
               </div>
@@ -1799,11 +1799,11 @@ export const ReportsDashboard: React.FC<ReportsDashboardProps> = ({
 
             <div className="flex items-center justify-between sm:px-3 pt-2 sm:pt-0">
               <div>
-                <div className="text-[11px] text-slate-500 font-medium">پیش‌فاکتورهای باز (تبدیل‌نشده)</div>
-                <div className="text-xs font-bold text-amber-700 mt-1 tabular-nums">
+                <div className="text-[11px] text-slate-500 dark:text-slate-400 font-medium">پیش‌فاکتورهای باز (تبدیل‌نشده)</div>
+                <div className="text-xs font-bold text-amber-700 dark:text-amber-300 mt-1 tabular-nums">
                   {formatPrice(financialAnalytics.proformaTotalValue, settings.currency)}
                 </div>
-                <div className="text-[11px] text-slate-500 mt-0.5 tabular-nums">
+                <div className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5 tabular-nums">
                   تعداد: {toPersianDigits(proformaInvoices.length)} پیش‌فاکتور در انتظار
                 </div>
               </div>
@@ -1812,11 +1812,11 @@ export const ReportsDashboard: React.FC<ReportsDashboardProps> = ({
 
             <div className="flex items-center justify-between sm:px-3 pt-2 sm:pt-0">
               <div>
-                <div className="text-[11px] text-slate-500 font-medium">فاکتورهای خرید تامین‌کنندگان</div>
-                <div className="text-xs font-bold text-slate-800 mt-1 tabular-nums">
+                <div className="text-[11px] text-slate-500 dark:text-slate-400 font-medium">فاکتورهای خرید تامین‌کنندگان</div>
+                <div className="text-xs font-bold text-slate-800 dark:text-slate-100 mt-1 tabular-nums">
                   {canViewBuyPrices ? formatPrice(financialAnalytics.totalPurchaseSpend, settings.currency) : 'محرمانه'}
                 </div>
-                <div className="text-[11px] text-slate-500 mt-0.5 tabular-nums">
+                <div className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5 tabular-nums">
                   ثبت‌شده: {toPersianDigits(periodPurchaseInvoices.length)} فاکتور خرید
                 </div>
               </div>
@@ -1829,16 +1829,16 @@ export const ReportsDashboard: React.FC<ReportsDashboardProps> = ({
             {/* Top Selling & Most Profitable Products */}
             <div
               id="reports-top-selling-card"
-              className="p-5 bg-white rounded-2xl border border-slate-200/80 shadow-xs flex flex-col justify-between"
+              className="p-5 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-700/80 shadow-xs flex flex-col justify-between"
             >
               <div>
-                <div className="flex flex-wrap items-center justify-between gap-2 mb-4 pb-3 border-b border-slate-100">
+                <div className="flex flex-wrap items-center justify-between gap-2 mb-4 pb-3 border-b border-slate-100 dark:border-slate-800">
                   <div className="flex items-center gap-2">
                     <Award className="w-4 h-4 text-amber-500" />
-                    <h3 className="font-bold text-slate-800 text-sm">برترین اقلام فروش‌رفته</h3>
+                    <h3 className="font-bold text-slate-800 dark:text-slate-100 text-sm">برترین اقلام فروش‌رفته</h3>
                   </div>
 
-                  <div className="flex items-center gap-1 bg-slate-100 p-0.5 rounded-lg">
+                  <div className="flex items-center gap-1 bg-slate-100 dark:bg-slate-800 p-0.5 rounded-lg">
                     {(
                       [
                         ...(canViewBuyPrices ? [{ id: 'profit' as ItemSortMode, label: 'بیشترین سود' }] : []),
@@ -1852,8 +1852,8 @@ export const ReportsDashboard: React.FC<ReportsDashboardProps> = ({
                         onClick={() => setItemSortMode(m.id)}
                         className={`px-2 py-1 rounded-md text-[11px] font-bold transition-colors cursor-pointer ${
                           itemSortMode === m.id
-                            ? 'bg-white text-slate-900 shadow-2xs'
-                            : 'text-slate-500 hover:text-slate-800'
+                            ? 'bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 shadow-2xs'
+                            : 'text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-100'
                         }`}
                       >
                         {m.label}
@@ -1871,17 +1871,17 @@ export const ReportsDashboard: React.FC<ReportsDashboardProps> = ({
                     {sortedItems.slice(0, 6).map((item, idx) => (
                       <div
                         key={item.key}
-                        className="flex items-center justify-between p-3 rounded-xl bg-slate-50/70 hover:bg-slate-100/80 border border-slate-200/70 transition-colors text-xs"
+                        className="flex items-center justify-between p-3 rounded-xl bg-slate-50/70 dark:bg-slate-800/60 hover:bg-slate-100/80 dark:hover:bg-slate-800 border border-slate-200/70 dark:border-slate-700/70 transition-colors text-xs"
                       >
                         <div className="flex items-center gap-3 min-w-0">
-                          <span className="w-6 h-6 rounded-lg bg-slate-200/80 text-slate-700 font-bold flex items-center justify-center text-[11px] shrink-0 tabular-nums">
+                          <span className="w-6 h-6 rounded-lg bg-slate-200/80 dark:bg-slate-700/80 text-slate-700 dark:text-slate-200 font-bold flex items-center justify-center text-[11px] shrink-0 tabular-nums">
                             {toPersianDigits(idx + 1)}
                           </span>
                           <div className="min-w-0">
-                            <h4 className="font-bold text-slate-800 truncate">{item.name}</h4>
-                            <div className="flex flex-wrap items-center gap-2 text-[11px] text-slate-500 mt-0.5 tabular-nums">
+                            <h4 className="font-bold text-slate-800 dark:text-slate-100 truncate">{item.name}</h4>
+                            <div className="flex flex-wrap items-center gap-2 text-[11px] text-slate-500 dark:text-slate-400 mt-0.5 tabular-nums">
                               <span>
-                                فروش: <strong className="text-slate-700">{toPersianDigits(item.quantity)}</strong> {item.unit}
+                                فروش: <strong className="text-slate-700 dark:text-slate-200">{toPersianDigits(item.quantity)}</strong> {item.unit}
                               </span>
                               <span>·</span>
                               <span>به {toPersianDigits(item.uniqueBuyersCount)} شخص</span>
@@ -1889,7 +1889,7 @@ export const ReportsDashboard: React.FC<ReportsDashboardProps> = ({
                               <button
                                 type="button"
                                 onClick={() => handleInspectProductBuyers(item.key)}
-                                className="text-indigo-600 hover:text-indigo-800 font-bold underline cursor-pointer"
+                                className="text-indigo-600 dark:text-indigo-400 hover:text-indigo-800 dark:hover:text-indigo-200 font-bold underline cursor-pointer"
                               >
                                 مشاهده خریداران
                               </button>
@@ -1900,15 +1900,15 @@ export const ReportsDashboard: React.FC<ReportsDashboardProps> = ({
                         <div className="text-left shrink-0 mr-2 tabular-nums">
                           {canViewBuyPrices ? (
                             <>
-                              <div className="font-bold text-emerald-700">
+                              <div className="font-bold text-emerald-700 dark:text-emerald-300">
                                 سود: {formatPrice(item.netProfit, settings.currency)}
                               </div>
-                              <div className="text-[11px] text-slate-500 mt-0.5">
+                              <div className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">
                                 حاشیه سود: {toPersianDigits(item.marginPercent)}٪
                               </div>
                             </>
                           ) : (
-                            <div className="font-bold text-slate-800">
+                            <div className="font-bold text-slate-800 dark:text-slate-100">
                               فروش: {formatPrice(item.netRevenue, settings.currency)}
                             </div>
                           )}
@@ -1920,11 +1920,11 @@ export const ReportsDashboard: React.FC<ReportsDashboardProps> = ({
               </div>
 
               {sortedItems.length > 0 && (
-                <div className="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between">
+                <div className="mt-4 pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between">
                   <button
                     type="button"
                     onClick={() => setActiveSubTab('product_customer')}
-                    className="text-xs font-bold text-emerald-700 hover:text-emerald-900 transition-colors cursor-pointer"
+                    className="text-xs font-bold text-emerald-700 dark:text-emerald-300 hover:text-emerald-900 dark:hover:text-emerald-200 transition-colors cursor-pointer"
                   >
                     گزارش فروش هر کالا به اشخاص ←
                   </button>
@@ -1932,7 +1932,7 @@ export const ReportsDashboard: React.FC<ReportsDashboardProps> = ({
                     <button
                       type="button"
                       onClick={() => setActiveSubTab('profitability')}
-                      className="text-xs font-bold text-indigo-600 hover:text-indigo-800 transition-colors cursor-pointer"
+                      className="text-xs font-bold text-indigo-600 dark:text-indigo-400 hover:text-indigo-800 dark:hover:text-indigo-200 transition-colors cursor-pointer"
                     >
                       جدول کامل سودآوری ({toPersianDigits(sortedItems.length)} مورد) ←
                     </button>
@@ -1942,15 +1942,15 @@ export const ReportsDashboard: React.FC<ReportsDashboardProps> = ({
             </div>
 
             {/* Low Stock Warning & Replenish List (Physical Goods Only) */}
-            <div className="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-xs flex flex-col justify-between">
+            <div className="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200/80 dark:border-slate-700/80 shadow-xs flex flex-col justify-between">
               <div>
-                <div className="flex items-center justify-between mb-4 pb-3 border-b border-slate-100">
+                <div className="flex items-center justify-between mb-4 pb-3 border-b border-slate-100 dark:border-slate-800">
                   <div className="flex items-center gap-2.5">
-                    <span className="w-8 h-8 rounded-xl bg-rose-50 text-rose-600 border border-rose-100 flex items-center justify-center shrink-0">
+                    <span className="w-8 h-8 rounded-xl bg-rose-50 dark:bg-rose-950/50 text-rose-600 dark:text-rose-400 border border-rose-100 dark:border-rose-900/50 flex items-center justify-center shrink-0">
                       <AlertTriangle className="w-4 h-4" />
                     </span>
                     <div>
-                      <h3 className="font-extrabold text-slate-800 text-sm">
+                      <h3 className="font-extrabold text-slate-800 dark:text-slate-100 text-sm">
                         کالاهای نیازمند تامین فوری انبار
                       </h3>
                       <span className="text-[11px] text-slate-400 font-medium">
@@ -1962,7 +1962,7 @@ export const ReportsDashboard: React.FC<ReportsDashboardProps> = ({
                     <button
                       type="button"
                       onClick={onOpenInventory}
-                      className="text-xs font-bold text-blue-600 hover:text-blue-700 bg-blue-50 hover:bg-blue-100 px-3 py-1.5 rounded-xl transition-colors cursor-pointer shrink-0"
+                      className="text-xs font-bold text-blue-600 dark:text-blue-400 hover:text-blue-700 dark:hover:text-blue-300 bg-blue-50 dark:bg-blue-950/50 hover:bg-blue-100 dark:hover:bg-blue-900/60 px-3 py-1.5 rounded-xl transition-colors cursor-pointer shrink-0"
                     >
                       {isReadOnlyUser(currentUser) ? 'مشاهده انبار' : 'مدیریت انبار'}
                     </button>
@@ -1970,7 +1970,7 @@ export const ReportsDashboard: React.FC<ReportsDashboardProps> = ({
                 </div>
 
                 {warehouseAnalytics.lowStockList.length === 0 ? (
-                  <div className="text-center py-10 text-emerald-600 text-xs font-medium">
+                  <div className="text-center py-10 text-emerald-600 dark:text-emerald-400 text-xs font-medium">
                     تمامی کالاهای فیزیکی انبار موجودی کافی و بالاتر از نقطه سفارش دارند.
                   </div>
                 ) : (
@@ -1978,11 +1978,11 @@ export const ReportsDashboard: React.FC<ReportsDashboardProps> = ({
                     {warehouseAnalytics.lowStockList.slice(0, 6).map((prod) => (
                       <div
                         key={prod.id}
-                        className="flex items-center justify-between p-3 rounded-xl bg-amber-50/40 border border-amber-200/80 text-xs"
+                        className="flex items-center justify-between p-3 rounded-xl bg-amber-50/40 dark:bg-amber-950/30 border border-amber-200/80 dark:border-amber-800/70 text-xs"
                       >
                         <div className="min-w-0">
-                          <h4 className="font-bold text-slate-800 truncate">{prod.name}</h4>
-                          <div className="flex items-center gap-2 mt-0.5 text-[11px] text-slate-500 tabular-nums">
+                          <h4 className="font-bold text-slate-800 dark:text-slate-100 truncate">{prod.name}</h4>
+                          <div className="flex items-center gap-2 mt-0.5 text-[11px] text-slate-500 dark:text-slate-400 tabular-nums">
                             <span>کد: {prod.code}</span>
                             <span>·</span>
                             <span>
@@ -1994,7 +1994,7 @@ export const ReportsDashboard: React.FC<ReportsDashboardProps> = ({
                         <div className="text-left shrink-0 mr-2 tabular-nums">
                           <span
                             className={`font-bold text-xs ${
-                              prod.stock === 0 ? 'text-rose-700' : 'text-amber-800'
+                              prod.stock === 0 ? 'text-rose-700 dark:text-rose-300' : 'text-amber-800 dark:text-amber-300'
                             }`}
                           >
                             {prod.stock === 0
@@ -2009,11 +2009,11 @@ export const ReportsDashboard: React.FC<ReportsDashboardProps> = ({
               </div>
 
               {warehouseAnalytics.lowStockList.length > 6 && (
-                <div className="mt-4 pt-3 border-t border-slate-100 flex justify-end">
+                <div className="mt-4 pt-3 border-t border-slate-100 dark:border-slate-800 flex justify-end">
                   <button
                     type="button"
                     onClick={() => setActiveSubTab('warehouse')}
-                    className="text-xs font-bold text-indigo-600 hover:text-indigo-800 transition-colors cursor-pointer"
+                    className="text-xs font-bold text-indigo-600 dark:text-indigo-400 hover:text-indigo-800 dark:hover:text-indigo-200 transition-colors cursor-pointer"
                   >
                     مشاهده تمام {toPersianDigits(warehouseAnalytics.lowStockList.length)} کالای دارای کسری ←
                   </button>
@@ -2023,15 +2023,15 @@ export const ReportsDashboard: React.FC<ReportsDashboardProps> = ({
           </div>
 
           {/* Quick Summary Card for Debtors & Creditors in Overview */}
-          <div className="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-xs">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-slate-100">
+          <div className="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200/80 dark:border-slate-700/80 shadow-xs">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-slate-100 dark:border-slate-800">
               <div className="flex items-center gap-2.5">
-                <div className="p-2 bg-rose-50 text-rose-600 rounded-xl">
+                <div className="p-2 bg-rose-50 dark:bg-rose-950/50 text-rose-600 dark:text-rose-400 rounded-xl">
                   <Scale className="w-5 h-5" />
                 </div>
                 <div>
-                  <h3 className="text-sm font-black text-slate-800">وضعیت کلی بدهکاران و بستانکاران (کل دوره فعالیت)</h3>
-                  <p className="text-xs text-slate-500 mt-0.5">
+                  <h3 className="text-sm font-black text-slate-800 dark:text-slate-100">وضعیت کلی بدهکاران و بستانکاران (کل دوره فعالیت)</h3>
+                  <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
                     تراز لحظه‌ای مطالبات از مشتریان بدهکار و بدهی به تامین‌کنندگان و اشخاص بستانکار
                   </p>
                 </div>
@@ -2039,7 +2039,7 @@ export const ReportsDashboard: React.FC<ReportsDashboardProps> = ({
               <button
                 type="button"
                 onClick={() => setActiveSubTab('debtors_creditors')}
-                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold bg-indigo-50 text-indigo-700 hover:bg-indigo-100 border border-indigo-200/60 transition-colors cursor-pointer self-start sm:self-auto"
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold bg-indigo-50 dark:bg-indigo-950/50 text-indigo-700 dark:text-indigo-300 hover:bg-indigo-100 dark:hover:bg-indigo-900/60 border border-indigo-200/60 transition-colors cursor-pointer self-start sm:self-auto"
               >
                 <Scale className="w-3.5 h-3.5" />
                 <span>مشاهده لیست کامل بدهکاران و بستانکاران ←</span>
@@ -2052,15 +2052,15 @@ export const ReportsDashboard: React.FC<ReportsDashboardProps> = ({
                   setDcStatusFilter('debtors');
                   setActiveSubTab('debtors_creditors');
                 }}
-                className="p-4 rounded-xl bg-rose-50/60 border border-rose-200/70 hover:bg-rose-50 transition-colors cursor-pointer"
+                className="p-4 rounded-xl bg-rose-50/60 dark:bg-rose-950/40 border border-rose-200/70 dark:border-rose-800/60 hover:bg-rose-50 dark:hover:bg-rose-950/60 transition-colors cursor-pointer"
               >
                 <div className="flex items-center justify-between mb-1.5">
-                  <span className="text-xs font-bold text-rose-800">مجموع مطالبات از بدهکاران (طلب ما)</span>
-                  <span className="px-2 py-0.5 rounded-md text-[10px] font-black bg-rose-100 text-rose-700">
+                  <span className="text-xs font-bold text-rose-800 dark:text-rose-300">مجموع مطالبات از بدهکاران (طلب ما)</span>
+                  <span className="px-2 py-0.5 rounded-md text-[10px] font-black bg-rose-100 dark:bg-rose-950/70 text-rose-700 dark:text-rose-300">
                     {toPersianDigits(debtorsCreditorsAnalytics.debtorsCount)} نفر
                   </span>
                 </div>
-                <div className="text-lg font-black text-rose-700">
+                <div className="text-lg font-black text-rose-700 dark:text-rose-300">
                   {formatPrice(debtorsCreditorsAnalytics.totalReceivablesFromDebtors, settings.currency)}
                 </div>
               </div>
@@ -2070,15 +2070,15 @@ export const ReportsDashboard: React.FC<ReportsDashboardProps> = ({
                   setDcStatusFilter('creditors');
                   setActiveSubTab('debtors_creditors');
                 }}
-                className="p-4 rounded-xl bg-emerald-50/60 border border-emerald-200/70 hover:bg-emerald-50 transition-colors cursor-pointer"
+                className="p-4 rounded-xl bg-emerald-50/60 dark:bg-emerald-950/40 border border-emerald-200/70 dark:border-emerald-800/60 hover:bg-emerald-50 dark:hover:bg-emerald-950/60 transition-colors cursor-pointer"
               >
                 <div className="flex items-center justify-between mb-1.5">
-                  <span className="text-xs font-bold text-emerald-800">مجموع بدهی به بستانکاران (بدهی ما)</span>
-                  <span className="px-2 py-0.5 rounded-md text-[10px] font-black bg-emerald-100 text-emerald-700">
+                  <span className="text-xs font-bold text-emerald-800 dark:text-emerald-300">مجموع بدهی به بستانکاران (بدهی ما)</span>
+                  <span className="px-2 py-0.5 rounded-md text-[10px] font-black bg-emerald-100 dark:bg-emerald-950/70 text-emerald-700 dark:text-emerald-300">
                     {toPersianDigits(debtorsCreditorsAnalytics.creditorsCount)} نفر
                   </span>
                 </div>
-                <div className="text-lg font-black text-emerald-700">
+                <div className="text-lg font-black text-emerald-700 dark:text-emerald-300">
                   {formatPrice(debtorsCreditorsAnalytics.totalPayablesToCreditors, settings.currency)}
                 </div>
               </div>
@@ -2088,14 +2088,14 @@ export const ReportsDashboard: React.FC<ReportsDashboardProps> = ({
                   setDcStatusFilter('all_active');
                   setActiveSubTab('debtors_creditors');
                 }}
-                className="p-4 rounded-xl bg-slate-50 border border-slate-200/80 hover:bg-slate-100/70 transition-colors cursor-pointer"
+                className="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-700/80 hover:bg-slate-100/70 transition-colors cursor-pointer"
               >
                 <div className="flex items-center justify-between mb-1.5">
-                  <span className="text-xs font-bold text-slate-700">تراز خالص (مطالبات منهای بدهی‌ها)</span>
+                  <span className="text-xs font-bold text-slate-700 dark:text-slate-200">تراز خالص (مطالبات منهای بدهی‌ها)</span>
                   <span className={`px-2 py-0.5 rounded-md text-[10px] font-black ${
                     debtorsCreditorsAnalytics.netOverallBalance >= 0
-                      ? 'bg-indigo-100 text-indigo-700'
-                      : 'bg-amber-100 text-amber-700'
+                      ? 'bg-indigo-100 dark:bg-indigo-950/70 text-indigo-700 dark:text-indigo-300'
+                      : 'bg-amber-100 dark:bg-amber-950/70 text-amber-700 dark:text-amber-300'
                   }`}>
                     {debtorsCreditorsAnalytics.netOverallBalance > 0
                       ? 'تراز مثبت (طلبکاریم)'
@@ -2105,7 +2105,7 @@ export const ReportsDashboard: React.FC<ReportsDashboardProps> = ({
                   </span>
                 </div>
                 <div className={`text-lg font-black ${
-                  debtorsCreditorsAnalytics.netOverallBalance >= 0 ? 'text-indigo-700' : 'text-amber-700'
+                  debtorsCreditorsAnalytics.netOverallBalance >= 0 ? 'text-indigo-700 dark:text-indigo-300' : 'text-amber-700 dark:text-amber-300'
                 }`}>
                   {formatPrice(Math.abs(debtorsCreditorsAnalytics.netOverallBalance), settings.currency)}
                 </div>
@@ -2127,19 +2127,19 @@ export const ReportsDashboard: React.FC<ReportsDashboardProps> = ({
               onClick={() => setDcStatusFilter('debtors')}
               className={`p-5 rounded-2xl border transition-all cursor-pointer ${
                 dcStatusFilter === 'debtors'
-                  ? 'bg-rose-50/80 border-rose-300 ring-2 ring-rose-500/20 shadow-sm'
-                  : 'bg-white border-slate-200/80 shadow-xs hover:border-rose-200'
+                  ? 'bg-rose-50/80 dark:bg-rose-950/50 border-rose-300 dark:border-rose-700/80 ring-2 ring-rose-500/20 shadow-sm'
+                  : 'bg-white dark:bg-slate-900 border-slate-200/80 dark:border-slate-700/80 shadow-xs hover:border-rose-200'
               }`}
             >
               <div className="flex items-center justify-between mb-3">
-                <span className="text-xs font-bold text-slate-500">
+                <span className="text-xs font-bold text-slate-500 dark:text-slate-400">
                   {debtorsCreditorsAnalytics.isFiltered ? 'مطالبات فیلتر شده (طلب ما)' : 'مجموع مطالبات از بدهکاران (طلب ما)'}
                 </span>
-                <div className="p-2 bg-rose-100/80 text-rose-600 rounded-xl">
+                <div className="p-2 bg-rose-100/80 dark:bg-rose-950/70 text-rose-600 dark:text-rose-400 rounded-xl">
                   <ArrowUpRight className="w-4 h-4" />
                 </div>
               </div>
-              <div className="text-xl font-black text-rose-600">
+              <div className="text-xl font-black text-rose-600 dark:text-rose-400">
                 {formatPrice(
                   debtorsCreditorsAnalytics.isFiltered
                     ? debtorsCreditorsAnalytics.filteredReceivables
@@ -2148,7 +2148,7 @@ export const ReportsDashboard: React.FC<ReportsDashboardProps> = ({
                 )}
               </div>
               <div className="mt-2.5 flex items-center justify-between text-[11px]">
-                <span className="font-bold text-rose-700 bg-rose-100/80 px-2 py-0.5 rounded-md">
+                <span className="font-bold text-rose-700 dark:text-rose-300 bg-rose-100/80 dark:bg-rose-950/70 px-2 py-0.5 rounded-md">
                   {toPersianDigits(
                     debtorsCreditorsAnalytics.isFiltered
                       ? debtorsCreditorsAnalytics.filteredDebtors.length
@@ -2166,19 +2166,19 @@ export const ReportsDashboard: React.FC<ReportsDashboardProps> = ({
               onClick={() => setDcStatusFilter('creditors')}
               className={`p-5 rounded-2xl border transition-all cursor-pointer ${
                 dcStatusFilter === 'creditors'
-                  ? 'bg-emerald-50/80 border-emerald-300 ring-2 ring-emerald-500/20 shadow-sm'
-                  : 'bg-white border-slate-200/80 shadow-xs hover:border-emerald-200'
+                  ? 'bg-emerald-50/80 dark:bg-emerald-950/50 border-emerald-300 dark:border-emerald-700/80 ring-2 ring-emerald-500/20 shadow-sm'
+                  : 'bg-white dark:bg-slate-900 border-slate-200/80 dark:border-slate-700/80 shadow-xs hover:border-emerald-200'
               }`}
             >
               <div className="flex items-center justify-between mb-3">
-                <span className="text-xs font-bold text-slate-500">
+                <span className="text-xs font-bold text-slate-500 dark:text-slate-400">
                   {debtorsCreditorsAnalytics.isFiltered ? 'بدهی‌های فیلتر شده (طلب از ما)' : 'مجموع بدهی به بستانکاران (طلب از ما)'}
                 </span>
-                <div className="p-2 bg-emerald-100/80 text-emerald-600 rounded-xl">
+                <div className="p-2 bg-emerald-100/80 dark:bg-emerald-950/70 text-emerald-600 dark:text-emerald-400 rounded-xl">
                   <ArrowDownLeft className="w-4 h-4" />
                 </div>
               </div>
-              <div className="text-xl font-black text-emerald-600">
+              <div className="text-xl font-black text-emerald-600 dark:text-emerald-400">
                 {formatPrice(
                   debtorsCreditorsAnalytics.isFiltered
                     ? debtorsCreditorsAnalytics.filteredPayables
@@ -2187,7 +2187,7 @@ export const ReportsDashboard: React.FC<ReportsDashboardProps> = ({
                 )}
               </div>
               <div className="mt-2.5 flex items-center justify-between text-[11px]">
-                <span className="font-bold text-emerald-700 bg-emerald-100/80 px-2 py-0.5 rounded-md">
+                <span className="font-bold text-emerald-700 dark:text-emerald-300 bg-emerald-100/80 dark:bg-emerald-950/70 px-2 py-0.5 rounded-md">
                   {toPersianDigits(
                     debtorsCreditorsAnalytics.isFiltered
                       ? debtorsCreditorsAnalytics.filteredCreditors.length
@@ -2210,30 +2210,30 @@ export const ReportsDashboard: React.FC<ReportsDashboardProps> = ({
                   onClick={() => setDcStatusFilter('all_active')}
                   className={`p-5 rounded-2xl border transition-all cursor-pointer ${
                     dcStatusFilter === 'all_active'
-                      ? 'bg-indigo-50/70 border-indigo-300 ring-2 ring-indigo-500/20 shadow-sm'
-                      : 'bg-white border-slate-200/80 shadow-xs hover:border-indigo-200'
+                      ? 'bg-indigo-50/70 dark:bg-indigo-950/45 border-indigo-300 dark:border-indigo-700/80 ring-2 ring-indigo-500/20 shadow-sm'
+                      : 'bg-white dark:bg-slate-900 border-slate-200/80 dark:border-slate-700/80 shadow-xs hover:border-indigo-200'
                   }`}
                 >
                   <div className="flex items-center justify-between mb-3">
-                    <span className="text-xs font-bold text-slate-500">
+                    <span className="text-xs font-bold text-slate-500 dark:text-slate-400">
                       {debtorsCreditorsAnalytics.isFiltered ? 'تراز خالص نتایج جستجو' : 'تراز خالص مطالبات و بدهی‌ها'}
                     </span>
-                    <div className="p-2 bg-indigo-100/80 text-indigo-600 rounded-xl">
+                    <div className="p-2 bg-indigo-100/80 dark:bg-indigo-950/70 text-indigo-600 dark:text-indigo-400 rounded-xl">
                       <Scale className="w-4 h-4" />
                     </div>
                   </div>
                   <div className={`text-xl font-black ${
-                    currentNetBalance >= 0 ? 'text-indigo-700' : 'text-amber-600'
+                    currentNetBalance >= 0 ? 'text-indigo-700 dark:text-indigo-300' : 'text-amber-600 dark:text-amber-400'
                   }`}>
                     {formatPrice(Math.abs(currentNetBalance), settings.currency)}
                   </div>
                   <div className="mt-2.5 flex items-center justify-between text-[11px]">
                     <span className={`font-bold px-2 py-0.5 rounded-md ${
                       currentNetBalance > 0
-                        ? 'bg-indigo-100 text-indigo-700'
+                        ? 'bg-indigo-100 dark:bg-indigo-950/70 text-indigo-700 dark:text-indigo-300'
                         : currentNetBalance < 0
-                        ? 'bg-amber-100 text-amber-700'
-                        : 'bg-slate-100 text-slate-600'
+                        ? 'bg-amber-100 dark:bg-amber-950/70 text-amber-700 dark:text-amber-300'
+                        : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300'
                     }`}>
                       {currentNetBalance > 0
                         ? 'طلب خالص مجموعه'
@@ -2254,17 +2254,17 @@ export const ReportsDashboard: React.FC<ReportsDashboardProps> = ({
               onClick={() => setDcStatusFilter('settled')}
               className={`p-5 rounded-2xl border transition-all cursor-pointer ${
                 dcStatusFilter === 'settled'
-                  ? 'bg-slate-100 border-slate-300 ring-2 ring-slate-400/20 shadow-sm'
-                  : 'bg-white border-slate-200/80 shadow-xs hover:border-slate-300'
+                  ? 'bg-slate-100 dark:bg-slate-800 border-slate-300 dark:border-slate-600 ring-2 ring-slate-400/20 shadow-sm'
+                  : 'bg-white dark:bg-slate-900 border-slate-200/80 dark:border-slate-700/80 shadow-xs hover:border-slate-300'
               }`}
             >
               <div className="flex items-center justify-between mb-3">
-                <span className="text-xs font-bold text-slate-500">طرف‌حساب‌های تسویه شده</span>
-                <div className="p-2 bg-slate-100 text-slate-600 rounded-xl">
+                <span className="text-xs font-bold text-slate-500 dark:text-slate-400">طرف‌حساب‌های تسویه شده</span>
+                <div className="p-2 bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 rounded-xl">
                   <CheckCircle2 className="w-4 h-4" />
                 </div>
               </div>
-              <div className="text-xl font-black text-slate-700">
+              <div className="text-xl font-black text-slate-700 dark:text-slate-200">
                 {toPersianDigits(
                   debtorsCreditorsAnalytics.isFiltered
                     ? debtorsCreditorsAnalytics.filteredSettledCount
@@ -2272,7 +2272,7 @@ export const ReportsDashboard: React.FC<ReportsDashboardProps> = ({
                 )} <span className="text-xs font-bold text-slate-400">نفر</span>
               </div>
               <div className="mt-2.5 flex items-center justify-between text-[11px]">
-                <span className="font-bold text-slate-600 bg-slate-100 px-2 py-0.5 rounded-md">
+                <span className="font-bold text-slate-600 dark:text-slate-300 bg-slate-100 dark:bg-slate-800 px-2 py-0.5 rounded-md">
                   مانده حساب صفر
                 </span>
                 <span className="text-slate-400">
@@ -2285,28 +2285,28 @@ export const ReportsDashboard: React.FC<ReportsDashboardProps> = ({
           </div>
 
           {/* Filter & Action Toolbar */}
-          <div className="bg-white p-4 sm:p-5 rounded-2xl border border-slate-200/80 shadow-xs space-y-4">
-            <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3 pb-3 border-b border-slate-100">
+          <div className="bg-white dark:bg-slate-900 p-4 sm:p-5 rounded-2xl border border-slate-200/80 dark:border-slate-700/80 shadow-xs space-y-4">
+            <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3 pb-3 border-b border-slate-100 dark:border-slate-800">
               <div>
-                <h3 className="text-sm sm:text-base font-black text-slate-800 flex items-center gap-2">
-                  <Scale className="w-4 h-4 text-indigo-600" />
+                <h3 className="text-sm sm:text-base font-black text-slate-800 dark:text-slate-100 flex items-center gap-2">
+                  <Scale className="w-4 h-4 text-indigo-600 dark:text-indigo-400" />
                   <span>گزارش جامع بدهکاران و بستانکاران (تراز حساب اشخاص، مشتریان و تامین‌کنندگان)</span>
                 </h3>
-                <p className="text-xs text-slate-500 mt-0.5">
+                <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
                   محاسبه خودکار بر اساس کلیه فاکتورهای فروش، فاکتورهای خرید و خدمات، پرداخت‌ها، پیش‌پرداخت‌ها و ثبت‌های بدهکاری/بستانکاری
                 </p>
               </div>
 
               <div className="flex flex-wrap items-center gap-2">
                 {/* Layout Toggle */}
-                <div className="inline-flex bg-slate-100 p-1 rounded-xl border border-slate-200/60">
+                <div className="inline-flex bg-slate-100 dark:bg-slate-800 p-1 rounded-xl border border-slate-200/60 dark:border-slate-700/60">
                   <button
                     type="button"
                     onClick={() => setDcViewLayout('split')}
                     className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${
                       dcViewLayout === 'split'
-                        ? 'bg-white text-indigo-700 shadow-xs'
-                        : 'text-slate-600 hover:text-slate-800'
+                        ? 'bg-white dark:bg-slate-900 text-indigo-700 dark:text-indigo-300 shadow-xs'
+                        : 'text-slate-600 dark:text-slate-300 hover:text-slate-800 dark:hover:text-slate-100'
                     }`}
                   >
                     نمای تفکیکی (بدهکاران | بستانکاران)
@@ -2316,8 +2316,8 @@ export const ReportsDashboard: React.FC<ReportsDashboardProps> = ({
                     onClick={() => setDcViewLayout('table')}
                     className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${
                       dcViewLayout === 'table'
-                        ? 'bg-white text-indigo-700 shadow-xs'
-                        : 'text-slate-600 hover:text-slate-800'
+                        ? 'bg-white dark:bg-slate-900 text-indigo-700 dark:text-indigo-300 shadow-xs'
+                        : 'text-slate-600 dark:text-slate-300 hover:text-slate-800 dark:hover:text-slate-100'
                     }`}
                   >
                     جدول یکپارچه تراز حساب‌ها
@@ -2346,12 +2346,12 @@ export const ReportsDashboard: React.FC<ReportsDashboardProps> = ({
                   value={dcSearchQuery}
                   onChange={(e) => setDcSearchQuery(e.target.value)}
                   placeholder="جستجوی نام مشتری، تامین‌کننده، شماره تماس یا کد ملی..."
-                  className="w-full pr-9 pl-3 py-2 text-xs rounded-xl border border-slate-200 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 outline-none"
+                  className="w-full pr-9 pl-3 py-2 text-xs rounded-xl border border-slate-200 dark:border-slate-700/80 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 outline-none"
                 />
               </div>
 
               {/* Status Filter Pills */}
-              <div className="lg:col-span-4 flex items-center gap-1 bg-slate-100 p-1 rounded-xl overflow-x-auto">
+              <div className="lg:col-span-4 flex items-center gap-1 bg-slate-100 dark:bg-slate-800 p-1 rounded-xl overflow-x-auto">
                 {[
                   { id: 'all_active', label: 'بدهکاران و بستانکاران' },
                   { id: 'debtors', label: `فقط بدهکاران (${toPersianDigits(debtorsCreditorsAnalytics.debtorsCount)})` },
@@ -2365,8 +2365,8 @@ export const ReportsDashboard: React.FC<ReportsDashboardProps> = ({
                     onClick={() => setDcStatusFilter(tab.id as DcStatusFilter)}
                     className={`px-2.5 py-1.5 rounded-lg text-[11px] font-bold whitespace-nowrap transition-all cursor-pointer ${
                       dcStatusFilter === tab.id
-                        ? 'bg-white text-slate-900 shadow-xs'
-                        : 'text-slate-600 hover:text-slate-900'
+                        ? 'bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 shadow-xs'
+                        : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
                     }`}
                   >
                     {tab.label}
@@ -2379,7 +2379,7 @@ export const ReportsDashboard: React.FC<ReportsDashboardProps> = ({
                 <select
                   value={dcRoleFilter}
                   onChange={(e) => setDcRoleFilter(e.target.value as DcRoleFilter)}
-                  className="w-full px-3 py-2 text-xs font-bold text-slate-700 bg-slate-50 border border-slate-200 rounded-xl outline-none focus:border-indigo-500"
+                  className="w-full px-3 py-2 text-xs font-bold text-slate-700 dark:text-slate-200 bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700/80 rounded-xl outline-none focus:border-indigo-500"
                 >
                   <option value="all">همه نقش‌ها (مشتری و تامین‌کننده)</option>
                   <option value="customer">فقط مشتریان (خریدار)</option>
@@ -2392,7 +2392,7 @@ export const ReportsDashboard: React.FC<ReportsDashboardProps> = ({
                 <select
                   value={dcSortMode}
                   onChange={(e) => setDcSortMode(e.target.value as DcSortMode)}
-                  className="w-full px-3 py-2 text-xs font-bold text-slate-700 bg-slate-50 border border-slate-200 rounded-xl outline-none focus:border-indigo-500"
+                  className="w-full px-3 py-2 text-xs font-bold text-slate-700 dark:text-slate-200 bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700/80 rounded-xl outline-none focus:border-indigo-500"
                 >
                   <option value="balance_abs">بیشترین مبلغ مانده</option>
                   <option value="debt_desc">بیشترین بدهکاری به ما</option>
@@ -2409,16 +2409,16 @@ export const ReportsDashboard: React.FC<ReportsDashboardProps> = ({
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
               {/* Right Column: DEBTORS (بدهکاران به مجموعه - طلب ما) */}
               {(dcStatusFilter === 'all_active' || dcStatusFilter === 'debtors' || dcStatusFilter === 'all') && (
-                <div className="bg-white rounded-2xl border border-rose-200/80 shadow-xs overflow-hidden flex flex-col">
-                  <div className="p-4 sm:p-5 bg-gradient-to-l from-rose-50/90 to-white border-b border-rose-100 flex items-center justify-between">
+                <div className="bg-white dark:bg-slate-900 rounded-2xl border border-rose-200/80 dark:border-rose-800/70 shadow-xs overflow-hidden flex flex-col">
+                  <div className="p-4 sm:p-5 bg-gradient-to-l from-rose-50/90 to-white dark:to-slate-900 border-b border-rose-100 dark:border-rose-900/50 flex items-center justify-between">
                     <div className="flex items-center gap-2.5">
-                      <div className="p-2.5 bg-rose-100 text-rose-600 rounded-xl">
+                      <div className="p-2.5 bg-rose-100 dark:bg-rose-950/70 text-rose-600 dark:text-rose-400 rounded-xl">
                         <ArrowUpRight className="w-5 h-5" />
                       </div>
                       <div>
-                        <h4 className="text-sm font-black text-rose-950 flex items-center gap-2">
+                        <h4 className="text-sm font-black text-rose-950 dark:text-rose-200 flex items-center gap-2">
                           <span>لیست بدهکاران (مطالبات ما از اشخاص)</span>
-                          <span className="px-2 py-0.5 text-[11px] font-black rounded-full bg-rose-100 text-rose-700">
+                          <span className="px-2 py-0.5 text-[11px] font-black rounded-full bg-rose-100 dark:bg-rose-950/70 text-rose-700 dark:text-rose-300">
                             {toPersianDigits(debtorsCreditorsAnalytics.filteredDebtors.length)} نفر
                           </span>
                         </h4>
@@ -2429,7 +2429,7 @@ export const ReportsDashboard: React.FC<ReportsDashboardProps> = ({
                     </div>
                     <div className="text-left">
                       <div className="text-[10px] font-bold text-rose-600/80">جمع کل مطالبات نمایش داده شده</div>
-                      <div className="text-sm sm:text-base font-black text-rose-700">
+                      <div className="text-sm sm:text-base font-black text-rose-700 dark:text-rose-300">
                         {formatPrice(
                           debtorsCreditorsAnalytics.filteredDebtors.reduce((s, p) => s + p.netBalance, 0),
                           settings.currency
@@ -2438,7 +2438,7 @@ export const ReportsDashboard: React.FC<ReportsDashboardProps> = ({
                     </div>
                   </div>
 
-                  <div className="divide-y divide-slate-100 max-h-[680px] overflow-y-auto">
+                  <div className="divide-y divide-slate-100 dark:divide-slate-800 max-h-[680px] overflow-y-auto">
                     {debtorsCreditorsAnalytics.filteredDebtors.length === 0 ? (
                       <div className="p-10 text-center text-slate-400">
                         <CheckCircle2 className="w-8 h-8 mx-auto mb-2 text-slate-300" />
@@ -2459,20 +2459,20 @@ export const ReportsDashboard: React.FC<ReportsDashboardProps> = ({
                               className="p-4 flex items-center justify-between gap-3 cursor-pointer"
                             >
                               <div className="flex items-start gap-3 min-w-0">
-                                <span className="w-6 h-6 rounded-lg bg-rose-100 text-rose-700 text-xs font-black flex items-center justify-center shrink-0 mt-0.5">
+                                <span className="w-6 h-6 rounded-lg bg-rose-100 dark:bg-rose-950/70 text-rose-700 dark:text-rose-300 text-xs font-black flex items-center justify-center shrink-0 mt-0.5">
                                   {toPersianDigits(idx + 1)}
                                 </span>
                                 <div className="min-w-0">
                                   <div className="flex items-center gap-2 flex-wrap">
-                                    <span className="text-sm font-black text-slate-800 truncate">{party.name}</span>
-                                    <span className="px-2 py-0.5 rounded-md text-[10px] font-bold bg-slate-100 text-slate-600">
+                                    <span className="text-sm font-black text-slate-800 dark:text-slate-100 truncate">{party.name}</span>
+                                    <span className="px-2 py-0.5 rounded-md text-[10px] font-bold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
                                       {party.roleLabel}
                                     </span>
                                     {party.nationalId && (
                                       <span className="text-[10px] font-mono text-slate-400">کد: {toPersianDigits(party.nationalId)}</span>
                                     )}
                                   </div>
-                                  <div className="flex items-center gap-3 mt-1 text-[11px] text-slate-500 flex-wrap">
+                                  <div className="flex items-center gap-3 mt-1 text-[11px] text-slate-500 dark:text-slate-400 flex-wrap">
                                     {party.phone && (
                                       <span className="inline-flex items-center gap-1">
                                         <Phone className="w-3 h-3 text-slate-400" />
@@ -2491,14 +2491,14 @@ export const ReportsDashboard: React.FC<ReportsDashboardProps> = ({
 
                               <div className="flex items-center gap-3 shrink-0">
                                 <div className="text-left">
-                                  <div className="text-sm font-black text-rose-600">
+                                  <div className="text-sm font-black text-rose-600 dark:text-rose-400">
                                     {formatPrice(party.netBalance, settings.currency)}
                                   </div>
                                   <div className="text-[10px] font-bold text-slate-400 flex items-center justify-end gap-1.5">
                                     <span>بدهکار ({toPersianDigits(sharePercent)}٪ از کل طلب)</span>
                                   </div>
                                 </div>
-                                <div className="p-1.5 rounded-lg bg-slate-100 text-slate-500">
+                                <div className="p-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400">
                                   {isExpanded ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
                                 </div>
                               </div>
@@ -2506,41 +2506,41 @@ export const ReportsDashboard: React.FC<ReportsDashboardProps> = ({
 
                             {/* Expandable Ledger Entries */}
                             {isExpanded && (
-                              <div className="px-4 pb-4 pt-2 bg-slate-50/80 border-t border-slate-100 space-y-3">
-                                <div className="grid grid-cols-3 gap-2 text-center bg-white p-2.5 rounded-xl border border-slate-200/70 text-xs">
+                              <div className="px-4 pb-4 pt-2 bg-slate-50/80 dark:bg-slate-800/70 border-t border-slate-100 dark:border-slate-800 space-y-3">
+                                <div className="grid grid-cols-3 gap-2 text-center bg-white dark:bg-slate-900 p-2.5 rounded-xl border border-slate-200/70 dark:border-slate-700/70 text-xs">
                                   <div>
                                     <div className="text-[10px] text-slate-400 font-bold">جمع بدهکار (فاکتور فروش/بدهی)</div>
-                                    <div className="font-black text-rose-600 mt-0.5">
+                                    <div className="font-black text-rose-600 dark:text-rose-400 mt-0.5">
                                       {formatPrice(party.totalDebit, settings.currency)}
                                     </div>
                                   </div>
                                   <div>
                                     <div className="text-[10px] text-slate-400 font-bold">جمع بستانکار (پرداختی/خرید)</div>
-                                    <div className="font-black text-emerald-600 mt-0.5">
+                                    <div className="font-black text-emerald-600 dark:text-emerald-400 mt-0.5">
                                       {formatPrice(party.totalCredit, settings.currency)}
                                     </div>
                                   </div>
                                   <div>
                                     <div className="text-[10px] text-slate-400 font-bold">مانده نهایی بدهکاری</div>
-                                    <div className="font-black text-rose-700 mt-0.5">
+                                    <div className="font-black text-rose-700 dark:text-rose-300 mt-0.5">
                                       {formatPrice(party.netBalance, settings.currency)}
                                     </div>
                                   </div>
                                 </div>
 
-                                <div className="text-[11px] font-bold text-slate-600 flex items-center justify-between">
+                                <div className="text-[11px] font-bold text-slate-600 dark:text-slate-300 flex items-center justify-between">
                                   <span>ریز گردش حساب ({toPersianDigits(party.entries.length)} ردیف)</span>
                                   <span className="text-[10px] text-slate-400">نمایش گردش حساب طرف‌حساب</span>
                                 </div>
 
-                                <div className="max-h-60 overflow-y-auto rounded-xl border border-slate-200 bg-white divide-y divide-slate-100">
+                                <div className="max-h-60 overflow-y-auto rounded-xl border border-slate-200 dark:border-slate-700/80 bg-white dark:bg-slate-900 divide-y divide-slate-100 dark:divide-slate-800">
                                   {[...party.entries].reverse().slice(0, 25).map((entry) => (
                                     <div
                                       key={entry.id}
-                                      className="p-2.5 text-xs flex items-center justify-between gap-2 hover:bg-slate-50"
+                                      className="p-2.5 text-xs flex items-center justify-between gap-2 hover:bg-slate-50 dark:hover:bg-slate-800/70"
                                     >
                                       <div className="min-w-0">
-                                        <div className="font-bold text-slate-700 truncate">{entry.description}</div>
+                                        <div className="font-bold text-slate-700 dark:text-slate-200 truncate">{entry.description}</div>
                                         <div className="text-[10px] text-slate-400 mt-0.5 flex items-center gap-2">
                                           <span>{toPersianDigits(entry.date)}</span>
                                           {entry.paymentMethod && <span>• {entry.paymentMethod}</span>}
@@ -2549,11 +2549,11 @@ export const ReportsDashboard: React.FC<ReportsDashboardProps> = ({
                                       <div className="flex items-center gap-2 shrink-0">
                                         <div className="text-left">
                                           {entry.debit > 0 ? (
-                                            <span className="font-black text-rose-600">
+                                            <span className="font-black text-rose-600 dark:text-rose-400">
                                               +{formatPrice(entry.debit, settings.currency)} (بدهکار)
                                             </span>
                                           ) : (
-                                            <span className="font-black text-emerald-600">
+                                            <span className="font-black text-emerald-600 dark:text-emerald-400">
                                               -{formatPrice(entry.credit, settings.currency)} (بستانکار)
                                             </span>
                                           )}
@@ -2569,7 +2569,7 @@ export const ReportsDashboard: React.FC<ReportsDashboardProps> = ({
                                               e.stopPropagation();
                                               onViewInvoice(entry.rawInvoice!);
                                             }}
-                                            className="p-1.5 rounded-lg bg-indigo-50 text-indigo-600 hover:bg-indigo-100 cursor-pointer"
+                                            className="p-1.5 rounded-lg bg-indigo-50 dark:bg-indigo-950/50 text-indigo-600 dark:text-indigo-400 hover:bg-indigo-100 dark:hover:bg-indigo-900/60 cursor-pointer"
                                             title="مشاهده فاکتور فروش"
                                           >
                                             <Eye className="w-3.5 h-3.5" />
@@ -2582,7 +2582,7 @@ export const ReportsDashboard: React.FC<ReportsDashboardProps> = ({
                                               e.stopPropagation();
                                               setViewingPurchaseInvoice(entry.rawPurchaseInvoice!);
                                             }}
-                                            className="p-1.5 rounded-lg bg-amber-50 text-amber-700 hover:bg-amber-100 cursor-pointer"
+                                            className="p-1.5 rounded-lg bg-amber-50 dark:bg-amber-950/50 text-amber-700 dark:text-amber-300 hover:bg-amber-100 dark:hover:bg-amber-900/60 cursor-pointer"
                                             title="مشاهده فاکتور خرید / خدمات"
                                           >
                                             <ReceiptText className="w-3.5 h-3.5" />
@@ -2604,16 +2604,16 @@ export const ReportsDashboard: React.FC<ReportsDashboardProps> = ({
 
               {/* Left Column: CREDITORS (بستانکاران از مجموعه - بدهی ما) */}
               {(dcStatusFilter === 'all_active' || dcStatusFilter === 'creditors' || dcStatusFilter === 'all') && (
-                <div className="bg-white rounded-2xl border border-emerald-200/80 shadow-xs overflow-hidden flex flex-col">
-                  <div className="p-4 sm:p-5 bg-gradient-to-l from-emerald-50/90 to-white border-b border-emerald-100 flex items-center justify-between">
+                <div className="bg-white dark:bg-slate-900 rounded-2xl border border-emerald-200/80 dark:border-emerald-800/70 shadow-xs overflow-hidden flex flex-col">
+                  <div className="p-4 sm:p-5 bg-gradient-to-l from-emerald-50/90 to-white dark:to-slate-900 border-b border-emerald-100 dark:border-emerald-900/50 flex items-center justify-between">
                     <div className="flex items-center gap-2.5">
-                      <div className="p-2.5 bg-emerald-100 text-emerald-600 rounded-xl">
+                      <div className="p-2.5 bg-emerald-100 dark:bg-emerald-950/70 text-emerald-600 dark:text-emerald-400 rounded-xl">
                         <ArrowDownLeft className="w-5 h-5" />
                       </div>
                       <div>
-                        <h4 className="text-sm font-black text-emerald-950 flex items-center gap-2">
+                        <h4 className="text-sm font-black text-emerald-950 dark:text-emerald-200 flex items-center gap-2">
                           <span>لیست بستانکاران (بدهی ما به اشخاص و تامین‌کنندگان)</span>
-                          <span className="px-2 py-0.5 text-[11px] font-black rounded-full bg-emerald-100 text-emerald-700">
+                          <span className="px-2 py-0.5 text-[11px] font-black rounded-full bg-emerald-100 dark:bg-emerald-950/70 text-emerald-700 dark:text-emerald-300">
                             {toPersianDigits(debtorsCreditorsAnalytics.filteredCreditors.length)} نفر
                           </span>
                         </h4>
@@ -2624,7 +2624,7 @@ export const ReportsDashboard: React.FC<ReportsDashboardProps> = ({
                     </div>
                     <div className="text-left">
                       <div className="text-[10px] font-bold text-emerald-600/80">جمع کل بدهی نمایش داده شده</div>
-                      <div className="text-sm sm:text-base font-black text-emerald-700">
+                      <div className="text-sm sm:text-base font-black text-emerald-700 dark:text-emerald-300">
                         {formatPrice(
                           debtorsCreditorsAnalytics.filteredCreditors.reduce((s, p) => s + p.absBalance, 0),
                           settings.currency
@@ -2633,7 +2633,7 @@ export const ReportsDashboard: React.FC<ReportsDashboardProps> = ({
                     </div>
                   </div>
 
-                  <div className="divide-y divide-slate-100 max-h-[680px] overflow-y-auto">
+                  <div className="divide-y divide-slate-100 dark:divide-slate-800 max-h-[680px] overflow-y-auto">
                     {debtorsCreditorsAnalytics.filteredCreditors.length === 0 ? (
                       <div className="p-10 text-center text-slate-400">
                         <CheckCircle2 className="w-8 h-8 mx-auto mb-2 text-slate-300" />
@@ -2655,20 +2655,20 @@ export const ReportsDashboard: React.FC<ReportsDashboardProps> = ({
                               className="p-4 flex items-center justify-between gap-3 cursor-pointer"
                             >
                               <div className="flex items-start gap-3 min-w-0">
-                                <span className="w-6 h-6 rounded-lg bg-emerald-100 text-emerald-700 text-xs font-black flex items-center justify-center shrink-0 mt-0.5">
+                                <span className="w-6 h-6 rounded-lg bg-emerald-100 dark:bg-emerald-950/70 text-emerald-700 dark:text-emerald-300 text-xs font-black flex items-center justify-center shrink-0 mt-0.5">
                                   {toPersianDigits(idx + 1)}
                                 </span>
                                 <div className="min-w-0">
                                   <div className="flex items-center gap-2 flex-wrap">
-                                    <span className="text-sm font-black text-slate-800 truncate">{party.name}</span>
-                                    <span className="px-2 py-0.5 rounded-md text-[10px] font-bold bg-slate-100 text-slate-600">
+                                    <span className="text-sm font-black text-slate-800 dark:text-slate-100 truncate">{party.name}</span>
+                                    <span className="px-2 py-0.5 rounded-md text-[10px] font-bold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
                                       {party.roleLabel}
                                     </span>
                                     {party.nationalId && (
                                       <span className="text-[10px] font-mono text-slate-400">کد: {toPersianDigits(party.nationalId)}</span>
                                     )}
                                   </div>
-                                  <div className="flex items-center gap-3 mt-1 text-[11px] text-slate-500 flex-wrap">
+                                  <div className="flex items-center gap-3 mt-1 text-[11px] text-slate-500 dark:text-slate-400 flex-wrap">
                                     {party.phone && (
                                       <span className="inline-flex items-center gap-1">
                                         <Phone className="w-3 h-3 text-slate-400" />
@@ -2687,14 +2687,14 @@ export const ReportsDashboard: React.FC<ReportsDashboardProps> = ({
 
                               <div className="flex items-center gap-3 shrink-0">
                                 <div className="text-left">
-                                  <div className="text-sm font-black text-emerald-600">
+                                  <div className="text-sm font-black text-emerald-600 dark:text-emerald-400">
                                     {formatPrice(absBalance, settings.currency)}
                                   </div>
                                   <div className="text-[10px] font-bold text-slate-400 flex items-center justify-end gap-1.5">
                                     <span>بستانکار ({toPersianDigits(sharePercent)}٪ از کل بدهی)</span>
                                   </div>
                                 </div>
-                                <div className="p-1.5 rounded-lg bg-slate-100 text-slate-500">
+                                <div className="p-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400">
                                   {isExpanded ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
                                 </div>
                               </div>
@@ -2702,41 +2702,41 @@ export const ReportsDashboard: React.FC<ReportsDashboardProps> = ({
 
                             {/* Expandable Ledger Entries */}
                             {isExpanded && (
-                              <div className="px-4 pb-4 pt-2 bg-slate-50/80 border-t border-slate-100 space-y-3">
-                                <div className="grid grid-cols-3 gap-2 text-center bg-white p-2.5 rounded-xl border border-slate-200/70 text-xs">
+                              <div className="px-4 pb-4 pt-2 bg-slate-50/80 dark:bg-slate-800/70 border-t border-slate-100 dark:border-slate-800 space-y-3">
+                                <div className="grid grid-cols-3 gap-2 text-center bg-white dark:bg-slate-900 p-2.5 rounded-xl border border-slate-200/70 dark:border-slate-700/70 text-xs">
                                   <div>
                                     <div className="text-[10px] text-slate-400 font-bold">جمع بستانکار (فاکتور خرید/واریزی)</div>
-                                    <div className="font-black text-emerald-600 mt-0.5">
+                                    <div className="font-black text-emerald-600 dark:text-emerald-400 mt-0.5">
                                       {formatPrice(party.totalCredit, settings.currency)}
                                     </div>
                                   </div>
                                   <div>
                                     <div className="text-[10px] text-slate-400 font-bold">جمع بدهکار (پرداختی ما/فروش)</div>
-                                    <div className="font-black text-rose-600 mt-0.5">
+                                    <div className="font-black text-rose-600 dark:text-rose-400 mt-0.5">
                                       {formatPrice(party.totalDebit, settings.currency)}
                                     </div>
                                   </div>
                                   <div>
                                     <div className="text-[10px] text-slate-400 font-bold">مانده نهایی بستانکاری</div>
-                                    <div className="font-black text-emerald-700 mt-0.5">
+                                    <div className="font-black text-emerald-700 dark:text-emerald-300 mt-0.5">
                                       {formatPrice(absBalance, settings.currency)}
                                     </div>
                                   </div>
                                 </div>
 
-                                <div className="text-[11px] font-bold text-slate-600 flex items-center justify-between">
+                                <div className="text-[11px] font-bold text-slate-600 dark:text-slate-300 flex items-center justify-between">
                                   <span>ریز گردش حساب ({toPersianDigits(party.entries.length)} ردیف)</span>
                                   <span className="text-[10px] text-slate-400">نمایش گردش حساب طرف‌حساب</span>
                                 </div>
 
-                                <div className="max-h-60 overflow-y-auto rounded-xl border border-slate-200 bg-white divide-y divide-slate-100">
+                                <div className="max-h-60 overflow-y-auto rounded-xl border border-slate-200 dark:border-slate-700/80 bg-white dark:bg-slate-900 divide-y divide-slate-100 dark:divide-slate-800">
                                   {[...party.entries].reverse().slice(0, 25).map((entry) => (
                                     <div
                                       key={entry.id}
-                                      className="p-2.5 text-xs flex items-center justify-between gap-2 hover:bg-slate-50"
+                                      className="p-2.5 text-xs flex items-center justify-between gap-2 hover:bg-slate-50 dark:hover:bg-slate-800/70"
                                     >
                                       <div className="min-w-0">
-                                        <div className="font-bold text-slate-700 truncate">{entry.description}</div>
+                                        <div className="font-bold text-slate-700 dark:text-slate-200 truncate">{entry.description}</div>
                                         <div className="text-[10px] text-slate-400 mt-0.5 flex items-center gap-2">
                                           <span>{toPersianDigits(entry.date)}</span>
                                           {entry.paymentMethod && <span>• {entry.paymentMethod}</span>}
@@ -2745,11 +2745,11 @@ export const ReportsDashboard: React.FC<ReportsDashboardProps> = ({
                                       <div className="flex items-center gap-2 shrink-0">
                                         <div className="text-left">
                                           {entry.credit > 0 ? (
-                                            <span className="font-black text-emerald-600">
+                                            <span className="font-black text-emerald-600 dark:text-emerald-400">
                                               +{formatPrice(entry.credit, settings.currency)} (بستانکار)
                                             </span>
                                           ) : (
-                                            <span className="font-black text-rose-600">
+                                            <span className="font-black text-rose-600 dark:text-rose-400">
                                               -{formatPrice(entry.debit, settings.currency)} (بدهکار)
                                             </span>
                                           )}
@@ -2765,7 +2765,7 @@ export const ReportsDashboard: React.FC<ReportsDashboardProps> = ({
                                               e.stopPropagation();
                                               onViewInvoice(entry.rawInvoice!);
                                             }}
-                                            className="p-1.5 rounded-lg bg-indigo-50 text-indigo-600 hover:bg-indigo-100 cursor-pointer"
+                                            className="p-1.5 rounded-lg bg-indigo-50 dark:bg-indigo-950/50 text-indigo-600 dark:text-indigo-400 hover:bg-indigo-100 dark:hover:bg-indigo-900/60 cursor-pointer"
                                             title="مشاهده فاکتور فروش"
                                           >
                                             <Eye className="w-3.5 h-3.5" />
@@ -2778,7 +2778,7 @@ export const ReportsDashboard: React.FC<ReportsDashboardProps> = ({
                                               e.stopPropagation();
                                               setViewingPurchaseInvoice(entry.rawPurchaseInvoice!);
                                             }}
-                                            className="p-1.5 rounded-lg bg-amber-50 text-amber-700 hover:bg-amber-100 cursor-pointer"
+                                            className="p-1.5 rounded-lg bg-amber-50 dark:bg-amber-950/50 text-amber-700 dark:text-amber-300 hover:bg-amber-100 dark:hover:bg-amber-900/60 cursor-pointer"
                                             title="مشاهده فاکتور خرید / خدمات"
                                           >
                                             <ReceiptText className="w-3.5 h-3.5" />
@@ -2802,13 +2802,13 @@ export const ReportsDashboard: React.FC<ReportsDashboardProps> = ({
 
           {/* VIEW LAYOUT 2: UNIFIED TABLE VIEW (جدول یکپارچه تراز حساب‌ها) OR SETTLED FILTER */}
           {(dcViewLayout === 'table' || dcStatusFilter === 'settled') && (
-            <div className="bg-white rounded-2xl border border-slate-200/80 shadow-xs overflow-hidden">
-              <div className="p-4 sm:p-5 border-b border-slate-100 flex items-center justify-between">
+            <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-700/80 shadow-xs overflow-hidden">
+              <div className="p-4 sm:p-5 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between">
                 <div>
-                  <h4 className="text-sm font-black text-slate-800">
+                  <h4 className="text-sm font-black text-slate-800 dark:text-slate-100">
                     جدول جامع تراز حساب اشخاص ({toPersianDigits(debtorsCreditorsAnalytics.filteredParties.length)} طرف‌حساب)
                   </h4>
-                  <p className="text-xs text-slate-500 mt-0.5">
+                  <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
                     برای مشاهده ریز فاکتورها و گردش حساب هر شخص، روی ردیف مربوطه کلیک کنید
                   </p>
                 </div>
@@ -2817,7 +2817,7 @@ export const ReportsDashboard: React.FC<ReportsDashboardProps> = ({
               <div className="overflow-x-auto">
                 <table className="w-full text-right border-collapse">
                   <thead>
-                    <tr className="bg-slate-50 border-b border-slate-200/80 text-[11px] font-black text-slate-500">
+                    <tr className="bg-slate-50 dark:bg-slate-800/70 border-b border-slate-200/80 dark:border-slate-700/80 text-[11px] font-black text-slate-500 dark:text-slate-400">
                       <th className="py-3 px-4 w-12">#</th>
                       <th className="py-3 px-4">نام طرف‌حساب</th>
                       <th className="py-3 px-4">نقش / ارتباط</th>
@@ -2830,7 +2830,7 @@ export const ReportsDashboard: React.FC<ReportsDashboardProps> = ({
                       <th className="py-3 px-4 text-center">ریز گردش</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-slate-100 text-xs">
+                  <tbody className="divide-y divide-slate-100 dark:divide-slate-800 text-xs">
                     {debtorsCreditorsAnalytics.filteredParties.length === 0 ? (
                       <tr>
                         <td colSpan={10} className="py-12 text-center text-slate-400 font-bold">
@@ -2845,35 +2845,35 @@ export const ReportsDashboard: React.FC<ReportsDashboardProps> = ({
                           <React.Fragment key={party.key}>
                             <tr
                               onClick={() => setExpandedDcPartyKey(isExpanded ? null : party.key)}
-                              className="hover:bg-slate-50/80 transition-colors cursor-pointer"
+                              className="hover:bg-slate-50/80 dark:hover:bg-slate-800/70 transition-colors cursor-pointer"
                             >
                               <td className="py-3.5 px-4 font-bold text-slate-400">{toPersianDigits(globalIndex + 1)}</td>
                               <td className="py-3.5 px-4">
-                                <div className="font-black text-slate-800">{party.name}</div>
+                                <div className="font-black text-slate-800 dark:text-slate-100">{party.name}</div>
                                 {party.address && <div className="text-[10px] text-slate-400 truncate max-w-[180px]">{party.address}</div>}
                               </td>
                               <td className="py-3.5 px-4">
-                                <span className="px-2 py-0.5 rounded-md text-[10px] font-bold bg-slate-100 text-slate-600">
+                                <span className="px-2 py-0.5 rounded-md text-[10px] font-bold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
                                   {party.roleLabel}
                                 </span>
                               </td>
-                              <td className="py-3.5 px-4 font-mono text-slate-600" dir="ltr">
+                              <td className="py-3.5 px-4 font-mono text-slate-600 dark:text-slate-300" dir="ltr">
                                 {party.phone ? toPersianDigits(party.phone) : '—'}
                               </td>
-                              <td className="py-3.5 px-4 font-bold text-rose-600">
+                              <td className="py-3.5 px-4 font-bold text-rose-600 dark:text-rose-400">
                                 {formatPrice(party.totalDebit, settings.currency)}
                               </td>
-                              <td className="py-3.5 px-4 font-bold text-emerald-600">
+                              <td className="py-3.5 px-4 font-bold text-emerald-600 dark:text-emerald-400">
                                 {formatPrice(party.totalCredit, settings.currency)}
                               </td>
                               <td className="py-3.5 px-4 font-black">
                                 <span
                                   className={
                                     party.status === 'debtor'
-                                      ? 'text-rose-600'
+                                      ? 'text-rose-600 dark:text-rose-400'
                                       : party.status === 'creditor'
-                                      ? 'text-emerald-600'
-                                      : 'text-slate-500'
+                                      ? 'text-emerald-600 dark:text-emerald-400'
+                                      : 'text-slate-500 dark:text-slate-400'
                                   }
                                 >
                                   {formatPrice(party.absBalance, settings.currency)}
@@ -2881,26 +2881,26 @@ export const ReportsDashboard: React.FC<ReportsDashboardProps> = ({
                               </td>
                               <td className="py-3.5 px-4">
                                 {party.status === 'debtor' ? (
-                                  <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[10px] font-black bg-rose-100 text-rose-700">
+                                  <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[10px] font-black bg-rose-100 dark:bg-rose-950/70 text-rose-700 dark:text-rose-300">
                                     بدهکار (طلب ما)
                                   </span>
                                 ) : party.status === 'creditor' ? (
-                                  <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[10px] font-black bg-emerald-100 text-emerald-700">
+                                  <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[10px] font-black bg-emerald-100 dark:bg-emerald-950/70 text-emerald-700 dark:text-emerald-300">
                                     بستانکار (بدهی ما)
                                   </span>
                                 ) : (
-                                  <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[10px] font-bold bg-slate-100 text-slate-600">
+                                  <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[10px] font-bold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
                                     تسویه شده
                                   </span>
                                 )}
                               </td>
-                              <td className="py-3.5 px-4 text-slate-500">
+                              <td className="py-3.5 px-4 text-slate-500 dark:text-slate-400">
                                 {party.lastActivityDate ? toPersianDigits(party.lastActivityDate) : '—'}
                               </td>
                               <td className="py-3.5 px-4 text-center">
                                 <button
                                   type="button"
-                                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-indigo-50 text-slate-600 hover:text-indigo-600 text-[11px] font-bold transition-colors cursor-pointer"
+                                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-indigo-50 dark:hover:bg-indigo-950/60 text-slate-600 dark:text-slate-300 hover:text-indigo-600 text-[11px] font-bold transition-colors cursor-pointer"
                                 >
                                   <span>{toPersianDigits(party.entries.length)} گردش</span>
                                   {isExpanded ? <ChevronUp className="w-3.5 h-3.5" /> : <ChevronDown className="w-3.5 h-3.5" />}
@@ -2909,21 +2909,21 @@ export const ReportsDashboard: React.FC<ReportsDashboardProps> = ({
                             </tr>
 
                             {isExpanded && (
-                              <tr className="bg-slate-50/90">
+                              <tr className="bg-slate-50/90 dark:bg-slate-800/70">
                                 <td colSpan={10} className="p-4">
-                                  <div className="rounded-xl border border-slate-200 bg-white overflow-hidden">
-                                    <div className="px-4 py-2.5 bg-slate-100/80 border-b border-slate-200 flex items-center justify-between text-xs font-bold text-slate-700">
+                                  <div className="rounded-xl border border-slate-200 dark:border-slate-700/80 bg-white dark:bg-slate-900 overflow-hidden">
+                                    <div className="px-4 py-2.5 bg-slate-100/80 dark:bg-slate-800/80 border-b border-slate-200 dark:border-slate-700/80 flex items-center justify-between text-xs font-bold text-slate-700 dark:text-slate-200">
                                       <span>ریز گردش حساب و فاکتورهای «{party.name}»</span>
                                       <span>تعداد کل تراکنش‌ها: {toPersianDigits(party.entries.length)}</span>
                                     </div>
-                                    <div className="divide-y divide-slate-100 max-h-64 overflow-y-auto">
+                                    <div className="divide-y divide-slate-100 dark:divide-slate-800 max-h-64 overflow-y-auto">
                                       {[...party.entries].reverse().map((entry) => (
                                         <div
                                           key={entry.id}
-                                          className="px-4 py-2.5 flex items-center justify-between gap-4 text-xs hover:bg-slate-50"
+                                          className="px-4 py-2.5 flex items-center justify-between gap-4 text-xs hover:bg-slate-50 dark:hover:bg-slate-800/70"
                                         >
                                           <div>
-                                            <div className="font-bold text-slate-800">{entry.description}</div>
+                                            <div className="font-bold text-slate-800 dark:text-slate-100">{entry.description}</div>
                                             <div className="text-[10px] text-slate-400 mt-0.5">
                                               تاریخ: {toPersianDigits(entry.date)}
                                               {entry.paymentMethod ? ` • روش: ${entry.paymentMethod}` : ''}
@@ -2932,11 +2932,11 @@ export const ReportsDashboard: React.FC<ReportsDashboardProps> = ({
                                           <div className="flex items-center gap-3">
                                             <div className="text-left">
                                               {entry.debit > 0 ? (
-                                                <span className="font-black text-rose-600">
+                                                <span className="font-black text-rose-600 dark:text-rose-400">
                                                   بدهکار: {formatPrice(entry.debit, settings.currency)}
                                                 </span>
                                               ) : (
-                                                <span className="font-black text-emerald-600">
+                                                <span className="font-black text-emerald-600 dark:text-emerald-400">
                                                   بستانکار: {formatPrice(entry.credit, settings.currency)}
                                                 </span>
                                               )}
@@ -2949,7 +2949,7 @@ export const ReportsDashboard: React.FC<ReportsDashboardProps> = ({
                                               <button
                                                 type="button"
                                                 onClick={() => onViewInvoice(entry.rawInvoice!)}
-                                                className="px-2.5 py-1 rounded-lg bg-indigo-50 text-indigo-600 hover:bg-indigo-100 text-[11px] font-bold flex items-center gap-1 cursor-pointer"
+                                                className="px-2.5 py-1 rounded-lg bg-indigo-50 dark:bg-indigo-950/50 text-indigo-600 dark:text-indigo-400 hover:bg-indigo-100 dark:hover:bg-indigo-900/60 text-[11px] font-bold flex items-center gap-1 cursor-pointer"
                                               >
                                                 <Eye className="w-3.5 h-3.5" />
                                                 <span>فاکتور فروش</span>
@@ -2959,7 +2959,7 @@ export const ReportsDashboard: React.FC<ReportsDashboardProps> = ({
                                               <button
                                                 type="button"
                                                 onClick={() => setViewingPurchaseInvoice(entry.rawPurchaseInvoice!)}
-                                                className="px-2.5 py-1 rounded-lg bg-amber-50 text-amber-700 hover:bg-amber-100 text-[11px] font-bold flex items-center gap-1 cursor-pointer"
+                                                className="px-2.5 py-1 rounded-lg bg-amber-50 dark:bg-amber-950/50 text-amber-700 dark:text-amber-300 hover:bg-amber-100 dark:hover:bg-amber-900/60 text-[11px] font-bold flex items-center gap-1 cursor-pointer"
                                               >
                                                 <ReceiptText className="w-3.5 h-3.5" />
                                                 <span>فاکتور خرید/خدمات</span>
@@ -2982,7 +2982,7 @@ export const ReportsDashboard: React.FC<ReportsDashboardProps> = ({
               </div>
 
               {debtorsCreditorsAnalytics.filteredParties.length > 0 && (
-                <div className="p-3 border-t border-slate-200/80 bg-slate-50/40">
+                <div className="p-3 border-t border-slate-200/80 dark:border-slate-700/80 bg-slate-50/40 dark:bg-slate-800/40">
                   <SmartPagination
                     currentPage={dcPage}
                     totalItems={debtorsCreditorsAnalytics.filteredParties.length}
@@ -3004,21 +3004,21 @@ export const ReportsDashboard: React.FC<ReportsDashboardProps> = ({
       {activeSubTab === 'product_customer' && (
         <div className="space-y-4">
           {/* Filter & Control Deck */}
-          <div className="bg-white p-4 sm:p-5 rounded-2xl border border-slate-200/80 shadow-xs space-y-4">
-            <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 pb-3 border-b border-slate-100">
+          <div className="bg-white dark:bg-slate-900 p-4 sm:p-5 rounded-2xl border border-slate-200/80 dark:border-slate-700/80 shadow-xs space-y-4">
+            <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 pb-3 border-b border-slate-100 dark:border-slate-800">
               <div>
-                <h3 className="text-sm sm:text-base font-black text-slate-800 flex items-center gap-2">
-                  <PackageSearch className="w-4 h-4 text-indigo-600" />
+                <h3 className="text-sm sm:text-base font-black text-slate-800 dark:text-slate-100 flex items-center gap-2">
+                  <PackageSearch className="w-4 h-4 text-indigo-600 dark:text-indigo-400" />
                   <span>گزارش تحلیلی فروش هر محصول به اشخاص (در بازه زمانی انتخابی)</span>
                 </h3>
-                <p className="text-xs text-slate-500 mt-0.5">
+                <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
                   مشاهده دقیق اینکه از هر محصول یا خدمت، چه مقداری، با چه قیمتی و طی کدام فاکتورها به چه اشخاصی فروخته شده است
                 </p>
               </div>
 
               <div className="flex flex-wrap items-center gap-2">
                 {/* View Mode Toggle */}
-                <div className="flex items-center gap-1 p-1 bg-slate-100 rounded-xl border border-slate-200/70">
+                <div className="flex items-center gap-1 p-1 bg-slate-100 dark:bg-slate-800 rounded-xl border border-slate-200/70 dark:border-slate-700/70">
                   {(
                     [
                       { id: 'by_product', label: 'تفکیک محصول ← خریداران' },
@@ -3032,8 +3032,8 @@ export const ReportsDashboard: React.FC<ReportsDashboardProps> = ({
                       onClick={() => setMatrixViewMode(vm.id)}
                       className={`px-2.5 py-1.5 rounded-lg text-xs font-bold transition-colors cursor-pointer ${
                         matrixViewMode === vm.id
-                          ? 'bg-white text-indigo-700 shadow-2xs'
-                          : 'text-slate-600 hover:text-slate-900'
+                          ? 'bg-white dark:bg-slate-900 text-indigo-700 dark:text-indigo-300 shadow-2xs'
+                          : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
                       }`}
                     >
                       {vm.label}
@@ -3057,7 +3057,7 @@ export const ReportsDashboard: React.FC<ReportsDashboardProps> = ({
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3">
               {/* 1. Select Specific Product */}
               <div>
-                <label className="block text-[11px] font-bold text-slate-600 mb-1">
+                <label className="block text-[11px] font-bold text-slate-600 dark:text-slate-300 mb-1">
                   انتخاب محصول / کالا:
                 </label>
                 <select
@@ -3066,7 +3066,7 @@ export const ReportsDashboard: React.FC<ReportsDashboardProps> = ({
                     setSelectedProductKey(e.target.value);
                     setExpandedMatrixRowKey(null);
                   }}
-                  className="w-full px-3 py-2 text-xs font-bold rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:border-indigo-500 text-slate-800 outline-none cursor-pointer"
+                  className="w-full px-3 py-2 text-xs font-bold rounded-xl border border-slate-200 dark:border-slate-700/80 bg-slate-50 dark:bg-slate-800/70 focus:bg-white dark:focus:bg-slate-900 focus:border-indigo-500 text-slate-800 dark:text-slate-100 outline-none cursor-pointer"
                 >
                   <option value="ALL">
                     همه محصولات فروخته‌شده ({toPersianDigits(financialAnalytics.allSoldItems.length)} قلم)
@@ -3085,7 +3085,7 @@ export const ReportsDashboard: React.FC<ReportsDashboardProps> = ({
 
               {/* 2. Select Specific Customer */}
               <div>
-                <label className="block text-[11px] font-bold text-slate-600 mb-1">
+                <label className="block text-[11px] font-bold text-slate-600 dark:text-slate-300 mb-1">
                   انتخاب شخص / مشتری:
                 </label>
                 <select
@@ -3094,7 +3094,7 @@ export const ReportsDashboard: React.FC<ReportsDashboardProps> = ({
                     setSelectedCustomerKey(e.target.value);
                     setExpandedMatrixRowKey(null);
                   }}
-                  className="w-full px-3 py-2 text-xs font-bold rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:border-indigo-500 text-slate-800 outline-none cursor-pointer"
+                  className="w-full px-3 py-2 text-xs font-bold rounded-xl border border-slate-200 dark:border-slate-700/80 bg-slate-50 dark:bg-slate-800/70 focus:bg-white dark:focus:bg-slate-900 focus:border-indigo-500 text-slate-800 dark:text-slate-100 outline-none cursor-pointer"
                 >
                   <option value="ALL">
                     همه اشخاص / مشتریان ({toPersianDigits(financialAnalytics.topCustomers.length)} نفر)
@@ -3109,7 +3109,7 @@ export const ReportsDashboard: React.FC<ReportsDashboardProps> = ({
 
               {/* 3. Live Search Product / Customer */}
               <div>
-                <label className="block text-[11px] font-bold text-slate-600 mb-1">
+                <label className="block text-[11px] font-bold text-slate-600 dark:text-slate-300 mb-1">
                   جستجوی سریع نام کالا یا شخص:
                 </label>
                 <div className="relative">
@@ -3132,7 +3132,7 @@ export const ReportsDashboard: React.FC<ReportsDashboardProps> = ({
                         ? 'جستجوی نام مشتری یا تلفن...'
                         : 'جستجوی نام یا کد محصول...'
                     }
-                    className="w-full pr-8 pl-7 py-2 text-xs rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:border-indigo-500 outline-none"
+                    className="w-full pr-8 pl-7 py-2 text-xs rounded-xl border border-slate-200 dark:border-slate-700/80 bg-slate-50 dark:bg-slate-800/70 focus:bg-white dark:focus:bg-slate-900 focus:border-indigo-500 outline-none"
                   />
                   {(matrixProductSearch || matrixCustomerSearch) && (
                     <button
@@ -3141,7 +3141,7 @@ export const ReportsDashboard: React.FC<ReportsDashboardProps> = ({
                         setMatrixProductSearch('');
                         setMatrixCustomerSearch('');
                       }}
-                      className="absolute left-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 cursor-pointer"
+                      className="absolute left-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 cursor-pointer"
                     >
                       <X className="w-3.5 h-3.5" />
                     </button>
@@ -3151,14 +3151,14 @@ export const ReportsDashboard: React.FC<ReportsDashboardProps> = ({
 
               {/* 4. Sort Matrix */}
               <div>
-                <label className="block text-[11px] font-bold text-slate-600 mb-1">
+                <label className="block text-[11px] font-bold text-slate-600 dark:text-slate-300 mb-1">
                   مرتب‌سازی نتایج:
                 </label>
                 <div className="flex items-center gap-1.5">
                   <select
                     value={canViewBuyPrices || matrixSortMode !== 'profit' ? matrixSortMode : 'revenue'}
                     onChange={(e) => setMatrixSortMode(e.target.value as MatrixSortMode)}
-                    className="flex-1 px-3 py-2 text-xs font-bold rounded-xl border border-slate-200 bg-slate-50 text-slate-800 outline-none cursor-pointer"
+                    className="flex-1 px-3 py-2 text-xs font-bold rounded-xl border border-slate-200 dark:border-slate-700/80 bg-slate-50 dark:bg-slate-800/70 text-slate-800 dark:text-slate-100 outline-none cursor-pointer"
                   >
                     <option value="quantity">بیشترین مقدار / تعداد خرید</option>
                     <option value="revenue">بیشترین مبلغ خرید</option>
@@ -3179,7 +3179,7 @@ export const ReportsDashboard: React.FC<ReportsDashboardProps> = ({
                         setMatrixCustomerSearch('');
                         setExpandedMatrixRowKey(null);
                       }}
-                      className="px-2.5 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-bold transition-colors cursor-pointer shrink-0"
+                      className="px-2.5 py-2 rounded-xl bg-rose-50 dark:bg-rose-950/50 hover:bg-rose-100 dark:hover:bg-rose-900/60 text-rose-700 dark:text-rose-300 border border-rose-200 dark:border-rose-800/70 text-xs font-bold transition-colors cursor-pointer shrink-0"
                       title="پاک کردن تمام فیلترها"
                     >
                       حذف فیلتر
@@ -3191,48 +3191,48 @@ export const ReportsDashboard: React.FC<ReportsDashboardProps> = ({
 
             {/* Summary Strip for Selected Filter */}
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2 tabular-nums">
-              <div className="p-3 rounded-xl bg-indigo-50/70 border border-indigo-100">
-                <div className="text-[11px] font-bold text-indigo-700">مجموع مقدار فروخته‌شده</div>
-                <div className="text-base sm:text-lg font-black text-indigo-950 mt-0.5">
+              <div className="p-3 rounded-xl bg-indigo-50/70 dark:bg-indigo-950/45 border border-indigo-100 dark:border-indigo-900/50">
+                <div className="text-[11px] font-bold text-indigo-700 dark:text-indigo-300">مجموع مقدار فروخته‌شده</div>
+                <div className="text-base sm:text-lg font-black text-indigo-950 dark:text-indigo-200 mt-0.5">
                   {toPersianDigits(productCustomerMatrix.totalQuantity)}{' '}
-                  <span className="text-xs font-bold text-indigo-700">
+                  <span className="text-xs font-bold text-indigo-700 dark:text-indigo-300">
                     {productCustomerMatrix.dominantUnit}
                   </span>
                 </div>
-                <div className="text-[10px] text-indigo-600 mt-0.5">
+                <div className="text-[10px] text-indigo-600 dark:text-indigo-400 mt-0.5">
                   طی {toPersianDigits(productCustomerMatrix.uniqueInvoicesCount)} فاکتور فروش
                 </div>
               </div>
 
-              <div className="p-3 rounded-xl bg-emerald-50/70 border border-emerald-100">
-                <div className="text-[11px] font-bold text-emerald-700">تعداد اشخاص خریدار</div>
-                <div className="text-base sm:text-lg font-black text-emerald-950 mt-0.5">
+              <div className="p-3 rounded-xl bg-emerald-50/70 dark:bg-emerald-950/45 border border-emerald-100 dark:border-emerald-900/50">
+                <div className="text-[11px] font-bold text-emerald-700 dark:text-emerald-300">تعداد اشخاص خریدار</div>
+                <div className="text-base sm:text-lg font-black text-emerald-950 dark:text-emerald-200 mt-0.5">
                   {toPersianDigits(productCustomerMatrix.uniqueCustomersCount)}{' '}
-                  <span className="text-xs font-bold text-emerald-700">شخص / مشتری</span>
+                  <span className="text-xs font-bold text-emerald-700 dark:text-emerald-300">شخص / مشتری</span>
                 </div>
-                <div className="text-[10px] text-emerald-600 mt-0.5">
+                <div className="text-[10px] text-emerald-600 dark:text-emerald-400 mt-0.5">
                   برای {toPersianDigits(productCustomerMatrix.uniqueProductsCount)} نوع کالا/خدمت
                 </div>
               </div>
 
-              <div className="p-3 rounded-xl bg-slate-50 border border-slate-200/80">
-                <div className="text-[11px] font-bold text-slate-600">مجموع مبلغ خالص فروش</div>
-                <div className="text-base sm:text-lg font-black text-slate-900 mt-0.5">
+              <div className="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-700/80">
+                <div className="text-[11px] font-bold text-slate-600 dark:text-slate-300">مجموع مبلغ خالص فروش</div>
+                <div className="text-base sm:text-lg font-black text-slate-900 dark:text-slate-100 mt-0.5">
                   {formatPrice(productCustomerMatrix.totalNetRevenue, settings.currency)}
                 </div>
                 {canViewBuyPrices && (
-                  <div className="text-[10px] text-slate-500 mt-0.5">
+                  <div className="text-[10px] text-slate-500 dark:text-slate-400 mt-0.5">
                     سود خالص: {formatPrice(productCustomerMatrix.totalNetProfit, settings.currency)}
                   </div>
                 )}
               </div>
 
-              <div className="p-3 rounded-xl bg-amber-50/70 border border-amber-100">
-                <div className="text-[11px] font-bold text-amber-800">میانگین فی واحد فروش</div>
-                <div className="text-base sm:text-lg font-black text-amber-950 mt-0.5">
+              <div className="p-3 rounded-xl bg-amber-50/70 dark:bg-amber-950/45 border border-amber-100 dark:border-amber-900/50">
+                <div className="text-[11px] font-bold text-amber-800 dark:text-amber-300">میانگین فی واحد فروش</div>
+                <div className="text-base sm:text-lg font-black text-amber-950 dark:text-amber-200 mt-0.5">
                   {formatPrice(productCustomerMatrix.avgUnitPrice, settings.currency)}
                 </div>
-                <div className="text-[10px] text-amber-700 mt-0.5">
+                <div className="text-[10px] text-amber-700 dark:text-amber-300 mt-0.5">
                   حداقل: {formatPrice(productCustomerMatrix.minUnitPrice, '')} | حداکثر:{' '}
                   {formatPrice(productCustomerMatrix.maxUnitPrice, '')}
                 </div>
@@ -3241,7 +3241,7 @@ export const ReportsDashboard: React.FC<ReportsDashboardProps> = ({
           </div>
 
           {/* Results Table */}
-          <div className="bg-white p-4 sm:p-5 rounded-2xl border border-slate-200/80 shadow-xs">
+          <div className="bg-white dark:bg-slate-900 p-4 sm:p-5 rounded-2xl border border-slate-200/80 dark:border-slate-700/80 shadow-xs">
             {productCustomerMatrix.pairRows.length === 0 ? (
               <div className="text-center py-12 text-slate-400 text-xs">
                 هیچ سابقه فروشی مطابق با فیلتر محصول، شخص و بازه زمانی انتخابی یافت نشد.
@@ -3251,7 +3251,7 @@ export const ReportsDashboard: React.FC<ReportsDashboardProps> = ({
               <div className="overflow-x-auto">
                 <table className="w-full text-right border-collapse text-xs tabular-nums">
                   <thead>
-                    <tr className="border-b border-slate-200 text-slate-600 bg-slate-50">
+                    <tr className="border-b border-slate-200 dark:border-slate-700/80 text-slate-600 dark:text-slate-300 bg-slate-50 dark:bg-slate-800/70">
                       <th className="py-3 px-3 font-bold w-10">#</th>
                       <th className="py-3 px-3 font-bold">تاریخ</th>
                       <th className="py-3 px-3 font-bold">شماره فاکتور</th>
@@ -3264,31 +3264,31 @@ export const ReportsDashboard: React.FC<ReportsDashboardProps> = ({
                       <th className="py-3 px-3 font-bold text-center">فاکتور</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-slate-100">
+                  <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
                     {paginateArray(productCustomerMatrix.filteredRecords, matrixPage, matrixPageSize).map((rec, i) => {
                       const globalIndex = matrixPageSize > 0 ? (matrixPage - 1) * matrixPageSize + i : i;
                       return (
-                      <tr key={`${rec.invoiceId}_${rec.productKey}_${i}`} className="hover:bg-slate-50/80">
+                      <tr key={`${rec.invoiceId}_${rec.productKey}_${i}`} className="hover:bg-slate-50/80 dark:hover:bg-slate-800/70">
                         <td className="py-2.5 px-3 text-slate-400 font-bold">{toPersianDigits(globalIndex + 1)}</td>
-                        <td className="py-2.5 px-3 font-mono font-bold text-slate-700">
+                        <td className="py-2.5 px-3 font-mono font-bold text-slate-700 dark:text-slate-200">
                           {toPersianDigits(rec.date)}
                         </td>
-                        <td className="py-2.5 px-3 font-mono font-bold text-indigo-700">
+                        <td className="py-2.5 px-3 font-mono font-bold text-indigo-700 dark:text-indigo-300">
                           #{toPersianDigits(rec.invoiceNumber)}
                         </td>
-                        <td className="py-2.5 px-3 font-bold text-slate-800">{rec.customerName}</td>
-                        <td className="py-2.5 px-3 font-semibold text-slate-800">{rec.productName}</td>
-                        <td className="py-2.5 px-3 font-black text-slate-900">
-                          {toPersianDigits(rec.quantity)} <span className="font-normal text-slate-500">{rec.unit}</span>
+                        <td className="py-2.5 px-3 font-bold text-slate-800 dark:text-slate-100">{rec.customerName}</td>
+                        <td className="py-2.5 px-3 font-semibold text-slate-800 dark:text-slate-100">{rec.productName}</td>
+                        <td className="py-2.5 px-3 font-black text-slate-900 dark:text-slate-100">
+                          {toPersianDigits(rec.quantity)} <span className="font-normal text-slate-500 dark:text-slate-400">{rec.unit}</span>
                         </td>
-                        <td className="py-2.5 px-3 text-slate-700">{formatPrice(rec.unitPrice, '')}</td>
-                        <td className="py-2.5 px-3 font-bold text-slate-900">
+                        <td className="py-2.5 px-3 text-slate-700 dark:text-slate-200">{formatPrice(rec.unitPrice, '')}</td>
+                        <td className="py-2.5 px-3 font-bold text-slate-900 dark:text-slate-100">
                           {formatPrice(rec.netRevenue, '')}
                         </td>
                         {canViewBuyPrices && (
                           <td
                             className={`py-2.5 px-3 font-bold ${
-                              rec.netProfit >= 0 ? 'text-emerald-700' : 'text-rose-600'
+                              rec.netProfit >= 0 ? 'text-emerald-700 dark:text-emerald-300' : 'text-rose-600 dark:text-rose-400'
                             }`}
                           >
                             {formatPrice(rec.netProfit, '')}
@@ -3299,7 +3299,7 @@ export const ReportsDashboard: React.FC<ReportsDashboardProps> = ({
                             <button
                               type="button"
                               onClick={() => onViewInvoice(rec.rawInvoice)}
-                              className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-indigo-50 hover:bg-indigo-100 text-indigo-700 font-bold transition-colors cursor-pointer"
+                              className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-indigo-50 dark:bg-indigo-950/50 hover:bg-indigo-100 dark:hover:bg-indigo-900/60 text-indigo-700 dark:text-indigo-300 font-bold transition-colors cursor-pointer"
                             >
                               <Eye className="w-3.5 h-3.5" />
                               <span>مشاهده</span>
@@ -3327,7 +3327,7 @@ export const ReportsDashboard: React.FC<ReportsDashboardProps> = ({
               <div className="overflow-x-auto">
                 <table className="w-full text-right border-collapse text-xs tabular-nums">
                   <thead>
-                    <tr className="border-b border-slate-200 text-slate-600 bg-slate-50">
+                    <tr className="border-b border-slate-200 dark:border-slate-700/80 text-slate-600 dark:text-slate-300 bg-slate-50 dark:bg-slate-800/70">
                       <th className="py-3 px-3 font-bold w-10">#</th>
                       {matrixViewMode === 'by_product' ? (
                         <>
@@ -3352,7 +3352,7 @@ export const ReportsDashboard: React.FC<ReportsDashboardProps> = ({
                       <th className="py-3 px-3 font-bold text-center">ریز فاکتورها</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-slate-100">
+                  <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
                     {paginateArray(productCustomerMatrix.pairRows, matrixPage, matrixPageSize).map((row, idx) => {
                       const globalIndex = matrixPageSize > 0 ? (matrixPage - 1) * matrixPageSize + idx : idx;
                       const isExpanded = expandedMatrixRowKey === row.pairKey;
@@ -3368,7 +3368,7 @@ export const ReportsDashboard: React.FC<ReportsDashboardProps> = ({
                               setExpandedMatrixRowKey(isExpanded ? null : row.pairKey)
                             }
                             className={`transition-colors cursor-pointer ${
-                              isExpanded ? 'bg-indigo-50/60' : 'hover:bg-slate-50/80'
+                              isExpanded ? 'bg-indigo-50/60 dark:bg-indigo-950/40' : 'hover:bg-slate-50/80 dark:hover:bg-slate-800/70'
                             }`}
                           >
                             <td className="py-3 px-3 font-bold text-slate-400">
@@ -3386,7 +3386,7 @@ export const ReportsDashboard: React.FC<ReportsDashboardProps> = ({
                                         selectedProductKey === row.productKey ? 'ALL' : row.productKey
                                       );
                                     }}
-                                    className="font-bold text-slate-800 hover:text-indigo-700 text-right cursor-pointer"
+                                    className="font-bold text-slate-800 dark:text-slate-100 hover:text-indigo-700 dark:hover:text-indigo-300 text-right cursor-pointer"
                                     title="فیلتر بر اساس این محصول"
                                   >
                                     {row.productName}
@@ -3404,7 +3404,7 @@ export const ReportsDashboard: React.FC<ReportsDashboardProps> = ({
                                         selectedCustomerKey === row.customerId ? 'ALL' : row.customerId
                                       );
                                     }}
-                                    className="font-black text-indigo-900 hover:text-indigo-600 text-right cursor-pointer"
+                                    className="font-black text-indigo-900 dark:text-indigo-200 hover:text-indigo-600 text-right cursor-pointer"
                                     title="فیلتر بر اساس این شخص"
                                   >
                                     {row.customerName}
@@ -3427,7 +3427,7 @@ export const ReportsDashboard: React.FC<ReportsDashboardProps> = ({
                                         selectedCustomerKey === row.customerId ? 'ALL' : row.customerId
                                       );
                                     }}
-                                    className="font-black text-indigo-900 hover:text-indigo-600 text-right cursor-pointer"
+                                    className="font-black text-indigo-900 dark:text-indigo-200 hover:text-indigo-600 text-right cursor-pointer"
                                   >
                                     {row.customerName}
                                   </button>
@@ -3446,7 +3446,7 @@ export const ReportsDashboard: React.FC<ReportsDashboardProps> = ({
                                         selectedProductKey === row.productKey ? 'ALL' : row.productKey
                                       );
                                     }}
-                                    className="font-bold text-slate-800 hover:text-indigo-700 text-right cursor-pointer"
+                                    className="font-bold text-slate-800 dark:text-slate-100 hover:text-indigo-700 dark:hover:text-indigo-300 text-right cursor-pointer"
                                   >
                                     {row.productName}
                                   </button>
@@ -3458,19 +3458,19 @@ export const ReportsDashboard: React.FC<ReportsDashboardProps> = ({
                             )}
 
                             <td className="py-3 px-3">
-                              <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-indigo-50 text-indigo-900 font-black">
+                              <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-indigo-50 dark:bg-indigo-950/50 text-indigo-900 dark:text-indigo-200 font-black">
                                 {toPersianDigits(row.quantity)}{' '}
-                                <span className="font-semibold text-[11px] text-indigo-700">
+                                <span className="font-semibold text-[11px] text-indigo-700 dark:text-indigo-300">
                                   {row.unit}
                                 </span>
                               </span>
                             </td>
 
                             <td className="py-3 px-3">
-                              <div className="flex items-center justify-between text-[11px] font-bold text-slate-700 mb-1">
+                              <div className="flex items-center justify-between text-[11px] font-bold text-slate-700 dark:text-slate-200 mb-1">
                                 <span>{toPersianDigits(sharePercent)}٪</span>
                               </div>
-                              <div className="w-full h-1.5 bg-slate-100 rounded-full overflow-hidden">
+                              <div className="w-full h-1.5 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
                                 <div
                                   className="h-full bg-indigo-600 rounded-full"
                                   style={{ width: `${Math.min(100, Math.max(4, sharePercent))}%` }}
@@ -3478,11 +3478,11 @@ export const ReportsDashboard: React.FC<ReportsDashboardProps> = ({
                               </div>
                             </td>
 
-                            <td className="py-3 px-3 font-bold text-slate-700">
+                            <td className="py-3 px-3 font-bold text-slate-700 dark:text-slate-200">
                               {toPersianDigits(row.invoicesCount)} فاکتور
                             </td>
 
-                            <td className="py-3 px-3 text-slate-700">
+                            <td className="py-3 px-3 text-slate-700 dark:text-slate-200">
                               <div className="font-bold">{formatPrice(row.avgUnitPrice, '')}</div>
                               {row.minUnitPrice !== row.maxUnitPrice && (
                                 <div className="text-[10px] text-slate-400">
@@ -3491,21 +3491,21 @@ export const ReportsDashboard: React.FC<ReportsDashboardProps> = ({
                               )}
                             </td>
 
-                            <td className="py-3 px-3 font-bold text-slate-900">
+                            <td className="py-3 px-3 font-bold text-slate-900 dark:text-slate-100">
                               {formatPrice(row.netRevenue, '')}
                             </td>
 
                             {canViewBuyPrices && (
                               <td
                                 className={`py-3 px-3 font-black ${
-                                  row.netProfit >= 0 ? 'text-emerald-700' : 'text-rose-600'
+                                  row.netProfit >= 0 ? 'text-emerald-700 dark:text-emerald-300' : 'text-rose-600 dark:text-rose-400'
                                 }`}
                               >
                                 {formatPrice(row.netProfit, '')}
                               </td>
                             )}
 
-                            <td className="py-3 px-3 font-mono text-slate-600">
+                            <td className="py-3 px-3 font-mono text-slate-600 dark:text-slate-300">
                               {toPersianDigits(row.lastDate)}
                             </td>
 
@@ -3516,7 +3516,7 @@ export const ReportsDashboard: React.FC<ReportsDashboardProps> = ({
                                   e.stopPropagation();
                                   setExpandedMatrixRowKey(isExpanded ? null : row.pairKey);
                                 }}
-                                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-indigo-100 text-slate-700 hover:text-indigo-800 font-bold transition-colors cursor-pointer"
+                                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-indigo-100 dark:hover:bg-indigo-900/60 text-slate-700 dark:text-slate-200 hover:text-indigo-800 dark:hover:text-indigo-200 font-bold transition-colors cursor-pointer"
                               >
                                 <span>جزئیات</span>
                                 {isExpanded ? (
@@ -3530,15 +3530,15 @@ export const ReportsDashboard: React.FC<ReportsDashboardProps> = ({
 
                           {/* Expandable Drill-down: Exact Invoices where this customer bought this product */}
                           {isExpanded && (
-                            <tr className="bg-slate-50/90">
-                              <td colSpan={canViewBuyPrices ? 11 : 10} className="p-3 sm:p-4 border-b border-indigo-100">
-                                <div className="bg-white rounded-xl border border-indigo-200/80 p-3 space-y-2.5 shadow-2xs">
-                                  <div className="flex items-center justify-between text-xs font-bold text-indigo-950 pb-2 border-b border-slate-100">
+                            <tr className="bg-slate-50/90 dark:bg-slate-800/70">
+                              <td colSpan={canViewBuyPrices ? 11 : 10} className="p-3 sm:p-4 border-b border-indigo-100 dark:border-indigo-900/50">
+                                <div className="bg-white dark:bg-slate-900 rounded-xl border border-indigo-200/80 dark:border-indigo-800/70 p-3 space-y-2.5 shadow-2xs">
+                                  <div className="flex items-center justify-between text-xs font-bold text-indigo-950 dark:text-indigo-200 pb-2 border-b border-slate-100 dark:border-slate-800">
                                     <span>
                                       ریز فاکتورهای خرید «{row.productName}» توسط «{row.customerName}» (
                                       {toPersianDigits(row.records.length)} ردیف)
                                     </span>
-                                    <span className="text-[11px] text-slate-500">
+                                    <span className="text-[11px] text-slate-500 dark:text-slate-400">
                                       اولین خرید: {toPersianDigits(row.firstDate)} | آخرین خرید:{' '}
                                       {toPersianDigits(row.lastDate)}
                                     </span>
@@ -3547,7 +3547,7 @@ export const ReportsDashboard: React.FC<ReportsDashboardProps> = ({
                                   <div className="overflow-x-auto">
                                     <table className="w-full text-right text-[11px] border-collapse">
                                       <thead>
-                                        <tr className="text-slate-500 border-b border-slate-100">
+                                        <tr className="text-slate-500 dark:text-slate-400 border-b border-slate-100 dark:border-slate-800">
                                           <th className="py-1.5 px-2">تاریخ</th>
                                           <th className="py-1.5 px-2">شماره فاکتور</th>
                                           <th className="py-1.5 px-2">مقدار</th>
@@ -3557,28 +3557,28 @@ export const ReportsDashboard: React.FC<ReportsDashboardProps> = ({
                                           <th className="py-1.5 px-2 text-center">مشاهده سند</th>
                                         </tr>
                                       </thead>
-                                      <tbody className="divide-y divide-slate-100">
+                                      <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
                                         {row.records.map((rec, rIdx) => (
-                                          <tr key={`${rec.invoiceId}_${rIdx}`} className="hover:bg-slate-50">
-                                            <td className="py-1.5 px-2 font-mono font-bold text-slate-700">
+                                          <tr key={`${rec.invoiceId}_${rIdx}`} className="hover:bg-slate-50 dark:hover:bg-slate-800/70">
+                                            <td className="py-1.5 px-2 font-mono font-bold text-slate-700 dark:text-slate-200">
                                               {toPersianDigits(rec.date)}
                                             </td>
-                                            <td className="py-1.5 px-2 font-mono font-bold text-indigo-700">
+                                            <td className="py-1.5 px-2 font-mono font-bold text-indigo-700 dark:text-indigo-300">
                                               #{toPersianDigits(rec.invoiceNumber)}
                                             </td>
-                                            <td className="py-1.5 px-2 font-black text-slate-900">
+                                            <td className="py-1.5 px-2 font-black text-slate-900 dark:text-slate-100">
                                               {toPersianDigits(rec.quantity)} {rec.unit}
                                             </td>
-                                            <td className="py-1.5 px-2 text-slate-700">
+                                            <td className="py-1.5 px-2 text-slate-700 dark:text-slate-200">
                                               {formatPrice(rec.unitPrice, '')}
                                             </td>
-                                            <td className="py-1.5 px-2 font-bold text-slate-900">
+                                            <td className="py-1.5 px-2 font-bold text-slate-900 dark:text-slate-100">
                                               {formatPrice(rec.netRevenue, '')}
                                             </td>
                                             {canViewBuyPrices && (
                                               <td
                                                 className={`py-1.5 px-2 font-bold ${
-                                                  rec.netProfit >= 0 ? 'text-emerald-700' : 'text-rose-600'
+                                                  rec.netProfit >= 0 ? 'text-emerald-700 dark:text-emerald-300' : 'text-rose-600 dark:text-rose-400'
                                                 }`}
                                               >
                                                 {formatPrice(rec.netProfit, '')}
@@ -3589,7 +3589,7 @@ export const ReportsDashboard: React.FC<ReportsDashboardProps> = ({
                                                 <button
                                                   type="button"
                                                   onClick={() => onViewInvoice(rec.rawInvoice)}
-                                                  className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-indigo-50 hover:bg-indigo-100 text-indigo-700 font-bold cursor-pointer"
+                                                  className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-indigo-50 dark:bg-indigo-950/50 hover:bg-indigo-100 dark:hover:bg-indigo-900/60 text-indigo-700 dark:text-indigo-300 font-bold cursor-pointer"
                                                 >
                                                   <Eye className="w-3 h-3" />
                                                   <span>نمایش فاکتور</span>
@@ -3630,13 +3630,13 @@ export const ReportsDashboard: React.FC<ReportsDashboardProps> = ({
           SUB-TAB 3: ITEM PROFITABILITY (تحلیل سودآوری اقلام و خدمات)
          =================================================================== */}
       {activeSubTab === 'profitability' && canViewBuyPrices && (
-        <div className="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-xs space-y-4">
-          <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 pb-3 border-b border-slate-100">
+        <div className="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200/80 dark:border-slate-700/80 shadow-xs space-y-4">
+          <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 pb-3 border-b border-slate-100 dark:border-slate-800">
             <div>
-              <h3 className="text-sm font-black text-slate-800">
+              <h3 className="text-sm font-black text-slate-800 dark:text-slate-100">
                 جدول تحلیل سودآوری تفکیکی کالاها و خدمات فروخته‌شده
               </h3>
-              <p className="text-xs text-slate-500 mt-0.5">
+              <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
                 مبالغ فروش پس از کسر تخفیف ردیف و سهم تخفیف کلی فاکتور محاسبه شده‌اند (با کلیک روی «خریداران» لیست اشخاص خریدار هر کالا را ببینید)
               </p>
             </div>
@@ -3650,12 +3650,12 @@ export const ReportsDashboard: React.FC<ReportsDashboardProps> = ({
                   value={itemSearchQuery}
                   onChange={(e) => setItemSearchQuery(e.target.value)}
                   placeholder="جستجوی نام یا کد کالا..."
-                  className="pr-8 pl-3 py-1.5 text-xs rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:border-indigo-500 outline-none w-48"
+                  className="pr-8 pl-3 py-1.5 text-xs rounded-xl border border-slate-200 dark:border-slate-700/80 bg-slate-50 dark:bg-slate-800/70 focus:bg-white dark:focus:bg-slate-900 focus:border-indigo-500 outline-none w-48"
                 />
               </div>
 
               {/* Type Filter */}
-              <div className="flex items-center gap-1 p-1 bg-slate-100 rounded-xl">
+              <div className="flex items-center gap-1 p-1 bg-slate-100 dark:bg-slate-800 rounded-xl">
                 {(
                   [
                     { id: 'all', label: 'همه' },
@@ -3669,8 +3669,8 @@ export const ReportsDashboard: React.FC<ReportsDashboardProps> = ({
                     onClick={() => setItemTypeFilter(t.id)}
                     className={`px-2.5 py-1 rounded-lg text-xs font-bold transition-colors cursor-pointer ${
                       itemTypeFilter === t.id
-                        ? 'bg-white text-slate-900 shadow-2xs'
-                        : 'text-slate-600 hover:text-slate-900'
+                        ? 'bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 shadow-2xs'
+                        : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
                     }`}
                   >
                     {t.label}
@@ -3682,7 +3682,7 @@ export const ReportsDashboard: React.FC<ReportsDashboardProps> = ({
               <select
                 value={itemSortMode}
                 onChange={(e) => setItemSortMode(e.target.value as ItemSortMode)}
-                className="px-3 py-1.5 text-xs font-bold rounded-xl border border-slate-200 bg-slate-50 text-slate-700 outline-none cursor-pointer"
+                className="px-3 py-1.5 text-xs font-bold rounded-xl border border-slate-200 dark:border-slate-700/80 bg-slate-50 dark:bg-slate-800/70 text-slate-700 dark:text-slate-200 outline-none cursor-pointer"
               >
                 <option value="profit">مرتب‌سازی: بیشترین سود خالص</option>
                 <option value="revenue">مرتب‌سازی: بیشترین مبلغ فروش</option>
@@ -3700,7 +3700,7 @@ export const ReportsDashboard: React.FC<ReportsDashboardProps> = ({
             <div className="overflow-x-auto">
               <table className="w-full text-right border-collapse text-xs">
                 <thead>
-                  <tr className="border-b border-slate-200 text-slate-500 bg-slate-50/80">
+                  <tr className="border-b border-slate-200 dark:border-slate-700/80 text-slate-500 dark:text-slate-400 bg-slate-50/80 dark:bg-slate-800/70">
                     <th className="py-3 px-3 font-bold w-10">#</th>
                     <th className="py-3 px-3 font-bold">شرح کالا / خدمت</th>
                     <th className="py-3 px-3 font-bold">تعداد فروش</th>
@@ -3711,16 +3711,16 @@ export const ReportsDashboard: React.FC<ReportsDashboardProps> = ({
                     <th className="py-3 px-3 font-bold text-center">خریداران</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-100 tabular-nums">
+                <tbody className="divide-y divide-slate-100 dark:divide-slate-800 tabular-nums">
                   {paginateArray(sortedItems, profitPage, profitPageSize).map((item, idx) => {
                     const globalIndex = profitPageSize > 0 ? (profitPage - 1) * profitPageSize + idx : idx;
                     return (
-                    <tr key={item.key} className="hover:bg-slate-50/80 transition-colors">
+                    <tr key={item.key} className="hover:bg-slate-50/80 dark:hover:bg-slate-800/70 transition-colors">
                       <td className="py-3 px-3 font-bold text-slate-400">
                         {toPersianDigits(globalIndex + 1)}
                       </td>
                       <td className="py-3 px-3">
-                        <div className="font-bold text-slate-800">{item.name}</div>
+                        <div className="font-bold text-slate-800 dark:text-slate-100">{item.name}</div>
                         <div className="text-[11px] text-slate-400 flex items-center gap-1.5 mt-0.5">
                           <span>کد: {item.code}</span>
                           <span>·</span>
@@ -3729,29 +3729,29 @@ export const ReportsDashboard: React.FC<ReportsDashboardProps> = ({
                           <span>در {toPersianDigits(item.invoiceCount)} فاکتور</span>
                         </div>
                       </td>
-                      <td className="py-3 px-3 font-bold text-slate-700">
-                        {toPersianDigits(item.quantity)} <span className="font-normal text-slate-500">{item.unit}</span>
+                      <td className="py-3 px-3 font-bold text-slate-700 dark:text-slate-200">
+                        {toPersianDigits(item.quantity)} <span className="font-normal text-slate-500 dark:text-slate-400">{item.unit}</span>
                       </td>
-                      <td className="py-3 px-3 font-bold text-slate-800">
+                      <td className="py-3 px-3 font-bold text-slate-800 dark:text-slate-100">
                         {formatPrice(item.netRevenue, '')}
                       </td>
-                      <td className="py-3 px-3 text-slate-600">
+                      <td className="py-3 px-3 text-slate-600 dark:text-slate-300">
                         {formatPrice(item.totalCost, '')}
                       </td>
                       <td
                         className={`py-3 px-3 font-black ${
-                          item.netProfit >= 0 ? 'text-emerald-700' : 'text-rose-600'
+                          item.netProfit >= 0 ? 'text-emerald-700 dark:text-emerald-300' : 'text-rose-600 dark:text-rose-400'
                         }`}
                       >
                         {formatPrice(item.netProfit, '')}
                       </td>
                       <td className="py-3 px-3">
                         <div className="flex items-center justify-between text-[11px] font-bold mb-1">
-                          <span className={item.marginPercent >= 0 ? 'text-emerald-700' : 'text-rose-600'}>
+                          <span className={item.marginPercent >= 0 ? 'text-emerald-700 dark:text-emerald-300' : 'text-rose-600 dark:text-rose-400'}>
                             {toPersianDigits(item.marginPercent)}٪
                           </span>
                         </div>
-                        <div className="w-full h-1.5 bg-slate-100 rounded-full overflow-hidden">
+                        <div className="w-full h-1.5 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
                           <div
                             className={`h-full rounded-full ${
                               item.marginPercent >= 25
@@ -3768,7 +3768,7 @@ export const ReportsDashboard: React.FC<ReportsDashboardProps> = ({
                         <button
                           type="button"
                           onClick={() => handleInspectProductBuyers(item.key)}
-                          className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-indigo-50 hover:bg-indigo-100 text-indigo-700 font-bold transition-colors cursor-pointer"
+                          className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-indigo-50 dark:bg-indigo-950/50 hover:bg-indigo-100 dark:hover:bg-indigo-900/60 text-indigo-700 dark:text-indigo-300 font-bold transition-colors cursor-pointer"
                         >
                           <Users className="w-3.5 h-3.5" />
                           <span>{toPersianDigits(item.uniqueBuyersCount)} شخص</span>
@@ -3801,47 +3801,47 @@ export const ReportsDashboard: React.FC<ReportsDashboardProps> = ({
         <div className="space-y-5">
           {/* Payment Status Breakdown Cards */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-            <div className="bg-white p-4 rounded-2xl border border-slate-200/80 shadow-xs flex items-center justify-between">
+            <div className="bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200/80 dark:border-slate-700/80 shadow-xs flex items-center justify-between">
               <div>
-                <div className="text-xs font-bold text-slate-500">فاکتورهای تسویه کامل</div>
-                <div className="text-lg font-black text-emerald-700 mt-1 tabular-nums">
+                <div className="text-xs font-bold text-slate-500 dark:text-slate-400">فاکتورهای تسویه کامل</div>
+                <div className="text-lg font-black text-emerald-700 dark:text-emerald-300 mt-1 tabular-nums">
                   {toPersianDigits(financialAnalytics.paidInvoicesCount)} فاکتور
                 </div>
                 <div className="text-[11px] text-slate-400 mt-0.5 tabular-nums">
                   مجموع وصولی کل: {formatPrice(financialAnalytics.totalCollected, settings.currency)}
                 </div>
               </div>
-              <span className="p-2.5 rounded-xl bg-emerald-50 text-emerald-600">
+              <span className="p-2.5 rounded-xl bg-emerald-50 dark:bg-emerald-950/50 text-emerald-600 dark:text-emerald-400">
                 <CheckCircle2 className="w-5 h-5" />
               </span>
             </div>
 
-            <div className="bg-white p-4 rounded-2xl border border-slate-200/80 shadow-xs flex items-center justify-between">
+            <div className="bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200/80 dark:border-slate-700/80 shadow-xs flex items-center justify-between">
               <div>
-                <div className="text-xs font-bold text-slate-500">فاکتورهای دارای پرداخت جزئی</div>
-                <div className="text-lg font-black text-amber-600 mt-1 tabular-nums">
+                <div className="text-xs font-bold text-slate-500 dark:text-slate-400">فاکتورهای دارای پرداخت جزئی</div>
+                <div className="text-lg font-black text-amber-600 dark:text-amber-400 mt-1 tabular-nums">
                   {toPersianDigits(financialAnalytics.partialInvoicesCount)} فاکتور
                 </div>
                 <div className="text-[11px] text-slate-400 mt-0.5">
                   بخشی نقد و بخشی در حساب بدهکاری
                 </div>
               </div>
-              <span className="p-2.5 rounded-xl bg-amber-50 text-amber-600">
+              <span className="p-2.5 rounded-xl bg-amber-50 dark:bg-amber-950/50 text-amber-600 dark:text-amber-400">
                 <Clock className="w-5 h-5" />
               </span>
             </div>
 
-            <div className="bg-white p-4 rounded-2xl border border-slate-200/80 shadow-xs flex items-center justify-between">
+            <div className="bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200/80 dark:border-slate-700/80 shadow-xs flex items-center justify-between">
               <div>
-                <div className="text-xs font-bold text-slate-500">فاکتورهای نسیه / تسویه‌نشده</div>
-                <div className="text-lg font-black text-rose-600 mt-1 tabular-nums">
+                <div className="text-xs font-bold text-slate-500 dark:text-slate-400">فاکتورهای نسیه / تسویه‌نشده</div>
+                <div className="text-lg font-black text-rose-600 dark:text-rose-400 mt-1 tabular-nums">
                   {toPersianDigits(financialAnalytics.unpaidInvoicesCount)} فاکتور
                 </div>
-                <div className="text-[11px] text-rose-600 font-bold mt-0.5 tabular-nums">
+                <div className="text-[11px] text-rose-600 dark:text-rose-400 font-bold mt-0.5 tabular-nums">
                   مانده مطالبات: {formatPrice(financialAnalytics.totalReceivables, settings.currency)}
                 </div>
               </div>
-              <span className="p-2.5 rounded-xl bg-rose-50 text-rose-600">
+              <span className="p-2.5 rounded-xl bg-rose-50 dark:bg-rose-950/50 text-rose-600 dark:text-rose-400">
                 <AlertTriangle className="w-5 h-5" />
               </span>
             </div>
@@ -3849,9 +3849,9 @@ export const ReportsDashboard: React.FC<ReportsDashboardProps> = ({
 
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
             {/* Payment Methods Breakdown */}
-            <div className="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-xs">
-              <div className="flex items-center justify-between mb-4 pb-3 border-b border-slate-100">
-                <h3 className="font-bold text-slate-800 text-sm">تفکیک روش‌های پرداخت در فاکتورها</h3>
+            <div className="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200/80 dark:border-slate-700/80 shadow-xs">
+              <div className="flex items-center justify-between mb-4 pb-3 border-b border-slate-100 dark:border-slate-800">
+                <h3 className="font-bold text-slate-800 dark:text-slate-100 text-sm">تفکیک روش‌های پرداخت در فاکتورها</h3>
                 <span className="text-xs text-slate-400">بر اساس مبلغ فاکتورهای قطعی</span>
               </div>
 
@@ -3867,19 +3867,19 @@ export const ReportsDashboard: React.FC<ReportsDashboardProps> = ({
                         ? Math.round((pm.amount / financialAnalytics.grossSalesTotal) * 100)
                         : 0;
                     return (
-                      <div key={pm.label} className="p-3 rounded-xl bg-slate-50 border border-slate-200/60">
+                      <div key={pm.label} className="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/60 dark:border-slate-700/60">
                         <div className="flex items-center justify-between text-xs mb-1.5">
-                          <span className="font-bold text-slate-800">
+                          <span className="font-bold text-slate-800 dark:text-slate-100">
                             {pm.label}{' '}
-                            <span className="font-normal text-slate-500">
+                            <span className="font-normal text-slate-500 dark:text-slate-400">
                               ({toPersianDigits(pm.count)} فاکتور)
                             </span>
                           </span>
-                          <span className="font-black text-slate-900">
+                          <span className="font-black text-slate-900 dark:text-slate-100">
                             {formatPrice(pm.amount, settings.currency)} ({toPersianDigits(share)}٪)
                           </span>
                         </div>
-                        <div className="w-full h-1.5 bg-slate-200 rounded-full overflow-hidden">
+                        <div className="w-full h-1.5 bg-slate-200 dark:bg-slate-700 rounded-full overflow-hidden">
                           <div
                             className="h-full bg-indigo-600 rounded-full"
                             style={{ width: `${Math.max(3, share)}%` }}
@@ -3893,11 +3893,11 @@ export const ReportsDashboard: React.FC<ReportsDashboardProps> = ({
             </div>
 
             {/* Top Customers & Debtors */}
-            <div className="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-xs">
-              <div className="flex items-center justify-between mb-4 pb-3 border-b border-slate-100">
+            <div className="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200/80 dark:border-slate-700/80 shadow-xs">
+              <div className="flex items-center justify-between mb-4 pb-3 border-b border-slate-100 dark:border-slate-800">
                 <div className="flex items-center gap-2">
-                  <Users className="w-4 h-4 text-indigo-600" />
-                  <h3 className="font-bold text-slate-800 text-sm">مشتریان برتر و وضعیت بدهی فاکتورها</h3>
+                  <Users className="w-4 h-4 text-indigo-600 dark:text-indigo-400" />
+                  <h3 className="font-bold text-slate-800 dark:text-slate-100 text-sm">مشتریان برتر و وضعیت بدهی فاکتورها</h3>
                 </div>
                 <span className="text-xs text-slate-400">بر اساس حجم خرید در دوره</span>
               </div>
@@ -3911,13 +3911,13 @@ export const ReportsDashboard: React.FC<ReportsDashboardProps> = ({
                   {financialAnalytics.topCustomers.slice(0, 6).map((cust, i) => (
                     <div
                       key={cust.id}
-                      className="flex items-center justify-between p-3 rounded-xl bg-slate-50/70 border border-slate-200/70 text-xs"
+                      className="flex items-center justify-between p-3 rounded-xl bg-slate-50/70 dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-700/70 text-xs"
                     >
                       <div className="min-w-0">
-                        <div className="font-bold text-slate-800 truncate">
+                        <div className="font-bold text-slate-800 dark:text-slate-100 truncate">
                           {toPersianDigits(i + 1)}. {cust.name}
                         </div>
-                        <div className="text-[11px] text-slate-500 mt-0.5 flex items-center gap-2">
+                        <div className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5 flex items-center gap-2">
                           <span>
                             {toPersianDigits(cust.invoicesCount)} فاکتور · دریافتی:{' '}
                             {formatPrice(cust.totalPaid, settings.currency)}
@@ -3930,19 +3930,19 @@ export const ReportsDashboard: React.FC<ReportsDashboardProps> = ({
                               setMatrixViewMode('by_customer');
                               setActiveSubTab('product_customer');
                             }}
-                            className="text-indigo-600 hover:text-indigo-800 font-bold underline cursor-pointer"
+                            className="text-indigo-600 dark:text-indigo-400 hover:text-indigo-800 dark:hover:text-indigo-200 font-bold underline cursor-pointer"
                           >
                             اقلام خریداری‌شده
                           </button>
                         </div>
                       </div>
                       <div className="text-left shrink-0 mr-2">
-                        <div className="font-bold text-slate-900">
+                        <div className="font-bold text-slate-900 dark:text-slate-100">
                           خرید: {formatPrice(cust.totalPurchased, settings.currency)}
                         </div>
                         <div
                           className={`text-[11px] font-bold mt-0.5 ${
-                            cust.totalDebt > 0 ? 'text-rose-600' : 'text-emerald-600'
+                            cust.totalDebt > 0 ? 'text-rose-600 dark:text-rose-400' : 'text-emerald-600 dark:text-emerald-400'
                           }`}
                         >
                           {cust.totalDebt > 0
@@ -3966,9 +3966,9 @@ export const ReportsDashboard: React.FC<ReportsDashboardProps> = ({
         <div className="space-y-5">
           {/* Warehouse Health Summary Cards */}
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 tabular-nums">
-            <div className="bg-white p-4 rounded-2xl border border-slate-200/80 shadow-xs">
-              <div className="text-xs font-bold text-slate-500">کالاهای دارای موجودی کافی</div>
-              <div className="text-lg font-black text-emerald-700 mt-1">
+            <div className="bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200/80 dark:border-slate-700/80 shadow-xs">
+              <div className="text-xs font-bold text-slate-500 dark:text-slate-400">کالاهای دارای موجودی کافی</div>
+              <div className="text-lg font-black text-emerald-700 dark:text-emerald-300 mt-1">
                 {toPersianDigits(warehouseAnalytics.healthyCount)} قلم کالا
               </div>
               <div className="text-[11px] text-slate-400 mt-0.5">
@@ -3976,25 +3976,25 @@ export const ReportsDashboard: React.FC<ReportsDashboardProps> = ({
               </div>
             </div>
 
-            <div className="bg-white p-4 rounded-2xl border border-slate-200/80 shadow-xs">
-              <div className="text-xs font-bold text-slate-500">کمبود موجودی (زیر نقطه سفارش)</div>
-              <div className="text-lg font-black text-amber-600 mt-1">
+            <div className="bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200/80 dark:border-slate-700/80 shadow-xs">
+              <div className="text-xs font-bold text-slate-500 dark:text-slate-400">کمبود موجودی (زیر نقطه سفارش)</div>
+              <div className="text-lg font-black text-amber-600 dark:text-amber-400 mt-1">
                 {toPersianDigits(warehouseAnalytics.lowStockOnlyCount)} قلم کالا
               </div>
               <div className="text-[11px] text-slate-400 mt-0.5">نیازمند سفارش‌گذاری</div>
             </div>
 
-            <div className="bg-white p-4 rounded-2xl border border-slate-200/80 shadow-xs">
-              <div className="text-xs font-bold text-slate-500">کالاهای ناموجود (موجودی صفر)</div>
-              <div className="text-lg font-black text-rose-600 mt-1">
+            <div className="bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200/80 dark:border-slate-700/80 shadow-xs">
+              <div className="text-xs font-bold text-slate-500 dark:text-slate-400">کالاهای ناموجود (موجودی صفر)</div>
+              <div className="text-lg font-black text-rose-600 dark:text-rose-400 mt-1">
                 {toPersianDigits(warehouseAnalytics.outOfStockCount)} قلم کالا
               </div>
               <div className="text-[11px] text-slate-400 mt-0.5">اتمام موجودی در انبار</div>
             </div>
 
-            <div className="bg-white p-4 rounded-2xl border border-slate-200/80 shadow-xs">
-              <div className="text-xs font-bold text-slate-500">کالاهای راکد (بدون سابقه فروش)</div>
-              <div className="text-lg font-black text-purple-700 mt-1">
+            <div className="bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200/80 dark:border-slate-700/80 shadow-xs">
+              <div className="text-xs font-bold text-slate-500 dark:text-slate-400">کالاهای راکد (بدون سابقه فروش)</div>
+              <div className="text-lg font-black text-purple-700 dark:text-purple-300 mt-1">
                 {toPersianDigits(warehouseAnalytics.stagnantList.length)} قلم کالا
               </div>
               <div className="text-[11px] text-slate-400 mt-0.5">دارای موجودی اما بدون فروش</div>
@@ -4003,9 +4003,9 @@ export const ReportsDashboard: React.FC<ReportsDashboardProps> = ({
 
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
             {/* Category Valuation Breakdown */}
-            <div className="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-xs">
-              <div className="flex items-center justify-between mb-4 pb-3 border-b border-slate-100">
-                <h3 className="font-bold text-slate-800 text-sm">
+            <div className="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200/80 dark:border-slate-700/80 shadow-xs">
+              <div className="flex items-center justify-between mb-4 pb-3 border-b border-slate-100 dark:border-slate-800">
+                <h3 className="font-bold text-slate-800 dark:text-slate-100 text-sm">
                   ارزش‌گذاری موجودی انبار به تفکیک دسته‌بندی
                 </h3>
                 <span className="text-xs text-slate-400">
@@ -4021,7 +4021,7 @@ export const ReportsDashboard: React.FC<ReportsDashboardProps> = ({
                 <div className="overflow-x-auto">
                   <table className="w-full text-right border-collapse text-xs tabular-nums">
                     <thead>
-                      <tr className="border-b border-slate-200 text-slate-500 bg-slate-50">
+                      <tr className="border-b border-slate-200 dark:border-slate-700/80 text-slate-500 dark:text-slate-400 bg-slate-50 dark:bg-slate-800/70">
                         <th className="py-2.5 px-2.5 font-bold">دسته‌بندی</th>
                         <th className="py-2.5 px-2.5 font-bold">اقلام</th>
                         {canViewBuyPrices && <th className="py-2.5 px-2.5 font-bold">ارزش خرید</th>}
@@ -4029,23 +4029,23 @@ export const ReportsDashboard: React.FC<ReportsDashboardProps> = ({
                         {canViewBuyPrices && <th className="py-2.5 px-2.5 font-bold">سود بالقوه</th>}
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-slate-100">
+                    <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
                       {warehouseAnalytics.categoryBreakdown.map((cat) => (
-                        <tr key={cat.category} className="hover:bg-slate-50/70">
-                          <td className="py-2.5 px-2.5 font-bold text-slate-800">{cat.category}</td>
-                          <td className="py-2.5 px-2.5 text-slate-600">
+                        <tr key={cat.category} className="hover:bg-slate-50/70 dark:hover:bg-slate-800/60">
+                          <td className="py-2.5 px-2.5 font-bold text-slate-800 dark:text-slate-100">{cat.category}</td>
+                          <td className="py-2.5 px-2.5 text-slate-600 dark:text-slate-300">
                             {toPersianDigits(cat.skuCount)} کالا ({toPersianDigits(cat.totalStock)})
                           </td>
                           {canViewBuyPrices && (
-                            <td className="py-2.5 px-2.5 font-bold text-slate-800">
+                            <td className="py-2.5 px-2.5 font-bold text-slate-800 dark:text-slate-100">
                               {formatPrice(cat.costValue, '')}
                             </td>
                           )}
-                          <td className="py-2.5 px-2.5 text-slate-600">
+                          <td className="py-2.5 px-2.5 text-slate-600 dark:text-slate-300">
                             {formatPrice(cat.salesValue, '')}
                           </td>
                           {canViewBuyPrices && (
-                            <td className="py-2.5 px-2.5 font-bold text-emerald-700">
+                            <td className="py-2.5 px-2.5 font-bold text-emerald-700 dark:text-emerald-300">
                               {formatPrice(cat.potentialProfit, '')}
                             </td>
                           )}
@@ -4058,17 +4058,17 @@ export const ReportsDashboard: React.FC<ReportsDashboardProps> = ({
             </div>
 
             {/* Actionable Stock Health List (Low Stock / Out of Stock / Stagnant) */}
-            <div className="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-xs">
-              <div className="flex flex-wrap items-center justify-between gap-2 mb-4 pb-3 border-b border-slate-100">
-                <h3 className="font-bold text-slate-800 text-sm">بررسی وضعیت کالاهای خاص انبار</h3>
-                <div className="flex items-center gap-1 p-1 bg-slate-100 rounded-xl">
+            <div className="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200/80 dark:border-slate-700/80 shadow-xs">
+              <div className="flex flex-wrap items-center justify-between gap-2 mb-4 pb-3 border-b border-slate-100 dark:border-slate-800">
+                <h3 className="font-bold text-slate-800 dark:text-slate-100 text-sm">بررسی وضعیت کالاهای خاص انبار</h3>
+                <div className="flex items-center gap-1 p-1 bg-slate-100 dark:bg-slate-800 rounded-xl">
                   <button
                     type="button"
                     onClick={() => setWarehouseHealthFilter('low_stock')}
                     className={`px-2.5 py-1 rounded-lg text-[11px] font-bold transition-colors cursor-pointer ${
                       warehouseHealthFilter === 'low_stock'
-                        ? 'bg-white text-slate-900 shadow-2xs'
-                        : 'text-slate-600'
+                        ? 'bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 shadow-2xs'
+                        : 'text-slate-600 dark:text-slate-300'
                     }`}
                   >
                     کسری و ناموجود ({toPersianDigits(warehouseAnalytics.lowStockList.length)})
@@ -4078,8 +4078,8 @@ export const ReportsDashboard: React.FC<ReportsDashboardProps> = ({
                     onClick={() => setWarehouseHealthFilter('stagnant')}
                     className={`px-2.5 py-1 rounded-lg text-[11px] font-bold transition-colors cursor-pointer ${
                       warehouseHealthFilter === 'stagnant'
-                        ? 'bg-white text-slate-900 shadow-2xs'
-                        : 'text-slate-600'
+                        ? 'bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 shadow-2xs'
+                        : 'text-slate-600 dark:text-slate-300'
                     }`}
                   >
                     راکد بدون فروش ({toPersianDigits(warehouseAnalytics.stagnantList.length)})
@@ -4089,7 +4089,7 @@ export const ReportsDashboard: React.FC<ReportsDashboardProps> = ({
 
               {warehouseHealthFilter === 'low_stock' ? (
                 warehouseAnalytics.lowStockList.length === 0 ? (
-                  <div className="text-center py-8 text-emerald-600 text-xs">
+                  <div className="text-center py-8 text-emerald-600 dark:text-emerald-400 text-xs">
                     هیچ کالایی دارای کسری موجودی نیست.
                   </div>
                 ) : (
@@ -4097,17 +4097,17 @@ export const ReportsDashboard: React.FC<ReportsDashboardProps> = ({
                     {warehouseAnalytics.lowStockList.map((item) => (
                       <div
                         key={item.id}
-                        className="flex items-center justify-between p-2.5 rounded-xl bg-slate-50 border border-slate-200/70 text-xs"
+                        className="flex items-center justify-between p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/70 dark:border-slate-700/70 text-xs"
                       >
                         <div>
-                          <div className="font-bold text-slate-800">{item.name}</div>
-                          <div className="text-[11px] text-slate-500 mt-0.5">
+                          <div className="font-bold text-slate-800 dark:text-slate-100">{item.name}</div>
+                          <div className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">
                             کد: {item.code} · حداقل مجاز: {toPersianDigits(item.minStockAlert)} {item.unit}
                           </div>
                         </div>
                         <span
                           className={`font-bold ${
-                            item.stock === 0 ? 'text-rose-600' : 'text-amber-700'
+                            item.stock === 0 ? 'text-rose-600 dark:text-rose-400' : 'text-amber-700 dark:text-amber-300'
                           }`}
                         >
                           {item.stock === 0
@@ -4119,7 +4119,7 @@ export const ReportsDashboard: React.FC<ReportsDashboardProps> = ({
                   </div>
                 )
               ) : warehouseAnalytics.stagnantList.length === 0 ? (
-                <div className="text-center py-8 text-emerald-600 text-xs">
+                <div className="text-center py-8 text-emerald-600 dark:text-emerald-400 text-xs">
                   تمامی کالاهای موجود در انبار حداقل یک بار سابقه فروش داشته‌اند.
                 </div>
               ) : (
@@ -4127,17 +4127,17 @@ export const ReportsDashboard: React.FC<ReportsDashboardProps> = ({
                   {warehouseAnalytics.stagnantList.map((item) => (
                     <div
                       key={item.id}
-                      className="flex items-center justify-between p-2.5 rounded-xl bg-slate-50 border border-slate-200/70 text-xs"
+                      className="flex items-center justify-between p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/70 dark:border-slate-700/70 text-xs"
                     >
                       <div>
-                        <div className="font-bold text-slate-800">{item.name}</div>
-                        <div className="text-[11px] text-slate-500 mt-0.5">
+                        <div className="font-bold text-slate-800 dark:text-slate-100">{item.name}</div>
+                        <div className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">
                           کد: {item.code} · موجودی: {toPersianDigits(item.stock)} {item.unit}
                         </div>
                       </div>
                       <div className="text-left">
                         {canViewBuyPrices ? (
-                          <div className="font-bold text-purple-700">
+                          <div className="font-bold text-purple-700 dark:text-purple-300">
                             سرمایه: {formatPrice(item.tiedCapital, settings.currency)}
                           </div>
                         ) : (

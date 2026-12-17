@@ -526,17 +526,17 @@ export const PurchaseInvoiceManager: React.FC<PurchaseInvoiceManagerProps> = ({
   return (
     <div className="space-y-3 sm:space-y-4">
       {/* Responsive Header Bar */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-white p-3.5 sm:p-4 rounded-2xl border border-slate-200/80 shadow-xs">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-white dark:bg-slate-900 p-3.5 sm:p-4 rounded-2xl border border-slate-200/80 dark:border-slate-700/80 shadow-xs">
         <div className="flex items-center justify-between gap-2 min-w-0">
           <div className="flex items-center gap-2.5 min-w-0">
-            <div className="w-9 h-9 rounded-xl bg-emerald-50 text-emerald-700 border border-emerald-200/60 flex items-center justify-center shrink-0">
+            <div className="w-9 h-9 rounded-xl bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-300 border border-emerald-200/60 flex items-center justify-center shrink-0">
               <ShoppingBag className="w-4 h-4 sm:w-5 sm:h-5" />
             </div>
             <div className="flex items-center gap-2 min-w-0">
-              <h1 className="text-sm sm:text-lg font-black text-slate-900 truncate">
+              <h1 className="text-sm sm:text-lg font-black text-slate-900 dark:text-slate-100 truncate">
                 فاکتورهای خرید کالا و خدمات
               </h1>
-              <span className="text-[11px] bg-slate-100 text-slate-700 px-2 py-0.5 rounded-full font-bold shrink-0">
+              <span className="text-[11px] bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 px-2 py-0.5 rounded-full font-bold shrink-0">
                 {toPersianDigits(purchaseInvoices.length)} سند
               </span>
             </div>
@@ -548,8 +548,8 @@ export const PurchaseInvoiceManager: React.FC<PurchaseInvoiceManagerProps> = ({
             onClick={() => setShowStats(!showStats)}
             className={`sm:hidden flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl border text-[11px] font-bold transition-all cursor-pointer shrink-0 ${
               showStats
-                ? 'bg-slate-900 text-white border-slate-900'
-                : 'bg-slate-50 hover:bg-slate-100 text-slate-700 border-slate-200'
+                ? 'bg-slate-900 dark:bg-slate-800 text-white border-slate-900'
+                : 'bg-slate-50 dark:bg-slate-800/70 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 border-slate-200 dark:border-slate-700/80'
             }`}
             title="نمایش / پنهان کردن خلاصه آمار خرید"
           >
@@ -564,8 +564,8 @@ export const PurchaseInvoiceManager: React.FC<PurchaseInvoiceManagerProps> = ({
             onClick={() => setShowStats(!showStats)}
             className={`hidden sm:flex items-center gap-1.5 px-3 py-2 rounded-xl border text-xs font-bold transition-all cursor-pointer ${
               showStats
-                ? 'bg-slate-900 text-white border-slate-900'
-                : 'bg-slate-50 hover:bg-slate-100 text-slate-700 border-slate-200'
+                ? 'bg-slate-900 dark:bg-slate-800 text-white border-slate-900'
+                : 'bg-slate-50 dark:bg-slate-800/70 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 border-slate-200 dark:border-slate-700/80'
             }`}
             title="نمایش / پنهان کردن خلاصه آمار خرید"
           >
@@ -601,8 +601,8 @@ export const PurchaseInvoiceManager: React.FC<PurchaseInvoiceManagerProps> = ({
               </button>
             </>
           ) : (
-            <div className="col-span-2 sm:col-span-1 inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-xl bg-purple-50 text-purple-800 border border-purple-200 text-[11px] font-bold">
-              <ShieldCheck className="w-3.5 h-3.5 text-purple-600 shrink-0" />
+            <div className="col-span-2 sm:col-span-1 inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-xl bg-purple-50 dark:bg-purple-950/50 text-purple-800 dark:text-purple-300 border border-purple-200 dark:border-purple-800/70 text-[11px] font-bold">
+              <ShieldCheck className="w-3.5 h-3.5 text-purple-600 dark:text-purple-400 shrink-0" />
               <span>{canSettlePurchase ? 'مشاهده و تسویه مالی' : 'دسترسی فقط مشاهده'}</span>
             </div>
           )}
@@ -614,11 +614,11 @@ export const PurchaseInvoiceManager: React.FC<PurchaseInvoiceManagerProps> = ({
         <div className="space-y-3 animate-in fade-in duration-150">
           {/* 5 Summary KPI Cards */}
           <div className="grid grid-cols-2 sm:grid-cols-5 gap-2.5">
-            <div className="bg-white p-3 rounded-2xl border border-slate-200 shadow-2xs">
-              <div className="text-[11px] text-slate-500">
+            <div className="bg-white dark:bg-slate-900 p-3 rounded-2xl border border-slate-200 dark:border-slate-700/80 shadow-2xs">
+              <div className="text-[11px] text-slate-500 dark:text-slate-400">
                 {canViewBuyPrices ? 'مجموع کل خریدها:' : 'تعداد کل فاکتورها:'}
               </div>
-              <div className="text-xs sm:text-sm font-black text-slate-900 font-mono mt-0.5">
+              <div className="text-xs sm:text-sm font-black text-slate-900 dark:text-slate-100 font-mono mt-0.5">
                 {canViewBuyPrices ? (
                   <>
                     {toPersianDigits(formatPrice(totalPurchasesAmount, ''))}{' '}
@@ -633,9 +633,9 @@ export const PurchaseInvoiceManager: React.FC<PurchaseInvoiceManagerProps> = ({
               </div>
             </div>
 
-            <div className="bg-white p-3 rounded-2xl border border-amber-200 shadow-2xs">
-              <div className="text-[11px] text-amber-700">خرید خدمات و هزینه‌ها:</div>
-              <div className="text-xs sm:text-sm font-black text-amber-900 font-mono mt-0.5">
+            <div className="bg-white dark:bg-slate-900 p-3 rounded-2xl border border-amber-200 dark:border-amber-800/70 shadow-2xs">
+              <div className="text-[11px] text-amber-700 dark:text-amber-300">خرید خدمات و هزینه‌ها:</div>
+              <div className="text-xs sm:text-sm font-black text-amber-900 dark:text-amber-200 font-mono mt-0.5">
                 {canViewBuyPrices ? (
                   <>
                     {toPersianDigits(formatPrice(totalServicesSpent, ''))}{' '}
@@ -649,25 +649,25 @@ export const PurchaseInvoiceManager: React.FC<PurchaseInvoiceManagerProps> = ({
               </div>
             </div>
 
-            <div className="bg-white p-3 rounded-2xl border border-blue-200 shadow-2xs">
-              <div className="text-[11px] text-blue-700">در انتظار ورود به انبار:</div>
-              <div className="text-xs sm:text-sm font-black text-blue-900 font-mono mt-0.5">
+            <div className="bg-white dark:bg-slate-900 p-3 rounded-2xl border border-blue-200 dark:border-blue-800/70 shadow-2xs">
+              <div className="text-[11px] text-blue-700 dark:text-blue-300">در انتظار ورود به انبار:</div>
+              <div className="text-xs sm:text-sm font-black text-blue-900 dark:text-blue-200 font-mono mt-0.5">
                 {toPersianDigits(pendingReceiptCount)} <span className="text-[10px] font-normal">حواله</span>
               </div>
             </div>
 
-            <div className="bg-white p-3 rounded-2xl border border-orange-200 shadow-2xs">
-              <div className="text-[11px] text-orange-700">دارای مغایرت شمارش:</div>
-              <div className="text-xs sm:text-sm font-black text-orange-900 font-mono mt-0.5">
+            <div className="bg-white dark:bg-slate-900 p-3 rounded-2xl border border-orange-200 dark:border-orange-800/70 shadow-2xs">
+              <div className="text-[11px] text-orange-700 dark:text-orange-300">دارای مغایرت شمارش:</div>
+              <div className="text-xs sm:text-sm font-black text-orange-900 dark:text-orange-200 font-mono mt-0.5">
                 {toPersianDigits(discrepancyCount)} <span className="text-[10px] font-normal">مورد</span>
               </div>
             </div>
 
-            <div className="col-span-2 sm:col-span-1 bg-white p-3 rounded-2xl border border-rose-200 shadow-2xs flex sm:block items-center justify-between">
-              <div className="text-[11px] text-rose-700">
+            <div className="col-span-2 sm:col-span-1 bg-white dark:bg-slate-900 p-3 rounded-2xl border border-rose-200 dark:border-rose-800/70 shadow-2xs flex sm:block items-center justify-between">
+              <div className="text-[11px] text-rose-700 dark:text-rose-300">
                 {canViewBuyPrices ? 'مانده بدهی به فروشندگان:' : 'فاکتورهای تسویه‌نشده:'}
               </div>
-              <div className="text-xs sm:text-sm font-black text-rose-900 font-mono tabular-nums sm:mt-0.5">
+              <div className="text-xs sm:text-sm font-black text-rose-900 dark:text-rose-200 font-mono tabular-nums sm:mt-0.5">
                 {canViewBuyPrices ? (
                   <>
                     {toPersianDigits(formatPrice(totalRemainingDebtAll, ''))}{' '}
@@ -683,22 +683,22 @@ export const PurchaseInvoiceManager: React.FC<PurchaseInvoiceManagerProps> = ({
           </div>
 
           {/* Per-Product Purchase Statistics & Report */}
-          <div className="bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden">
-            <div className="p-3 sm:p-3.5 bg-slate-50/80 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+          <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-700/80 shadow-xs overflow-hidden">
+            <div className="p-3 sm:p-3.5 bg-slate-50/80 dark:bg-slate-800/70 border-b border-slate-200 dark:border-slate-700/80 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
               <div className="flex items-center gap-2">
-                <div className="w-8 h-8 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0">
+                <div className="w-8 h-8 rounded-xl bg-emerald-100 dark:bg-emerald-950/70 text-emerald-700 dark:text-emerald-300 flex items-center justify-center shrink-0">
                   <Package className="w-4 h-4" />
                 </div>
                 <div>
                   <div className="flex items-center gap-2 flex-wrap">
-                    <h2 className="text-xs sm:text-sm font-black text-slate-900">
+                    <h2 className="text-xs sm:text-sm font-black text-slate-900 dark:text-slate-100">
                       گزارش آمار خرید به تفکیک هر کالا / خدمات
                     </h2>
-                    <span className="text-[10px] font-bold bg-emerald-50 text-emerald-800 border border-emerald-200 px-2 py-0.5 rounded-full">
+                    <span className="text-[10px] font-bold bg-emerald-50 dark:bg-emerald-950/50 text-emerald-800 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800/70 px-2 py-0.5 rounded-full">
                       {toPersianDigits(productPurchaseStats.length)} مورد
                     </span>
                   </div>
-                  <p className="text-[11px] text-slate-500 mt-0.5">
+                  <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">
                     {canViewBuyPrices
                       ? 'مجموع تعداد خریداری‌شده، میانگین و آخرین قیمت خرید هر کالا یا خدمات (روی هر ردیف کلیک کنید)'
                       : 'مجموع تعداد خریداری‌شده و دفعات خرید هر کالا یا خدمات (روی هر ردیف کلیک کنید)'}
@@ -715,13 +715,13 @@ export const PurchaseInvoiceManager: React.FC<PurchaseInvoiceManagerProps> = ({
                     value={productStatsSearch}
                     onChange={(e) => setProductStatsSearch(e.target.value)}
                     placeholder="جستجوی نام کالا، خدمات یا تامین‌کننده..."
-                    className="w-full h-9 sm:h-8 pr-8 pl-7 text-xs rounded-xl border border-slate-300 bg-white focus:outline-none focus:border-emerald-500"
+                    className="w-full h-9 sm:h-8 pr-8 pl-7 text-xs rounded-xl border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 focus:outline-none focus:border-emerald-500"
                   />
                   {productStatsSearch && (
                     <button
                       type="button"
                       onClick={() => setProductStatsSearch('')}
-                      className="absolute left-2 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600"
+                      className="absolute left-2 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200"
                     >
                       <X className="w-3.5 h-3.5" />
                     </button>
@@ -732,7 +732,7 @@ export const PurchaseInvoiceManager: React.FC<PurchaseInvoiceManagerProps> = ({
                 <select
                   value={canViewBuyPrices || productStatsSort !== 'totalSpent' ? productStatsSort : 'totalQty'}
                   onChange={(e) => setProductStatsSort(e.target.value as any)}
-                  className="h-9 sm:h-8 px-2.5 text-xs font-bold text-slate-700 bg-white border border-slate-300 rounded-xl focus:outline-none focus:border-emerald-500 cursor-pointer"
+                  className="h-9 sm:h-8 px-2.5 text-xs font-bold text-slate-700 dark:text-slate-200 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-600 rounded-xl focus:outline-none focus:border-emerald-500 cursor-pointer"
                 >
                   {canViewBuyPrices && <option value="totalSpent">مرتب‌سازی: بیشترین مبلغ خرید</option>}
                   <option value="totalQty">مرتب‌سازی: بیشترین تعداد خرید</option>
@@ -749,7 +749,7 @@ export const PurchaseInvoiceManager: React.FC<PurchaseInvoiceManagerProps> = ({
             ) : (
               <>
                 {/* Mobile Cards for Product Purchase Stats */}
-                <div className="block sm:hidden divide-y divide-slate-100 max-h-96 overflow-y-auto">
+                <div className="block sm:hidden divide-y divide-slate-100 dark:divide-slate-800 max-h-96 overflow-y-auto">
                   {productPurchaseStats.map((stat, idx) => {
                     const avgPrice = stat.totalQuantity > 0 ? Math.round(stat.totalSpent / stat.totalQuantity) : 0;
                     const isExpanded = expandedStatProductKey === stat.key;
@@ -766,27 +766,27 @@ export const PurchaseInvoiceManager: React.FC<PurchaseInvoiceManagerProps> = ({
                         >
                           <div className="flex items-start justify-between gap-2">
                             <div className="flex items-center gap-1.5 min-w-0 flex-wrap">
-                              <span className="w-5 h-5 rounded-md bg-slate-100 text-slate-600 font-mono text-[10px] font-bold flex items-center justify-center shrink-0">
+                              <span className="w-5 h-5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 font-mono text-[10px] font-bold flex items-center justify-center shrink-0">
                                 {toPersianDigits(idx + 1)}
                               </span>
-                              <span className="font-bold text-xs text-slate-900 truncate">{stat.productName}</span>
-                              <span className="font-mono text-[10px] px-1.5 py-0.5 rounded bg-slate-100 text-slate-500">
+                              <span className="font-bold text-xs text-slate-900 dark:text-slate-100 truncate">{stat.productName}</span>
+                              <span className="font-mono text-[10px] px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400">
                                 {toPersianDigits(stat.productCode)}
                               </span>
                             </div>
                             <button
                               type="button"
-                              className="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-slate-100 text-slate-700 text-[10px] font-bold shrink-0"
+                              className="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 text-[10px] font-bold shrink-0"
                             >
                               <span>{toPersianDigits(stat.invoiceCount)} فاکتور</span>
                               {isExpanded ? <ChevronUp className="w-3 h-3" /> : <ChevronDown className="w-3 h-3" />}
                             </button>
                           </div>
 
-                          <div className={`grid ${canViewBuyPrices ? 'grid-cols-3' : 'grid-cols-2'} gap-1.5 bg-slate-50 p-2 rounded-xl border border-slate-200/60 text-[11px]`}>
+                          <div className={`grid ${canViewBuyPrices ? 'grid-cols-3' : 'grid-cols-2'} gap-1.5 bg-slate-50 dark:bg-slate-800/70 p-2 rounded-xl border border-slate-200/60 dark:border-slate-700/60 text-[11px]`}>
                             <div>
                               <span className="text-[10px] text-slate-400 block">مجموع خرید:</span>
-                              <span className="font-mono font-black text-emerald-700">
+                              <span className="font-mono font-black text-emerald-700 dark:text-emerald-300">
                                 {toPersianDigits(stat.totalQuantity)} {stat.unit}
                               </span>
                             </div>
@@ -794,13 +794,13 @@ export const PurchaseInvoiceManager: React.FC<PurchaseInvoiceManagerProps> = ({
                               <>
                                 <div>
                                   <span className="text-[10px] text-slate-400 block">میانگین فی:</span>
-                                  <span className="font-mono font-bold text-slate-700">
+                                  <span className="font-mono font-bold text-slate-700 dark:text-slate-200">
                                     {toPersianDigits(formatPrice(avgPrice, currencyLabel))}
                                   </span>
                                 </div>
                                 <div className="text-left">
                                   <span className="text-[10px] text-slate-400 block">مبلغ کل ({toPersianDigits(sharePercent)}٪):</span>
-                                  <span className="font-mono font-black text-slate-900">
+                                  <span className="font-mono font-black text-slate-900 dark:text-slate-100">
                                     {toPersianDigits(formatPrice(stat.totalSpent, currencyLabel))}
                                   </span>
                                 </div>
@@ -808,7 +808,7 @@ export const PurchaseInvoiceManager: React.FC<PurchaseInvoiceManagerProps> = ({
                             ) : (
                               <div className="text-left">
                                 <span className="text-[10px] text-slate-400 block">آخرین خرید:</span>
-                                <span className="font-mono font-bold text-slate-700">
+                                <span className="font-mono font-bold text-slate-700 dark:text-slate-200">
                                   {toPersianDigits(stat.lastPurchaseDate)}
                                 </span>
                               </div>
@@ -817,19 +817,19 @@ export const PurchaseInvoiceManager: React.FC<PurchaseInvoiceManagerProps> = ({
                         </div>
 
                         {isExpanded && (
-                          <div className="pt-2 border-t border-slate-100 space-y-1.5">
+                          <div className="pt-2 border-t border-slate-100 dark:border-slate-800 space-y-1.5">
                             {stat.records.map((rec, rIdx) => (
                               <div
                                 key={`${rec.invoiceId}-${rIdx}`}
-                                className="p-2 rounded-lg bg-emerald-50/40 border border-emerald-200/70 flex items-center justify-between gap-2 text-[11px]"
+                                className="p-2 rounded-lg bg-emerald-50/40 dark:bg-emerald-950/30 border border-emerald-200/70 dark:border-emerald-800/60 flex items-center justify-between gap-2 text-[11px]"
                               >
                                 <div className="min-w-0">
                                   <div className="flex items-center gap-1.5">
-                                    <span className="font-mono font-black text-slate-900">{toPersianDigits(rec.invoiceNumber)}</span>
+                                    <span className="font-mono font-black text-slate-900 dark:text-slate-100">{toPersianDigits(rec.invoiceNumber)}</span>
                                     <span className="text-slate-400 font-mono text-[10px]">{toPersianDigits(rec.date)}</span>
                                   </div>
-                                  <div className="text-slate-600 truncate text-[10px]">{rec.supplierName}</div>
-                                  <div className="font-mono text-[10px] text-emerald-900 font-bold">
+                                  <div className="text-slate-600 dark:text-slate-300 truncate text-[10px]">{rec.supplierName}</div>
+                                  <div className="font-mono text-[10px] text-emerald-900 dark:text-emerald-200 font-bold">
                                     {canViewBuyPrices
                                       ? `${toPersianDigits(rec.quantity)} ${stat.unit} × ${toPersianDigits(formatPrice(rec.buyPrice, ''))} = ${toPersianDigits(formatPrice(rec.total, ''))} ${currencyLabel}`
                                       : `${toPersianDigits(rec.quantity)} ${stat.unit}`}
@@ -838,7 +838,7 @@ export const PurchaseInvoiceManager: React.FC<PurchaseInvoiceManagerProps> = ({
                                 <button
                                   type="button"
                                   onClick={() => setViewingPurchaseInvoice(rec.invoiceRef)}
-                                  className="px-2.5 py-1.5 rounded-lg bg-slate-900 text-white font-bold text-[10px] shrink-0 flex items-center gap-1"
+                                  className="px-2.5 py-1.5 rounded-lg bg-slate-900 dark:bg-slate-800 text-white font-bold text-[10px] shrink-0 flex items-center gap-1"
                                 >
                                   <Eye className="w-3 h-3" />
                                   <span>فاکتور</span>
@@ -855,7 +855,7 @@ export const PurchaseInvoiceManager: React.FC<PurchaseInvoiceManagerProps> = ({
                 {/* Desktop Table for Product Purchase Stats */}
                 <div className="hidden sm:block overflow-x-auto max-h-96">
                   <table className="w-full text-right border-collapse text-xs">
-                    <thead className="sticky top-0 z-10 bg-slate-100 text-slate-700 border-b border-slate-200">
+                    <thead className="sticky top-0 z-10 bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 border-b border-slate-200 dark:border-slate-700/80">
                       <tr>
                         <th className="py-2.5 px-3 font-bold text-center w-9">#</th>
                         <th className="py-2.5 px-3 font-bold">نام و کد کالا / خدمات</th>
@@ -871,7 +871,7 @@ export const PurchaseInvoiceManager: React.FC<PurchaseInvoiceManagerProps> = ({
                         <th className="py-2.5 px-3 font-bold text-center w-20">ریز خرید</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-slate-100">
+                    <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
                       {productPurchaseStats.map((stat, idx) => {
                         const avgPrice = stat.totalQuantity > 0 ? Math.round(stat.totalSpent / stat.totalQuantity) : 0;
                         const isExpanded = expandedStatProductKey === stat.key;
@@ -886,10 +886,10 @@ export const PurchaseInvoiceManager: React.FC<PurchaseInvoiceManagerProps> = ({
                               onClick={() => setExpandedStatProductKey(isExpanded ? null : stat.key)}
                               className={`transition-colors cursor-pointer ${
                                 isExpanded
-                                  ? 'bg-emerald-50/70'
+                                  ? 'bg-emerald-50/70 dark:bg-emerald-950/45'
                                   : idx % 2 === 1
-                                  ? 'bg-slate-50/50 hover:bg-emerald-50/30'
-                                  : 'bg-white hover:bg-emerald-50/30'
+                                  ? 'bg-slate-50/50 dark:bg-slate-800/40 hover:bg-emerald-50/30'
+                                  : 'bg-white dark:bg-slate-900 hover:bg-emerald-50/30'
                               }`}
                             >
                               <td className="py-2.5 px-3 text-center font-mono text-slate-400 font-bold text-[11px]">
@@ -898,38 +898,38 @@ export const PurchaseInvoiceManager: React.FC<PurchaseInvoiceManagerProps> = ({
 
                               <td className="py-2.5 px-3">
                                 <div className="flex items-center gap-2">
-                                  <span className="font-mono text-[10px] font-bold px-1.5 py-0.5 rounded bg-slate-100 text-slate-600 border border-slate-200 shrink-0">
+                                  <span className="font-mono text-[10px] font-bold px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700/80 shrink-0">
                                     {toPersianDigits(stat.productCode)}
                                   </span>
-                                  <span className="font-bold text-slate-900">{stat.productName}</span>
+                                  <span className="font-bold text-slate-900 dark:text-slate-100">{stat.productName}</span>
                                   {typeof stat.currentStock === 'number' && (
-                                    <span className="text-[10px] text-slate-500 bg-slate-100 px-1.5 py-0.5 rounded">
-                                      موجودی فعلی: <strong className="font-mono text-slate-800">{toPersianDigits(stat.currentStock)}</strong> {stat.unit}
+                                    <span className="text-[10px] text-slate-500 dark:text-slate-400 bg-slate-100 dark:bg-slate-800 px-1.5 py-0.5 rounded">
+                                      موجودی فعلی: <strong className="font-mono text-slate-800 dark:text-slate-100">{toPersianDigits(stat.currentStock)}</strong> {stat.unit}
                                     </span>
                                   )}
                                 </div>
                               </td>
 
                               <td className="py-2.5 px-3 text-center whitespace-nowrap">
-                                <span className="font-mono font-bold text-slate-700 bg-slate-100 px-2 py-0.5 rounded-md">
+                                <span className="font-mono font-bold text-slate-700 dark:text-slate-200 bg-slate-100 dark:bg-slate-800 px-2 py-0.5 rounded-md">
                                   {toPersianDigits(stat.invoiceCount)} فاکتور
                                 </span>
                               </td>
 
                               <td className="py-2.5 px-3 text-center whitespace-nowrap">
-                                <span className="font-mono font-black text-emerald-800 bg-emerald-50 border border-emerald-200 px-2.5 py-0.5 rounded-lg">
+                                <span className="font-mono font-black text-emerald-800 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200 dark:border-emerald-800/70 px-2.5 py-0.5 rounded-lg">
                                   {toPersianDigits(stat.totalQuantity)} <span className="font-normal text-[10px]">{stat.unit}</span>
                                 </span>
                               </td>
 
                               {canViewBuyPrices && (
                                 <>
-                                  <td className="py-2.5 px-3 text-center font-mono font-bold text-slate-700 whitespace-nowrap">
+                                  <td className="py-2.5 px-3 text-center font-mono font-bold text-slate-700 dark:text-slate-200 whitespace-nowrap">
                                     {toPersianDigits(formatPrice(avgPrice, ''))} <span className="text-[10px] font-normal text-slate-400">{currencyLabel}</span>
                                   </td>
 
                                   <td className="py-2.5 px-3 text-center whitespace-nowrap">
-                                    <div className="font-mono font-bold text-slate-900">
+                                    <div className="font-mono font-bold text-slate-900 dark:text-slate-100">
                                       {toPersianDigits(formatPrice(stat.lastBuyPrice, ''))} <span className="text-[10px] font-normal text-slate-400">{currencyLabel}</span>
                                     </div>
                                     <div className="text-[10px] text-slate-400">
@@ -939,10 +939,10 @@ export const PurchaseInvoiceManager: React.FC<PurchaseInvoiceManagerProps> = ({
 
                                   <td className="py-2.5 px-3 text-left whitespace-nowrap">
                                     <div className="flex items-center justify-end gap-1.5">
-                                      <span className="font-mono font-black text-slate-900">
-                                        {toPersianDigits(formatPrice(stat.totalSpent, ''))} <span className="text-[10px] font-normal text-slate-500">{currencyLabel}</span>
+                                      <span className="font-mono font-black text-slate-900 dark:text-slate-100">
+                                        {toPersianDigits(formatPrice(stat.totalSpent, ''))} <span className="text-[10px] font-normal text-slate-500 dark:text-slate-400">{currencyLabel}</span>
                                       </span>
-                                      <span className="text-[10px] font-mono font-bold text-emerald-700 bg-emerald-50 px-1.5 py-0.5 rounded border border-emerald-200">
+                                      <span className="text-[10px] font-mono font-bold text-emerald-700 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-950/50 px-1.5 py-0.5 rounded border border-emerald-200 dark:border-emerald-800/70">
                                         {toPersianDigits(sharePercent)}٪
                                       </span>
                                     </div>
@@ -953,7 +953,7 @@ export const PurchaseInvoiceManager: React.FC<PurchaseInvoiceManagerProps> = ({
                               <td className="py-2.5 px-3 text-center">
                                 <button
                                   type="button"
-                                  className="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-slate-100 hover:bg-emerald-100 text-slate-700 hover:text-emerald-900 text-[11px] font-bold transition-colors cursor-pointer"
+                                  className="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-emerald-100 dark:hover:bg-emerald-900/60 text-slate-700 dark:text-slate-200 hover:text-emerald-900 dark:hover:text-emerald-200 text-[11px] font-bold transition-colors cursor-pointer"
                                 >
                                   <span>سوابق</span>
                                   {isExpanded ? <ChevronUp className="w-3.5 h-3.5" /> : <ChevronDown className="w-3.5 h-3.5" />}
@@ -962,16 +962,16 @@ export const PurchaseInvoiceManager: React.FC<PurchaseInvoiceManagerProps> = ({
                             </tr>
 
                             {isExpanded && (
-                              <tr className="bg-slate-50/90 border-b border-slate-200">
+                              <tr className="bg-slate-50/90 dark:bg-slate-800/70 border-b border-slate-200 dark:border-slate-700/80">
                                 <td colSpan={canViewBuyPrices ? 8 : 5} className="p-3">
-                                  <div className="bg-white rounded-xl border border-emerald-200 p-2.5 space-y-2">
-                                    <div className="flex items-center justify-between text-[11px] font-bold text-emerald-900 border-b border-slate-100 pb-1.5">
+                                  <div className="bg-white dark:bg-slate-900 rounded-xl border border-emerald-200 dark:border-emerald-800/70 p-2.5 space-y-2">
+                                    <div className="flex items-center justify-between text-[11px] font-bold text-emerald-900 dark:text-emerald-200 border-b border-slate-100 dark:border-slate-800 pb-1.5">
                                       <span>
                                         ریز فاکتورهای خرید «{stat.productName}» ({toPersianDigits(stat.records.length)} مورد)
                                       </span>
                                       {canViewBuyPrices && (
-                                        <span className="text-slate-500 font-normal">
-                                          کمترین قیمت: <strong className="font-mono text-slate-800">{toPersianDigits(formatPrice(stat.minBuyPrice, ''))}</strong> {currencyLabel} | بیشترین قیمت: <strong className="font-mono text-slate-800">{toPersianDigits(formatPrice(stat.maxBuyPrice, ''))}</strong> {currencyLabel}
+                                        <span className="text-slate-500 dark:text-slate-400 font-normal">
+                                          کمترین قیمت: <strong className="font-mono text-slate-800 dark:text-slate-100">{toPersianDigits(formatPrice(stat.minBuyPrice, ''))}</strong> {currencyLabel} | بیشترین قیمت: <strong className="font-mono text-slate-800 dark:text-slate-100">{toPersianDigits(formatPrice(stat.maxBuyPrice, ''))}</strong> {currencyLabel}
                                         </span>
                                       )}
                                     </div>
@@ -980,29 +980,29 @@ export const PurchaseInvoiceManager: React.FC<PurchaseInvoiceManagerProps> = ({
                                       {stat.records.map((rec, rIdx) => (
                                         <div
                                           key={`${rec.invoiceId}-${rIdx}`}
-                                          className="p-2 rounded-lg bg-slate-50 border border-slate-200/80 flex items-center justify-between gap-2 text-[11px]"
+                                          className="p-2 rounded-lg bg-slate-50 dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-700/80 flex items-center justify-between gap-2 text-[11px]"
                                         >
                                           <div className="min-w-0 space-y-0.5">
                                             <div className="flex items-center gap-1.5">
-                                              <span className="font-mono font-black text-slate-900 bg-white px-1.5 py-0.5 rounded border border-slate-200">
+                                              <span className="font-mono font-black text-slate-900 dark:text-slate-100 bg-white dark:bg-slate-900 px-1.5 py-0.5 rounded border border-slate-200 dark:border-slate-700/80">
                                                 {toPersianDigits(rec.invoiceNumber)}
                                               </span>
-                                              <span className="font-mono text-slate-500">
+                                              <span className="font-mono text-slate-500 dark:text-slate-400">
                                                 {toPersianDigits(rec.date)}
                                               </span>
                                             </div>
-                                            <div className="text-slate-700 font-bold truncate">
+                                            <div className="text-slate-700 dark:text-slate-200 font-bold truncate">
                                               تامین‌کننده: {rec.supplierName}
                                             </div>
-                                            <div className="text-slate-500 font-mono">
+                                            <div className="text-slate-500 dark:text-slate-400 font-mono">
                                               {canViewBuyPrices ? (
                                                 <>
                                                   {toPersianDigits(rec.quantity)} {stat.unit} × {toPersianDigits(formatPrice(rec.buyPrice, ''))} ={' '}
-                                                  <strong className="text-emerald-800">{toPersianDigits(formatPrice(rec.total, ''))} {currencyLabel}</strong>
+                                                  <strong className="text-emerald-800 dark:text-emerald-300">{toPersianDigits(formatPrice(rec.total, ''))} {currencyLabel}</strong>
                                                 </>
                                               ) : (
                                                 <span>
-                                                  تعداد: <strong className="text-emerald-800">{toPersianDigits(rec.quantity)} {stat.unit}</strong>
+                                                  تعداد: <strong className="text-emerald-800 dark:text-emerald-300">{toPersianDigits(rec.quantity)} {stat.unit}</strong>
                                                 </span>
                                               )}
                                             </div>
@@ -1014,7 +1014,7 @@ export const PurchaseInvoiceManager: React.FC<PurchaseInvoiceManagerProps> = ({
                                               e.stopPropagation();
                                               setViewingPurchaseInvoice(rec.invoiceRef);
                                             }}
-                                            className="px-2 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-white font-bold text-[10px] shrink-0 cursor-pointer flex items-center gap-1"
+                                            className="px-2 py-1.5 rounded-lg bg-slate-900 dark:bg-slate-800 hover:bg-slate-800 text-white font-bold text-[10px] shrink-0 cursor-pointer flex items-center gap-1"
                                           >
                                             <Eye className="w-3 h-3" />
                                             <span>فاکتور</span>
@@ -1039,9 +1039,9 @@ export const PurchaseInvoiceManager: React.FC<PurchaseInvoiceManagerProps> = ({
       )}
 
       {/* Main Container: Unified Toolbar + Table/Cards */}
-      <div className="bg-white rounded-2xl border border-slate-200/80 shadow-xs overflow-hidden">
+      <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-700/80 shadow-xs overflow-hidden">
         {/* Filter and Search Bar */}
-        <div className="p-3 sm:p-3.5 border-b border-slate-200/80 bg-slate-50/60 flex flex-col md:flex-row items-stretch md:items-center justify-between gap-2.5">
+        <div className="p-3 sm:p-3.5 border-b border-slate-200/80 dark:border-slate-700/80 bg-slate-50/60 dark:bg-slate-800/50 flex flex-col md:flex-row items-stretch md:items-center justify-between gap-2.5">
           <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 flex-1 max-w-2xl">
             <div className="relative flex-1">
               <Search className="w-4 h-4 text-slate-400 absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none" />
@@ -1050,13 +1050,13 @@ export const PurchaseInvoiceManager: React.FC<PurchaseInvoiceManagerProps> = ({
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="جستجوی شماره فاکتور، تامین‌کننده، ثبت‌کننده، کالا یا خدمات..."
-                className="w-full h-9 sm:h-auto pr-9 pl-8 py-1.5 text-xs rounded-xl border border-slate-200/90 bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 shadow-2xs"
+                className="w-full h-9 sm:h-auto pr-9 pl-8 py-1.5 text-xs rounded-xl border border-slate-200/90 dark:border-slate-700/80 bg-white dark:bg-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 shadow-2xs"
               />
               {searchQuery && (
                 <button
                   type="button"
                   onClick={() => setSearchQuery('')}
-                  className="absolute left-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 p-0.5"
+                  className="absolute left-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 p-0.5"
                 >
                   <X className="w-3.5 h-3.5" />
                 </button>
@@ -1064,13 +1064,13 @@ export const PurchaseInvoiceManager: React.FC<PurchaseInvoiceManagerProps> = ({
             </div>
 
             {availableCreators.length > 0 && (
-              <div className="flex items-center gap-1.5 bg-white border border-slate-200/90 rounded-xl px-2.5 h-9 sm:h-auto sm:py-1 shadow-2xs shrink-0">
-                <UserCheck className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
+              <div className="flex items-center gap-1.5 bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-700/80 rounded-xl px-2.5 h-9 sm:h-auto sm:py-1 shadow-2xs shrink-0">
+                <UserCheck className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400 shrink-0" />
                 <select
                   aria-label="فیلتر بر اساس کاربر ثبت‌کننده"
                   value={creatorFilter}
                   onChange={(e) => setCreatorFilter(e.target.value)}
-                  className="w-full bg-transparent text-xs font-bold text-slate-700 focus:outline-none cursor-pointer"
+                  className="w-full bg-transparent text-xs font-bold text-slate-700 dark:text-slate-200 focus:outline-none cursor-pointer"
                 >
                   <option value="all">همه ثبت‌کنندگان</option>
                   {availableCreators.map((c) => (
@@ -1084,14 +1084,14 @@ export const PurchaseInvoiceManager: React.FC<PurchaseInvoiceManagerProps> = ({
           </div>
 
           {/* Status Filters */}
-          <div className="flex items-center gap-1 overflow-x-auto no-scrollbar bg-slate-200/60 p-1 rounded-xl text-xs font-bold">
+          <div className="flex items-center gap-1 overflow-x-auto no-scrollbar bg-slate-200/60 dark:bg-slate-700/60 p-1 rounded-xl text-xs font-bold">
             <button
               type="button"
               onClick={() => setStatusFilter('all')}
               className={`px-2.5 py-1.5 sm:py-1 rounded-lg whitespace-nowrap transition-all cursor-pointer ${
                 statusFilter === 'all'
-                  ? 'bg-white text-slate-900 shadow-2xs'
-                  : 'text-slate-600 hover:text-slate-900'
+                  ? 'bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 shadow-2xs'
+                  : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
               }`}
             >
               همه ({toPersianDigits(purchaseInvoices.length)})
@@ -1102,7 +1102,7 @@ export const PurchaseInvoiceManager: React.FC<PurchaseInvoiceManagerProps> = ({
               className={`px-2.5 py-1.5 sm:py-1 rounded-lg whitespace-nowrap transition-all cursor-pointer flex items-center gap-1 ${
                 statusFilter === 'services'
                   ? 'bg-amber-600 text-white shadow-2xs'
-                  : 'text-amber-800 hover:text-amber-950'
+                  : 'text-amber-800 dark:text-amber-300 hover:text-amber-950'
               }`}
             >
               <Wrench className="w-3 h-3" />
@@ -1114,7 +1114,7 @@ export const PurchaseInvoiceManager: React.FC<PurchaseInvoiceManagerProps> = ({
               className={`px-2.5 py-1.5 sm:py-1 rounded-lg whitespace-nowrap transition-all cursor-pointer ${
                 statusFilter === 'pending_receipt'
                   ? 'bg-blue-600 text-white shadow-2xs'
-                  : 'text-slate-600 hover:text-slate-900'
+                  : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
               }`}
             >
               منتظر ورود ({toPersianDigits(pendingReceiptCount)})
@@ -1125,7 +1125,7 @@ export const PurchaseInvoiceManager: React.FC<PurchaseInvoiceManagerProps> = ({
               className={`px-2.5 py-1.5 sm:py-1 rounded-lg whitespace-nowrap transition-all cursor-pointer ${
                 statusFilter === 'completed'
                   ? 'bg-emerald-600 text-white shadow-2xs'
-                  : 'text-slate-600 hover:text-slate-900'
+                  : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
               }`}
             >
               تایید شده
@@ -1136,7 +1136,7 @@ export const PurchaseInvoiceManager: React.FC<PurchaseInvoiceManagerProps> = ({
               className={`px-2.5 py-1.5 sm:py-1 rounded-lg whitespace-nowrap transition-all cursor-pointer ${
                 statusFilter === 'has_discrepancy'
                   ? 'bg-orange-600 text-white shadow-2xs'
-                  : 'text-slate-600 hover:text-slate-900'
+                  : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
               }`}
             >
               دارای مغایرت ({toPersianDigits(discrepancyCount)})
@@ -1147,7 +1147,7 @@ export const PurchaseInvoiceManager: React.FC<PurchaseInvoiceManagerProps> = ({
               className={`px-2.5 py-1.5 sm:py-1 rounded-lg whitespace-nowrap transition-all cursor-pointer ${
                 statusFilter === 'unpaid'
                   ? 'bg-rose-600 text-white shadow-2xs'
-                  : 'text-slate-600 hover:text-slate-900'
+                  : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
               }`}
             >
               نسیه / تسویه نشده ({toPersianDigits(unpaidCount)})
@@ -1158,10 +1158,10 @@ export const PurchaseInvoiceManager: React.FC<PurchaseInvoiceManagerProps> = ({
         {/* Invoices List */}
         {filteredInvoices.length === 0 ? (
           <div className="p-12 text-center">
-            <div className="w-12 h-12 rounded-2xl bg-slate-100 text-slate-400 flex items-center justify-center mx-auto mb-2.5">
+            <div className="w-12 h-12 rounded-2xl bg-slate-100 dark:bg-slate-800 text-slate-400 flex items-center justify-center mx-auto mb-2.5">
               <ShoppingBag className="w-6 h-6" />
             </div>
-            <h3 className="font-bold text-slate-700 text-sm">
+            <h3 className="font-bold text-slate-700 dark:text-slate-200 text-sm">
               فاکتور خریدی یافت نشد
             </h3>
             <p className="text-xs text-slate-400 mt-1">
@@ -1173,7 +1173,7 @@ export const PurchaseInvoiceManager: React.FC<PurchaseInvoiceManagerProps> = ({
         ) : (
           <>
             {/* Mobile & Tablet Portrait View: Rich Touch-Friendly Cards */}
-            <div className="block md:hidden divide-y divide-slate-200/70">
+            <div className="block md:hidden divide-y divide-slate-200/70 dark:divide-slate-700/70">
               {filteredInvoices.map((inv, index) => {
                 const hasDiscrepancy = inv.status === 'has_discrepancy';
                 const isPending = inv.status === 'pending_receipt';
@@ -1189,44 +1189,44 @@ export const PurchaseInvoiceManager: React.FC<PurchaseInvoiceManagerProps> = ({
                     key={inv.id}
                     onClick={() => setViewingPurchaseInvoice(inv)}
                     className={`p-3.5 space-y-2.5 transition-colors cursor-pointer active:bg-slate-100/80 ${
-                      index % 2 === 1 ? 'bg-slate-50/50' : 'bg-white'
+                      index % 2 === 1 ? 'bg-slate-50/50 dark:bg-slate-800/40' : 'bg-white dark:bg-slate-900'
                     }`}
                   >
                     {/* Top Row: Invoice Number, Date & Warehouse/Service Status */}
                     <div className="flex items-center justify-between gap-2">
                       <div className="flex items-center gap-1.5 flex-wrap min-w-0">
-                        <span className="font-mono font-black text-xs text-slate-900 bg-slate-100 px-2 py-0.5 rounded-lg border border-slate-200">
+                        <span className="font-mono font-black text-xs text-slate-900 dark:text-slate-100 bg-slate-100 dark:bg-slate-800 px-2 py-0.5 rounded-lg border border-slate-200 dark:border-slate-700/80">
                           {toPersianDigits(inv.invoiceNumber)}
                         </span>
-                        <span className="text-[11px] text-slate-500 font-mono">
+                        <span className="text-[11px] text-slate-500 dark:text-slate-400 font-mono">
                           {toPersianDigits(inv.date)}
                         </span>
                         {isServiceOnly ? (
-                          <span className="px-1.5 py-0.5 rounded-md text-[10px] font-bold bg-amber-100 text-amber-800 border border-amber-200 flex items-center gap-0.5">
+                          <span className="px-1.5 py-0.5 rounded-md text-[10px] font-bold bg-amber-100 dark:bg-amber-950/70 text-amber-800 dark:text-amber-300 border border-amber-200 dark:border-amber-800/70 flex items-center gap-0.5">
                             <Wrench className="w-2.5 h-2.5" />
                             <span>خرید خدمات</span>
                           </span>
                         ) : hasServices ? (
-                          <span className="px-1.5 py-0.5 rounded-md text-[10px] font-bold bg-amber-50 text-amber-700 border border-amber-200">
+                          <span className="px-1.5 py-0.5 rounded-md text-[10px] font-bold bg-amber-50 dark:bg-amber-950/50 text-amber-700 dark:text-amber-300 border border-amber-200 dark:border-amber-800/70">
                             کالا + خدمات
                           </span>
                         ) : null}
                       </div>
 
                       {isServiceOnly ? (
-                        <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-50 text-amber-800 border border-amber-200 shrink-0">
+                        <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-50 dark:bg-amber-950/50 text-amber-800 dark:text-amber-300 border border-amber-200 dark:border-amber-800/70 shrink-0">
                           ثبت قطعی خدمات
                         </span>
                       ) : isPending ? (
-                        <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-blue-50 text-blue-800 border border-blue-200 shrink-0">
+                        <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-blue-50 dark:bg-blue-950/50 text-blue-800 dark:text-blue-300 border border-blue-200 dark:border-blue-800/70 shrink-0">
                           منتظر ورود انبار
                         </span>
                       ) : hasDiscrepancy ? (
-                        <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-50 text-amber-800 border border-amber-300 shrink-0">
+                        <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-50 dark:bg-amber-950/50 text-amber-800 dark:text-amber-300 border border-amber-300 dark:border-amber-700/80 shrink-0">
                           دارای مغایرت
                         </span>
                       ) : (
-                        <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-50 text-emerald-800 border border-emerald-200 shrink-0">
+                        <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-50 dark:bg-emerald-950/50 text-emerald-800 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800/70 shrink-0">
                           تایید انبار
                         </span>
                       )}
@@ -1235,21 +1235,21 @@ export const PurchaseInvoiceManager: React.FC<PurchaseInvoiceManagerProps> = ({
                     {/* Middle Row: Supplier Name, Creator & Financial Box */}
                     <div className="flex items-start justify-between gap-2">
                       <div className="min-w-0 space-y-1">
-                        <div className="font-black text-sm text-slate-900 truncate">
+                        <div className="font-black text-sm text-slate-900 dark:text-slate-100 truncate">
                           {inv.supplierName || 'تامین‌کننده ثبت‌نشده'}
                         </div>
-                        <div className="flex items-center gap-1.5 flex-wrap text-[11px] text-slate-500">
-                          <span className="font-bold text-slate-700 bg-slate-100 px-1.5 py-0.5 rounded">
+                        <div className="flex items-center gap-1.5 flex-wrap text-[11px] text-slate-500 dark:text-slate-400">
+                          <span className="font-bold text-slate-700 dark:text-slate-200 bg-slate-100 dark:bg-slate-800 px-1.5 py-0.5 rounded">
                             {toPersianDigits(inv.items.length)} قلم
                           </span>
-                          <span className="inline-flex items-center gap-1 text-[10px] font-medium text-slate-600 bg-slate-100 px-1.5 py-0.5 rounded-md border border-slate-200/70">
+                          <span className="inline-flex items-center gap-1 text-[10px] font-medium text-slate-600 dark:text-slate-300 bg-slate-100 dark:bg-slate-800 px-1.5 py-0.5 rounded-md border border-slate-200/70 dark:border-slate-700/70">
                             <UserCheck className="w-2.5 h-2.5 text-slate-400 shrink-0" />
                             <span className="truncate max-w-[110px]">{inv.createdByName || 'مدیر سیستم'}</span>
                           </span>
                         </div>
                         {/* Brief Items Preview on Mobile */}
                         {inv.items.length > 0 && (
-                          <div className="text-[11px] text-slate-500 truncate max-w-[220px] sm:max-w-xs">
+                          <div className="text-[11px] text-slate-500 dark:text-slate-400 truncate max-w-[220px] sm:max-w-xs">
                             {inv.items.slice(0, 2).map((it) => it.productName).join('، ')}
                             {inv.items.length > 2 ? ` و ${toPersianDigits(inv.items.length - 2)} مورد دیگر` : ''}
                           </div>
@@ -1259,9 +1259,9 @@ export const PurchaseInvoiceManager: React.FC<PurchaseInvoiceManagerProps> = ({
                       {/* Financial & Payment Status Summary */}
                       <div className="text-left shrink-0 space-y-1">
                         {canViewBuyPrices ? (
-                          <div className="font-mono font-black text-sm text-slate-900">
+                          <div className="font-mono font-black text-sm text-slate-900 dark:text-slate-100">
                             {toPersianDigits(formatPrice(inv.finalTotal, ''))}{' '}
-                            <span className="text-[10px] font-normal text-slate-500">{currencyLabel}</span>
+                            <span className="text-[10px] font-normal text-slate-500 dark:text-slate-400">{currencyLabel}</span>
                           </div>
                         ) : (
                           <div className="text-[11px] font-bold text-slate-400">مبلغ محرمانه</div>
@@ -1270,10 +1270,10 @@ export const PurchaseInvoiceManager: React.FC<PurchaseInvoiceManagerProps> = ({
                           <span
                             className={`inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold border ${
                               isPaid
-                                ? 'bg-emerald-50 text-emerald-800 border-emerald-200'
+                                ? 'bg-emerald-50 dark:bg-emerald-950/50 text-emerald-800 dark:text-emerald-300 border-emerald-200 dark:border-emerald-800/70'
                                 : isPartial
-                                ? 'bg-amber-50 text-amber-800 border-amber-200'
-                                : 'bg-rose-50 text-rose-800 border-rose-200'
+                                ? 'bg-amber-50 dark:bg-amber-950/50 text-amber-800 dark:text-amber-300 border-amber-200 dark:border-amber-800/70'
+                                : 'bg-rose-50 dark:bg-rose-950/50 text-rose-800 dark:text-rose-300 border-rose-200 dark:border-rose-800/70'
                             }`}
                           >
                             {isPaid ? 'تسویه شده' : isPartial ? 'بیعانه / بخشی' : 'نسیه / پرداخت‌نشده'}
@@ -1281,18 +1281,18 @@ export const PurchaseInvoiceManager: React.FC<PurchaseInvoiceManagerProps> = ({
                           {canViewBuyPrices && (
                             remainingDebt > 0 ? (
                               <>
-                                <span className="text-[10px] font-mono tabular-nums font-bold text-rose-700 bg-rose-50 px-1.5 py-0.5 rounded-md border border-rose-200">
+                                <span className="text-[10px] font-mono tabular-nums font-bold text-rose-700 dark:text-rose-300 bg-rose-50 dark:bg-rose-950/50 px-1.5 py-0.5 rounded-md border border-rose-200 dark:border-rose-800/70">
                                   مانده بدهی: {toPersianDigits(formatPrice(remainingDebt, ''))} {currencyLabel}
                                 </span>
                                 {debtInfo.effectivePaid > 0 && (
-                                  <span className="text-[9.5px] font-mono tabular-nums text-slate-500">
+                                  <span className="text-[9.5px] font-mono tabular-nums text-slate-500 dark:text-slate-400">
                                     {debtInfo.settledViaLedger ? 'پرداختی و تهاتر: ' : 'پرداختی: '}
                                     {toPersianDigits(formatPrice(debtInfo.effectivePaid, ''))} {currencyLabel}
                                   </span>
                                 )}
                               </>
                             ) : (
-                              <span className="text-[10px] font-bold text-emerald-700">
+                              <span className="text-[10px] font-bold text-emerald-700 dark:text-emerald-300">
                                 {debtInfo.settledViaLedger ? 'تسویه (با احتساب حساب طرف‌حساب)' : `مانده بدهی: ۰ ${currencyLabel}`}
                               </span>
                             )
@@ -1303,14 +1303,14 @@ export const PurchaseInvoiceManager: React.FC<PurchaseInvoiceManagerProps> = ({
 
                     {/* Bottom Action Bar (Touch-Friendly Buttons) */}
                     <div
-                      className="flex items-center justify-between gap-1.5 pt-2 border-t border-slate-100"
+                      className="flex items-center justify-between gap-1.5 pt-2 border-t border-slate-100 dark:border-slate-800"
                       onClick={(e) => e.stopPropagation()}
                     >
                       <div className="flex items-center gap-1.5 flex-wrap">
                         <button
                           type="button"
                           onClick={() => setViewingPurchaseInvoice(inv)}
-                          className="h-8 px-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-[11px] font-bold flex items-center gap-1 cursor-pointer"
+                          className="h-8 px-3 rounded-xl bg-slate-900 dark:bg-slate-800 hover:bg-slate-800 text-white text-[11px] font-bold flex items-center gap-1 cursor-pointer"
                         >
                           <Eye className="w-3.5 h-3.5" />
                           <span>مشاهده و چاپ</span>
@@ -1322,8 +1322,8 @@ export const PurchaseInvoiceManager: React.FC<PurchaseInvoiceManagerProps> = ({
                             onClick={() => handleOpenSettleModal(inv)}
                             className={`h-8 px-2.5 rounded-xl border text-[11px] font-bold flex items-center gap-1 cursor-pointer ${
                               isPaid
-                                ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
-                                : 'bg-amber-50 text-amber-800 border-amber-200'
+                                ? 'bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-300 border-emerald-200 dark:border-emerald-800/70'
+                                : 'bg-amber-50 dark:bg-amber-950/50 text-amber-800 dark:text-amber-300 border-amber-200 dark:border-amber-800/70'
                             }`}
                             title="ثبت پرداخت / تسویه هزینه"
                           >
@@ -1336,7 +1336,7 @@ export const PurchaseInvoiceManager: React.FC<PurchaseInvoiceManagerProps> = ({
                           <button
                             type="button"
                             onClick={() => onNavigateToWarehouseReceipt(inv.inboundReceiptId!)}
-                            className="h-8 px-2.5 rounded-xl bg-emerald-50 text-emerald-700 border border-emerald-200 text-[11px] font-bold flex items-center gap-1 cursor-pointer"
+                            className="h-8 px-2.5 rounded-xl bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800/70 text-[11px] font-bold flex items-center gap-1 cursor-pointer"
                             title="مشاهده حواله ورود انبار"
                           >
                             <PackageCheck className="w-3.5 h-3.5" />
@@ -1350,7 +1350,7 @@ export const PurchaseInvoiceManager: React.FC<PurchaseInvoiceManagerProps> = ({
                           <button
                             type="button"
                             onClick={() => setEditingPurchaseInvoice(inv)}
-                            className="w-8 h-8 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 flex items-center justify-center cursor-pointer"
+                            className="w-8 h-8 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 flex items-center justify-center cursor-pointer"
                             title="ویرایش فاکتور خرید"
                           >
                             <Edit3 className="w-3.5 h-3.5" />
@@ -1361,7 +1361,7 @@ export const PurchaseInvoiceManager: React.FC<PurchaseInvoiceManagerProps> = ({
                           <button
                             type="button"
                             onClick={() => setInvoiceToDelete(inv)}
-                            className="w-8 h-8 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-600 flex items-center justify-center cursor-pointer"
+                            className="w-8 h-8 rounded-xl bg-rose-50 dark:bg-rose-950/50 hover:bg-rose-100 dark:hover:bg-rose-900/60 text-rose-600 dark:text-rose-400 flex items-center justify-center cursor-pointer"
                             title="حذف فاکتور خرید"
                           >
                             <Trash2 className="w-3.5 h-3.5" />
@@ -1378,7 +1378,7 @@ export const PurchaseInvoiceManager: React.FC<PurchaseInvoiceManagerProps> = ({
             <div className="hidden md:block overflow-x-auto">
               <table className="w-full text-right border-collapse text-xs">
                 <thead>
-                  <tr className="bg-slate-100/80 text-slate-700 border-b border-slate-200 select-none text-[11px]">
+                  <tr className="bg-slate-100/80 dark:bg-slate-800/80 text-slate-700 dark:text-slate-200 border-b border-slate-200 dark:border-slate-700/80 select-none text-[11px]">
                     <th className="py-2.5 px-2.5 font-bold text-center w-10">#</th>
                     <th className="py-2.5 px-3 font-bold w-36">
                       <div className="flex items-center gap-1.5">
@@ -1427,7 +1427,7 @@ export const PurchaseInvoiceManager: React.FC<PurchaseInvoiceManagerProps> = ({
                     </th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-100">
+                <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
                   {filteredInvoices.map((inv, index) => {
                     const hasDiscrepancy = inv.status === 'has_discrepancy';
                     const isPending = inv.status === 'pending_receipt';
@@ -1447,7 +1447,7 @@ export const PurchaseInvoiceManager: React.FC<PurchaseInvoiceManagerProps> = ({
                         key={inv.id}
                         onClick={() => setViewingPurchaseInvoice(inv)}
                         className={`${
-                          index % 2 === 1 ? 'bg-slate-50/50' : 'bg-white'
+                          index % 2 === 1 ? 'bg-slate-50/50 dark:bg-slate-800/40' : 'bg-white dark:bg-slate-900'
                         } hover:bg-emerald-50/30 transition-colors cursor-pointer group`}
                       >
                         {/* Index */}
@@ -1458,29 +1458,29 @@ export const PurchaseInvoiceManager: React.FC<PurchaseInvoiceManagerProps> = ({
                         {/* Invoice Number + Type Icon Badge */}
                         <td className="py-2.5 px-3 whitespace-nowrap">
                           <div className="flex items-center gap-1.5">
-                            <span className="font-mono font-black text-slate-900 bg-slate-100 group-hover:bg-white px-2 py-0.5 rounded-lg border border-slate-200 text-xs">
+                            <span className="font-mono font-black text-slate-900 dark:text-slate-100 bg-slate-100 dark:bg-slate-800 group-hover:bg-white px-2 py-0.5 rounded-lg border border-slate-200 dark:border-slate-700/80 text-xs">
                               {toPersianDigits(inv.invoiceNumber)}
                             </span>
                             {isServiceOnly ? (
                               <span
-                                className="w-6 h-6 rounded-lg bg-violet-100 text-violet-800 border border-violet-200 flex items-center justify-center shrink-0"
+                                className="w-6 h-6 rounded-lg bg-violet-100 dark:bg-violet-950/70 text-violet-800 dark:text-violet-300 border border-violet-200 dark:border-violet-800/70 flex items-center justify-center shrink-0"
                                 title="خرید خدمات و هزینه (بی‌نیاز از انبار)"
                               >
                                 <Wrench className="w-3 h-3" />
                               </span>
                             ) : hasServices ? (
                               <span
-                                className="w-6 h-6 rounded-lg bg-amber-100 text-amber-800 border border-amber-200 flex items-center justify-center shrink-0"
+                                className="w-6 h-6 rounded-lg bg-amber-100 dark:bg-amber-950/70 text-amber-800 dark:text-amber-300 border border-amber-200 dark:border-amber-800/70 flex items-center justify-center shrink-0"
                                 title="خرید ترکیبی کالا و خدمات"
                               >
-                                <Wrench className="w-3 h-3 text-amber-700" />
+                                <Wrench className="w-3 h-3 text-amber-700 dark:text-amber-300" />
                               </span>
                             ) : (
                               <span
-                                className="w-6 h-6 rounded-lg bg-emerald-100 text-emerald-800 border border-emerald-200 flex items-center justify-center shrink-0"
+                                className="w-6 h-6 rounded-lg bg-emerald-100 dark:bg-emerald-950/70 text-emerald-800 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800/70 flex items-center justify-center shrink-0"
                                 title="خرید کالا (ورود به انبار)"
                               >
-                                <ShoppingBag className="w-3 h-3 text-emerald-700" />
+                                <ShoppingBag className="w-3 h-3 text-emerald-700 dark:text-emerald-300" />
                               </span>
                             )}
                           </div>
@@ -1489,7 +1489,7 @@ export const PurchaseInvoiceManager: React.FC<PurchaseInvoiceManagerProps> = ({
                         {/* Supplier / Service Provider + Creator Subtitle */}
                         <td className="py-2.5 px-3 min-w-[180px]">
                           <div className="min-w-0">
-                            <div className="font-black text-slate-900 truncate max-w-[220px]" title={inv.supplierName}>
+                            <div className="font-black text-slate-900 dark:text-slate-100 truncate max-w-[220px]" title={inv.supplierName}>
                               {inv.supplierName || 'تامین‌کننده ثبت‌نشده'}
                             </div>
                             <div
@@ -1503,14 +1503,14 @@ export const PurchaseInvoiceManager: React.FC<PurchaseInvoiceManagerProps> = ({
                         </td>
 
                         {/* Date */}
-                        <td className="py-2.5 px-3 text-center font-mono text-slate-600 whitespace-nowrap text-xs">
+                        <td className="py-2.5 px-3 text-center font-mono text-slate-600 dark:text-slate-300 whitespace-nowrap text-xs">
                           {toPersianDigits(inv.date)}
                         </td>
 
                         {/* Items Count Badge */}
                         <td className="py-2.5 px-2 text-center whitespace-nowrap">
                           <span
-                            className="inline-flex items-center justify-center gap-1 font-mono font-bold text-slate-700 bg-slate-100 px-2 py-0.5 rounded-lg border border-slate-200 text-[11px] cursor-help"
+                            className="inline-flex items-center justify-center gap-1 font-mono font-bold text-slate-700 dark:text-slate-200 bg-slate-100 dark:bg-slate-800 px-2 py-0.5 rounded-lg border border-slate-200 dark:border-slate-700/80 text-[11px] cursor-help"
                             title={itemsTooltip}
                           >
                             <Package className="w-3 h-3 text-slate-400" />
@@ -1522,7 +1522,7 @@ export const PurchaseInvoiceManager: React.FC<PurchaseInvoiceManagerProps> = ({
                         <td className="py-2.5 px-3 text-left whitespace-nowrap">
                           <div className="flex items-center justify-end gap-2">
                             {canViewBuyPrices ? (
-                              <span className="font-black font-mono text-slate-900 text-xs">
+                              <span className="font-black font-mono text-slate-900 dark:text-slate-100 text-xs">
                                 {toPersianDigits(formatPrice(inv.finalTotal, ''))}{' '}
                                 <span className="text-[10px] font-normal text-slate-400">{currencyLabel}</span>
                               </span>
@@ -1542,10 +1542,10 @@ export const PurchaseInvoiceManager: React.FC<PurchaseInvoiceManagerProps> = ({
                                 canSettlePurchase ? 'hover:scale-110 cursor-pointer shadow-2xs' : 'cursor-default'
                               } ${
                                 isPaid
-                                  ? 'bg-emerald-100 text-emerald-800 border-emerald-300'
+                                  ? 'bg-emerald-100 dark:bg-emerald-950/70 text-emerald-800 dark:text-emerald-300 border-emerald-300 dark:border-emerald-700/80'
                                   : isPartial
-                                  ? 'bg-amber-100 text-amber-800 border-amber-300'
-                                  : 'bg-rose-100 text-rose-800 border-rose-300'
+                                  ? 'bg-amber-100 dark:bg-amber-950/70 text-amber-800 dark:text-amber-300 border-amber-300 dark:border-amber-700/80'
+                                  : 'bg-rose-100 dark:bg-rose-950/70 text-rose-800 dark:text-rose-300 border-rose-300 dark:border-rose-700/80'
                               }`}
                               title={
                                 !canViewBuyPrices
@@ -1598,8 +1598,8 @@ export const PurchaseInvoiceManager: React.FC<PurchaseInvoiceManagerProps> = ({
                                 }
                                 className={`inline-flex items-center gap-1 font-mono tabular-nums font-black text-xs px-2 py-0.5 rounded-lg border transition-colors ${
                                   isPartial
-                                    ? 'bg-amber-50 text-amber-800 border-amber-200 hover:bg-amber-100'
-                                    : 'bg-rose-50 text-rose-700 border-rose-200 hover:bg-rose-100'
+                                    ? 'bg-amber-50 dark:bg-amber-950/50 text-amber-800 dark:text-amber-300 border-amber-200 dark:border-amber-800/70 hover:bg-amber-100 dark:hover:bg-amber-900/60'
+                                    : 'bg-rose-50 dark:bg-rose-950/50 text-rose-700 dark:text-rose-300 border-rose-200 dark:border-rose-800/70 hover:bg-rose-100 dark:hover:bg-rose-900/60'
                                 } ${canSettlePurchase ? 'cursor-pointer' : 'cursor-default'}`}
                               >
                                 <span>{toPersianDigits(formatPrice(remainingDebt, ''))}</span>
@@ -1618,7 +1618,7 @@ export const PurchaseInvoiceManager: React.FC<PurchaseInvoiceManagerProps> = ({
                           ) : (
                             <div className="flex flex-col items-end">
                               <span
-                                className="inline-flex items-center gap-1 text-[11px] font-bold text-emerald-700 bg-emerald-50 border border-emerald-200/80 px-2 py-0.5 rounded-lg"
+                                className="inline-flex items-center gap-1 text-[11px] font-bold text-emerald-700 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200/80 dark:border-emerald-800/70 px-2 py-0.5 rounded-lg"
                                 title={
                                   debtInfo.settledViaLedger
                                     ? `بدهی این فاکتور با احتساب مبالغ پرداخت‌شده و دریافت‌شده طرف‌حساب (${toPersianDigits(formatPrice(debtInfo.ledgerAllocated, ''))} ${currencyLabel} از گردش حساب) تسویه شده است`
@@ -1641,28 +1641,28 @@ export const PurchaseInvoiceManager: React.FC<PurchaseInvoiceManagerProps> = ({
                         <td className="py-2.5 px-2 text-center whitespace-nowrap">
                           {isServiceOnly ? (
                             <span
-                              className="inline-flex items-center justify-center w-7 h-7 rounded-lg bg-violet-50 text-violet-700 border border-violet-200"
+                              className="inline-flex items-center justify-center w-7 h-7 rounded-lg bg-violet-50 dark:bg-violet-950/50 text-violet-700 dark:text-violet-300 border border-violet-200 dark:border-violet-800/70"
                               title="خرید خدمات و هزینه (بی‌نیاز از انبار)"
                             >
                               <Wrench className="w-3.5 h-3.5" />
                             </span>
                           ) : isPending ? (
                             <span
-                              className="inline-flex items-center justify-center w-7 h-7 rounded-lg bg-blue-50 text-blue-700 border border-blue-200"
+                              className="inline-flex items-center justify-center w-7 h-7 rounded-lg bg-blue-50 dark:bg-blue-950/50 text-blue-700 dark:text-blue-300 border border-blue-200 dark:border-blue-800/70"
                               title="در انتظار ورود به انبار و تایید اقلام"
                             >
                               <Clock className="w-3.5 h-3.5" />
                             </span>
                           ) : hasDiscrepancy ? (
                             <span
-                              className="inline-flex items-center justify-center w-7 h-7 rounded-lg bg-amber-50 text-amber-700 border border-amber-300"
+                              className="inline-flex items-center justify-center w-7 h-7 rounded-lg bg-amber-50 dark:bg-amber-950/50 text-amber-700 dark:text-amber-300 border border-amber-300 dark:border-amber-700/80"
                               title="دارای مغایرت در تحویل کالا به انبار"
                             >
                               <AlertTriangle className="w-3.5 h-3.5" />
                             </span>
                           ) : (
                             <span
-                              className="inline-flex items-center justify-center w-7 h-7 rounded-lg bg-emerald-50 text-emerald-700 border border-emerald-200"
+                              className="inline-flex items-center justify-center w-7 h-7 rounded-lg bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800/70"
                               title="تحویل کامل و تایید انبار"
                             >
                               <CheckCircle2 className="w-3.5 h-3.5" />
@@ -1679,8 +1679,8 @@ export const PurchaseInvoiceManager: React.FC<PurchaseInvoiceManagerProps> = ({
                                 onClick={() => handleOpenSettleModal(inv)}
                                 className={`w-8 h-8 rounded-xl border flex items-center justify-center transition-all cursor-pointer ${
                                   isPaid
-                                    ? 'bg-slate-50 hover:bg-emerald-50 text-slate-600 hover:text-emerald-700 border-slate-200'
-                                    : 'bg-amber-50 hover:bg-amber-100 text-amber-800 border-amber-200'
+                                    ? 'bg-slate-50 dark:bg-slate-800/70 hover:bg-emerald-50 dark:hover:bg-emerald-950/60 text-slate-600 dark:text-slate-300 hover:text-emerald-700 dark:hover:text-emerald-300 border-slate-200 dark:border-slate-700/80'
+                                    : 'bg-amber-50 dark:bg-amber-950/50 hover:bg-amber-100 dark:hover:bg-amber-900/60 text-amber-800 dark:text-amber-300 border-amber-200 dark:border-amber-800/70'
                                 }`}
                                 title={isPaid ? 'مشاهده و ویرایش تسویه فاکتور' : 'ثبت پرداخت وجه و تسویه'}
                               >
@@ -1692,7 +1692,7 @@ export const PurchaseInvoiceManager: React.FC<PurchaseInvoiceManagerProps> = ({
                               <button
                                 type="button"
                                 onClick={() => onNavigateToWarehouseReceipt(inv.inboundReceiptId!)}
-                                className="w-8 h-8 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 flex items-center justify-center transition-all cursor-pointer"
+                                className="w-8 h-8 rounded-xl bg-emerald-50 dark:bg-emerald-950/50 hover:bg-emerald-100 dark:hover:bg-emerald-900/60 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800/70 flex items-center justify-center transition-all cursor-pointer"
                                 title="مشاهده حواله ورود در انبار"
                               >
                                 <PackageCheck className="w-3.5 h-3.5" />
@@ -1702,7 +1702,7 @@ export const PurchaseInvoiceManager: React.FC<PurchaseInvoiceManagerProps> = ({
                             <button
                               type="button"
                               onClick={() => setViewingPurchaseInvoice(inv)}
-                              className="w-8 h-8 rounded-xl bg-slate-900 hover:bg-slate-800 text-white flex items-center justify-center transition-all cursor-pointer shadow-2xs"
+                              className="w-8 h-8 rounded-xl bg-slate-900 dark:bg-slate-800 hover:bg-slate-800 text-white flex items-center justify-center transition-all cursor-pointer shadow-2xs"
                               title="مشاهده و چاپ فاکتور خرید"
                             >
                               <Eye className="w-3.5 h-3.5" />
@@ -1712,7 +1712,7 @@ export const PurchaseInvoiceManager: React.FC<PurchaseInvoiceManagerProps> = ({
                               <button
                                 type="button"
                                 onClick={() => setEditingPurchaseInvoice(inv)}
-                                className="w-8 h-8 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 hover:text-emerald-700 border border-slate-200 flex items-center justify-center transition-all cursor-pointer"
+                                className="w-8 h-8 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 hover:text-emerald-700 dark:hover:text-emerald-300 border border-slate-200 dark:border-slate-700/80 flex items-center justify-center transition-all cursor-pointer"
                                 title="ویرایش فاکتور خرید"
                               >
                                 <Edit3 className="w-3.5 h-3.5" />
@@ -1723,7 +1723,7 @@ export const PurchaseInvoiceManager: React.FC<PurchaseInvoiceManagerProps> = ({
                               <button
                                 type="button"
                                 onClick={() => setInvoiceToDelete(inv)}
-                                className="w-8 h-8 rounded-xl bg-slate-100 hover:bg-rose-50 text-slate-400 hover:text-rose-600 border border-slate-200 flex items-center justify-center transition-all cursor-pointer"
+                                className="w-8 h-8 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-rose-50 dark:hover:bg-rose-950/60 text-slate-400 hover:text-rose-600 border border-slate-200 dark:border-slate-700/80 flex items-center justify-center transition-all cursor-pointer"
                                 title="حذف فاکتور خرید"
                               >
                                 <Trash2 className="w-3.5 h-3.5" />
@@ -1736,15 +1736,15 @@ export const PurchaseInvoiceManager: React.FC<PurchaseInvoiceManagerProps> = ({
                   })}
                 </tbody>
                 <tfoot>
-                  <tr className="bg-slate-50 border-t border-slate-200 text-xs font-bold text-slate-700">
+                  <tr className="bg-slate-50 dark:bg-slate-800/70 border-t border-slate-200 dark:border-slate-700/80 text-xs font-bold text-slate-700 dark:text-slate-200">
                     <td colSpan={5} className="py-2.5 px-3 text-right">
                       جمع کل ({toPersianDigits(filteredInvoices.length)} فاکتور نمایش‌داده‌شده)
                     </td>
-                    <td className="py-2.5 px-3 text-left whitespace-nowrap font-mono tabular-nums font-black text-slate-900">
+                    <td className="py-2.5 px-3 text-left whitespace-nowrap font-mono tabular-nums font-black text-slate-900 dark:text-slate-100">
                       {canViewBuyPrices ? (
                         <>
                           {toPersianDigits(formatPrice(totalFilteredAmount, ''))}{' '}
-                          <span className="text-[10px] font-normal text-slate-500">{currencyLabel}</span>
+                          <span className="text-[10px] font-normal text-slate-500 dark:text-slate-400">{currencyLabel}</span>
                         </>
                       ) : (
                         <span className="text-slate-400">—</span>
@@ -1753,10 +1753,10 @@ export const PurchaseInvoiceManager: React.FC<PurchaseInvoiceManagerProps> = ({
                     <td className="py-2.5 px-3 text-left whitespace-nowrap font-mono tabular-nums font-black">
                       {canViewBuyPrices ? (
                         <>
-                          <span className={totalFilteredRemainingDebt > 0 ? 'text-rose-700' : 'text-emerald-700'}>
+                          <span className={totalFilteredRemainingDebt > 0 ? 'text-rose-700 dark:text-rose-300' : 'text-emerald-700 dark:text-emerald-300'}>
                             {toPersianDigits(formatPrice(totalFilteredRemainingDebt, ''))}
                           </span>{' '}
-                          <span className="text-[10px] font-normal text-slate-500">{currencyLabel}</span>
+                          <span className="text-[10px] font-normal text-slate-500 dark:text-slate-400">{currencyLabel}</span>
                         </>
                       ) : (
                         <span className="text-slate-400">—</span>
@@ -1795,17 +1795,17 @@ export const PurchaseInvoiceManager: React.FC<PurchaseInvoiceManagerProps> = ({
       {/* Quick Payment / Service Cost Settlement Modal */}
       {settlingInvoice && (
         <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4">
-          <div className="bg-white rounded-t-3xl sm:rounded-3xl max-w-md w-full p-4 sm:p-5 max-h-[92vh] overflow-y-auto shadow-2xl border border-slate-200 animate-in slide-in-from-bottom-4 sm:zoom-in-95 duration-150">
-            <div className="flex items-center justify-between border-b border-slate-200 pb-3 mb-3.5">
+          <div className="bg-white dark:bg-slate-900 rounded-t-3xl sm:rounded-3xl max-w-md w-full p-4 sm:p-5 max-h-[92vh] overflow-y-auto shadow-2xl border border-slate-200 dark:border-slate-700/80 animate-in slide-in-from-bottom-4 sm:zoom-in-95 duration-150">
+            <div className="flex items-center justify-between border-b border-slate-200 dark:border-slate-700/80 pb-3 mb-3.5">
               <div className="flex items-center gap-2.5 min-w-0">
-                <div className="w-9 h-9 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center shrink-0">
+                <div className="w-9 h-9 rounded-xl bg-amber-100 dark:bg-amber-950/70 text-amber-700 dark:text-amber-300 flex items-center justify-center shrink-0">
                   <CreditCard className="w-5 h-5" />
                 </div>
                 <div className="min-w-0">
-                  <h3 className="font-black text-slate-900 text-xs sm:text-sm truncate">
+                  <h3 className="font-black text-slate-900 dark:text-slate-100 text-xs sm:text-sm truncate">
                     ثبت پرداخت و تسویه فاکتور {toPersianDigits(settlingInvoice.invoiceNumber)}
                   </h3>
-                  <p className="text-[11px] text-slate-500 truncate">
+                  <p className="text-[11px] text-slate-500 dark:text-slate-400 truncate">
                     {settlingInvoice.supplierName}{canViewBuyPrices ? ` • مبلغ کل: ${toPersianDigits(formatPrice(settlingInvoice.finalTotal, ''))} ${currencyLabel}` : ''}
                   </p>
                 </div>
@@ -1813,7 +1813,7 @@ export const PurchaseInvoiceManager: React.FC<PurchaseInvoiceManagerProps> = ({
               <button
                 type="button"
                 onClick={() => setSettlingInvoice(null)}
-                className="p-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 cursor-pointer shrink-0"
+                className="p-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 cursor-pointer shrink-0"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -1825,11 +1825,11 @@ export const PurchaseInvoiceManager: React.FC<PurchaseInvoiceManagerProps> = ({
               return (
                 <>
                   {settleDebtInfo.ledgerAllocated > 0 && (
-                    <div className="mb-3 p-2.5 rounded-xl bg-indigo-50/80 border border-indigo-200 text-[11px] text-indigo-900 space-y-1">
+                    <div className="mb-3 p-2.5 rounded-xl bg-indigo-50/80 dark:bg-indigo-950/50 border border-indigo-200 dark:border-indigo-800/70 text-[11px] text-indigo-900 dark:text-indigo-200 space-y-1">
                       <div className="font-bold">
                         مبلغ {toPersianDigits(formatPrice(settleDebtInfo.ledgerAllocated, ''))} {currencyLabel} از مانده این فاکتور از طریق پرداختی‌ها/دریافتی‌های ثبت‌شده در حساب «{settlingInvoice.supplierName}» پوشش داده شده است.
                       </div>
-                      <div className="text-[10.5px] text-indigo-700">
+                      <div className="text-[10.5px] text-indigo-700 dark:text-indigo-300">
                         مانده بدهی فعلی فاکتور: <strong className="font-mono">{toPersianDigits(formatPrice(settleDebtInfo.remainingDebt, ''))}</strong> {currencyLabel}
                       </div>
                     </div>
@@ -1837,7 +1837,7 @@ export const PurchaseInvoiceManager: React.FC<PurchaseInvoiceManagerProps> = ({
 
                   <form onSubmit={handleSaveQuickSettlement} className="space-y-3.5 text-xs">
                     <div>
-                      <label className="block font-bold text-slate-700 mb-1.5">وضعیت پرداخت هزینه / فاکتور:</label>
+                      <label className="block font-bold text-slate-700 dark:text-slate-200 mb-1.5">وضعیت پرداخت هزینه / فاکتور:</label>
                       <div className="grid grid-cols-3 gap-1.5 sm:gap-2">
                         <button
                           type="button"
@@ -1848,7 +1848,7 @@ export const PurchaseInvoiceManager: React.FC<PurchaseInvoiceManagerProps> = ({
                           className={`py-2 px-1.5 rounded-xl font-bold border text-center cursor-pointer transition-all ${
                             settleStatus === 'paid'
                               ? 'bg-emerald-600 text-white border-emerald-600 shadow-xs'
-                              : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100'
+                              : 'bg-slate-50 dark:bg-slate-800/70 text-slate-700 dark:text-slate-200 border-slate-200 dark:border-slate-700/80 hover:bg-slate-100 dark:hover:bg-slate-800'
                           }`}
                         >
                           تسویه کامل
@@ -1859,7 +1859,7 @@ export const PurchaseInvoiceManager: React.FC<PurchaseInvoiceManagerProps> = ({
                           className={`py-2 px-1.5 rounded-xl font-bold border text-center cursor-pointer transition-all ${
                             settleStatus === 'partial'
                               ? 'bg-amber-600 text-white border-amber-600 shadow-xs'
-                              : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100'
+                              : 'bg-slate-50 dark:bg-slate-800/70 text-slate-700 dark:text-slate-200 border-slate-200 dark:border-slate-700/80 hover:bg-slate-100 dark:hover:bg-slate-800'
                           }`}
                         >
                           پرداخت بخشی
@@ -1873,7 +1873,7 @@ export const PurchaseInvoiceManager: React.FC<PurchaseInvoiceManagerProps> = ({
                           className={`py-2 px-1.5 rounded-xl font-bold border text-center cursor-pointer transition-all ${
                             settleStatus === 'unpaid'
                               ? 'bg-rose-600 text-white border-rose-600 shadow-xs'
-                              : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100'
+                              : 'bg-slate-50 dark:bg-slate-800/70 text-slate-700 dark:text-slate-200 border-slate-200 dark:border-slate-700/80 hover:bg-slate-100 dark:hover:bg-slate-800'
                           }`}
                         >
                           نسیه (دفتری)
@@ -1885,11 +1885,11 @@ export const PurchaseInvoiceManager: React.FC<PurchaseInvoiceManagerProps> = ({
                       <>
                         <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                           <div>
-                            <label className="block font-bold text-slate-700 mb-1">روش پرداخت وجه:</label>
+                            <label className="block font-bold text-slate-700 dark:text-slate-200 mb-1">روش پرداخت وجه:</label>
                             <select
                               value={settleMethod}
                               onChange={(e) => setSettleMethod(e.target.value as PaymentMethod)}
-                              className="w-full h-10 sm:h-9 px-2.5 rounded-xl border border-slate-300 bg-white font-bold text-slate-800 focus:outline-none focus:border-emerald-500"
+                              className="w-full h-10 sm:h-9 px-2.5 rounded-xl border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 font-bold text-slate-800 dark:text-slate-100 focus:outline-none focus:border-emerald-500"
                             >
                               {Object.entries(PAYMENT_METHOD_LABELS)
                                 .filter(([k]) => k !== 'credit')
@@ -1902,20 +1902,20 @@ export const PurchaseInvoiceManager: React.FC<PurchaseInvoiceManagerProps> = ({
                           </div>
 
                           <div>
-                            <label className="block font-bold text-slate-700 mb-1">مبلغ پرداختی ({currencyLabel}):</label>
+                            <label className="block font-bold text-slate-700 dark:text-slate-200 mb-1">مبلغ پرداختی ({currencyLabel}):</label>
                             <NumericInput
                               value={settleStatus === 'paid' ? targetDirectFull : settlePaidAmount}
                               disabled={settleStatus === 'paid'}
                               onChange={(val) => setSettlePaidAmount(val)}
-                              className="w-full h-10 sm:h-9 px-3 rounded-xl border border-slate-300 bg-white font-mono font-bold text-emerald-700 text-left disabled:bg-slate-100"
+                              className="w-full h-10 sm:h-9 px-3 rounded-xl border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 font-mono font-bold text-emerald-700 dark:text-emerald-300 text-left disabled:bg-slate-100"
                             />
                           </div>
                         </div>
 
                         {settleStatus === 'partial' && (
-                          <div className="flex items-center justify-between px-3 py-2 rounded-xl bg-rose-50 border border-rose-200 text-[11px]">
-                            <span className="font-bold text-rose-800">مانده بدهی پس از این پرداخت:</span>
-                            <span className="font-mono font-black text-rose-700">
+                          <div className="flex items-center justify-between px-3 py-2 rounded-xl bg-rose-50 dark:bg-rose-950/50 border border-rose-200 dark:border-rose-800/70 text-[11px]">
+                            <span className="font-bold text-rose-800 dark:text-rose-300">مانده بدهی پس از این پرداخت:</span>
+                            <span className="font-mono font-black text-rose-700 dark:text-rose-300">
                               {toPersianDigits(
                                 formatPrice(
                                   Math.max(0, settlingInvoice.finalTotal - settleDebtInfo.ledgerAllocated - settlePaidAmount),
@@ -1928,48 +1928,48 @@ export const PurchaseInvoiceManager: React.FC<PurchaseInvoiceManagerProps> = ({
                         )}
 
                   {settleMethod === 'cheque' && (
-                    <div className="grid grid-cols-2 gap-2 p-2.5 bg-amber-50/70 rounded-xl border border-amber-200">
+                    <div className="grid grid-cols-2 gap-2 p-2.5 bg-amber-50/70 dark:bg-amber-950/45 rounded-xl border border-amber-200 dark:border-amber-800/70">
                       <div>
-                        <label className="block text-[11px] font-bold text-amber-900 mb-1">شماره چک:</label>
+                        <label className="block text-[11px] font-bold text-amber-900 dark:text-amber-200 mb-1">شماره چک:</label>
                         <input
                           type="text"
                           value={settleChequeNumber}
                           onChange={(e) => setSettleChequeNumber(e.target.value)}
                           placeholder="شماره صیادی/چک..."
-                          className="w-full h-9 sm:h-8 px-2.5 rounded-lg border border-amber-300 bg-white text-xs font-mono"
+                          className="w-full h-9 sm:h-8 px-2.5 rounded-lg border border-amber-300 dark:border-amber-700/80 bg-white dark:bg-slate-900 text-xs font-mono"
                         />
                       </div>
                       <div>
-                        <label className="block text-[11px] font-bold text-amber-900 mb-1">تاریخ سررسید:</label>
+                        <label className="block text-[11px] font-bold text-amber-900 dark:text-amber-200 mb-1">تاریخ سررسید:</label>
                         <input
                           type="text"
                           value={settleChequeDueDate}
                           onChange={(e) => setSettleChequeDueDate(e.target.value)}
                           placeholder="1404/02/15"
-                          className="w-full h-9 sm:h-8 px-2.5 rounded-lg border border-amber-300 bg-white text-xs font-mono text-center"
+                          className="w-full h-9 sm:h-8 px-2.5 rounded-lg border border-amber-300 dark:border-amber-700/80 bg-white dark:bg-slate-900 text-xs font-mono text-center"
                         />
                       </div>
                     </div>
                   )}
 
                   <div>
-                    <label className="block font-bold text-slate-700 mb-1">شماره پیگیری / شرح پرداخت هزینه:</label>
+                    <label className="block font-bold text-slate-700 dark:text-slate-200 mb-1">شماره پیگیری / شرح پرداخت هزینه:</label>
                     <input
                       type="text"
                       value={settleTrackingDesc}
                       onChange={(e) => setSettleTrackingDesc(e.target.value)}
                       placeholder="شماره فیش، کارت به کارت، شبا یا توضیحات پرداخت..."
-                      className="w-full h-10 sm:h-9 px-3 rounded-xl border border-slate-300 bg-white text-xs focus:outline-none focus:border-emerald-500"
+                      className="w-full h-10 sm:h-9 px-3 rounded-xl border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 text-xs focus:outline-none focus:border-emerald-500"
                     />
                   </div>
                 </>
               )}
 
-              <div className="flex items-center gap-2 pt-2 border-t border-slate-200">
+              <div className="flex items-center gap-2 pt-2 border-t border-slate-200 dark:border-slate-700/80">
                 <button
                   type="button"
                   onClick={() => setSettlingInvoice(null)}
-                  className="flex-1 py-2.5 rounded-xl border border-slate-300 text-slate-700 font-bold hover:bg-slate-50 cursor-pointer"
+                  className="flex-1 py-2.5 rounded-xl border border-slate-300 dark:border-slate-600 text-slate-700 dark:text-slate-200 font-bold hover:bg-slate-50 dark:hover:bg-slate-800/70 cursor-pointer"
                 >
                   انصراف
                 </button>
@@ -2016,21 +2016,21 @@ export const PurchaseInvoiceManager: React.FC<PurchaseInvoiceManagerProps> = ({
       {/* Delete Confirmation Modal */}
       {invoiceToDelete && (
         <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-white rounded-2xl max-w-sm w-full p-5 shadow-2xl border border-slate-200">
-            <div className="w-12 h-12 rounded-2xl bg-rose-100 text-rose-600 flex items-center justify-center mx-auto mb-3">
+          <div className="bg-white dark:bg-slate-900 rounded-2xl max-w-sm w-full p-5 shadow-2xl border border-slate-200 dark:border-slate-700/80">
+            <div className="w-12 h-12 rounded-2xl bg-rose-100 dark:bg-rose-950/70 text-rose-600 dark:text-rose-400 flex items-center justify-center mx-auto mb-3">
               <Trash2 className="w-6 h-6" />
             </div>
-            <h3 className="font-bold text-center text-slate-900 text-sm">
+            <h3 className="font-bold text-center text-slate-900 dark:text-slate-100 text-sm">
               حذف فاکتور خرید {toPersianDigits(invoiceToDelete.invoiceNumber)}
             </h3>
-            <p className="text-xs text-center text-slate-500 mt-1">
+            <p className="text-xs text-center text-slate-500 dark:text-slate-400 mt-1">
               آیا از حذف این فاکتور خرید اطمینان دارید؟
             </p>
             <div className="flex items-center gap-2 mt-5">
               <button
                 type="button"
                 onClick={() => setInvoiceToDelete(null)}
-                className="flex-1 py-2 rounded-xl border border-slate-300 text-slate-700 text-xs font-bold hover:bg-slate-50 cursor-pointer"
+                className="flex-1 py-2 rounded-xl border border-slate-300 dark:border-slate-600 text-slate-700 dark:text-slate-200 text-xs font-bold hover:bg-slate-50 dark:hover:bg-slate-800/70 cursor-pointer"
               >
                 انصراف
               </button>

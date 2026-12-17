@@ -251,10 +251,10 @@ export const ExitSlipDeliveryModal: React.FC<ExitSlipDeliveryModalProps> = ({
     <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-slate-900/65 backdrop-blur-xs">
       <div 
         id="exit-slip-delivery-modal"
-        className="bg-white w-full max-w-xl rounded-2xl shadow-2xl overflow-hidden border border-slate-200 animate-scaleUp flex flex-col max-h-[92vh]"
+        className="bg-white dark:bg-slate-900 w-full max-w-xl rounded-2xl shadow-2xl overflow-hidden border border-slate-200 dark:border-slate-700/80 animate-scaleUp flex flex-col max-h-[92vh]"
       >
         {/* Modal Header */}
-        <div className="bg-slate-900 text-white px-5 py-4 flex items-center justify-between shrink-0 border-b border-slate-800">
+        <div className="bg-slate-900 dark:bg-slate-800 text-white px-5 py-4 flex items-center justify-between shrink-0 border-b border-slate-800">
           <div className="flex items-center gap-3">
             <div className="w-10 h-10 rounded-xl bg-blue-600/30 border border-blue-400/30 flex items-center justify-center text-blue-400 shrink-0">
               <Truck className="w-5 h-5" />
@@ -295,16 +295,16 @@ export const ExitSlipDeliveryModal: React.FC<ExitSlipDeliveryModalProps> = ({
           {/* Top Status Switcher Strip (Clean & Compact) */}
           <div className={`p-2.5 rounded-xl border flex flex-wrap items-center justify-between gap-2 transition-all ${
             isDelivered 
-              ? 'bg-emerald-50/80 border-emerald-200 shadow-2xs' 
-              : 'bg-slate-50 border-slate-200'
+              ? 'bg-emerald-50/80 dark:bg-emerald-950/50 border-emerald-200 dark:border-emerald-800/70 shadow-2xs' 
+              : 'bg-slate-50 dark:bg-slate-800/70 border-slate-200 dark:border-slate-700/80'
           }`}>
             <div className="flex items-center gap-2">
               <span className={`w-2.5 h-2.5 rounded-full ${isDelivered ? 'bg-emerald-500 ring-2 ring-emerald-300' : 'bg-amber-400'}`} />
-              <span className="font-bold text-xs text-slate-800">وضعیت تحویل:</span>
+              <span className="font-bold text-xs text-slate-800 dark:text-slate-100">وضعیت تحویل:</span>
               <span className={`text-[11px] font-bold px-2 py-0.5 rounded-md border ${
                 isDelivered 
-                  ? 'bg-emerald-100 text-emerald-800 border-emerald-300' 
-                  : 'bg-amber-100 text-amber-800 border-amber-300'
+                  ? 'bg-emerald-100 dark:bg-emerald-950/70 text-emerald-800 dark:text-emerald-300 border-emerald-300 dark:border-emerald-700/80' 
+                  : 'bg-amber-100 dark:bg-amber-950/70 text-amber-800 dark:text-amber-300 border-amber-300 dark:border-amber-700/80'
               }`}>
                 {isDelivered ? 'بار تحویل گردید (خروج قطعی)' : 'در انتظار تحویل و بارگیری'}
               </span>
@@ -324,7 +324,7 @@ export const ExitSlipDeliveryModal: React.FC<ExitSlipDeliveryModalProps> = ({
               className={`px-3 py-1 rounded-lg text-xs font-bold transition-all shadow-2xs cursor-pointer flex items-center gap-1.5 select-none ${
                 isDelivered
                   ? 'bg-emerald-600 hover:bg-emerald-700 text-white'
-                  : 'bg-white hover:bg-slate-100 text-slate-700 border border-slate-300'
+                  : 'bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-300 dark:border-slate-600'
               }`}
             >
               <CheckCircle2 className="w-3.5 h-3.5" />
@@ -333,14 +333,14 @@ export const ExitSlipDeliveryModal: React.FC<ExitSlipDeliveryModalProps> = ({
           </div>
 
           {/* Quick Invoice Goods Summary Strip */}
-          <div className="bg-slate-100/70 rounded-lg px-3 py-1.5 flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-600 border border-slate-200/60">
+          <div className="bg-slate-100/70 dark:bg-slate-800/70 rounded-lg px-3 py-1.5 flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-600 dark:text-slate-300 border border-slate-200/60 dark:border-slate-700/60">
             <div className="flex items-center gap-1.5">
-              <PackageCheck className="w-3.5 h-3.5 text-blue-600 shrink-0" />
-              <span>اقلام: <strong className="text-slate-800 font-['Vazirmatn']">{toPersianDigits((invoice.items || []).length)} قلم</strong> ({toPersianDigits(totalUnits)} عدد)</span>
+              <PackageCheck className="w-3.5 h-3.5 text-blue-600 dark:text-blue-400 shrink-0" />
+              <span>اقلام: <strong className="text-slate-800 dark:text-slate-100 font-['Vazirmatn']">{toPersianDigits((invoice.items || []).length)} قلم</strong> ({toPersianDigits(totalUnits)} عدد)</span>
             </div>
-            <div className="flex items-center gap-1 text-slate-600">
+            <div className="flex items-center gap-1 text-slate-600 dark:text-slate-300">
               <Warehouse className="w-3 h-3 text-slate-400 shrink-0" />
-              <span>انبار: <strong className="text-slate-700">{originWarehouseName}</strong></span>
+              <span>انبار: <strong className="text-slate-700 dark:text-slate-200">{originWarehouseName}</strong></span>
               {settings?.originWarehouseCode && (
                 <span className="text-[10px] text-slate-400 font-mono">[{toPersianDigits(settings.originWarehouseCode)}]</span>
               )}
@@ -349,8 +349,8 @@ export const ExitSlipDeliveryModal: React.FC<ExitSlipDeliveryModalProps> = ({
 
           {/* Error Message */}
           {errorMsg && (
-            <div className="p-2.5 bg-rose-50 border border-rose-200 text-rose-800 rounded-xl flex items-center gap-2 text-xs">
-              <AlertCircle className="w-4 h-4 text-rose-600 shrink-0" />
+            <div className="p-2.5 bg-rose-50 dark:bg-rose-950/50 border border-rose-200 dark:border-rose-800/70 text-rose-800 dark:text-rose-300 rounded-xl flex items-center gap-2 text-xs">
+              <AlertCircle className="w-4 h-4 text-rose-600 dark:text-rose-400 shrink-0" />
               <span>{errorMsg}</span>
             </div>
           )}
@@ -361,7 +361,7 @@ export const ExitSlipDeliveryModal: React.FC<ExitSlipDeliveryModalProps> = ({
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
               <div>
                 <div className="flex items-center justify-between mb-1">
-                  <label className="text-xs font-bold text-slate-700 flex items-center gap-1">
+                  <label className="text-xs font-bold text-slate-700 dark:text-slate-200 flex items-center gap-1">
                     <User className="w-3.5 h-3.5 text-slate-400" />
                     <span>تحویل‌گیرنده / راننده</span>
                     <span className="text-rose-500">*</span>
@@ -369,7 +369,7 @@ export const ExitSlipDeliveryModal: React.FC<ExitSlipDeliveryModalProps> = ({
                   <button
                     type="button"
                     onClick={() => setReceiverName(invoice.customerName)}
-                    className="text-[10px] text-blue-600 hover:text-blue-800 hover:underline cursor-pointer flex items-center gap-0.5"
+                    className="text-[10px] text-blue-600 dark:text-blue-400 hover:text-blue-800 dark:hover:text-blue-200 hover:underline cursor-pointer flex items-center gap-0.5"
                   >
                     <Sparkles className="w-2.5 h-2.5 text-blue-500" />
                     <span>نام خریدار</span>
@@ -384,13 +384,13 @@ export const ExitSlipDeliveryModal: React.FC<ExitSlipDeliveryModalProps> = ({
                     setReceiverName(e.target.value);
                     if (errorMsg) setErrorMsg(null);
                   }}
-                  className="w-full px-3 py-1.5 bg-slate-50 border border-slate-200 rounded-lg focus:bg-white focus:outline-hidden focus:ring-1 focus:ring-blue-500 transition-all text-xs font-medium text-slate-900"
+                  className="w-full px-3 py-1.5 bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700/80 rounded-lg focus:bg-white dark:focus:bg-slate-900 focus:outline-hidden focus:ring-1 focus:ring-blue-500 transition-all text-xs font-medium text-slate-900 dark:text-slate-100"
                 />
               </div>
 
               <div>
                 <div className="flex items-center justify-between mb-1">
-                  <label className="text-xs font-bold text-slate-700 flex items-center gap-1">
+                  <label className="text-xs font-bold text-slate-700 dark:text-slate-200 flex items-center gap-1">
                     <Phone className="w-3.5 h-3.5 text-slate-400" />
                     <span>شماره تماس راننده</span>
                   </label>
@@ -398,7 +398,7 @@ export const ExitSlipDeliveryModal: React.FC<ExitSlipDeliveryModalProps> = ({
                     <button
                       type="button"
                       onClick={() => setReceiverPhone(invoice.customerPhone || '')}
-                      className="text-[10px] text-blue-600 hover:text-blue-800 hover:underline cursor-pointer"
+                      className="text-[10px] text-blue-600 dark:text-blue-400 hover:text-blue-800 dark:hover:text-blue-200 hover:underline cursor-pointer"
                     >
                       تلفن خریدار ({toPersianDigits(invoice.customerPhone)})
                     </button>
@@ -411,16 +411,16 @@ export const ExitSlipDeliveryModal: React.FC<ExitSlipDeliveryModalProps> = ({
                   placeholder="۰۹۱۲۳۴۵۶۷۸۹"
                   value={receiverPhone}
                   onChange={(e) => setReceiverPhone(e.target.value)}
-                  className="w-full px-3 py-1.5 bg-slate-50 border border-slate-200 rounded-lg focus:bg-white focus:outline-hidden focus:ring-1 focus:ring-blue-500 transition-all text-xs font-['Vazirmatn'] text-left text-slate-900"
+                  className="w-full px-3 py-1.5 bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700/80 rounded-lg focus:bg-white dark:focus:bg-slate-900 focus:outline-hidden focus:ring-1 focus:ring-blue-500 transition-all text-xs font-['Vazirmatn'] text-left text-slate-900 dark:text-slate-100"
                 />
               </div>
             </div>
 
             {/* 3. مشخصات ماشین، پلاک ملی و ثبت در ناوگان */}
-            <div className="bg-slate-50/70 p-2.5 rounded-xl border border-slate-200 space-y-2">
+            <div className="bg-slate-50/70 dark:bg-slate-800/60 p-2.5 rounded-xl border border-slate-200 dark:border-slate-700/80 space-y-2">
               <div className="flex items-center justify-between flex-wrap gap-1.5">
-                <label className="text-xs font-bold text-slate-800 flex items-center gap-1.5">
-                  <Truck className="w-3.5 h-3.5 text-blue-600" />
+                <label className="text-xs font-bold text-slate-800 dark:text-slate-100 flex items-center gap-1.5">
+                  <Truck className="w-3.5 h-3.5 text-blue-600 dark:text-blue-400" />
                   <span>مشخصات خودرو و پلاک ملی:</span>
                 </label>
 
@@ -441,7 +441,7 @@ export const ExitSlipDeliveryModal: React.FC<ExitSlipDeliveryModalProps> = ({
                     type="button"
                     id="exit-slip-manage-fleet-btn"
                     onClick={() => setIsFleetModalOpen(true)}
-                    className="inline-flex items-center gap-1 px-2 py-1 rounded-lg text-[11px] font-bold bg-white hover:bg-rose-50 text-slate-700 hover:text-rose-700 border border-slate-300 hover:border-rose-300 shadow-2xs transition-all cursor-pointer"
+                    className="inline-flex items-center gap-1 px-2 py-1 rounded-lg text-[11px] font-bold bg-white dark:bg-slate-900 hover:bg-rose-50 dark:hover:bg-rose-950/60 text-slate-700 dark:text-slate-200 hover:text-rose-700 dark:hover:text-rose-300 border border-slate-300 dark:border-slate-600 hover:border-rose-300 dark:hover:border-rose-700 shadow-2xs transition-all cursor-pointer"
                     title="مدیریت جامع و حذف خودروهای ثبت‌شده در ناوگان"
                   >
                     <Trash2 className="w-3 h-3 text-rose-500" />
@@ -455,7 +455,7 @@ export const ExitSlipDeliveryModal: React.FC<ExitSlipDeliveryModalProps> = ({
                     className={`inline-flex items-center gap-1 px-2 py-1 rounded-lg text-[11px] font-bold transition-all cursor-pointer border ${
                       showSavedFleet
                         ? 'bg-blue-600 text-white border-blue-600'
-                        : 'bg-white hover:bg-slate-100 text-slate-700 border-slate-300'
+                        : 'bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 border-slate-300 dark:border-slate-600'
                     }`}
                     title="مشاهده فهرست خودروهای ثبت‌شده"
                   >
@@ -471,22 +471,22 @@ export const ExitSlipDeliveryModal: React.FC<ExitSlipDeliveryModalProps> = ({
                 <div
                   className={`p-2 rounded-lg text-[11px] flex items-center justify-between animate-fadeIn ${
                     vehicleFeedback.type === 'success'
-                      ? 'bg-emerald-50 text-emerald-800 border border-emerald-200'
-                      : 'bg-rose-50 text-rose-800 border border-rose-200'
+                      ? 'bg-emerald-50 dark:bg-emerald-950/50 text-emerald-800 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800/70'
+                      : 'bg-rose-50 dark:bg-rose-950/50 text-rose-800 dark:text-rose-300 border border-rose-200 dark:border-rose-800/70'
                   }`}
                 >
                   <div className="flex items-center gap-1.5">
                     {vehicleFeedback.type === 'success' ? (
-                      <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
+                      <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400 shrink-0" />
                     ) : (
-                      <AlertCircle className="w-3.5 h-3.5 text-rose-600 shrink-0" />
+                      <AlertCircle className="w-3.5 h-3.5 text-rose-600 dark:text-rose-400 shrink-0" />
                     )}
                     <span>{vehicleFeedback.message}</span>
                   </div>
                   <button
                     type="button"
                     onClick={() => setVehicleFeedback(null)}
-                    className="text-slate-400 hover:text-slate-700 p-0.5 cursor-pointer"
+                    className="text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 p-0.5 cursor-pointer"
                   >
                     <X className="w-3 h-3" />
                   </button>
@@ -495,9 +495,9 @@ export const ExitSlipDeliveryModal: React.FC<ExitSlipDeliveryModalProps> = ({
 
               {/* پنل بازشونده مدیریت ناوگان */}
               {showSavedFleet && (
-                <div className="bg-white rounded-xl border border-blue-200 p-2.5 shadow-xs space-y-2 animate-fadeIn">
-                  <div className="flex items-center justify-between gap-2 border-b border-slate-100 pb-1.5">
-                    <span className="text-[11px] font-bold text-slate-800">فهرست ماشین‌های ثبت‌شده:</span>
+                <div className="bg-white dark:bg-slate-900 rounded-xl border border-blue-200 dark:border-blue-800/70 p-2.5 shadow-xs space-y-2 animate-fadeIn">
+                  <div className="flex items-center justify-between gap-2 border-b border-slate-100 dark:border-slate-800 pb-1.5">
+                    <span className="text-[11px] font-bold text-slate-800 dark:text-slate-100">فهرست ماشین‌های ثبت‌شده:</span>
                     <div className="relative w-44 sm:w-52">
                       <Search className="w-3 h-3 text-slate-400 absolute right-2 top-1.5" />
                       <input
@@ -505,7 +505,7 @@ export const ExitSlipDeliveryModal: React.FC<ExitSlipDeliveryModalProps> = ({
                         placeholder="جستجوی پلاک یا راننده..."
                         value={fleetSearchQuery}
                         onChange={(e) => setFleetSearchQuery(e.target.value)}
-                        className="w-full pr-7 pl-2 py-0.5 text-[11px] bg-slate-50 border border-slate-200 rounded-md focus:bg-white focus:outline-hidden focus:ring-1 focus:ring-blue-500"
+                        className="w-full pr-7 pl-2 py-0.5 text-[11px] bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700/80 rounded-md focus:bg-white dark:focus:bg-slate-900 focus:outline-hidden focus:ring-1 focus:ring-blue-500"
                       />
                     </div>
                   </div>
@@ -520,15 +520,15 @@ export const ExitSlipDeliveryModal: React.FC<ExitSlipDeliveryModalProps> = ({
                         <div
                           key={veh.id}
                           onClick={() => handleSelectSavedVehicle(veh)}
-                          className="p-1.5 rounded-lg border border-slate-200 hover:border-blue-400 hover:bg-blue-50/40 transition-all cursor-pointer flex items-center justify-between gap-1 text-[11px]"
+                          className="p-1.5 rounded-lg border border-slate-200 dark:border-slate-700/80 hover:border-blue-400 dark:hover:border-blue-600 hover:bg-blue-50/40 transition-all cursor-pointer flex items-center justify-between gap-1 text-[11px]"
                         >
                           <div className="truncate">
                             <div className="flex items-center gap-1 truncate">
-                              <span className="font-bold text-slate-800 truncate">{veh.vehicleType}</span>
-                              {veh.driverName && <span className="text-slate-500 truncate">({veh.driverName})</span>}
+                              <span className="font-bold text-slate-800 dark:text-slate-100 truncate">{veh.vehicleType}</span>
+                              {veh.driverName && <span className="text-slate-500 dark:text-slate-400 truncate">({veh.driverName})</span>}
                             </div>
                             {veh.plateNumber && (
-                              <div className="font-mono text-[9.5px] text-slate-600 mt-0.5 truncate">
+                              <div className="font-mono text-[9.5px] text-slate-600 dark:text-slate-300 mt-0.5 truncate">
                                 {toPersianDigits(veh.plateNumber)}
                               </div>
                             )}
@@ -561,9 +561,9 @@ export const ExitSlipDeliveryModal: React.FC<ExitSlipDeliveryModalProps> = ({
                   type="checkbox"
                   checked={autoSaveToFleet}
                   onChange={(e) => setAutoSaveToFleet(e.target.checked)}
-                  className="w-3.5 h-3.5 rounded text-blue-600 focus:ring-blue-500 border-slate-300"
+                  className="w-3.5 h-3.5 rounded text-blue-600 dark:text-blue-400 focus:ring-blue-500 border-slate-300 dark:border-slate-600"
                 />
-                <span className="text-[11px] text-slate-600">
+                <span className="text-[11px] text-slate-600 dark:text-slate-300">
                   ذخیره خودکار مشخصات خودرو و راننده در ناوگان برای مراجعات بعد
                 </span>
               </label>
@@ -578,7 +578,7 @@ export const ExitSlipDeliveryModal: React.FC<ExitSlipDeliveryModalProps> = ({
 
               {/* متصدی انبار تاییدکننده خروج بار */}
               <div>
-                <label className="font-bold text-slate-700 flex items-center gap-1 mb-1 text-xs">
+                <label className="font-bold text-slate-700 dark:text-slate-200 flex items-center gap-1 mb-1 text-xs">
                   <UserCheck className="w-3.5 h-3.5 text-slate-400" />
                   <span>انباردار تاییدکننده</span>
                 </label>
@@ -588,14 +588,14 @@ export const ExitSlipDeliveryModal: React.FC<ExitSlipDeliveryModalProps> = ({
                   placeholder="نام انباردار یا متصدی"
                   value={deliveredBy}
                   onChange={(e) => setDeliveredBy(e.target.value)}
-                  className="w-full px-3 py-1.5 bg-slate-50 border border-slate-200 rounded-lg focus:bg-white focus:outline-hidden focus:ring-1 focus:ring-blue-500 transition-all text-slate-800 text-xs font-medium"
+                  className="w-full px-3 py-1.5 bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700/80 rounded-lg focus:bg-white dark:focus:bg-slate-900 focus:outline-hidden focus:ring-1 focus:ring-blue-500 transition-all text-slate-800 dark:text-slate-100 text-xs font-medium"
                 />
               </div>
             </div>
 
             {/* 5. بارنامه / یادداشت */}
             <div>
-              <label className="font-bold text-slate-700 flex items-center gap-1 mb-1 text-xs">
+              <label className="font-bold text-slate-700 dark:text-slate-200 flex items-center gap-1 mb-1 text-xs">
                 <FileText className="w-3.5 h-3.5 text-slate-400" />
                 <span>شماره بارنامه یا توضیحات خروج</span>
               </label>
@@ -605,16 +605,16 @@ export const ExitSlipDeliveryModal: React.FC<ExitSlipDeliveryModalProps> = ({
                 placeholder="شماره بارنامه، بیجک یا توضیحات خروج..."
                 value={deliveryNotes}
                 onChange={(e) => setDeliveryNotes(e.target.value)}
-                className="w-full px-3 py-1.5 bg-slate-50 border border-slate-200 rounded-lg focus:bg-white focus:outline-hidden focus:ring-1 focus:ring-blue-500 transition-all text-slate-800 text-xs"
+                className="w-full px-3 py-1.5 bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700/80 rounded-lg focus:bg-white dark:focus:bg-slate-900 focus:outline-hidden focus:ring-1 focus:ring-blue-500 transition-all text-slate-800 dark:text-slate-100 text-xs"
               />
             </div>
           </div>
 
           {/* Modal Actions */}
-          <div className="pt-2.5 border-t border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-2">
+          <div className="pt-2.5 border-t border-slate-200 dark:border-slate-700/80 flex flex-col sm:flex-row items-center justify-between gap-2">
             {/* Telegram Auto-Send Indicator */}
             {isDelivered && settings?.telegramBotEnabled && (settings?.telegramAutoSendExitSlipConfirm ?? Boolean(settings?.telegramAutoSendExitSlip)) && (
-              <div className="w-full sm:w-auto flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-sky-50 border border-sky-200 text-[#1C8AC2] text-[11px] font-bold">
+              <div className="w-full sm:w-auto flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-sky-50 dark:bg-sky-950/50 border border-sky-200 dark:border-sky-800/70 text-[#1C8AC2] text-[11px] font-bold">
                 <Send className="w-3.5 h-3.5 text-[#229ED9]" />
                 <span>ارسال خودکار به تلگرام ({settings.telegramChatId || 'کانال'})</span>
               </div>
@@ -624,7 +624,7 @@ export const ExitSlipDeliveryModal: React.FC<ExitSlipDeliveryModalProps> = ({
               <button
                 type="button"
                 onClick={onClose}
-                className="w-full sm:w-auto px-3.5 py-1.5 rounded-lg border border-slate-200 text-slate-600 hover:bg-slate-100 font-bold transition-all cursor-pointer text-center text-xs"
+                className="w-full sm:w-auto px-3.5 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700/80 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 font-bold transition-all cursor-pointer text-center text-xs"
               >
                 انصراف
               </button>

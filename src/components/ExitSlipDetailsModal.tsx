@@ -66,7 +66,7 @@ export const ExitSlipDetailsModal: React.FC<ExitSlipDetailsModalProps> = ({
       role="dialog"
       aria-modal="true"
     >
-      <div className="bg-white rounded-3xl max-w-2xl w-full max-h-[92vh] flex flex-col shadow-2xl border border-slate-200 overflow-hidden text-right">
+      <div className="bg-white dark:bg-slate-900 rounded-3xl max-w-2xl w-full max-h-[92vh] flex flex-col shadow-2xl border border-slate-200 dark:border-slate-700/80 overflow-hidden text-right">
         {/* Header */}
         <div className="p-4 sm:p-5 bg-gradient-to-r from-slate-900 via-slate-800 to-slate-900 text-white flex items-center justify-between gap-3 shrink-0">
           <div className="flex items-center gap-3">
@@ -99,29 +99,29 @@ export const ExitSlipDetailsModal: React.FC<ExitSlipDetailsModalProps> = ({
         </div>
 
         {/* Modal Body */}
-        <div className="p-4 sm:p-6 overflow-y-auto space-y-4 text-xs text-slate-700">
+        <div className="p-4 sm:p-6 overflow-y-auto space-y-4 text-xs text-slate-700 dark:text-slate-200">
           {/* Top Status & Customer Strip */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             {/* Customer Information Card */}
-            <div className="bg-slate-50 p-3.5 rounded-2xl border border-slate-200/90 space-y-2">
-              <div className="flex items-center gap-1.5 text-slate-500 font-bold pb-1.5 border-b border-slate-200">
-                <User className="w-4 h-4 text-slate-600" />
+            <div className="bg-slate-50 dark:bg-slate-800/70 p-3.5 rounded-2xl border border-slate-200/90 dark:border-slate-700/80 space-y-2">
+              <div className="flex items-center gap-1.5 text-slate-500 dark:text-slate-400 font-bold pb-1.5 border-b border-slate-200 dark:border-slate-700/80">
+                <User className="w-4 h-4 text-slate-600 dark:text-slate-300" />
                 <span>مشخصات مشتری / خریدار:</span>
               </div>
               <div className="space-y-1 text-xs">
                 <div className="flex items-center justify-between">
-                  <span className="text-slate-500">نام شخص / شرکت:</span>
-                  <span className="font-bold text-slate-900 text-sm">{invoice.customerName}</span>
+                  <span className="text-slate-500 dark:text-slate-400">نام شخص / شرکت:</span>
+                  <span className="font-bold text-slate-900 dark:text-slate-100 text-sm">{invoice.customerName}</span>
                 </div>
                 {invoice.customerPhone && (
                   <div className="flex items-center justify-between">
-                    <span className="text-slate-500">شماره تماس:</span>
-                    <span className="font-mono text-slate-800 font-bold">{toPersianDigits(invoice.customerPhone)}</span>
+                    <span className="text-slate-500 dark:text-slate-400">شماره تماس:</span>
+                    <span className="font-mono text-slate-800 dark:text-slate-100 font-bold">{toPersianDigits(invoice.customerPhone)}</span>
                   </div>
                 )}
                 {invoice.customerAddress && (
-                  <div className="pt-1 text-[11px] text-slate-600 border-t border-slate-200/60">
-                    <span className="text-slate-500">نشانی: </span>
+                  <div className="pt-1 text-[11px] text-slate-600 dark:text-slate-300 border-t border-slate-200/60 dark:border-slate-700/60">
+                    <span className="text-slate-500 dark:text-slate-400">نشانی: </span>
                     <span>{invoice.customerAddress}</span>
                   </div>
                 )}
@@ -129,17 +129,17 @@ export const ExitSlipDetailsModal: React.FC<ExitSlipDetailsModalProps> = ({
             </div>
 
             {/* Delivery Status & Quick Toggle Card */}
-            <div className="bg-slate-50 p-3.5 rounded-2xl border border-slate-200/90 space-y-2">
-              <div className="flex items-center justify-between pb-1.5 border-b border-slate-200">
-                <div className="flex items-center gap-1.5 text-slate-500 font-bold">
-                  <Clock className="w-4 h-4 text-slate-600" />
+            <div className="bg-slate-50 dark:bg-slate-800/70 p-3.5 rounded-2xl border border-slate-200/90 dark:border-slate-700/80 space-y-2">
+              <div className="flex items-center justify-between pb-1.5 border-b border-slate-200 dark:border-slate-700/80">
+                <div className="flex items-center gap-1.5 text-slate-500 dark:text-slate-400 font-bold">
+                  <Clock className="w-4 h-4 text-slate-600 dark:text-slate-300" />
                   <span>وضعیت تحویل فیزیکی:</span>
                 </div>
                 {onToggleDelivery && !isReadOnly && (
                   <button
                     type="button"
                     onClick={() => onToggleDelivery(invoice.id)}
-                    className="text-[11px] text-blue-600 hover:text-blue-800 font-bold cursor-pointer underline"
+                    className="text-[11px] text-blue-600 dark:text-blue-400 hover:text-blue-800 dark:hover:text-blue-200 font-bold cursor-pointer underline"
                   >
                     {isDelivered ? 'تغییر به در انتظار تحویل' : 'تایید فوری تحویل بار'}
                   </button>
@@ -149,18 +149,18 @@ export const ExitSlipDetailsModal: React.FC<ExitSlipDetailsModalProps> = ({
                 <span
                   className={`px-3 py-1 rounded-xl font-bold text-xs flex items-center gap-1.5 border shadow-2xs ${
                     isDelivered
-                      ? 'bg-emerald-100 text-emerald-800 border-emerald-300'
-                      : 'bg-amber-100 text-amber-800 border-amber-300'
+                      ? 'bg-emerald-100 dark:bg-emerald-950/70 text-emerald-800 dark:text-emerald-300 border-emerald-300 dark:border-emerald-700/80'
+                      : 'bg-amber-100 dark:bg-amber-950/70 text-amber-800 dark:text-amber-300 border-amber-300 dark:border-amber-700/80'
                   }`}
                 >
                   {isDelivered ? (
                     <>
-                      <CheckCircle2 className="w-4 h-4 text-emerald-600" />
+                      <CheckCircle2 className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
                       <span>بار با موفقیت تحویل شد</span>
                     </>
                   ) : (
                     <>
-                      <Clock className="w-4 h-4 text-amber-600" />
+                      <Clock className="w-4 h-4 text-amber-600 dark:text-amber-400" />
                       <span>در انتظار بارگیری و تحویل</span>
                     </>
                   )}
@@ -169,13 +169,13 @@ export const ExitSlipDetailsModal: React.FC<ExitSlipDetailsModalProps> = ({
                 <span
                   className={`px-2.5 py-1 rounded-xl font-bold text-xs flex items-center gap-1 border ${
                     isPrinted
-                      ? 'bg-blue-100 text-blue-800 border-blue-200'
-                      : 'bg-slate-200/70 text-slate-700 border-slate-300'
+                      ? 'bg-blue-100 dark:bg-blue-950/70 text-blue-800 dark:text-blue-300 border-blue-200 dark:border-blue-800/70'
+                      : 'bg-slate-200/70 dark:bg-slate-700/70 text-slate-700 dark:text-slate-200 border-slate-300 dark:border-slate-600'
                   }`}
                 >
                   {isPrinted ? (
                     <>
-                      <Check className="w-3.5 h-3.5 text-blue-600" />
+                      <Check className="w-3.5 h-3.5 text-blue-600 dark:text-blue-400" />
                       <span>چاپ شده ({toPersianDigits(slipLog.printCount)} بار)</span>
                     </>
                   ) : (
@@ -184,8 +184,8 @@ export const ExitSlipDetailsModal: React.FC<ExitSlipDetailsModalProps> = ({
                 </span>
               </div>
               {slipLog.deliveredAt && (
-                <div className="text-[11px] text-slate-500 pt-0.5">
-                  زمان تایید خروج: <strong className="font-mono text-slate-700">{toPersianDigits(slipLog.deliveredAt)}</strong>
+                <div className="text-[11px] text-slate-500 dark:text-slate-400 pt-0.5">
+                  زمان تایید خروج: <strong className="font-mono text-slate-700 dark:text-slate-200">{toPersianDigits(slipLog.deliveredAt)}</strong>
                   {slipLog.deliveredBy && <span> (توسط: {slipLog.deliveredBy})</span>}
                 </div>
               )}
@@ -193,17 +193,17 @@ export const ExitSlipDetailsModal: React.FC<ExitSlipDetailsModalProps> = ({
           </div>
 
           {/* Driver & Vehicle Details Box */}
-          <div className="bg-blue-50/60 p-4 rounded-2xl border border-blue-200/80 space-y-3">
-            <div className="flex items-center justify-between pb-2 border-b border-blue-200/80">
-              <div className="flex items-center gap-2 font-bold text-slate-800 text-xs sm:text-sm">
-                <Truck className="w-4 h-4 text-blue-600" />
+          <div className="bg-blue-50/60 dark:bg-blue-950/40 p-4 rounded-2xl border border-blue-200/80 dark:border-blue-800/70 space-y-3">
+            <div className="flex items-center justify-between pb-2 border-b border-blue-200/80 dark:border-blue-800/70">
+              <div className="flex items-center gap-2 font-bold text-slate-800 dark:text-slate-100 text-xs sm:text-sm">
+                <Truck className="w-4 h-4 text-blue-600 dark:text-blue-400" />
                 <span>مشخصات راننده، خودرو و بارگیری</span>
               </div>
               {!isReadOnly && (
                 <button
                   type="button"
                   onClick={() => onOpenDeliveryModal(invoice)}
-                  className="px-3 py-1 bg-white hover:bg-blue-50 text-blue-700 border border-blue-300 rounded-xl font-bold text-xs flex items-center gap-1.5 transition-colors cursor-pointer shadow-2xs"
+                  className="px-3 py-1 bg-white dark:bg-slate-900 hover:bg-blue-50 dark:hover:bg-blue-950/60 text-blue-700 dark:text-blue-300 border border-blue-300 dark:border-blue-700/80 rounded-xl font-bold text-xs flex items-center gap-1.5 transition-colors cursor-pointer shadow-2xs"
                 >
                   <Edit3 className="w-3.5 h-3.5" />
                   <span>{isDelivered || slipLog.vehicleInfo ? 'ویرایش مشخصات ماشین' : 'ثبت راننده و خودرو'}</span>
@@ -213,30 +213,30 @@ export const ExitSlipDetailsModal: React.FC<ExitSlipDetailsModalProps> = ({
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
               <div>
-                <span className="text-slate-500 block mb-0.5">راننده / تحویل‌گیرنده:</span>
-                <span className="font-bold text-slate-900 bg-white px-2.5 py-1 rounded-lg border border-blue-100 block">
+                <span className="text-slate-500 dark:text-slate-400 block mb-0.5">راننده / تحویل‌گیرنده:</span>
+                <span className="font-bold text-slate-900 dark:text-slate-100 bg-white dark:bg-slate-900 px-2.5 py-1 rounded-lg border border-blue-100 dark:border-blue-900/50 block">
                   {slipLog.receiverName || invoice.customerName || 'ثبت نشده'}
                 </span>
               </div>
 
               <div>
-                <span className="text-slate-500 block mb-0.5">شماره تماس راننده / هماهنگی:</span>
-                <span className="font-bold font-mono text-slate-900 bg-white px-2.5 py-1 rounded-lg border border-blue-100 block">
+                <span className="text-slate-500 dark:text-slate-400 block mb-0.5">شماره تماس راننده / هماهنگی:</span>
+                <span className="font-bold font-mono text-slate-900 dark:text-slate-100 bg-white dark:bg-slate-900 px-2.5 py-1 rounded-lg border border-blue-100 dark:border-blue-900/50 block">
                   {slipLog.receiverPhone ? toPersianDigits(slipLog.receiverPhone) : (invoice.customerPhone ? toPersianDigits(invoice.customerPhone) : 'ثبت نشده')}
                 </span>
               </div>
 
               <div className="sm:col-span-2">
-                <span className="text-slate-500 block mb-0.5">مشخصات خودرو، بارگیر و پلاک:</span>
-                <span className="font-bold text-slate-900 bg-white px-2.5 py-1.5 rounded-lg border border-blue-100 block">
+                <span className="text-slate-500 dark:text-slate-400 block mb-0.5">مشخصات خودرو، بارگیر و پلاک:</span>
+                <span className="font-bold text-slate-900 dark:text-slate-100 bg-white dark:bg-slate-900 px-2.5 py-1.5 rounded-lg border border-blue-100 dark:border-blue-900/50 block">
                   {slipLog.vehicleInfo || 'مشخصات خودرو هنوز ثبت نشده است.'}
                 </span>
               </div>
 
               {slipLog.deliveryNotes && (
                 <div className="sm:col-span-2">
-                  <span className="text-slate-500 block mb-0.5">توضیحات انباردار / بارگیری:</span>
-                  <span className="text-slate-700 bg-white px-2.5 py-1.5 rounded-lg border border-blue-100 block">
+                  <span className="text-slate-500 dark:text-slate-400 block mb-0.5">توضیحات انباردار / بارگیری:</span>
+                  <span className="text-slate-700 dark:text-slate-200 bg-white dark:bg-slate-900 px-2.5 py-1.5 rounded-lg border border-blue-100 dark:border-blue-900/50 block">
                     {slipLog.deliveryNotes}
                   </span>
                 </div>
@@ -247,19 +247,19 @@ export const ExitSlipDetailsModal: React.FC<ExitSlipDetailsModalProps> = ({
           {/* Items Table */}
           <div className="space-y-2">
             <div className="flex items-center justify-between">
-              <div className="flex items-center gap-1.5 font-bold text-slate-800">
-                <Package className="w-4 h-4 text-emerald-600" />
+              <div className="flex items-center gap-1.5 font-bold text-slate-800 dark:text-slate-100">
+                <Package className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
                 <span>اقلام برگه خروج انبار ({toPersianDigits(safeItems.length)} ردیف کالایی)</span>
               </div>
-              <span className="font-bold text-slate-700 bg-slate-100 px-2.5 py-0.5 rounded-lg">
-                مجموع تعداد کل: <strong className="font-mono font-black text-emerald-700">{toPersianDigits(totalQuantity)}</strong>
+              <span className="font-bold text-slate-700 dark:text-slate-200 bg-slate-100 dark:bg-slate-800 px-2.5 py-0.5 rounded-lg">
+                مجموع تعداد کل: <strong className="font-mono font-black text-emerald-700 dark:text-emerald-300">{toPersianDigits(totalQuantity)}</strong>
               </span>
             </div>
 
-            <div className="border border-slate-200 rounded-2xl overflow-hidden bg-white">
+            <div className="border border-slate-200 dark:border-slate-700/80 rounded-2xl overflow-hidden bg-white dark:bg-slate-900">
               <table className="w-full text-right border-collapse text-xs">
                 <thead>
-                  <tr className="bg-slate-100/80 text-slate-700 border-b border-slate-200">
+                  <tr className="bg-slate-100/80 dark:bg-slate-800/80 text-slate-700 dark:text-slate-200 border-b border-slate-200 dark:border-slate-700/80">
                     <th className="p-2.5 font-bold text-center w-12">#</th>
                     <th className="p-2.5 font-bold">شرح کالا</th>
                     <th className="p-2.5 font-bold text-center">کد کالا</th>
@@ -267,23 +267,23 @@ export const ExitSlipDetailsModal: React.FC<ExitSlipDetailsModalProps> = ({
                     <th className="p-2.5 font-bold text-center">واحد</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-100">
+                <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
                   {safeItems.map((item, idx) => (
-                    <tr key={item.id || idx} className={idx % 2 === 1 ? 'bg-slate-50/50' : 'bg-white'}>
+                    <tr key={item.id || idx} className={idx % 2 === 1 ? 'bg-slate-50/50 dark:bg-slate-800/40' : 'bg-white dark:bg-slate-900'}>
                       <td className="p-2.5 text-center text-slate-400 font-mono">{toPersianDigits(idx + 1)}</td>
                       <td className="p-2.5">
-                        <div className="font-bold text-slate-900">{item.productName || item.name || 'کالا'}</div>
+                        <div className="font-bold text-slate-900 dark:text-slate-100">{item.productName || item.name || 'کالا'}</div>
                         {item.variantName && (
-                          <div className="text-[10px] text-purple-700 font-medium mt-0.5">
+                          <div className="text-[10px] text-purple-700 dark:text-purple-300 font-medium mt-0.5">
                             تنوع: {item.variantName}
                           </div>
                         )}
                       </td>
-                      <td className="p-2.5 text-center font-mono text-slate-600">{toPersianDigits(item.productCode || item.code || '---')}</td>
-                      <td className="p-2.5 text-center font-mono font-bold text-emerald-700 text-sm">
+                      <td className="p-2.5 text-center font-mono text-slate-600 dark:text-slate-300">{toPersianDigits(item.productCode || item.code || '---')}</td>
+                      <td className="p-2.5 text-center font-mono font-bold text-emerald-700 dark:text-emerald-300 text-sm">
                         {toPersianDigits(item.quantity)}
                       </td>
-                      <td className="p-2.5 text-center text-slate-600">{item.unit || 'عدد'}</td>
+                      <td className="p-2.5 text-center text-slate-600 dark:text-slate-300">{item.unit || 'عدد'}</td>
                     </tr>
                   ))}
                 </tbody>
@@ -293,16 +293,16 @@ export const ExitSlipDetailsModal: React.FC<ExitSlipDetailsModalProps> = ({
 
           {/* Print History Information */}
           {slipLog.lastPrintedAt && (
-            <div className="bg-slate-50 p-2.5 rounded-xl border border-slate-200 flex items-center justify-between text-[11px] text-slate-500">
+            <div className="bg-slate-50 dark:bg-slate-800/70 p-2.5 rounded-xl border border-slate-200 dark:border-slate-700/80 flex items-center justify-between text-[11px] text-slate-500 dark:text-slate-400">
               <div className="flex items-center gap-1.5">
                 <Printer className="w-3.5 h-3.5 text-slate-400" />
-                <span>آخرین بار چاپ شده: <strong className="font-mono text-slate-700">{toPersianDigits(slipLog.lastPrintedAt)}</strong></span>
+                <span>آخرین بار چاپ شده: <strong className="font-mono text-slate-700 dark:text-slate-200">{toPersianDigits(slipLog.lastPrintedAt)}</strong></span>
               </div>
               {onOpenHistoryModal && slipLog.history && slipLog.history.length > 0 && (
                 <button
                   type="button"
                   onClick={() => onOpenHistoryModal(invoice)}
-                  className="text-blue-600 hover:text-blue-800 font-bold flex items-center gap-1 cursor-pointer"
+                  className="text-blue-600 dark:text-blue-400 hover:text-blue-800 dark:hover:text-blue-200 font-bold flex items-center gap-1 cursor-pointer"
                 >
                   <History className="w-3.5 h-3.5" />
                   <span>مشاهده تاریخچه کامل چاپ</span>
@@ -313,16 +313,16 @@ export const ExitSlipDetailsModal: React.FC<ExitSlipDetailsModalProps> = ({
         </div>
 
         {/* Footer Actions */}
-        <div className="p-4 bg-slate-50 border-t border-slate-200 flex flex-wrap items-center justify-between gap-2 shrink-0">
+        <div className="p-4 bg-slate-50 dark:bg-slate-800/70 border-t border-slate-200 dark:border-slate-700/80 flex flex-wrap items-center justify-between gap-2 shrink-0">
           <div className="flex items-center gap-2">
             {onExportCustomer && (
               <button
                 type="button"
                 onClick={() => onExportCustomer(invoice)}
-                className="px-3.5 py-2 bg-purple-50 hover:bg-purple-100 text-purple-800 border border-purple-200 rounded-xl font-bold text-xs flex items-center gap-1.5 transition-colors cursor-pointer"
+                className="px-3.5 py-2 bg-purple-50 dark:bg-purple-950/50 hover:bg-purple-100 dark:hover:bg-purple-900/60 text-purple-800 dark:text-purple-300 border border-purple-200 dark:border-purple-800/70 rounded-xl font-bold text-xs flex items-center gap-1.5 transition-colors cursor-pointer"
                 title="خروجی اکسل فاکتورها و حواله‌های این شخص"
               >
-                <FileSpreadsheet className="w-4 h-4 text-purple-600" />
+                <FileSpreadsheet className="w-4 h-4 text-purple-600 dark:text-purple-400" />
                 <span className="hidden sm:inline">اکسپورت اسناد مشتری</span>
               </button>
             )}
@@ -331,9 +331,9 @@ export const ExitSlipDetailsModal: React.FC<ExitSlipDetailsModalProps> = ({
               <button
                 type="button"
                 onClick={() => onOpenDeliveryModal(invoice)}
-                className="px-3.5 py-2 bg-blue-50 hover:bg-blue-100 text-blue-800 border border-blue-200 rounded-xl font-bold text-xs flex items-center gap-1.5 transition-colors cursor-pointer"
+                className="px-3.5 py-2 bg-blue-50 dark:bg-blue-950/50 hover:bg-blue-100 dark:hover:bg-blue-900/60 text-blue-800 dark:text-blue-300 border border-blue-200 dark:border-blue-800/70 rounded-xl font-bold text-xs flex items-center gap-1.5 transition-colors cursor-pointer"
               >
-                <Truck className="w-4 h-4 text-blue-600" />
+                <Truck className="w-4 h-4 text-blue-600 dark:text-blue-400" />
                 <span>مشخصات ماشین و تحویل</span>
               </button>
             )}
@@ -346,7 +346,7 @@ export const ExitSlipDetailsModal: React.FC<ExitSlipDetailsModalProps> = ({
                 onClose();
                 onPrint(invoice);
               }}
-              className="px-4 py-2 bg-emerald-600 hover:bg-emerald-700 active:scale-98 text-white rounded-xl font-bold text-xs flex items-center gap-1.5 transition-all shadow-md shadow-emerald-200 cursor-pointer"
+              className="px-4 py-2 bg-emerald-600 hover:bg-emerald-700 active:scale-98 text-white rounded-xl font-bold text-xs flex items-center gap-1.5 transition-all shadow-md shadow-emerald-200 dark:shadow-emerald-950/50 cursor-pointer"
             >
               <Printer className="w-4 h-4" />
               <span>چاپ برگه خروج انبار</span>
@@ -355,7 +355,7 @@ export const ExitSlipDetailsModal: React.FC<ExitSlipDetailsModalProps> = ({
             <button
               type="button"
               onClick={onClose}
-              className="px-4 py-2 bg-slate-200 hover:bg-slate-300 text-slate-700 rounded-xl font-bold text-xs transition-colors cursor-pointer"
+              className="px-4 py-2 bg-slate-200 dark:bg-slate-700 hover:bg-slate-300 text-slate-700 dark:text-slate-200 rounded-xl font-bold text-xs transition-colors cursor-pointer"
             >
               بستن
             </button>

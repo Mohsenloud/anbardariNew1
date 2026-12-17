@@ -220,44 +220,44 @@ export function getRoleBadgeConfig(role: UserRole): {
     case 'admin':
       return {
         label: 'مدیر کل سیستم',
-        badgeBg: 'bg-emerald-100',
-        badgeText: 'text-emerald-800',
-        borderColor: 'border-emerald-200',
+        badgeBg: 'bg-emerald-100 dark:bg-emerald-950/70',
+        badgeText: 'text-emerald-800 dark:text-emerald-300',
+        borderColor: 'border-emerald-200 dark:border-emerald-800/70',
       };
     case 'supervisor':
       return {
         label: 'سرپرست فروش و عملیات',
-        badgeBg: 'bg-teal-100',
-        badgeText: 'text-teal-800',
-        borderColor: 'border-teal-200',
+        badgeBg: 'bg-teal-100 dark:bg-teal-950/70',
+        badgeText: 'text-teal-800 dark:text-teal-300',
+        borderColor: 'border-teal-200 dark:border-teal-800/70',
       };
     case 'cashier':
       return {
         label: 'صندوق‌دار و فروشنده',
-        badgeBg: 'bg-blue-100',
-        badgeText: 'text-blue-800',
-        borderColor: 'border-blue-200',
+        badgeBg: 'bg-blue-100 dark:bg-blue-950/70',
+        badgeText: 'text-blue-800 dark:text-blue-300',
+        borderColor: 'border-blue-200 dark:border-blue-800/70',
       };
     case 'warehouse':
       return {
         label: 'انباردار (فقط مشاهده)',
-        badgeBg: 'bg-amber-100',
-        badgeText: 'text-amber-800',
-        borderColor: 'border-amber-200',
+        badgeBg: 'bg-amber-100 dark:bg-amber-950/70',
+        badgeText: 'text-amber-800 dark:text-amber-300',
+        borderColor: 'border-amber-200 dark:border-amber-800/70',
       };
     case 'accountant':
       return {
         label: 'حسابدار (فقط مشاهده)',
-        badgeBg: 'bg-purple-100',
-        badgeText: 'text-purple-800',
-        borderColor: 'border-purple-200',
+        badgeBg: 'bg-purple-100 dark:bg-purple-950/70',
+        badgeText: 'text-purple-800 dark:text-purple-300',
+        borderColor: 'border-purple-200 dark:border-purple-800/70',
       };
     default:
       return {
         label: 'دسترسی سفارشی',
-        badgeBg: 'bg-slate-100',
-        badgeText: 'text-slate-800',
-        borderColor: 'border-slate-200',
+        badgeBg: 'bg-slate-100 dark:bg-slate-800',
+        badgeText: 'text-slate-800 dark:text-slate-200',
+        borderColor: 'border-slate-200 dark:border-slate-700',
       };
   }
 }

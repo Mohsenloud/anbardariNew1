@@ -284,43 +284,43 @@ export const CustomerTransactionModal: React.FC<CustomerTransactionModalProps> =
       }}
     >
       <div
-        className="bg-white w-full max-w-lg rounded-2xl sm:rounded-3xl shadow-2xl border border-slate-200 overflow-hidden flex flex-col text-right animate-in zoom-in-95 duration-150 my-auto"
+        className="bg-white dark:bg-slate-900 w-full max-w-lg rounded-2xl sm:rounded-3xl shadow-2xl border border-slate-200 dark:border-slate-700/80 overflow-hidden flex flex-col text-right animate-in zoom-in-95 duration-150 my-auto"
         onClick={(e) => e.stopPropagation()}
       >
         {/* HEADER: Clean, Quiet, Professional */}
-        <div className="px-5 py-3.5 sm:py-4 flex items-center justify-between gap-3 border-b border-slate-100 bg-white">
+        <div className="px-5 py-3.5 sm:py-4 flex items-center justify-between gap-3 border-b border-slate-100 dark:border-slate-800 bg-white dark:bg-slate-900">
           <div className="flex items-center gap-3 min-w-0">
             <span
               className={`w-9 h-9 rounded-xl flex items-center justify-center font-bold shrink-0 ${
                 isDeposit
-                  ? 'bg-emerald-50 text-emerald-700 border border-emerald-200/80'
-                  : 'bg-rose-50 text-rose-700 border border-rose-200/80'
+                  ? 'bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800/70'
+                  : 'bg-rose-50 dark:bg-rose-950/50 text-rose-700 dark:text-rose-300 border border-rose-200/80 dark:border-rose-800/70'
               }`}
             >
               {isDeposit ? (
-                <CreditCard className="w-4 h-4 text-emerald-600" />
+                <CreditCard className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
               ) : (
-                <AlertCircle className="w-4 h-4 text-rose-600" />
+                <AlertCircle className="w-4 h-4 text-rose-600 dark:text-rose-400" />
               )}
             </span>
             <div className="min-w-0">
-              <h3 className="font-black text-sm sm:text-base text-slate-800 truncate">
+              <h3 className="font-black text-sm sm:text-base text-slate-800 dark:text-slate-100 truncate">
                 {isEditing
                   ? (isDeposit ? 'ویرایش سند واریزی طرف‌حساب' : 'ویرایش سند بدهی طرف‌حساب')
                   : (isDeposit ? 'ثبت واریزی طرف‌حساب' : 'ثبت بدهی جدید طرف‌حساب')}
               </h3>
-              <div className="text-[11px] text-slate-500 truncate mt-0.5 flex items-center gap-2">
-                <span>طرف‌حساب: <strong className="text-slate-800">{customer.name}</strong></span>
+              <div className="text-[11px] text-slate-500 dark:text-slate-400 truncate mt-0.5 flex items-center gap-2">
+                <span>طرف‌حساب: <strong className="text-slate-800 dark:text-slate-100">{customer.name}</strong></span>
                 <span>·</span>
                 <span className="tabular-nums">
                   مانده:{' '}
                   <strong
                     className={
                       fullLedger.netBalance > 0
-                        ? 'text-rose-600'
+                        ? 'text-rose-600 dark:text-rose-400'
                         : fullLedger.netBalance < 0
-                        ? 'text-blue-600'
-                        : 'text-emerald-600'
+                        ? 'text-blue-600 dark:text-blue-400'
+                        : 'text-emerald-600 dark:text-emerald-400'
                     }
                   >
                     {fullLedger.netBalance === 0
@@ -337,7 +337,7 @@ export const CustomerTransactionModal: React.FC<CustomerTransactionModalProps> =
           <button
             type="button"
             onClick={onClose}
-            className="w-8 h-8 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-500 flex items-center justify-center transition-colors cursor-pointer shrink-0"
+            className="w-8 h-8 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-500 dark:text-slate-400 flex items-center justify-center transition-colors cursor-pointer shrink-0"
             title="بستن پنجره"
           >
             <X className="w-4 h-4" />
@@ -346,8 +346,8 @@ export const CustomerTransactionModal: React.FC<CustomerTransactionModalProps> =
 
         {/* SUBHEADER: Only show type toggle when CREATING a new transaction (not during edit) */}
         {!isEditing && (
-          <div className="bg-slate-50/80 px-5 py-2.5 border-b border-slate-100 flex items-center justify-between gap-2 shrink-0">
-            <div className="flex items-center bg-slate-200/70 p-0.5 rounded-xl gap-1 w-full sm:w-auto">
+          <div className="bg-slate-50/80 dark:bg-slate-800/70 px-5 py-2.5 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between gap-2 shrink-0">
+            <div className="flex items-center bg-slate-200/70 dark:bg-slate-700/70 p-0.5 rounded-xl gap-1 w-full sm:w-auto">
               <button
                 type="button"
                 id="txn-type-deposit-tab"
@@ -355,7 +355,7 @@ export const CustomerTransactionModal: React.FC<CustomerTransactionModalProps> =
                 className={`flex-1 sm:flex-initial px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all flex items-center justify-center gap-1.5 cursor-pointer ${
                   isDeposit
                     ? 'bg-emerald-600 text-white shadow-2xs'
-                    : 'text-slate-600 hover:text-slate-900'
+                    : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
                 }`}
               >
                 <ArrowDownLeft className="w-3.5 h-3.5" />
@@ -368,7 +368,7 @@ export const CustomerTransactionModal: React.FC<CustomerTransactionModalProps> =
                 className={`flex-1 sm:flex-initial px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all flex items-center justify-center gap-1.5 cursor-pointer ${
                   !isDeposit
                     ? 'bg-rose-600 text-white shadow-2xs'
-                    : 'text-slate-600 hover:text-slate-900'
+                    : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
                 }`}
               >
                 <ArrowUpRight className="w-3.5 h-3.5" />
@@ -381,10 +381,10 @@ export const CustomerTransactionModal: React.FC<CustomerTransactionModalProps> =
               <button
                 type="button"
                 onClick={handleSetFullDebtAmount}
-                className="text-[11px] font-bold text-emerald-700 hover:text-emerald-800 bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 px-2.5 py-1 rounded-lg transition-colors cursor-pointer flex items-center gap-1"
+                className="text-[11px] font-bold text-emerald-700 dark:text-emerald-300 hover:text-emerald-800 dark:hover:text-emerald-200 bg-emerald-50 dark:bg-emerald-950/50 hover:bg-emerald-100 dark:hover:bg-emerald-900/60 border border-emerald-200 dark:border-emerald-800/70 px-2.5 py-1 rounded-lg transition-colors cursor-pointer flex items-center gap-1"
                 title="قرار دادن کل مانده بدهی در فیلد مبلغ"
               >
-                <Wallet className="w-3 h-3 text-emerald-600" />
+                <Wallet className="w-3 h-3 text-emerald-600 dark:text-emerald-400" />
                 <span>تسویه کل بدهی</span>
               </button>
             )}
@@ -395,12 +395,12 @@ export const CustomerTransactionModal: React.FC<CustomerTransactionModalProps> =
         <form
           id="customer-transaction-form"
           onSubmit={handleSubmit}
-          className="p-5 space-y-3.5 flex-1 text-slate-800 text-xs sm:text-sm overflow-y-auto"
+          className="p-5 space-y-3.5 flex-1 text-slate-800 dark:text-slate-100 text-xs sm:text-sm overflow-y-auto"
         >
           {/* Row 1: Amount & Date */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
-              <label className="block text-xs font-bold text-slate-700 mb-1">
+              <label className="block text-xs font-bold text-slate-700 dark:text-slate-200 mb-1">
                 مبلغ ({settings.currency}) <span className="text-rose-500">*</span>
               </label>
               <NumericInput
@@ -411,13 +411,13 @@ export const CustomerTransactionModal: React.FC<CustomerTransactionModalProps> =
                 placeholder="مثال: ۲,۵۰۰,۰۰۰"
                 currency={settings.currency}
                 showWords={true}
-                className="w-full bg-white border border-slate-300 rounded-xl px-3 py-2 text-sm font-mono font-bold text-slate-800 outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 transition-all tabular-nums"
+                className="w-full bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-600 rounded-xl px-3 py-2 text-sm font-mono font-bold text-slate-800 dark:text-slate-100 outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 transition-all tabular-nums"
               />
             </div>
 
             <div>
               <div className="flex items-center justify-between mb-1">
-                <label className="text-xs font-bold text-slate-700 flex items-center gap-1">
+                <label className="text-xs font-bold text-slate-700 dark:text-slate-200 flex items-center gap-1">
                   <span>تاریخ سند (شمسی)</span>
                   <span className="text-rose-500">*</span>
                 </label>
@@ -428,7 +428,7 @@ export const CustomerTransactionModal: React.FC<CustomerTransactionModalProps> =
                     className={`text-[10px] font-bold px-2 py-0.5 rounded-md transition-all cursor-pointer ${
                       date === getCurrentJalaliDate()
                         ? 'bg-emerald-600 text-white shadow-2xs'
-                        : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
+                        : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700'
                     }`}
                   >
                     امروز
@@ -439,7 +439,7 @@ export const CustomerTransactionModal: React.FC<CustomerTransactionModalProps> =
                     className={`text-[10px] font-bold px-2 py-0.5 rounded-md transition-all cursor-pointer ${
                       date === addDaysToJalali(-1)
                         ? 'bg-emerald-600 text-white shadow-2xs'
-                        : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
+                        : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700'
                     }`}
                   >
                     دیروز
@@ -457,7 +457,7 @@ export const CustomerTransactionModal: React.FC<CustomerTransactionModalProps> =
 
           {/* Row 2: Payment Method (Supports both Receivable and Payable Cheques) */}
           <div>
-            <label className="block text-xs font-bold text-slate-700 mb-1">
+            <label className="block text-xs font-bold text-slate-700 dark:text-slate-200 mb-1">
               {isDeposit ? 'روش واریز وجه (دریافتی):' : 'روش پرداخت / نوع سند (پرداختی):'}
             </label>
             <div className="flex items-center gap-1.5 flex-wrap">
@@ -478,7 +478,7 @@ export const CustomerTransactionModal: React.FC<CustomerTransactionModalProps> =
                       ? isDeposit
                         ? 'bg-emerald-600 text-white border-emerald-600 shadow-2xs'
                         : 'bg-rose-600 text-white border-rose-600 shadow-2xs'
-                      : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-50'
+                      : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 border-slate-200 dark:border-slate-700/80 hover:bg-slate-50 dark:hover:bg-slate-800/70'
                   }`}
                 >
                   {m.label}
@@ -490,7 +490,7 @@ export const CustomerTransactionModal: React.FC<CustomerTransactionModalProps> =
           {/* Row 3: Reference/Tracking Number & Bank Name (or Cheque Due Date) */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
-              <label className="block text-xs font-bold text-slate-700 mb-1">
+              <label className="block text-xs font-bold text-slate-700 dark:text-slate-200 mb-1">
                 {paymentMethod === 'cheque' ? 'شماره چک صیادی' : 'شماره پیگیری / فیش (اختیاری)'}
               </label>
               <input
@@ -498,13 +498,13 @@ export const CustomerTransactionModal: React.FC<CustomerTransactionModalProps> =
                 value={trackingNumber}
                 onChange={(e) => setTrackingNumber(e.target.value)}
                 placeholder={paymentMethod === 'cheque' ? 'شماره ۱۶ رقمی صیاد' : 'کد پیگیری یا شماره ارجاع'}
-                className="w-full bg-white border border-slate-300 rounded-xl px-3 py-2 text-xs sm:text-sm font-mono text-slate-800 outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20"
+                className="w-full bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-600 rounded-xl px-3 py-2 text-xs sm:text-sm font-mono text-slate-800 dark:text-slate-100 outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20"
               />
             </div>
 
             {paymentMethod === 'cheque' ? (
               <div>
-                <label className="block text-xs font-bold text-slate-700 mb-1">تاریخ سررسید چک</label>
+                <label className="block text-xs font-bold text-slate-700 dark:text-slate-200 mb-1">تاریخ سررسید چک</label>
                 <JalaliDatePicker
                   value={chequeDueDate}
                   onChange={(newDate) => setChequeDueDate(newDate)}
@@ -514,13 +514,13 @@ export const CustomerTransactionModal: React.FC<CustomerTransactionModalProps> =
               </div>
             ) : (
               <div>
-                <label className="block text-xs font-bold text-slate-700 mb-1">نام بانک / حساب مقصد</label>
+                <label className="block text-xs font-bold text-slate-700 dark:text-slate-200 mb-1">نام بانک / حساب مقصد</label>
                 <input
                   type="text"
                   value={bankName}
                   onChange={(e) => setBankName(e.target.value)}
                   placeholder="مثال: ملت، ملی، سامان..."
-                  className="w-full bg-white border border-slate-300 rounded-xl px-3 py-2 text-xs sm:text-sm text-slate-800 outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20"
+                  className="w-full bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-600 rounded-xl px-3 py-2 text-xs sm:text-sm text-slate-800 dark:text-slate-100 outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20"
                 />
               </div>
             )}
@@ -529,38 +529,38 @@ export const CustomerTransactionModal: React.FC<CustomerTransactionModalProps> =
           {/* Row 4: Title & Notes in a clean grid */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
-              <label className="block text-xs font-bold text-slate-700 mb-1">عنوان سند / بابت</label>
+              <label className="block text-xs font-bold text-slate-700 dark:text-slate-200 mb-1">عنوان سند / بابت</label>
               <input
                 type="text"
                 value={title}
                 onChange={(e) => setTitle(e.target.value)}
                 placeholder={isDeposit ? 'واریز وجه، تسویه فاکتور...' : 'مانده گذشته، هزینه حمل...'}
-                className="w-full bg-white border border-slate-300 rounded-xl px-3 py-2 text-xs sm:text-sm text-slate-800 outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20"
+                className="w-full bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-600 rounded-xl px-3 py-2 text-xs sm:text-sm text-slate-800 dark:text-slate-100 outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20"
               />
             </div>
 
             <div>
-              <label className="block text-xs font-bold text-slate-700 mb-1">توضیحات تکمیلی (اختیاری)</label>
+              <label className="block text-xs font-bold text-slate-700 dark:text-slate-200 mb-1">توضیحات تکمیلی (اختیاری)</label>
               <input
                 type="text"
                 value={notes}
                 onChange={(e) => setNotes(e.target.value)}
                 placeholder="توضیحات اضافی..."
-                className="w-full bg-white border border-slate-300 rounded-xl px-3 py-2 text-xs sm:text-sm text-slate-800 outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20"
+                className="w-full bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-600 rounded-xl px-3 py-2 text-xs sm:text-sm text-slate-800 dark:text-slate-100 outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20"
               />
             </div>
           </div>
 
           {/* Balance Preview Badge */}
-          <div className="p-2.5 rounded-xl bg-slate-50 border border-slate-200/80 flex items-center justify-between text-xs tabular-nums">
-            <span className="text-slate-500 font-medium">مانده طرف‌حساب پس از ثبت این سند:</span>
+          <div className="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-700/80 flex items-center justify-between text-xs tabular-nums">
+            <span className="text-slate-500 dark:text-slate-400 font-medium">مانده طرف‌حساب پس از ثبت این سند:</span>
             <span
               className={`font-mono font-bold ${
                 netBalanceAfter > 0
-                  ? 'text-rose-700'
+                  ? 'text-rose-700 dark:text-rose-300'
                   : netBalanceAfter < 0
-                  ? 'text-blue-700'
-                  : 'text-emerald-700'
+                  ? 'text-blue-700 dark:text-blue-300'
+                  : 'text-emerald-700 dark:text-emerald-300'
               }`}
             >
               {netBalanceAfter === 0
@@ -582,7 +582,7 @@ export const CustomerTransactionModal: React.FC<CustomerTransactionModalProps> =
                     onChange={(e) => setSendToTelegram(e.target.checked)}
                     className="w-4 h-4 rounded text-[#229ED9] focus:ring-[#229ED9] cursor-pointer"
                   />
-                  <span className="text-xs font-medium text-slate-700 flex items-center gap-1.5">
+                  <span className="text-xs font-medium text-slate-700 dark:text-slate-200 flex items-center gap-1.5">
                     <Send className="w-3.5 h-3.5 text-[#229ED9]" />
                     <span>ارسال گزارش سند به تلگرام</span>
                   </span>
@@ -592,7 +592,7 @@ export const CustomerTransactionModal: React.FC<CustomerTransactionModalProps> =
                   <button
                     type="button"
                     onClick={() => setShowTelegramPreview((prev) => !prev)}
-                    className="text-[11px] font-bold text-sky-700 hover:text-sky-900 transition-colors flex items-center gap-1 cursor-pointer"
+                    className="text-[11px] font-bold text-sky-700 dark:text-sky-300 hover:text-sky-900 dark:hover:text-sky-200 transition-colors flex items-center gap-1 cursor-pointer"
                   >
                     <Eye className="w-3 h-3 text-[#229ED9]" />
                     <span>{showTelegramPreview ? 'بستن پیش‌نمایش' : 'پیش‌نمایش'}</span>
@@ -601,7 +601,7 @@ export const CustomerTransactionModal: React.FC<CustomerTransactionModalProps> =
               </div>
 
               {sendToTelegram && showTelegramPreview && (
-                <div className="mt-2 p-2.5 bg-slate-50 rounded-xl border border-sky-200 font-mono text-[10.5px] text-slate-800 whitespace-pre-line text-right max-h-32 overflow-y-auto leading-relaxed">
+                <div className="mt-2 p-2.5 bg-slate-50 dark:bg-slate-800/70 rounded-xl border border-sky-200 dark:border-sky-800/70 font-mono text-[10.5px] text-slate-800 dark:text-slate-100 whitespace-pre-line text-right max-h-32 overflow-y-auto leading-relaxed">
                   {isDeposit
                     ? formatCustomerPaymentTelegramReport(
                         {
@@ -646,11 +646,11 @@ export const CustomerTransactionModal: React.FC<CustomerTransactionModalProps> =
         </form>
 
         {/* FOOTER ACTIONS: Minimal & Clean */}
-        <div className="px-5 py-3.5 bg-slate-50 border-t border-slate-100 flex items-center justify-end gap-2.5 shrink-0">
+        <div className="px-5 py-3.5 bg-slate-50 dark:bg-slate-800/70 border-t border-slate-100 dark:border-slate-800 flex items-center justify-end gap-2.5 shrink-0">
           <button
             type="button"
             onClick={onClose}
-            className="px-4 py-2 text-xs font-bold text-slate-600 bg-white border border-slate-200 hover:bg-slate-100 rounded-xl cursor-pointer transition-colors"
+            className="px-4 py-2 text-xs font-bold text-slate-600 dark:text-slate-300 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700/80 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-xl cursor-pointer transition-colors"
           >
             انصراف
           </button>

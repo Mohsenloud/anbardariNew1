@@ -107,13 +107,13 @@ const PERMISSION_CONFIG: {
 ];
 
 const AVATAR_COLORS = [
-  { id: 'emerald', label: 'سبز زمردی', bg: 'bg-emerald-600', lightBg: 'bg-emerald-50', text: 'text-emerald-700', border: 'border-emerald-200' },
-  { id: 'teal', label: 'فیروزه‌ای', bg: 'bg-teal-600', lightBg: 'bg-teal-50', text: 'text-teal-700', border: 'border-teal-200' },
-  { id: 'blue', label: 'آبی اقیانوسی', bg: 'bg-blue-600', lightBg: 'bg-blue-50', text: 'text-blue-700', border: 'border-blue-200' },
-  { id: 'amber', label: 'کهربایی', bg: 'bg-amber-600', lightBg: 'bg-amber-50', text: 'text-amber-700', border: 'border-amber-200' },
-  { id: 'purple', label: 'بنفش', bg: 'bg-purple-600', lightBg: 'bg-purple-50', text: 'text-purple-700', border: 'border-purple-200' },
-  { id: 'rose', label: 'سرخ گلی', bg: 'bg-rose-600', lightBg: 'bg-rose-50', text: 'text-rose-700', border: 'border-rose-200' },
-  { id: 'slate', label: 'خاکستری تیره', bg: 'bg-slate-700', lightBg: 'bg-slate-100', text: 'text-slate-800', border: 'border-slate-300' },
+  { id: 'emerald', label: 'سبز زمردی', bg: 'bg-emerald-600', lightBg: 'bg-emerald-50 dark:bg-emerald-950/50', text: 'text-emerald-700 dark:text-emerald-300', border: 'border-emerald-200 dark:border-emerald-800/70' },
+  { id: 'teal', label: 'فیروزه‌ای', bg: 'bg-teal-600', lightBg: 'bg-teal-50 dark:bg-teal-950/50', text: 'text-teal-700 dark:text-teal-300', border: 'border-teal-200 dark:border-teal-800/70' },
+  { id: 'blue', label: 'آبی اقیانوسی', bg: 'bg-blue-600', lightBg: 'bg-blue-50 dark:bg-blue-950/50', text: 'text-blue-700 dark:text-blue-300', border: 'border-blue-200 dark:border-blue-800/70' },
+  { id: 'amber', label: 'کهربایی', bg: 'bg-amber-600', lightBg: 'bg-amber-50 dark:bg-amber-950/50', text: 'text-amber-700 dark:text-amber-300', border: 'border-amber-200 dark:border-amber-800/70' },
+  { id: 'purple', label: 'بنفش', bg: 'bg-purple-600', lightBg: 'bg-purple-50 dark:bg-purple-950/50', text: 'text-purple-700 dark:text-purple-300', border: 'border-purple-200 dark:border-purple-800/70' },
+  { id: 'rose', label: 'سرخ گلی', bg: 'bg-rose-600', lightBg: 'bg-rose-50 dark:bg-rose-950/50', text: 'text-rose-700 dark:text-rose-300', border: 'border-rose-200 dark:border-rose-800/70' },
+  { id: 'slate', label: 'خاکستری تیره', bg: 'bg-slate-700', lightBg: 'bg-slate-100 dark:bg-slate-800', text: 'text-slate-800 dark:text-slate-100', border: 'border-slate-300 dark:border-slate-600' },
 ];
 
 export const UsersManager: React.FC<UsersManagerProps> = ({
@@ -429,12 +429,12 @@ export const UsersManager: React.FC<UsersManagerProps> = ({
     !currentUser.permissions?.canManageUsers
   ) {
     return (
-      <div className="bg-white rounded-3xl p-8 border border-slate-200 text-center max-w-md mx-auto my-12 shadow-sm">
-        <div className="w-14 h-14 rounded-2xl bg-rose-50 text-rose-600 flex items-center justify-center mx-auto mb-4 border border-rose-100">
+      <div className="bg-white dark:bg-slate-900 rounded-3xl p-8 border border-slate-200 dark:border-slate-700/80 text-center max-w-md mx-auto my-12 shadow-sm">
+        <div className="w-14 h-14 rounded-2xl bg-rose-50 dark:bg-rose-950/50 text-rose-600 dark:text-rose-400 flex items-center justify-center mx-auto mb-4 border border-rose-100 dark:border-rose-900/50">
           <ShieldAlert className="w-7 h-7" />
         </div>
-        <h3 className="font-extrabold text-base text-slate-800 mb-2">عدم دسترسی به بخش کاربران</h3>
-        <p className="text-xs text-slate-500 leading-relaxed">
+        <h3 className="font-extrabold text-base text-slate-800 dark:text-slate-100 mb-2">عدم دسترسی به بخش کاربران</h3>
+        <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
           مشاهده اسامی، نقش‌ها و رمز عبور کاربران منحصراً در اختیار مدیر کل سامانه است و سایر کاربران امکان دیدن نام همدیگر را ندارند.
         </p>
       </div>
@@ -444,8 +444,8 @@ export const UsersManager: React.FC<UsersManagerProps> = ({
   return (
     <div className="space-y-6">
       {/* Privacy Notice for Admin */}
-      <div className="p-3.5 bg-indigo-50/70 border border-indigo-200/80 rounded-2xl flex items-center gap-3 text-xs text-indigo-900">
-        <ShieldCheck className="w-5 h-5 text-indigo-600 shrink-0" />
+      <div className="p-3.5 bg-indigo-50/70 dark:bg-indigo-950/45 border border-indigo-200/80 dark:border-indigo-800/70 rounded-2xl flex items-center gap-3 text-xs text-indigo-900 dark:text-indigo-200">
+        <ShieldCheck className="w-5 h-5 text-indigo-600 dark:text-indigo-400 shrink-0" />
         <div className="leading-relaxed">
           <span className="font-bold">حفظ امنیت و محرمانگی:</span>
           <span> به جز شما به عنوان مدیر، هیچ‌یک از کاربران نمی‌توانند نام همدیگر را در برنامه ببینند. هر کاربر با نام کاربری و رمز ورود اختصاصی خود وارد سیستم می‌شود.</span>
@@ -454,61 +454,61 @@ export const UsersManager: React.FC<UsersManagerProps> = ({
 
       {/* Notifications */}
       {actionSuccess && (
-        <div className="p-3 bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-semibold rounded-xl flex items-center gap-2 animate-in fade-in duration-200">
-          <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
+        <div className="p-3 bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200 dark:border-emerald-800/70 text-emerald-800 dark:text-emerald-300 text-xs font-semibold rounded-xl flex items-center gap-2 animate-in fade-in duration-200">
+          <CheckCircle2 className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0" />
           <span>{actionSuccess}</span>
         </div>
       )}
 
       {actionError && (
-        <div className="p-3 bg-rose-50 border border-rose-200 text-rose-800 text-xs font-semibold rounded-xl flex items-center gap-2 animate-in fade-in duration-200">
-          <ShieldAlert className="w-4 h-4 text-rose-600 shrink-0" />
+        <div className="p-3 bg-rose-50 dark:bg-rose-950/50 border border-rose-200 dark:border-rose-800/70 text-rose-800 dark:text-rose-300 text-xs font-semibold rounded-xl flex items-center gap-2 animate-in fade-in duration-200">
+          <ShieldAlert className="w-4 h-4 text-rose-600 dark:text-rose-400 shrink-0" />
           <span>{actionError}</span>
         </div>
       )}
 
       {/* Top Banner / Stats Overview */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-        <div className="bg-white p-4 rounded-2xl border border-slate-200 shadow-xs flex items-center gap-3.5">
-          <div className="w-11 h-11 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center shrink-0 border border-emerald-100">
+        <div className="bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200 dark:border-slate-700/80 shadow-xs flex items-center gap-3.5">
+          <div className="w-11 h-11 rounded-xl bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-300 flex items-center justify-center shrink-0 border border-emerald-100 dark:border-emerald-900/50">
             <Users className="w-5 h-5" />
           </div>
           <div>
-            <span className="text-xs text-slate-500 font-medium block">کل کاربران سیستم</span>
-            <span className="text-lg font-black text-slate-800">{users.length} نفر</span>
+            <span className="text-xs text-slate-500 dark:text-slate-400 font-medium block">کل کاربران سیستم</span>
+            <span className="text-lg font-black text-slate-800 dark:text-slate-100">{users.length} نفر</span>
           </div>
         </div>
 
-        <div className="bg-white p-4 rounded-2xl border border-slate-200 shadow-xs flex items-center gap-3.5">
-          <div className="w-11 h-11 rounded-xl bg-blue-50 text-blue-700 flex items-center justify-center shrink-0 border border-blue-100">
+        <div className="bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200 dark:border-slate-700/80 shadow-xs flex items-center gap-3.5">
+          <div className="w-11 h-11 rounded-xl bg-blue-50 dark:bg-blue-950/50 text-blue-700 dark:text-blue-300 flex items-center justify-center shrink-0 border border-blue-100 dark:border-blue-900/50">
             <UserCheck className="w-5 h-5" />
           </div>
           <div>
-            <span className="text-xs text-slate-500 font-medium block">کاربران فعال و مجاز</span>
-            <span className="text-lg font-black text-slate-800">{activeCount} نفر</span>
+            <span className="text-xs text-slate-500 dark:text-slate-400 font-medium block">کاربران فعال و مجاز</span>
+            <span className="text-lg font-black text-slate-800 dark:text-slate-100">{activeCount} نفر</span>
           </div>
         </div>
 
-        <div className="bg-white p-4 rounded-2xl border border-slate-200 shadow-xs flex items-center gap-3.5">
-          <div className="w-11 h-11 rounded-xl bg-amber-50 text-amber-700 flex items-center justify-center shrink-0 border border-amber-100">
+        <div className="bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200 dark:border-slate-700/80 shadow-xs flex items-center gap-3.5">
+          <div className="w-11 h-11 rounded-xl bg-amber-50 dark:bg-amber-950/50 text-amber-700 dark:text-amber-300 flex items-center justify-center shrink-0 border border-amber-100 dark:border-amber-900/50">
             <ShieldCheck className="w-5 h-5" />
           </div>
           <div>
-            <span className="text-xs text-slate-500 font-medium block">تعداد مدیران ارشد</span>
-            <span className="text-lg font-black text-slate-800">{adminCount} مدیر</span>
+            <span className="text-xs text-slate-500 dark:text-slate-400 font-medium block">تعداد مدیران ارشد</span>
+            <span className="text-lg font-black text-slate-800 dark:text-slate-100">{adminCount} مدیر</span>
           </div>
         </div>
 
-        <div className="bg-white p-4 rounded-2xl border border-slate-200 shadow-xs flex items-center gap-3.5">
-          <div className="w-11 h-11 rounded-xl bg-purple-50 text-purple-700 flex items-center justify-center shrink-0 border border-purple-100">
+        <div className="bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200 dark:border-slate-700/80 shadow-xs flex items-center gap-3.5">
+          <div className="w-11 h-11 rounded-xl bg-purple-50 dark:bg-purple-950/50 text-purple-700 dark:text-purple-300 flex items-center justify-center shrink-0 border border-purple-100 dark:border-purple-900/50">
             <KeyRound className="w-5 h-5" />
           </div>
           <div className="min-w-0">
-            <span className="text-xs text-slate-500 font-medium block">کاربر جاری جلسه</span>
-            <span className="text-sm font-black text-purple-950 truncate block">
+            <span className="text-xs text-slate-500 dark:text-slate-400 font-medium block">کاربر جاری جلسه</span>
+            <span className="text-sm font-black text-purple-950 dark:text-purple-200 truncate block">
               {currentUser.fullName}
             </span>
-            <span className="text-[10px] text-purple-700 font-semibold">
+            <span className="text-[10px] text-purple-700 dark:text-purple-300 font-semibold">
               ({currentUser.roleTitle || ROLE_LABELS[currentUser.role]})
             </span>
           </div>
@@ -516,7 +516,7 @@ export const UsersManager: React.FC<UsersManagerProps> = ({
       </div>
 
       {/* Action Bar & Filters */}
-      <div className="bg-white p-4 rounded-2xl border border-slate-200 shadow-xs flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3">
+      <div className="bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200 dark:border-slate-700/80 shadow-xs flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3">
         <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 flex-1">
           {/* Search Input */}
           <div className="relative flex-1">
@@ -527,7 +527,7 @@ export const UsersManager: React.FC<UsersManagerProps> = ({
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="جستجو بر اساس نام، نام کاربری یا شماره تماس..."
-              className="w-full pl-3 pr-9 py-2 rounded-xl text-xs bg-slate-50 border border-slate-200 focus:outline-hidden focus:ring-2 focus:ring-emerald-500 focus:bg-white text-slate-800 placeholder-slate-400 transition-all"
+              className="w-full pl-3 pr-9 py-2 rounded-xl text-xs bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700/80 focus:outline-hidden focus:ring-2 focus:ring-emerald-500 focus:bg-white dark:focus:bg-slate-900 text-slate-800 dark:text-slate-100 placeholder-slate-400 transition-all"
             />
           </div>
 
@@ -537,7 +537,7 @@ export const UsersManager: React.FC<UsersManagerProps> = ({
               id="users-role-filter"
               value={roleFilter}
               onChange={(e) => setRoleFilter(e.target.value)}
-              className="py-2 px-3 rounded-xl text-xs bg-slate-50 border border-slate-200 focus:outline-hidden focus:ring-2 focus:ring-emerald-500 text-slate-800 font-medium cursor-pointer"
+              className="py-2 px-3 rounded-xl text-xs bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700/80 focus:outline-hidden focus:ring-2 focus:ring-emerald-500 text-slate-800 dark:text-slate-100 font-medium cursor-pointer"
             >
               <option value="all">تمام نقش‌ها ({users.length})</option>
               <option value="admin">مدیران کل</option>
@@ -555,7 +555,7 @@ export const UsersManager: React.FC<UsersManagerProps> = ({
           type="button"
           id="add-new-user-btn"
           onClick={handleOpenAdd}
-          className="flex items-center justify-center gap-2 bg-emerald-600 hover:bg-emerald-700 active:scale-95 text-white px-4 py-2.5 rounded-xl text-xs font-bold transition-all shadow-sm shadow-emerald-200 cursor-pointer shrink-0"
+          className="flex items-center justify-center gap-2 bg-emerald-600 hover:bg-emerald-700 active:scale-95 text-white px-4 py-2.5 rounded-xl text-xs font-bold transition-all shadow-sm shadow-emerald-200 dark:shadow-emerald-950/50 cursor-pointer shrink-0"
         >
           <UserPlus className="w-4 h-4" />
           <span>تعریف کاربر جدید با سطح دسترسی</span>
@@ -565,9 +565,9 @@ export const UsersManager: React.FC<UsersManagerProps> = ({
       {/* Users List Grid */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
         {filteredUsers.length === 0 ? (
-          <div className="col-span-full bg-white rounded-2xl p-8 text-center border border-slate-200">
+          <div className="col-span-full bg-white dark:bg-slate-900 rounded-2xl p-8 text-center border border-slate-200 dark:border-slate-700/80">
             <Users className="w-12 h-12 text-slate-300 mx-auto mb-3" />
-            <p className="text-sm font-bold text-slate-700">هیچ کاربری با این مشخصات یافت نشد</p>
+            <p className="text-sm font-bold text-slate-700 dark:text-slate-200">هیچ کاربری با این مشخصات یافت نشد</p>
             <p className="text-xs text-slate-400 mt-1">
               لطفاً فیلترهای جستجو را بازبینی کنید یا کاربر جدید تعریف نمایید.
             </p>
@@ -588,11 +588,11 @@ export const UsersManager: React.FC<UsersManagerProps> = ({
                 key={cardKey}
                 id={`user-card-${user.id || userIndex}`}
                 className={`${
-                  userIndex % 2 === 1 ? 'bg-slate-50/90' : 'bg-white'
+                  userIndex % 2 === 1 ? 'bg-slate-50/90 dark:bg-slate-800/70' : 'bg-white dark:bg-slate-900'
                 } rounded-2xl border transition-all p-5 flex flex-col justify-between relative shadow-xs ${
                   isSelf
                     ? 'border-emerald-500/80 ring-2 ring-emerald-500/10'
-                    : 'border-slate-200 hover:border-slate-300'
+                    : 'border-slate-200 dark:border-slate-700/80 hover:border-slate-300'
                 }`}
               >
                 <div>
@@ -606,16 +606,16 @@ export const UsersManager: React.FC<UsersManagerProps> = ({
                       </div>
                       <div className="min-w-0">
                         <div className="flex items-center gap-1.5 flex-wrap">
-                          <h4 className="text-sm font-black text-slate-900 truncate">
+                          <h4 className="text-sm font-black text-slate-900 dark:text-slate-100 truncate">
                             {user.fullName}
                           </h4>
                           {isSelf && (
-                            <span className="bg-emerald-100 text-emerald-800 text-[10px] font-bold px-1.5 py-0.2 rounded-md shrink-0">
+                            <span className="bg-emerald-100 dark:bg-emerald-950/70 text-emerald-800 dark:text-emerald-300 text-[10px] font-bold px-1.5 py-0.2 rounded-md shrink-0">
                               کاربر جاری
                             </span>
                           )}
                         </div>
-                        <span className="text-xs text-slate-500 block truncate">
+                        <span className="text-xs text-slate-500 dark:text-slate-400 block truncate">
                           @{user.username}
                         </span>
                       </div>
@@ -648,8 +648,8 @@ export const UsersManager: React.FC<UsersManagerProps> = ({
                         cannotToggleActive ? 'cursor-default opacity-80' : 'cursor-pointer hover:opacity-80'
                       } ${
                         user.isActive
-                          ? 'bg-emerald-50 text-emerald-700 border border-emerald-200'
-                          : 'bg-rose-50 text-rose-700 border border-rose-200'
+                          ? 'bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800/70'
+                          : 'bg-rose-50 dark:bg-rose-950/50 text-rose-700 dark:text-rose-300 border border-rose-200 dark:border-rose-800/70'
                       }`}
                     >
                       {user.isActive ? (
@@ -667,15 +667,15 @@ export const UsersManager: React.FC<UsersManagerProps> = ({
                   </div>
 
                   {/* Role Title & Phone info */}
-                  <div className="bg-slate-50/80 rounded-xl p-2.5 mb-3 border border-slate-100 flex items-center justify-between text-xs">
+                  <div className="bg-slate-50/80 dark:bg-slate-800/70 rounded-xl p-2.5 mb-3 border border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs">
                     <div className="flex items-center gap-1.5">
                       <ShieldCheck className="w-3.5 h-3.5 text-slate-400" />
-                      <span className="font-bold text-slate-700">
+                      <span className="font-bold text-slate-700 dark:text-slate-200">
                         {user.roleTitle || ROLE_LABELS[user.role]}
                       </span>
                     </div>
                     {user.phone && (
-                      <div className="flex items-center gap-1 text-slate-500 font-mono text-[11px]">
+                      <div className="flex items-center gap-1 text-slate-500 dark:text-slate-400 font-mono text-[11px]">
                         <Phone className="w-3 h-3 text-slate-400" />
                         <span>{user.phone}</span>
                       </div>
@@ -684,25 +684,25 @@ export const UsersManager: React.FC<UsersManagerProps> = ({
 
                   {/* Permissions Summary Badges */}
                   <div className="space-y-2 mb-4">
-                    <div className="flex items-center justify-between text-[11px] text-slate-500">
+                    <div className="flex items-center justify-between text-[11px] text-slate-500 dark:text-slate-400">
                       <span>سطوح دسترسی مجاز:</span>
-                      <span className="font-bold text-slate-700">{grantedCount} از {PERMISSION_CONFIG.length} دسترسی</span>
+                      <span className="font-bold text-slate-700 dark:text-slate-200">{grantedCount} از {PERMISSION_CONFIG.length} دسترسی</span>
                     </div>
 
                     <div className="flex flex-wrap gap-1">
                       {PERMISSION_CONFIG.filter((p) => Boolean(user.permissions[p.key])).map((p) => {
-                        let colorClasses = 'bg-slate-100 text-slate-700 border-slate-200';
-                        if (p.key === 'canCreateInvoice') colorClasses = 'bg-emerald-50 text-emerald-700 border-emerald-200/60';
-                        else if (p.key === 'canCreatePurchaseInvoice') colorClasses = 'bg-orange-50 text-orange-800 border-orange-200/70';
-                        else if (p.key === 'canViewPurchaseInvoices') colorClasses = 'bg-amber-50/70 text-amber-800 border-amber-200/60';
-                        else if (p.key === 'canSettleInvoices') colorClasses = 'bg-teal-50 text-teal-800 border-teal-200/70';
-                        else if (p.key === 'canDeleteInvoice') colorClasses = 'bg-rose-50 text-rose-700 border-rose-200/60';
-                        else if (p.key === 'canManageInventory') colorClasses = 'bg-amber-50 text-amber-800 border-amber-200/60';
-                        else if (p.key === 'canManageCustomers') colorClasses = 'bg-blue-50 text-blue-700 border-blue-200/60';
-                        else if (p.key === 'canViewPayments') colorClasses = 'bg-cyan-50 text-cyan-800 border-cyan-200/70';
-                        else if (p.key === 'canViewReports') colorClasses = 'bg-purple-50 text-purple-700 border-purple-200/60';
-                        else if (p.key === 'canAccessAdmin') colorClasses = 'bg-emerald-100 text-emerald-800 border-emerald-300 font-bold';
-                        else if (p.key === 'canManageUsers') colorClasses = 'bg-indigo-100 text-indigo-800 border-indigo-300 font-bold';
+                        let colorClasses = 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 border-slate-200 dark:border-slate-700/80';
+                        if (p.key === 'canCreateInvoice') colorClasses = 'bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-300 border-emerald-200/60';
+                        else if (p.key === 'canCreatePurchaseInvoice') colorClasses = 'bg-orange-50 dark:bg-orange-950/50 text-orange-800 dark:text-orange-300 border-orange-200/70 dark:border-orange-800/60';
+                        else if (p.key === 'canViewPurchaseInvoices') colorClasses = 'bg-amber-50/70 dark:bg-amber-950/45 text-amber-800 dark:text-amber-300 border-amber-200/60';
+                        else if (p.key === 'canSettleInvoices') colorClasses = 'bg-teal-50 dark:bg-teal-950/50 text-teal-800 dark:text-teal-300 border-teal-200/70 dark:border-teal-800/60';
+                        else if (p.key === 'canDeleteInvoice') colorClasses = 'bg-rose-50 dark:bg-rose-950/50 text-rose-700 dark:text-rose-300 border-rose-200/60';
+                        else if (p.key === 'canManageInventory') colorClasses = 'bg-amber-50 dark:bg-amber-950/50 text-amber-800 dark:text-amber-300 border-amber-200/60';
+                        else if (p.key === 'canManageCustomers') colorClasses = 'bg-blue-50 dark:bg-blue-950/50 text-blue-700 dark:text-blue-300 border-blue-200/60';
+                        else if (p.key === 'canViewPayments') colorClasses = 'bg-cyan-50 dark:bg-cyan-950/50 text-cyan-800 dark:text-cyan-300 border-cyan-200/70 dark:border-cyan-800/60';
+                        else if (p.key === 'canViewReports') colorClasses = 'bg-purple-50 dark:bg-purple-950/50 text-purple-700 dark:text-purple-300 border-purple-200/60';
+                        else if (p.key === 'canAccessAdmin') colorClasses = 'bg-emerald-100 dark:bg-emerald-950/70 text-emerald-800 dark:text-emerald-300 border-emerald-300 dark:border-emerald-700/80 font-bold';
+                        else if (p.key === 'canManageUsers') colorClasses = 'bg-indigo-100 dark:bg-indigo-950/70 text-indigo-800 dark:text-indigo-300 border-indigo-300 dark:border-indigo-700/80 font-bold';
 
                         return (
                           <span
@@ -723,11 +723,11 @@ export const UsersManager: React.FC<UsersManagerProps> = ({
                 </div>
 
                   {/* User Password Security Status for Admin */}
-                  <div className="bg-slate-50 rounded-xl p-2.5 mb-3 border border-slate-100 flex items-center justify-between text-xs">
+                  <div className="bg-slate-50 dark:bg-slate-800/70 rounded-xl p-2.5 mb-3 border border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs">
                     <div className="flex items-center gap-1.5 min-w-0">
-                      <Lock className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
-                      <span className="text-[11px] text-slate-500 font-medium">رمز ورود:</span>
-                      <span className="font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-md border border-emerald-200 text-[10px]">
+                      <Lock className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400 shrink-0" />
+                      <span className="text-[11px] text-slate-500 dark:text-slate-400 font-medium">رمز ورود:</span>
+                      <span className="font-bold text-emerald-700 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-950/50 px-2 py-0.5 rounded-md border border-emerald-200 dark:border-emerald-800/70 text-[10px]">
                         رمزنگاری‌شده (امن)
                       </span>
                     </div>
@@ -739,7 +739,7 @@ export const UsersManager: React.FC<UsersManagerProps> = ({
                       className={`text-[11px] font-semibold shrink-0 ${
                         isProtectedAdmin
                           ? 'text-slate-300 cursor-not-allowed'
-                          : 'text-emerald-700 hover:text-emerald-800 cursor-pointer'
+                          : 'text-emerald-700 dark:text-emerald-300 hover:text-emerald-800 dark:hover:text-emerald-200 cursor-pointer'
                       }`}
                     >
                       تغییر رمز
@@ -747,7 +747,7 @@ export const UsersManager: React.FC<UsersManagerProps> = ({
                   </div>
 
                 {/* Footer Action Buttons */}
-                <div className="pt-3 border-t border-slate-100 flex items-center justify-between gap-2">
+                <div className="pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between gap-2">
                   {/* Switch User Button */}
                   <button
                     type="button"
@@ -765,10 +765,10 @@ export const UsersManager: React.FC<UsersManagerProps> = ({
                     }
                     className={`flex-1 py-1.5 px-2.5 rounded-xl text-xs font-bold transition-all flex items-center justify-center gap-1.5 ${
                       isSelf
-                        ? 'bg-emerald-50 text-emerald-700 cursor-default border border-emerald-200'
+                        ? 'bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-300 cursor-default border border-emerald-200 dark:border-emerald-800/70'
                         : !user.isActive
-                        ? 'bg-slate-100 text-slate-400 cursor-not-allowed'
-                        : 'bg-slate-100 hover:bg-emerald-600 hover:text-white text-slate-700 cursor-pointer'
+                        ? 'bg-slate-100 dark:bg-slate-800 text-slate-400 cursor-not-allowed'
+                        : 'bg-slate-100 dark:bg-slate-800 hover:bg-emerald-600 hover:text-white text-slate-700 dark:text-slate-200 cursor-pointer'
                     }`}
                   >
                     <ArrowRightLeft className="w-3.5 h-3.5" />
@@ -783,7 +783,7 @@ export const UsersManager: React.FC<UsersManagerProps> = ({
                         id={`message-user-btn-${user.id}`}
                         onClick={() => onSendMessageToUser(user)}
                         title={`ارسال پیام متنی به ${user.fullName}`}
-                        className="p-1.5 rounded-xl text-slate-600 hover:text-emerald-700 hover:bg-emerald-50 transition-colors cursor-pointer"
+                        className="p-1.5 rounded-xl text-slate-600 dark:text-slate-300 hover:text-emerald-700 dark:hover:text-emerald-300 hover:bg-emerald-50 dark:hover:bg-emerald-950/60 transition-colors cursor-pointer"
                       >
                         <MessageSquare className="w-4 h-4" />
                       </button>
@@ -803,7 +803,7 @@ export const UsersManager: React.FC<UsersManagerProps> = ({
                       className={`p-1.5 rounded-xl transition-colors ${
                         isProtectedAdmin
                           ? 'text-slate-300 cursor-not-allowed opacity-40'
-                          : 'text-slate-600 hover:text-emerald-700 hover:bg-emerald-50 cursor-pointer'
+                          : 'text-slate-600 dark:text-slate-300 hover:text-emerald-700 dark:hover:text-emerald-300 hover:bg-emerald-50 dark:hover:bg-emerald-950/60 cursor-pointer'
                       }`}
                     >
                       <Edit className="w-4 h-4" />
@@ -827,7 +827,7 @@ export const UsersManager: React.FC<UsersManagerProps> = ({
                       className={`p-1.5 rounded-xl transition-colors ${
                         cannotDeleteUser
                           ? 'text-slate-300 cursor-not-allowed opacity-40'
-                          : 'text-slate-400 hover:text-rose-600 hover:bg-rose-50 cursor-pointer'
+                          : 'text-slate-400 hover:text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/60 cursor-pointer'
                       }`}
                     >
                       <Trash2 className="w-4 h-4" />
@@ -848,20 +848,20 @@ export const UsersManager: React.FC<UsersManagerProps> = ({
           role="dialog"
           aria-modal="true"
         >
-          <div className="bg-white rounded-2xl max-w-2xl w-full p-5 sm:p-6 shadow-2xl border border-slate-200 text-right my-auto max-h-[90vh] overflow-y-auto">
+          <div className="bg-white dark:bg-slate-900 rounded-2xl max-w-2xl w-full p-5 sm:p-6 shadow-2xl border border-slate-200 dark:border-slate-700/80 text-right my-auto max-h-[90vh] overflow-y-auto">
             {/* Modal Header */}
-            <div className="flex items-center justify-between pb-4 border-b border-slate-100 mb-5">
+            <div className="flex items-center justify-between pb-4 border-b border-slate-100 dark:border-slate-800 mb-5">
               <div className="flex items-center gap-2.5">
-                <div className="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center">
+                <div className="w-10 h-10 rounded-xl bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-300 flex items-center justify-center">
                   <UserPlus className="w-5 h-5" />
                 </div>
                 <div>
-                  <h3 className="text-base font-bold text-slate-900">
+                  <h3 className="text-base font-bold text-slate-900 dark:text-slate-100">
                     {editingUser
                       ? `ویرایش کاربر: ${editingUser.fullName}`
                       : 'تعریف کاربر جدید با سطوح دسترسی اختصاصی'}
                   </h3>
-                  <p className="text-xs text-slate-500">
+                  <p className="text-xs text-slate-500 dark:text-slate-400">
                     مشخصات کاربری، نقش اولیه و تیک‌های تفکیک‌شده اختیارات سیستم
                   </p>
                 </div>
@@ -870,7 +870,7 @@ export const UsersManager: React.FC<UsersManagerProps> = ({
                 type="button"
                 id="close-user-modal-btn"
                 onClick={() => setIsModalOpen(false)}
-                className="p-1 text-slate-400 hover:text-slate-600 rounded-lg hover:bg-slate-100 cursor-pointer"
+                className="p-1 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -879,13 +879,13 @@ export const UsersManager: React.FC<UsersManagerProps> = ({
             <form onSubmit={handleSubmitForm} className="space-y-5">
               {/* Section 1: Basic Information */}
               <div>
-                <h4 className="text-xs font-bold text-slate-700 uppercase tracking-wider mb-3 flex items-center gap-1.5">
-                  <Info className="w-3.5 h-3.5 text-emerald-600" />
+                <h4 className="text-xs font-bold text-slate-700 dark:text-slate-200 uppercase tracking-wider mb-3 flex items-center gap-1.5">
+                  <Info className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
                   <span>۱. اطلاعات هویتی و ورود به سیستم</span>
                 </h4>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                   <div>
-                    <label className="block text-xs font-semibold text-slate-700 mb-1">
+                    <label className="block text-xs font-semibold text-slate-700 dark:text-slate-200 mb-1">
                       نام و نام خانوادگی <span className="text-rose-500">*</span>
                     </label>
                     <input
@@ -896,8 +896,8 @@ export const UsersManager: React.FC<UsersManagerProps> = ({
                         setFormData((p) => ({ ...p, fullName: e.target.value }))
                       }
                       placeholder="مثال: سارا محمدی"
-                      className={`w-full px-3 py-2 rounded-xl text-xs bg-slate-50 border ${
-                        formErrors.fullName ? 'border-rose-400 bg-rose-50/50' : 'border-slate-200'
+                      className={`w-full px-3 py-2 rounded-xl text-xs bg-slate-50 dark:bg-slate-800/70 border ${
+                        formErrors.fullName ? 'border-rose-400 bg-rose-50/50 dark:bg-rose-950/35' : 'border-slate-200 dark:border-slate-700/80'
                       } focus:outline-hidden focus:ring-2 focus:ring-emerald-500`}
                     />
                     {formErrors.fullName && (
@@ -906,7 +906,7 @@ export const UsersManager: React.FC<UsersManagerProps> = ({
                   </div>
 
                   <div>
-                    <label className="block text-xs font-semibold text-slate-700 mb-1">
+                    <label className="block text-xs font-semibold text-slate-700 dark:text-slate-200 mb-1">
                       نام کاربری (لاتین) <span className="text-rose-500">*</span>
                     </label>
                     <input
@@ -917,8 +917,8 @@ export const UsersManager: React.FC<UsersManagerProps> = ({
                         setFormData((p) => ({ ...p, username: e.target.value }))
                       }
                       placeholder="مثال: sara_pos"
-                      className={`w-full px-3 py-2 rounded-xl text-xs bg-slate-50 border font-mono ${
-                        formErrors.username ? 'border-rose-400 bg-rose-50/50' : 'border-slate-200'
+                      className={`w-full px-3 py-2 rounded-xl text-xs bg-slate-50 dark:bg-slate-800/70 border font-mono ${
+                        formErrors.username ? 'border-rose-400 bg-rose-50/50 dark:bg-rose-950/35' : 'border-slate-200 dark:border-slate-700/80'
                       } focus:outline-hidden focus:ring-2 focus:ring-emerald-500`}
                     />
                     {formErrors.username && (
@@ -927,7 +927,7 @@ export const UsersManager: React.FC<UsersManagerProps> = ({
                   </div>
 
                   <div>
-                    <label className="block text-xs font-semibold text-slate-700 mb-1">
+                    <label className="block text-xs font-semibold text-slate-700 dark:text-slate-200 mb-1">
                       سمت / عنوان سازمانی (اختیاری)
                     </label>
                     <input
@@ -938,12 +938,12 @@ export const UsersManager: React.FC<UsersManagerProps> = ({
                         setFormData((p) => ({ ...p, roleTitle: e.target.value }))
                       }
                       placeholder="مثال: مسئول صندوق شیفت صبح"
-                      className="w-full px-3 py-2 rounded-xl text-xs bg-slate-50 border border-slate-200 focus:outline-hidden focus:ring-2 focus:ring-emerald-500"
+                      className="w-full px-3 py-2 rounded-xl text-xs bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700/80 focus:outline-hidden focus:ring-2 focus:ring-emerald-500"
                     />
                   </div>
 
                   <div>
-                    <label className="block text-xs font-semibold text-slate-700 mb-1">
+                    <label className="block text-xs font-semibold text-slate-700 dark:text-slate-200 mb-1">
                       شماره موبایل / تماس (اختیاری)
                     </label>
                     <input
@@ -954,13 +954,13 @@ export const UsersManager: React.FC<UsersManagerProps> = ({
                         setFormData((p) => ({ ...p, phone: e.target.value }))
                       }
                       placeholder="۰۹۱۲۳۴۵۶۷۸۹"
-                      className="w-full px-3 py-2 rounded-xl text-xs bg-slate-50 border border-slate-200 font-mono focus:outline-hidden focus:ring-2 focus:ring-emerald-500"
+                      className="w-full px-3 py-2 rounded-xl text-xs bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700/80 font-mono focus:outline-hidden focus:ring-2 focus:ring-emerald-500"
                     />
                   </div>
 
                   <div>
                     <div className="flex items-center justify-between mb-1">
-                      <label className="text-xs font-bold text-slate-700">
+                      <label className="text-xs font-bold text-slate-700 dark:text-slate-200">
                         رمز ورود به سیستم (کلمه عبور) <span className="text-rose-500">*</span>
                       </label>
                     </div>
@@ -974,12 +974,12 @@ export const UsersManager: React.FC<UsersManagerProps> = ({
                         }
                         placeholder={editingUser ? 'برای حفظ رمز فعلی خالی بگذارید' : 'حداقل ۶ کاراکتر اختصاصی وارد کنید'}
                         dir="ltr"
-                        className="w-full pl-10 pr-3 py-2 rounded-xl text-xs bg-slate-50 border border-slate-200 font-mono focus:outline-hidden focus:ring-2 focus:ring-emerald-500 text-slate-800"
+                        className="w-full pl-10 pr-3 py-2 rounded-xl text-xs bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700/80 font-mono focus:outline-hidden focus:ring-2 focus:ring-emerald-500 text-slate-800 dark:text-slate-100"
                       />
                       <button
                         type="button"
                         onClick={() => setShowFormPassword((p) => !p)}
-                        className="absolute left-3 top-2.5 text-slate-400 hover:text-slate-600 cursor-pointer"
+                        className="absolute left-3 top-2.5 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 cursor-pointer"
                         title={showFormPassword ? 'مخفی‌سازی رمز' : 'نمایش رمز'}
                       >
                         {showFormPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
@@ -994,14 +994,14 @@ export const UsersManager: React.FC<UsersManagerProps> = ({
                   </div>
 
                   <div>
-                    <label className="block text-xs font-semibold text-slate-700 mb-1">
+                    <label className="block text-xs font-semibold text-slate-700 dark:text-slate-200 mb-1">
                       وضعیت حساب کاربری
                     </label>
                     <div className="flex items-center gap-3 pt-1.5">
                       <label className={`flex items-center gap-2 text-xs font-medium ${
                         editingUser && (editingUser.id === currentUser.id || isLastActiveAdminTarget(editingUser))
                           ? 'text-slate-400 cursor-not-allowed'
-                          : 'text-slate-700 cursor-pointer'
+                          : 'text-slate-700 dark:text-slate-200 cursor-pointer'
                       }`}>
                         <input
                           type="checkbox"
@@ -1011,7 +1011,7 @@ export const UsersManager: React.FC<UsersManagerProps> = ({
                           onChange={(e) =>
                             setFormData((p) => ({ ...p, isActive: e.target.checked }))
                           }
-                          className="w-4 h-4 rounded text-emerald-600 focus:ring-emerald-500 border-slate-300 disabled:opacity-50"
+                          className="w-4 h-4 rounded text-emerald-600 dark:text-emerald-400 focus:ring-emerald-500 border-slate-300 dark:border-slate-600 disabled:opacity-50"
                         />
                         <span>حساب کاربری فعال و مجاز به ورود است</span>
                       </label>
@@ -1021,10 +1021,10 @@ export const UsersManager: React.FC<UsersManagerProps> = ({
               </div>
 
               {/* Section 2: Role Presets */}
-              <div className="pt-3 border-t border-slate-100">
+              <div className="pt-3 border-t border-slate-100 dark:border-slate-800">
                 <div className="flex items-center justify-between mb-2">
-                  <h4 className="text-xs font-bold text-slate-700 uppercase tracking-wider flex items-center gap-1.5">
-                    <ShieldCheck className="w-3.5 h-3.5 text-emerald-600" />
+                  <h4 className="text-xs font-bold text-slate-700 dark:text-slate-200 uppercase tracking-wider flex items-center gap-1.5">
+                    <ShieldCheck className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
                     <span>۲. الگوی نقش پیش‌فرض (تکمیل خودکار دسترسی‌ها)</span>
                   </h4>
                   <span className="text-[11px] text-slate-400">
@@ -1039,12 +1039,12 @@ export const UsersManager: React.FC<UsersManagerProps> = ({
                       onClick={() => handleRolePresetSelect('admin')}
                       className={`p-2.5 rounded-xl border text-right transition-all cursor-pointer ${
                         formData.role === 'admin'
-                          ? 'bg-emerald-50 border-emerald-500 ring-2 ring-emerald-200'
-                          : 'bg-slate-50 hover:bg-slate-100 border-slate-200'
+                          ? 'bg-emerald-50 dark:bg-emerald-950/50 border-emerald-500 ring-2 ring-emerald-200'
+                          : 'bg-slate-50 dark:bg-slate-800/70 hover:bg-slate-100 dark:hover:bg-slate-800 border-slate-200 dark:border-slate-700/80'
                       }`}
                     >
-                      <div className="text-xs font-bold text-slate-800">مدیر کل</div>
-                      <div className="text-[10px] text-slate-500 mt-0.5">تمام اختیارات سیستم</div>
+                      <div className="text-xs font-bold text-slate-800 dark:text-slate-100">مدیر کل</div>
+                      <div className="text-[10px] text-slate-500 dark:text-slate-400 mt-0.5">تمام اختیارات سیستم</div>
                     </button>
                   )}
 
@@ -1054,12 +1054,12 @@ export const UsersManager: React.FC<UsersManagerProps> = ({
                       onClick={() => handleRolePresetSelect('supervisor')}
                       className={`p-2.5 rounded-xl border text-right transition-all disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer ${
                         formData.role === 'supervisor'
-                          ? 'bg-teal-50 border-teal-500 ring-2 ring-teal-200'
-                          : 'bg-slate-50 hover:bg-slate-100 border-slate-200'
+                          ? 'bg-teal-50 dark:bg-teal-950/50 border-teal-500 ring-2 ring-teal-200'
+                          : 'bg-slate-50 dark:bg-slate-800/70 hover:bg-slate-100 dark:hover:bg-slate-800 border-slate-200 dark:border-slate-700/80'
                       }`}
                     >
-                      <div className="text-xs font-bold text-slate-800">سرپرست</div>
-                      <div className="text-[10px] text-slate-500 mt-0.5">همه بجز پنل و کاربر</div>
+                      <div className="text-xs font-bold text-slate-800 dark:text-slate-100">سرپرست</div>
+                      <div className="text-[10px] text-slate-500 dark:text-slate-400 mt-0.5">همه بجز پنل و کاربر</div>
                     </button>
 
                     <button
@@ -1068,12 +1068,12 @@ export const UsersManager: React.FC<UsersManagerProps> = ({
                       onClick={() => handleRolePresetSelect('cashier')}
                       className={`p-2.5 rounded-xl border text-right transition-all disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer ${
                         formData.role === 'cashier'
-                          ? 'bg-blue-50 border-blue-500 ring-2 ring-blue-200'
-                          : 'bg-slate-50 hover:bg-slate-100 border-slate-200'
+                          ? 'bg-blue-50 dark:bg-blue-950/50 border-blue-500 ring-2 ring-blue-200'
+                          : 'bg-slate-50 dark:bg-slate-800/70 hover:bg-slate-100 dark:hover:bg-slate-800 border-slate-200 dark:border-slate-700/80'
                       }`}
                     >
-                      <div className="text-xs font-bold text-slate-800">صندوق‌دار</div>
-                      <div className="text-[10px] text-slate-500 mt-0.5">صدور فاکتور و مشتریان</div>
+                      <div className="text-xs font-bold text-slate-800 dark:text-slate-100">صندوق‌دار</div>
+                      <div className="text-[10px] text-slate-500 dark:text-slate-400 mt-0.5">صدور فاکتور و مشتریان</div>
                     </button>
 
                     <button
@@ -1082,12 +1082,12 @@ export const UsersManager: React.FC<UsersManagerProps> = ({
                       onClick={() => handleRolePresetSelect('warehouse')}
                       className={`p-2.5 rounded-xl border text-right transition-all disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer ${
                         formData.role === 'warehouse'
-                          ? 'bg-amber-50 border-amber-500 ring-2 ring-amber-200'
-                          : 'bg-slate-50 hover:bg-slate-100 border-slate-200'
+                          ? 'bg-amber-50 dark:bg-amber-950/50 border-amber-500 ring-2 ring-amber-200'
+                          : 'bg-slate-50 dark:bg-slate-800/70 hover:bg-slate-100 dark:hover:bg-slate-800 border-slate-200 dark:border-slate-700/80'
                       }`}
                     >
-                      <div className="text-xs font-bold text-slate-800">انباردار</div>
-                      <div className="text-[10px] text-slate-500 mt-0.5">فقط مشاهده موجودی و حواله‌ها (بدون تغییر/حذف)</div>
+                      <div className="text-xs font-bold text-slate-800 dark:text-slate-100">انباردار</div>
+                      <div className="text-[10px] text-slate-500 dark:text-slate-400 mt-0.5">فقط مشاهده موجودی و حواله‌ها (بدون تغییر/حذف)</div>
                     </button>
 
                     <button
@@ -1096,21 +1096,21 @@ export const UsersManager: React.FC<UsersManagerProps> = ({
                       onClick={() => handleRolePresetSelect('accountant')}
                       className={`p-2.5 rounded-xl border text-right transition-all disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer ${
                         formData.role === 'accountant'
-                          ? 'bg-purple-50 border-purple-500 ring-2 ring-purple-200'
-                          : 'bg-slate-50 hover:bg-slate-100 border-slate-200'
+                          ? 'bg-purple-50 dark:bg-purple-950/50 border-purple-500 ring-2 ring-purple-200'
+                          : 'bg-slate-50 dark:bg-slate-800/70 hover:bg-slate-100 dark:hover:bg-slate-800 border-slate-200 dark:border-slate-700/80'
                       }`}
                     >
-                      <div className="text-xs font-bold text-slate-800">حسابدار</div>
-                      <div className="text-[10px] text-slate-500 mt-0.5">فقط مشاهده و گزارش‌گیری (بدون ثبت/تغییر/حذف)</div>
+                      <div className="text-xs font-bold text-slate-800 dark:text-slate-100">حسابدار</div>
+                      <div className="text-[10px] text-slate-500 dark:text-slate-400 mt-0.5">فقط مشاهده و گزارش‌گیری (بدون ثبت/تغییر/حذف)</div>
                     </button>
                   </div>
                 </div>
 
                 {/* Section 3: Granular Permissions Checklist */}
-                <div className="pt-3 border-t border-slate-100">
+                <div className="pt-3 border-t border-slate-100 dark:border-slate-800">
                   <div className="flex items-center justify-between mb-3">
-                    <h4 className="text-xs font-bold text-slate-700 uppercase tracking-wider flex items-center gap-1.5">
-                      <KeyRound className="w-3.5 h-3.5 text-emerald-600" />
+                    <h4 className="text-xs font-bold text-slate-700 dark:text-slate-200 uppercase tracking-wider flex items-center gap-1.5">
+                      <KeyRound className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
                       <span>۳. تنظیم دقیق دسترسی‌های مجاز (چک‌باکس‌ها)</span>
                     </h4>
                     <div className="flex items-center gap-2">
@@ -1125,7 +1125,7 @@ export const UsersManager: React.FC<UsersManagerProps> = ({
                               : { ...DEFAULT_ROLE_PERMISSIONS.admin, canAccessAdmin: false },
                           }))
                         }
-                        className="text-[11px] text-emerald-700 font-bold hover:underline cursor-pointer"
+                        className="text-[11px] text-emerald-700 dark:text-emerald-300 font-bold hover:underline cursor-pointer"
                       >
                         انتخاب همه
                       </button>
@@ -1158,7 +1158,7 @@ export const UsersManager: React.FC<UsersManagerProps> = ({
                             },
                           }));
                         }}
-                        className="text-[11px] text-rose-600 font-bold hover:underline cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
+                        className="text-[11px] text-rose-600 dark:text-rose-400 font-bold hover:underline cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
                       >
                         لغو همه
                       </button>
@@ -1182,10 +1182,10 @@ export const UsersManager: React.FC<UsersManagerProps> = ({
                         id={`perm-toggle-${perm.key}`}
                         className={`p-3 rounded-xl border flex items-start gap-3 transition-all ${
                           isLockedPerm
-                            ? 'bg-slate-100/80 border-slate-200 cursor-not-allowed opacity-70'
+                            ? 'bg-slate-100/80 dark:bg-slate-800/80 border-slate-200 dark:border-slate-700/80 cursor-not-allowed opacity-70'
                             : isChecked
-                            ? 'bg-emerald-50/60 border-emerald-300 shadow-xs cursor-pointer'
-                            : 'bg-slate-50/70 border-slate-200 hover:bg-slate-100/60 cursor-pointer'
+                            ? 'bg-emerald-50/60 dark:bg-emerald-950/40 border-emerald-300 dark:border-emerald-700/80 shadow-xs cursor-pointer'
+                            : 'bg-slate-50/70 dark:bg-slate-800/60 border-slate-200 dark:border-slate-700/80 hover:bg-slate-100/60 cursor-pointer'
                         }`}
                       >
                         <input
@@ -1193,17 +1193,17 @@ export const UsersManager: React.FC<UsersManagerProps> = ({
                           disabled={isLockedPerm}
                           checked={isChecked}
                           onChange={() => handleTogglePermission(perm.key)}
-                          className="w-4 h-4 rounded text-emerald-600 focus:ring-emerald-500 border-slate-300 mt-0.5 shrink-0 disabled:opacity-50"
+                          className="w-4 h-4 rounded text-emerald-600 dark:text-emerald-400 focus:ring-emerald-500 border-slate-300 dark:border-slate-600 mt-0.5 shrink-0 disabled:opacity-50"
                         />
                         <div className="min-w-0">
                           <span
                             className={`text-xs font-bold block ${
-                              isChecked ? 'text-emerald-950' : 'text-slate-800'
+                              isChecked ? 'text-emerald-950 dark:text-emerald-200' : 'text-slate-800 dark:text-slate-100'
                             }`}
                           >
                             {perm.title}
                           </span>
-                          <span className="text-[10px] text-slate-500 leading-normal block mt-0.5">
+                          <span className="text-[10px] text-slate-500 dark:text-slate-400 leading-normal block mt-0.5">
                             {perm.description}
                           </span>
                         </div>
@@ -1214,19 +1214,19 @@ export const UsersManager: React.FC<UsersManagerProps> = ({
               </div>
 
               {/* Modal Actions */}
-              <div className="pt-4 border-t border-slate-100 flex items-center justify-end gap-2.5">
+              <div className="pt-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-end gap-2.5">
                 <button
                   type="button"
                   id="cancel-user-modal-btn"
                   onClick={() => setIsModalOpen(false)}
-                  className="py-2 px-4 rounded-xl text-xs font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 transition-colors cursor-pointer"
+                  className="py-2 px-4 rounded-xl text-xs font-semibold text-slate-700 dark:text-slate-200 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors cursor-pointer"
                 >
                   انصراف
                 </button>
                 <button
                   type="submit"
                   id="save-user-submit-btn"
-                  className="py-2 px-5 rounded-xl text-xs font-bold text-white bg-emerald-600 hover:bg-emerald-700 shadow-sm shadow-emerald-200 transition-all cursor-pointer flex items-center gap-1.5"
+                  className="py-2 px-5 rounded-xl text-xs font-bold text-white bg-emerald-600 hover:bg-emerald-700 shadow-sm shadow-emerald-200 dark:shadow-emerald-950/50 transition-all cursor-pointer flex items-center gap-1.5"
                 >
                   <Check className="w-4 h-4" />
                   <span>{editingUser ? 'بروزرسانی اطلاعات کاربر' : 'ثبت و تعریف کاربر جدید'}</span>
@@ -1245,22 +1245,22 @@ export const UsersManager: React.FC<UsersManagerProps> = ({
           role="dialog"
           aria-modal="true"
         >
-          <div className="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-200 text-right">
-            <div className="w-12 h-12 rounded-2xl bg-rose-100 text-rose-600 flex items-center justify-center mb-4 mx-auto">
+          <div className="bg-white dark:bg-slate-900 rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-200 dark:border-slate-700/80 text-right">
+            <div className="w-12 h-12 rounded-2xl bg-rose-100 dark:bg-rose-950/70 text-rose-600 dark:text-rose-400 flex items-center justify-center mb-4 mx-auto">
               <Trash2 className="w-6 h-6" />
             </div>
-            <h3 className="text-base font-bold text-slate-900 text-center mb-2">
+            <h3 className="text-base font-bold text-slate-900 dark:text-slate-100 text-center mb-2">
               حذف حساب کاربری
             </h3>
-            <p className="text-sm text-slate-600 text-center mb-6 leading-relaxed">
-              آیا از حذف حساب کاربری <span className="font-bold text-slate-800">«{userToDelete.fullName}»</span> (نام کاربری: @{userToDelete.username}) اطمینان دارید؟
+            <p className="text-sm text-slate-600 dark:text-slate-300 text-center mb-6 leading-relaxed">
+              آیا از حذف حساب کاربری <span className="font-bold text-slate-800 dark:text-slate-100">«{userToDelete.fullName}»</span> (نام کاربری: @{userToDelete.username}) اطمینان دارید؟
             </p>
             <div className="flex items-center gap-3">
               <button
                 type="button"
                 id="cancel-delete-user-btn"
                 onClick={() => setUserToDelete(null)}
-                className="flex-1 py-2.5 px-4 rounded-xl text-sm font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 transition-colors cursor-pointer"
+                className="flex-1 py-2.5 px-4 rounded-xl text-sm font-semibold text-slate-700 dark:text-slate-200 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors cursor-pointer"
               >
                 انصراف
               </button>
@@ -1276,7 +1276,7 @@ export const UsersManager: React.FC<UsersManagerProps> = ({
                   }
                   setUserToDelete(null);
                 }}
-                className="flex-1 py-2.5 px-4 rounded-xl text-sm font-semibold text-white bg-rose-600 hover:bg-rose-700 shadow-sm shadow-rose-200 transition-all cursor-pointer flex items-center justify-center gap-1.5"
+                className="flex-1 py-2.5 px-4 rounded-xl text-sm font-semibold text-white bg-rose-600 hover:bg-rose-700 shadow-sm shadow-rose-200 dark:shadow-rose-950/50 transition-all cursor-pointer flex items-center justify-center gap-1.5"
               >
                 <Trash2 className="w-4 h-4" />
                 <span>بله، حذف شود</span>

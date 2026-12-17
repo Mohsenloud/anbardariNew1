@@ -667,7 +667,7 @@ export const CustomerStatementModal: React.FC<CustomerStatementModalProps> = ({
     return (
       <th
         onClick={() => handleToggleSort(field)}
-        className={`${className} cursor-pointer hover:bg-slate-200/90 transition-colors select-none group`}
+        className={`${className} cursor-pointer hover:bg-slate-200/90 dark:hover:bg-slate-700/80 transition-colors select-none group`}
         title={title || `مرتب‌سازی بر اساس ${typeof label === 'string' ? label : ''} (${isActive ? (sortDirection === 'desc' ? 'تغییر به صعودی' : 'بازنشانی') : 'کلیک کنید'})`}
       >
         <div className={`flex items-center gap-1.5 ${
@@ -677,9 +677,9 @@ export const CustomerStatementModal: React.FC<CustomerStatementModalProps> = ({
           <span className="shrink-0 inline-flex items-center">
             {isActive ? (
               sortDirection === 'asc' ? (
-                <ArrowUp className="w-3.5 h-3.5 text-emerald-700 stroke-[2.5]" />
+                <ArrowUp className="w-3.5 h-3.5 text-emerald-700 dark:text-emerald-300 stroke-[2.5]" />
               ) : (
-                <ArrowDown className="w-3.5 h-3.5 text-emerald-700 stroke-[2.5]" />
+                <ArrowDown className="w-3.5 h-3.5 text-emerald-700 dark:text-emerald-300 stroke-[2.5]" />
               )
             ) : (
               <ArrowUpDown className="w-3 h-3 text-slate-400 opacity-30 group-hover:opacity-100 transition-opacity" />
@@ -831,10 +831,10 @@ export const CustomerStatementModal: React.FC<CustomerStatementModalProps> = ({
       id="customer-statement-modal" 
       className="fixed inset-0 z-50 overflow-y-auto bg-slate-900/75 backdrop-blur-xs flex items-center justify-center p-0 sm:p-3 md:p-4 print:p-0 print:bg-white animate-in fade-in duration-150"
     >
-      <div className="bg-white w-full max-w-[96vw] xl:max-w-7xl 2xl:max-w-[1440px] rounded-none sm:rounded-3xl shadow-2xl border-0 sm:border border-slate-200 print:border-0 print:shadow-none print:rounded-none print:max-w-none print:h-auto print:max-h-none print:overflow-visible overflow-hidden flex flex-col h-[100dvh] sm:h-[94vh] max-h-[100dvh] text-right">
+      <div className="bg-white dark:bg-slate-900 w-full max-w-[96vw] xl:max-w-7xl 2xl:max-w-[1440px] rounded-none sm:rounded-3xl shadow-2xl border-0 sm:border border-slate-200 dark:border-slate-700/80 print:border-0 print:shadow-none print:rounded-none print:max-w-none print:h-auto print:max-h-none print:overflow-visible overflow-hidden flex flex-col h-[100dvh] sm:h-[94vh] max-h-[100dvh] text-right">
         
         {/* MODAL HEADER - Compact on Mobile & Desktop */}
-        <div className="no-print bg-slate-900 text-white px-3 py-2 sm:px-4 sm:py-2.5 flex items-center justify-between gap-2 border-b border-slate-800 shrink-0">
+        <div className="no-print bg-slate-900 dark:bg-slate-800 text-white px-3 py-2 sm:px-4 sm:py-2.5 flex items-center justify-between gap-2 border-b border-slate-800 shrink-0">
           <div className="flex items-center gap-2 sm:gap-2.5 min-w-0">
             <span className="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-gradient-to-tr from-emerald-600 to-teal-500 text-white flex items-center justify-center font-bold text-xs sm:text-sm shrink-0 shadow-xs border border-white/10">
               {customer.name ? customer.name.charAt(0) : <ReceiptText className="w-4 h-4" />}
@@ -898,7 +898,7 @@ export const CustomerStatementModal: React.FC<CustomerStatementModalProps> = ({
 
         {/* FINANCIAL SUMMARY: COMPACT MOBILE BAR + COMPACT DESKTOP 4-COLUMN STRIP */}
         {/* 1. Compact Mobile Financial Bar (< sm) */}
-        <div className="no-print sm:hidden px-2.5 py-1.5 bg-slate-900 text-white shrink-0 border-b border-slate-800">
+        <div className="no-print sm:hidden px-2.5 py-1.5 bg-slate-900 dark:bg-slate-800 text-white shrink-0 border-b border-slate-800">
           <div className="bg-white/8 rounded-xl px-2.5 py-1.5 border border-white/10 space-y-1">
             {/* Row 1: Current Balance Label + Status Pill + Balance Value */}
             <div className="flex items-center justify-between gap-1.5">
@@ -948,25 +948,25 @@ export const CustomerStatementModal: React.FC<CustomerStatementModalProps> = ({
         </div>
 
         {/* 2. Desktop 4-Column KPI Strip (>= sm) - Compact Single-Line */}
-        <div className="no-print hidden sm:grid sm:grid-cols-2 lg:grid-cols-4 gap-1.5 px-3 py-1 bg-slate-50/90 border-b border-slate-200/80 shrink-0">
+        <div className="no-print hidden sm:grid sm:grid-cols-2 lg:grid-cols-4 gap-1.5 px-3 py-1 bg-slate-50/90 dark:bg-slate-800/70 border-b border-slate-200/80 dark:border-slate-700/80 shrink-0">
           {/* 1. Total Debits (بدهکار) */}
-          <div className="bg-white px-2.5 py-1 rounded-lg border border-rose-100 flex items-center justify-between gap-2">
-            <span className="text-[11px] text-rose-600 font-bold flex items-center gap-1 shrink-0">
+          <div className="bg-white dark:bg-slate-900 px-2.5 py-1 rounded-lg border border-rose-100 dark:border-rose-900/50 flex items-center justify-between gap-2">
+            <span className="text-[11px] text-rose-600 dark:text-rose-400 font-bold flex items-center gap-1 shrink-0">
               <ArrowUpRight className="w-3 h-3 text-rose-500" />
               <span>{isSearchOrFilterActive ? 'بدهی فیلتر:' : 'جمع بدهی:'}</span>
             </span>
-            <span className="text-xs font-black text-rose-700 font-mono truncate">
+            <span className="text-xs font-black text-rose-700 dark:text-rose-300 font-mono truncate">
               {formatPrice(activeTotals.totalDebit, settings.currency)}
             </span>
           </div>
 
           {/* 2. Total Credits (بستانکار) */}
-          <div className="bg-white px-2.5 py-1 rounded-lg border border-emerald-100 flex items-center justify-between gap-2">
-            <span className="text-[11px] text-emerald-600 font-bold flex items-center gap-1 shrink-0">
+          <div className="bg-white dark:bg-slate-900 px-2.5 py-1 rounded-lg border border-emerald-100 dark:border-emerald-900/50 flex items-center justify-between gap-2">
+            <span className="text-[11px] text-emerald-600 dark:text-emerald-400 font-bold flex items-center gap-1 shrink-0">
               <ArrowDownLeft className="w-3 h-3 text-emerald-500" />
               <span>{isSearchOrFilterActive ? 'واریزی فیلتر:' : 'جمع واریزی:'}</span>
             </span>
-            <span className="text-xs font-black text-emerald-700 font-mono truncate">
+            <span className="text-xs font-black text-emerald-700 dark:text-emerald-300 font-mono truncate">
               {formatPrice(activeTotals.totalCredit, settings.currency)}
             </span>
           </div>
@@ -974,10 +974,10 @@ export const CustomerStatementModal: React.FC<CustomerStatementModalProps> = ({
           {/* 3. Net Balance (مانده حساب جاری) */}
           <div className={`px-2.5 py-1 rounded-lg border flex items-center justify-between gap-2 ${
             activeTotals.netBalance > 0
-              ? 'bg-rose-50/70 border-rose-200 text-rose-800'
+              ? 'bg-rose-50/70 dark:bg-rose-950/45 border-rose-200 dark:border-rose-800/70 text-rose-800 dark:text-rose-300'
               : activeTotals.netBalance < 0
-                ? 'bg-blue-50/70 border-blue-200 text-blue-800'
-                : 'bg-emerald-50/70 border-emerald-200 text-emerald-800'
+                ? 'bg-blue-50/70 dark:bg-blue-950/45 border-blue-200 dark:border-blue-800/70 text-blue-800 dark:text-blue-300'
+                : 'bg-emerald-50/70 dark:bg-emerald-950/45 border-emerald-200 dark:border-emerald-800/70 text-emerald-800 dark:text-emerald-300'
           }`}>
             <span className="text-[11px] font-bold flex items-center gap-1 shrink-0">
               <Wallet className="w-3 h-3" />
@@ -989,13 +989,13 @@ export const CustomerStatementModal: React.FC<CustomerStatementModalProps> = ({
           </div>
 
           {/* 4. Total Entries & Invoices */}
-          <div className="bg-white px-2.5 py-1 rounded-lg border border-slate-200 flex items-center justify-between gap-2">
-            <span className="text-[11px] text-slate-600 font-bold flex items-center gap-1 shrink-0">
+          <div className="bg-white dark:bg-slate-900 px-2.5 py-1 rounded-lg border border-slate-200 dark:border-slate-700/80 flex items-center justify-between gap-2">
+            <span className="text-[11px] text-slate-600 dark:text-slate-300 font-bold flex items-center gap-1 shrink-0">
               <FileText className="w-3 h-3 text-slate-400" />
               <span>{isSearchOrFilterActive ? 'اسناد فیلتر:' : 'کل اسناد:'}</span>
             </span>
             <div className="flex items-center gap-1 truncate">
-              <span className="text-xs font-black text-slate-800 font-mono">
+              <span className="text-xs font-black text-slate-800 dark:text-slate-100 font-mono">
                 {toPersianDigits(activeTotals.entriesCount)}
               </span>
               <span className="text-[10px] text-slate-400">
@@ -1010,7 +1010,7 @@ export const CustomerStatementModal: React.FC<CustomerStatementModalProps> = ({
         </div>
 
         {/* ACTION TOOLBAR & FILTERS - Mobile & Desktop Optimized */}
-        <div className="no-print px-2.5 py-1.5 sm:px-3 border-b border-slate-200 bg-white space-y-1.5 shrink-0">
+        <div className="no-print px-2.5 py-1.5 sm:px-3 border-b border-slate-200 dark:border-slate-700/80 bg-white dark:bg-slate-900 space-y-1.5 shrink-0">
           {/* Main Toolbar: 2 clean rows on mobile, 1 row on desktop */}
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1.5">
             {/* Top Mobile Row / Right Desktop Zone: Actions + Quick Type Segmented Tabs */}
@@ -1043,22 +1043,22 @@ export const CustomerStatementModal: React.FC<CustomerStatementModalProps> = ({
                     </button>
                   </div>
 
-                  <span className="h-4 w-px bg-slate-200 hidden sm:inline-block" />
+                  <span className="h-4 w-px bg-slate-200 dark:bg-slate-700 hidden sm:inline-block" />
                 </>
               ) : (
-                <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-purple-50 text-purple-700 border border-purple-200 text-[10px] sm:text-[11px] font-bold shrink-0">
+                <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-purple-50 dark:bg-purple-950/50 text-purple-700 dark:text-purple-300 border border-purple-200 dark:border-purple-800/70 text-[10px] sm:text-[11px] font-bold shrink-0">
                   <Eye className="w-3 h-3" />
                   <span>حالت فقط مشاهده</span>
                 </span>
               )}
 
               {/* Segmented Quick Type Tabs */}
-              <div className="h-7 sm:h-8 flex items-center bg-slate-100 p-0.5 rounded-lg border border-slate-200 text-[10px] sm:text-[11px] shrink-0">
+              <div className="h-7 sm:h-8 flex items-center bg-slate-100 dark:bg-slate-800 p-0.5 rounded-lg border border-slate-200 dark:border-slate-700/80 text-[10px] sm:text-[11px] shrink-0">
                 <button
                   type="button"
                   onClick={() => setFilterType('all')}
                   className={`h-full px-2 sm:px-2.5 rounded-md font-bold transition-all cursor-pointer whitespace-nowrap ${
-                    filterType === 'all' ? 'bg-white text-slate-800 shadow-2xs' : 'text-slate-500 hover:text-slate-700'
+                    filterType === 'all' ? 'bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100 shadow-2xs' : 'text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-200'
                   }`}
                 >
                   همه
@@ -1067,7 +1067,7 @@ export const CustomerStatementModal: React.FC<CustomerStatementModalProps> = ({
                   type="button"
                   onClick={() => setFilterType('debt')}
                   className={`h-full px-2 sm:px-2.5 rounded-md font-bold transition-all cursor-pointer whitespace-nowrap ${
-                    filterType === 'debt' ? 'bg-white text-rose-700 shadow-2xs' : 'text-slate-500 hover:text-slate-700'
+                    filterType === 'debt' ? 'bg-white dark:bg-slate-900 text-rose-700 dark:text-rose-300 shadow-2xs' : 'text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-200'
                   }`}
                 >
                   بدهی‌ها
@@ -1076,7 +1076,7 @@ export const CustomerStatementModal: React.FC<CustomerStatementModalProps> = ({
                   type="button"
                   onClick={() => setFilterType('deposit')}
                   className={`h-full px-2 sm:px-2.5 rounded-md font-bold transition-all cursor-pointer whitespace-nowrap ${
-                    filterType === 'deposit' ? 'bg-white text-emerald-700 shadow-2xs' : 'text-slate-500 hover:text-slate-700'
+                    filterType === 'deposit' ? 'bg-white dark:bg-slate-900 text-emerald-700 dark:text-emerald-300 shadow-2xs' : 'text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-200'
                   }`}
                 >
                   واریزی‌ها
@@ -1093,13 +1093,13 @@ export const CustomerStatementModal: React.FC<CustomerStatementModalProps> = ({
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   placeholder="جستجو در صورتحساب..."
-                  className="w-full h-7 sm:h-8 bg-slate-50 border border-slate-200 rounded-lg pr-6 pl-5 text-[11px] text-slate-800 outline-none focus:bg-white focus:ring-1 focus:ring-emerald-500 focus:border-emerald-500 transition-all"
+                  className="w-full h-7 sm:h-8 bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700/80 rounded-lg pr-6 pl-5 text-[11px] text-slate-800 dark:text-slate-100 outline-none focus:bg-white dark:focus:bg-slate-900 focus:ring-1 focus:ring-emerald-500 focus:border-emerald-500 transition-all"
                 />
                 {searchQuery && (
                   <button
                     type="button"
                     onClick={() => setSearchQuery('')}
-                    className="absolute left-1 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 p-0.5 rounded-full cursor-pointer"
+                    className="absolute left-1 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 p-0.5 rounded-full cursor-pointer"
                   >
                     <X className="w-3 h-3" />
                   </button>
@@ -1113,7 +1113,7 @@ export const CustomerStatementModal: React.FC<CustomerStatementModalProps> = ({
                 className={`h-7 sm:h-8 px-2 sm:px-2.5 text-[10px] sm:text-[11px] font-bold rounded-lg border flex items-center gap-1 transition-all cursor-pointer shrink-0 ${
                   showAdvancedFilters || (activeConditionsCount > (searchQuery ? 1 : 0))
                     ? 'bg-emerald-600 text-white border-emerald-600 shadow-2xs'
-                    : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-50'
+                    : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 border-slate-200 dark:border-slate-700/80 hover:bg-slate-50 dark:hover:bg-slate-800/70'
                 }`}
                 title="فیلترهای پیشرفته (نوع سند، تاریخ، مبلغ)"
               >
@@ -1122,8 +1122,8 @@ export const CustomerStatementModal: React.FC<CustomerStatementModalProps> = ({
                 {activeConditionsCount > 0 && (
                   <span className={`px-1 rounded-full text-[9px] font-bold ${
                     showAdvancedFilters || (activeConditionsCount > (searchQuery ? 1 : 0))
-                      ? 'bg-white text-emerald-800'
-                      : 'bg-emerald-100 text-emerald-800'
+                      ? 'bg-white dark:bg-slate-900 text-emerald-800 dark:text-emerald-300'
+                      : 'bg-emerald-100 dark:bg-emerald-950/70 text-emerald-800 dark:text-emerald-300'
                   }`}>
                     {toPersianDigits(activeConditionsCount)}
                   </span>
@@ -1136,8 +1136,8 @@ export const CustomerStatementModal: React.FC<CustomerStatementModalProps> = ({
                 onClick={() => setShowSuppliers(!showSuppliers)}
                 className={`h-7 sm:h-8 px-2 text-[11px] font-bold rounded-lg border flex items-center gap-1 transition-all cursor-pointer shrink-0 ${
                   showSuppliers
-                    ? 'bg-amber-50 text-amber-800 border-amber-200'
-                    : 'bg-white text-slate-400 border-slate-200 hover:bg-slate-50'
+                    ? 'bg-amber-50 dark:bg-amber-950/50 text-amber-800 dark:text-amber-300 border-amber-200 dark:border-amber-800/70'
+                    : 'bg-white dark:bg-slate-900 text-slate-400 border-slate-200 dark:border-slate-700/80 hover:bg-slate-50 dark:hover:bg-slate-800/70'
                 }`}
                 title={showSuppliers ? 'مخفی کردن نام تامین‌کننده' : 'نمایش نام تامین‌کننده'}
               >
@@ -1146,12 +1146,12 @@ export const CustomerStatementModal: React.FC<CustomerStatementModalProps> = ({
               </button>
 
               {/* View Switcher (Table vs Cards) */}
-              <div className="h-7 sm:h-8 flex items-center bg-slate-100 p-0.5 rounded-lg border border-slate-200 text-[11px] shrink-0">
+              <div className="h-7 sm:h-8 flex items-center bg-slate-100 dark:bg-slate-800 p-0.5 rounded-lg border border-slate-200 dark:border-slate-700/80 text-[11px] shrink-0">
                 <button
                   type="button"
                   onClick={() => setViewMode('table')}
                   className={`h-full px-1.5 sm:px-2 rounded-md flex items-center gap-1 font-bold transition-all cursor-pointer ${
-                    viewMode === 'table' ? 'bg-white text-emerald-700 shadow-2xs' : 'text-slate-500 hover:text-slate-700'
+                    viewMode === 'table' ? 'bg-white dark:bg-slate-900 text-emerald-700 dark:text-emerald-300 shadow-2xs' : 'text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-200'
                   }`}
                   title="نمای جدولی"
                 >
@@ -1161,7 +1161,7 @@ export const CustomerStatementModal: React.FC<CustomerStatementModalProps> = ({
                   type="button"
                   onClick={() => setViewMode('cards')}
                   className={`h-full px-1.5 sm:px-2 rounded-md flex items-center gap-1 font-bold transition-all cursor-pointer ${
-                    viewMode === 'cards' ? 'bg-white text-emerald-700 shadow-2xs' : 'text-slate-500 hover:text-slate-700'
+                    viewMode === 'cards' ? 'bg-white dark:bg-slate-900 text-emerald-700 dark:text-emerald-300 shadow-2xs' : 'text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-200'
                   }`}
                   title="نمای کارتی"
                 >
@@ -1170,13 +1170,13 @@ export const CustomerStatementModal: React.FC<CustomerStatementModalProps> = ({
               </div>
 
               {/* Unified Export Buttons Group */}
-              <div className="h-7 sm:h-8 flex items-center bg-slate-100 p-0.5 rounded-lg border border-slate-200 gap-0.5 shrink-0">
+              <div className="h-7 sm:h-8 flex items-center bg-slate-100 dark:bg-slate-800 p-0.5 rounded-lg border border-slate-200 dark:border-slate-700/80 gap-0.5 shrink-0">
                 <button
                   type="button"
                   id="export-statement-pdf-btn"
                   onClick={handleExportPdf}
                   disabled={isExportingPdf}
-                  className="h-full px-1.5 sm:px-2.5 flex items-center gap-1 bg-white hover:bg-rose-50 text-rose-700 rounded-md text-[10px] sm:text-[11px] font-bold transition-all cursor-pointer disabled:opacity-60 shadow-2xs"
+                  className="h-full px-1.5 sm:px-2.5 flex items-center gap-1 bg-white dark:bg-slate-900 hover:bg-rose-50 dark:hover:bg-rose-950/60 text-rose-700 dark:text-rose-300 rounded-md text-[10px] sm:text-[11px] font-bold transition-all cursor-pointer disabled:opacity-60 shadow-2xs"
                   title="دریافت فایل PDF صورتحساب"
                 >
                   {isExportingPdf ? <Loader2 className="w-3 h-3 animate-spin" /> : <FileDown className="w-3 h-3" />}
@@ -1187,7 +1187,7 @@ export const CustomerStatementModal: React.FC<CustomerStatementModalProps> = ({
                   type="button"
                   id="export-statement-excel-btn"
                   onClick={handleExportExcel}
-                  className="h-full px-1.5 sm:px-2.5 flex items-center gap-1 bg-white hover:bg-purple-50 text-purple-700 rounded-md text-[10px] sm:text-[11px] font-bold transition-all cursor-pointer shadow-2xs"
+                  className="h-full px-1.5 sm:px-2.5 flex items-center gap-1 bg-white dark:bg-slate-900 hover:bg-purple-50 dark:hover:bg-purple-950/60 text-purple-700 dark:text-purple-300 rounded-md text-[10px] sm:text-[11px] font-bold transition-all cursor-pointer shadow-2xs"
                   title="خروجی اکسل"
                 >
                   <FileSpreadsheet className="w-3 h-3" />
@@ -1200,7 +1200,7 @@ export const CustomerStatementModal: React.FC<CustomerStatementModalProps> = ({
                     id="send-statement-telegram-btn"
                     onClick={handleSendTelegramStatement}
                     disabled={isSendingTelegram}
-                    className="h-full px-1.5 sm:px-2.5 flex items-center gap-1 bg-white hover:bg-sky-50 text-sky-700 rounded-md text-[10px] sm:text-[11px] font-bold transition-all cursor-pointer disabled:opacity-50 shadow-2xs"
+                    className="h-full px-1.5 sm:px-2.5 flex items-center gap-1 bg-white dark:bg-slate-900 hover:bg-sky-50 dark:hover:bg-sky-950/60 text-sky-700 dark:text-sky-300 rounded-md text-[10px] sm:text-[11px] font-bold transition-all cursor-pointer disabled:opacity-50 shadow-2xs"
                     title="ارسال به تلگرام"
                   >
                     {isSendingTelegram ? <Loader2 className="w-3 h-3 animate-spin" /> : <Send className="w-3 h-3" />}
@@ -1213,20 +1213,20 @@ export const CustomerStatementModal: React.FC<CustomerStatementModalProps> = ({
 
           {/* Collapsible Compact Multi-Condition Filter Panel (div:nth-of-type(2)) */}
           {showAdvancedFilters && (
-            <div className="bg-slate-50 border border-slate-200 rounded-xl p-2 space-y-1.5 text-[11px] animate-fadeIn">
+            <div className="bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700/80 rounded-xl p-2 space-y-1.5 text-[11px] animate-fadeIn">
               {/* Row 1: Document Types Button Bar + Combined Presets Group */}
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1.5">
                 {/* Multi-select Document Types Group */}
                 <div className="flex items-center gap-1 overflow-x-auto pb-0.5 sm:pb-0 no-scrollbar">
-                  <span className="font-bold text-slate-700 ml-0.5 shrink-0 text-[10px] sm:text-[11px]">نوع سند:</span>
-                  <div className="flex items-center bg-white p-0.5 rounded-lg border border-slate-200 gap-0.5 shrink-0">
+                  <span className="font-bold text-slate-700 dark:text-slate-200 ml-0.5 shrink-0 text-[10px] sm:text-[11px]">نوع سند:</span>
+                  <div className="flex items-center bg-white dark:bg-slate-900 p-0.5 rounded-lg border border-slate-200 dark:border-slate-700/80 gap-0.5 shrink-0">
                     <button
                       type="button"
                       onClick={() => handleSetDocTypePreset('all')}
                       className={`h-6 px-2 rounded-md text-[10px] font-bold transition-all cursor-pointer whitespace-nowrap ${
                         selectedDocTypes.length === 0
                           ? 'bg-slate-800 text-white shadow-2xs'
-                          : 'text-slate-600 hover:bg-slate-100'
+                          : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'
                       }`}
                     >
                       همه
@@ -1241,7 +1241,7 @@ export const CustomerStatementModal: React.FC<CustomerStatementModalProps> = ({
                           className={`h-6 px-2 rounded-md text-[10px] font-medium transition-all cursor-pointer flex items-center gap-0.5 whitespace-nowrap ${
                             isSelected
                               ? 'bg-emerald-600 text-white font-bold shadow-2xs'
-                              : 'text-slate-600 hover:bg-slate-100'
+                              : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'
                           }`}
                           title={opt.fullName}
                         >
@@ -1254,7 +1254,7 @@ export const CustomerStatementModal: React.FC<CustomerStatementModalProps> = ({
                 </div>
 
                 {/* Combined Presets Segmented Group */}
-                <div className="flex items-center bg-white p-0.5 rounded-lg border border-slate-200 gap-1 self-start sm:self-auto shrink-0">
+                <div className="flex items-center bg-white dark:bg-slate-900 p-0.5 rounded-lg border border-slate-200 dark:border-slate-700/80 gap-1 self-start sm:self-auto shrink-0">
                   <span className="text-[10px] font-bold text-slate-400 px-1">ترکیبی:</span>
                   <button
                     type="button"
@@ -1262,7 +1262,7 @@ export const CustomerStatementModal: React.FC<CustomerStatementModalProps> = ({
                     className={`h-6 px-2 rounded-md text-[10px] font-bold transition-all cursor-pointer whitespace-nowrap ${
                       selectedDocTypes.length === 2 && selectedDocTypes.includes('sales_goods') && selectedDocTypes.includes('sales_service')
                         ? 'bg-blue-600 text-white shadow-2xs'
-                        : 'bg-blue-50/70 text-blue-700 hover:bg-blue-100'
+                        : 'bg-blue-50/70 dark:bg-blue-950/45 text-blue-700 dark:text-blue-300 hover:bg-blue-100 dark:hover:bg-blue-900/60'
                     }`}
                     title="فقط فاکتورهای فروش کالا و خدمات (بدون واریزی‌ها)"
                   >
@@ -1274,7 +1274,7 @@ export const CustomerStatementModal: React.FC<CustomerStatementModalProps> = ({
                     className={`h-6 px-2 rounded-md text-[10px] font-bold transition-all cursor-pointer whitespace-nowrap ${
                       selectedDocTypes.length === 2 && selectedDocTypes.includes('sales_goods') && selectedDocTypes.includes('deposit')
                         ? 'bg-emerald-600 text-white shadow-2xs'
-                        : 'bg-emerald-50/70 text-emerald-700 hover:bg-emerald-100'
+                        : 'bg-emerald-50/70 dark:bg-emerald-950/45 text-emerald-700 dark:text-emerald-300 hover:bg-emerald-100 dark:hover:bg-emerald-900/60'
                     }`}
                     title="فقط فاکتورهای فروش کالا و واریزی‌ها (بدون خدمات)"
                   >
@@ -1284,15 +1284,15 @@ export const CustomerStatementModal: React.FC<CustomerStatementModalProps> = ({
               </div>
 
               {/* Row 2: Date Range, Amount Inputs & Segmented Settlement Status */}
-              <div className="flex items-center justify-between gap-1.5 flex-wrap pt-1.5 border-t border-slate-200/80">
+              <div className="flex items-center justify-between gap-1.5 flex-wrap pt-1.5 border-t border-slate-200/80 dark:border-slate-700/80">
                 <div className="flex items-center gap-1.5 flex-wrap">
                   {/* Date Control */}
                   <div className="flex items-center gap-1">
-                    <span className="font-bold text-slate-700 text-[10px] sm:text-[11px]">تاریخ:</span>
+                    <span className="font-bold text-slate-700 dark:text-slate-200 text-[10px] sm:text-[11px]">تاریخ:</span>
                     <select
                       value={dateFilterMode}
                       onChange={(e) => setDateFilterMode(e.target.value as any)}
-                      className="h-6 sm:h-7 bg-white border border-slate-200 rounded-lg px-1.5 text-[10px] sm:text-[11px] text-slate-800 outline-none cursor-pointer"
+                      className="h-6 sm:h-7 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700/80 rounded-lg px-1.5 text-[10px] sm:text-[11px] text-slate-800 dark:text-slate-100 outline-none cursor-pointer"
                     >
                       <option value="all">همه زمان‌ها</option>
                       <option value="30days">۳۰ روز اخیر</option>
@@ -1308,44 +1308,44 @@ export const CustomerStatementModal: React.FC<CustomerStatementModalProps> = ({
                           value={customStartDate}
                           onChange={(e) => setCustomStartDate(e.target.value)}
                           placeholder="از ۱۴۰۴/۰۱/۰۱"
-                          className="h-6 sm:h-7 w-20 sm:w-24 bg-white border border-slate-200 rounded-lg px-1 text-center font-mono text-[10px]"
+                          className="h-6 sm:h-7 w-20 sm:w-24 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700/80 rounded-lg px-1 text-center font-mono text-[10px]"
                         />
                         <input
                           type="text"
                           value={customEndDate}
                           onChange={(e) => setCustomEndDate(e.target.value)}
                           placeholder="تا ۱۴۰۴/۱۲/۲۹"
-                          className="h-6 sm:h-7 w-20 sm:w-24 bg-white border border-slate-200 rounded-lg px-1 text-center font-mono text-[10px]"
+                          className="h-6 sm:h-7 w-20 sm:w-24 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700/80 rounded-lg px-1 text-center font-mono text-[10px]"
                         />
                       </div>
                     )}
                   </div>
 
-                  <span className="h-4 w-px bg-slate-200 hidden sm:inline-block" />
+                  <span className="h-4 w-px bg-slate-200 dark:bg-slate-700 hidden sm:inline-block" />
 
                   {/* Amount Range Control */}
                   <div className="flex items-center gap-1">
-                    <span className="font-bold text-slate-700 text-[10px] sm:text-[11px]">مبلغ:</span>
+                    <span className="font-bold text-slate-700 dark:text-slate-200 text-[10px] sm:text-[11px]">مبلغ:</span>
                     <NumericInput
                       value={minAmount}
                       onChange={(val) => setMinAmount(val)}
                       placeholder="از مبلغ..."
-                      className="h-6 sm:h-7 w-20 sm:w-24 bg-white border border-slate-200 rounded-lg px-1.5 text-[10px] text-slate-800 outline-none"
+                      className="h-6 sm:h-7 w-20 sm:w-24 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700/80 rounded-lg px-1.5 text-[10px] text-slate-800 dark:text-slate-100 outline-none"
                     />
                     <NumericInput
                       value={maxAmount}
                       onChange={(val) => setMaxAmount(val)}
                       placeholder="تا مبلغ..."
-                      className="h-6 sm:h-7 w-20 sm:w-24 bg-white border border-slate-200 rounded-lg px-1.5 text-[10px] text-slate-800 outline-none"
+                      className="h-6 sm:h-7 w-20 sm:w-24 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700/80 rounded-lg px-1.5 text-[10px] text-slate-800 dark:text-slate-100 outline-none"
                     />
                   </div>
 
-                  <span className="h-4 w-px bg-slate-200 hidden sm:inline-block" />
+                  <span className="h-4 w-px bg-slate-200 dark:bg-slate-700 hidden sm:inline-block" />
 
                   {/* Settlement Status Segmented Buttons */}
                   <div className="flex items-center gap-1">
-                    <span className="font-bold text-slate-700 text-[10px] sm:text-[11px]">وضعیت:</span>
-                    <div className="flex items-center bg-white p-0.5 rounded-lg border border-slate-200 gap-0.5">
+                    <span className="font-bold text-slate-700 dark:text-slate-200 text-[10px] sm:text-[11px]">وضعیت:</span>
+                    <div className="flex items-center bg-white dark:bg-slate-900 p-0.5 rounded-lg border border-slate-200 dark:border-slate-700/80 gap-0.5">
                       {(['all', 'unsettled', 'debtor', 'creditor'] as const).map((st) => (
                         <button
                           key={st}
@@ -1354,7 +1354,7 @@ export const CustomerStatementModal: React.FC<CustomerStatementModalProps> = ({
                           className={`h-5 sm:h-6 px-2 rounded-md text-[10px] font-bold transition-all cursor-pointer ${
                             statusFilter === st
                               ? 'bg-slate-800 text-white shadow-2xs'
-                              : 'text-slate-600 hover:bg-slate-100'
+                              : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'
                           }`}
                         >
                           {st === 'all' ? 'همه' : st === 'unsettled' ? 'تسویه‌نشده' : st === 'debtor' ? 'بدهکار' : 'بستانکار'}
@@ -1368,7 +1368,7 @@ export const CustomerStatementModal: React.FC<CustomerStatementModalProps> = ({
                   <button
                     type="button"
                     onClick={handleResetAllFilters}
-                    className="h-6 sm:h-7 px-2 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-[10px] font-bold flex items-center gap-1 transition-all cursor-pointer"
+                    className="h-6 sm:h-7 px-2 rounded-lg bg-rose-50 dark:bg-rose-950/50 hover:bg-rose-100 dark:hover:bg-rose-900/60 text-rose-700 dark:text-rose-300 border border-rose-200 dark:border-rose-800/70 text-[10px] font-bold flex items-center gap-1 transition-all cursor-pointer"
                   >
                     <RotateCcw className="w-3 h-3" />
                     <span>پاکسازی</span>
@@ -1382,42 +1382,42 @@ export const CustomerStatementModal: React.FC<CustomerStatementModalProps> = ({
           {(isSearchOrFilterActive || sortField !== 'default') && !showAdvancedFilters && (
             <div className="flex items-center gap-1 flex-wrap text-[10px]">
               {searchQuery.trim() && (
-                <span className="inline-flex items-center gap-1 px-1.5 py-0.5 bg-emerald-50 text-emerald-800 border border-emerald-200 rounded-md">
+                <span className="inline-flex items-center gap-1 px-1.5 py-0.5 bg-emerald-50 dark:bg-emerald-950/50 text-emerald-800 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800/70 rounded-md">
                   <span>جستجو: {searchQuery}</span>
                   <button onClick={() => setSearchQuery('')} className="hover:text-rose-600 cursor-pointer"><X className="w-2.5 h-2.5" /></button>
                 </span>
               )}
 
               {selectedDocTypes.length > 0 && (
-                <span className="inline-flex items-center gap-1 px-1.5 py-0.5 bg-blue-50 text-blue-800 border border-blue-200 rounded-md">
+                <span className="inline-flex items-center gap-1 px-1.5 py-0.5 bg-blue-50 dark:bg-blue-950/50 text-blue-800 dark:text-blue-300 border border-blue-200 dark:border-blue-800/70 rounded-md">
                   <span>نوع: {selectedDocTypes.map(t => STATEMENT_DOC_TYPES.find(o => o.id === t)?.label || t).join(' + ')}</span>
                   <button onClick={() => setSelectedDocTypes([])} className="hover:text-rose-600 cursor-pointer"><X className="w-2.5 h-2.5" /></button>
                 </span>
               )}
 
               {dateFilterMode !== 'all' && (
-                <span className="inline-flex items-center gap-1 px-1.5 py-0.5 bg-purple-50 text-purple-800 border border-purple-200 rounded-md">
+                <span className="inline-flex items-center gap-1 px-1.5 py-0.5 bg-purple-50 dark:bg-purple-950/50 text-purple-800 dark:text-purple-300 border border-purple-200 dark:border-purple-800/70 rounded-md">
                   <span>تاریخ: {dateFilterMode === '30days' ? '۳۰ روز' : dateFilterMode === '90days' ? '۳ ماه' : dateFilterMode === 'this_year' ? 'امسال' : `${customStartDate || '...'} تا ${customEndDate || '...'}`}</span>
                   <button onClick={() => { setDateFilterMode('all'); setCustomStartDate(''); setCustomEndDate(''); }} className="hover:text-rose-600 cursor-pointer"><X className="w-2.5 h-2.5" /></button>
                 </span>
               )}
 
               {(minAmount !== '' || maxAmount !== '') && (
-                <span className="inline-flex items-center gap-1 px-1.5 py-0.5 bg-amber-50 text-amber-900 border border-amber-200 rounded-md">
+                <span className="inline-flex items-center gap-1 px-1.5 py-0.5 bg-amber-50 dark:bg-amber-950/50 text-amber-900 dark:text-amber-200 border border-amber-200 dark:border-amber-800/70 rounded-md">
                   <span>مبلغ: {minAmount ? `از ${formatPrice(minAmount, settings.currency)}` : ''} {maxAmount ? `تا ${formatPrice(maxAmount, settings.currency)}` : ''}</span>
                   <button onClick={() => { setMinAmount(''); setMaxAmount(''); }} className="hover:text-rose-600 cursor-pointer"><X className="w-2.5 h-2.5" /></button>
                 </span>
               )}
 
               {statusFilter !== 'all' && (
-                <span className="inline-flex items-center gap-1 px-1.5 py-0.5 bg-teal-50 text-teal-800 border border-teal-200 rounded-md">
+                <span className="inline-flex items-center gap-1 px-1.5 py-0.5 bg-teal-50 dark:bg-teal-950/50 text-teal-800 dark:text-teal-300 border border-teal-200 dark:border-teal-800/70 rounded-md">
                   <span>وضعیت: {statusFilter === 'unsettled' ? 'تسویه‌نشده' : statusFilter === 'debtor' ? 'بدهکار' : 'بستانکار'}</span>
                   <button onClick={() => setStatusFilter('all')} className="hover:text-rose-600 cursor-pointer"><X className="w-2.5 h-2.5" /></button>
                 </span>
               )}
 
               {sortField !== 'default' && (
-                <span className="inline-flex items-center gap-1 px-1.5 py-0.5 bg-slate-100 text-slate-700 border border-slate-300 rounded-md">
+                <span className="inline-flex items-center gap-1 px-1.5 py-0.5 bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-300 dark:border-slate-600 rounded-md">
                   <span>مرتب‌سازی: {getSortLabel()}</span>
                   <button onClick={handleResetSort} className="hover:text-rose-600 cursor-pointer"><X className="w-2.5 h-2.5" /></button>
                 </span>
@@ -1426,7 +1426,7 @@ export const CustomerStatementModal: React.FC<CustomerStatementModalProps> = ({
               <button
                 type="button"
                 onClick={handleResetAllFilters}
-                className="inline-flex items-center gap-0.5 px-1.5 py-0.5 font-bold text-rose-600 hover:underline cursor-pointer"
+                className="inline-flex items-center gap-0.5 px-1.5 py-0.5 font-bold text-rose-600 dark:text-rose-400 hover:underline cursor-pointer"
               >
                 <RotateCcw className="w-2.5 h-2.5" />
                 <span>پاکسازی</span>
@@ -1438,27 +1438,27 @@ export const CustomerStatementModal: React.FC<CustomerStatementModalProps> = ({
         {/* LEDGER ENTRIES LIST (RESPONSIVE CARDS FOR MOBILE & TABLE FOR DESKTOP) */}
         <div className="no-print flex-1 overflow-y-auto p-2 sm:p-3.5 md:p-4">
           {/* Compact List Sort & Count Bar */}
-          <div className="bg-slate-50/90 border border-slate-200 rounded-xl px-2.5 py-1.5 flex items-center justify-between gap-2 text-[11px] mb-2 shadow-2xs">
+          <div className="bg-slate-50/90 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700/80 rounded-xl px-2.5 py-1.5 flex items-center justify-between gap-2 text-[11px] mb-2 shadow-2xs">
             <div className="flex items-center gap-2 flex-wrap min-w-0">
-              <span className="font-bold text-slate-700">
-                تعداد اسناد: <strong className="text-emerald-700 font-mono">{toPersianDigits(sortedEntries.length)}</strong>
+              <span className="font-bold text-slate-700 dark:text-slate-200">
+                تعداد اسناد: <strong className="text-emerald-700 dark:text-emerald-300 font-mono">{toPersianDigits(sortedEntries.length)}</strong>
                 {isSearchOrFilterActive && (
                   <span className="text-slate-400 font-normal mr-0.5"> (از {toPersianDigits(fullLedger.entries.length)})</span>
                 )}
               </span>
               <span className="text-slate-300 hidden md:inline">|</span>
-              <span className="text-slate-600 hidden md:inline">
-                بدهکار: <strong className="text-rose-700 font-mono">{toPersianDigits(activeTotals.totalDebit.toLocaleString('en-US'))}</strong> {settings.currency}
+              <span className="text-slate-600 dark:text-slate-300 hidden md:inline">
+                بدهکار: <strong className="text-rose-700 dark:text-rose-300 font-mono">{toPersianDigits(activeTotals.totalDebit.toLocaleString('en-US'))}</strong> {settings.currency}
               </span>
               <span className="text-slate-300 hidden md:inline">|</span>
-              <span className="text-slate-600 hidden md:inline">
-                بستانکار: <strong className="text-emerald-700 font-mono">{toPersianDigits(activeTotals.totalCredit.toLocaleString('en-US'))}</strong> {settings.currency}
+              <span className="text-slate-600 dark:text-slate-300 hidden md:inline">
+                بستانکار: <strong className="text-emerald-700 dark:text-emerald-300 font-mono">{toPersianDigits(activeTotals.totalCredit.toLocaleString('en-US'))}</strong> {settings.currency}
               </span>
             </div>
 
             {/* Quick Sort Dropdown Control */}
             <div className="flex items-center gap-1 shrink-0">
-              <span className="text-[10px] text-slate-500 hidden sm:inline">مرتب‌سازی:</span>
+              <span className="text-[10px] text-slate-500 dark:text-slate-400 hidden sm:inline">مرتب‌سازی:</span>
               <select
                 value={sortField}
                 onChange={(e) => {
@@ -1466,7 +1466,7 @@ export const CustomerStatementModal: React.FC<CustomerStatementModalProps> = ({
                   setSortField(val);
                   if (val === 'default') setSortDirection('desc');
                 }}
-                className="bg-white border border-slate-200 rounded-lg px-2 py-0.5 text-[10px] sm:text-[11px] text-slate-700 font-medium outline-none focus:ring-1 focus:ring-emerald-500 cursor-pointer"
+                className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700/80 rounded-lg px-2 py-0.5 text-[10px] sm:text-[11px] text-slate-700 dark:text-slate-200 font-medium outline-none focus:ring-1 focus:ring-emerald-500 cursor-pointer"
                 title="مرتب‌سازی لیست بر اساس ستون دلخواه"
               >
                 <option value="default">مرتب‌سازی: پیش‌فرض</option>
@@ -1482,7 +1482,7 @@ export const CustomerStatementModal: React.FC<CustomerStatementModalProps> = ({
                 <button
                   type="button"
                   onClick={() => setSortDirection(sortDirection === 'asc' ? 'desc' : 'asc')}
-                  className="p-1 bg-white border border-slate-200 rounded-lg text-slate-600 hover:text-emerald-700 hover:bg-slate-50 transition-colors cursor-pointer"
+                  className="p-1 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700/80 rounded-lg text-slate-600 dark:text-slate-300 hover:text-emerald-700 dark:hover:text-emerald-300 hover:bg-slate-50 dark:hover:bg-slate-800/70 transition-colors cursor-pointer"
                   title={sortDirection === 'asc' ? 'صعودی' : 'نزولی'}
                 >
                   {sortDirection === 'asc' ? <ArrowUp className="w-3 h-3" /> : <ArrowDown className="w-3 h-3" />}
@@ -1494,7 +1494,7 @@ export const CustomerStatementModal: React.FC<CustomerStatementModalProps> = ({
           {viewMode === 'cards' ? (
             <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-3">
               {sortedEntries.length === 0 ? (
-                <div className="col-span-full bg-white rounded-2xl border border-slate-200 p-8 text-center text-slate-400">
+                <div className="col-span-full bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-700/80 p-8 text-center text-slate-400">
                   <ReceiptText className="w-10 h-10 mx-auto mb-2 text-slate-300" />
                   <p className="text-xs">
                     {fullLedger.entries.length === 0 
@@ -1519,7 +1519,7 @@ export const CustomerStatementModal: React.FC<CustomerStatementModalProps> = ({
                         }
                       }}
                       title={hasClickableInvoice ? 'کلیک جهت مشاهده خلاصه جزئیات فاکتور' : undefined}
-                      className={`bg-white rounded-2xl border border-slate-200/90 shadow-xs p-3 hover:border-purple-300 transition-all text-right ${
+                      className={`bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/90 dark:border-slate-700/80 shadow-xs p-3 hover:border-purple-300 dark:hover:border-purple-700 transition-all text-right ${
                         hasClickableInvoice ? 'cursor-pointer hover:shadow-md' : ''
                       }`}
                     >
@@ -1528,66 +1528,66 @@ export const CustomerStatementModal: React.FC<CustomerStatementModalProps> = ({
                         <div className="flex items-center gap-1.5 flex-wrap">
                           <span className={`inline-flex items-center gap-1 text-[11px] font-bold px-2.5 py-0.5 rounded-lg ${
                             entry.documentType === 'invoice'
-                              ? 'bg-purple-50 text-purple-700 border border-purple-200'
+                              ? 'bg-purple-50 dark:bg-purple-950/50 text-purple-700 dark:text-purple-300 border border-purple-200 dark:border-purple-800/70'
                               : entry.documentType === 'purchase_invoice'
-                                ? 'bg-amber-50 text-amber-800 border border-amber-300'
+                                ? 'bg-amber-50 dark:bg-amber-950/50 text-amber-800 dark:text-amber-300 border border-amber-300 dark:border-amber-700/80'
                                 : entry.documentType === 'purchase_payment'
-                                  ? 'bg-blue-50 text-blue-700 border border-blue-200'
+                                  ? 'bg-blue-50 dark:bg-blue-950/50 text-blue-700 dark:text-blue-300 border border-blue-200 dark:border-blue-800/70'
                                   : entry.documentType === 'deposit'
-                                    ? 'bg-emerald-50 text-emerald-700 border border-emerald-200'
+                                    ? 'bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800/70'
                                     : entry.documentType === 'invoice_payment'
-                                      ? 'bg-teal-50 text-teal-700 border border-teal-200'
-                                      : 'bg-rose-50 text-rose-700 border border-rose-200'
+                                      ? 'bg-teal-50 dark:bg-teal-950/50 text-teal-700 dark:text-teal-300 border border-teal-200 dark:border-teal-800/70'
+                                      : 'bg-rose-50 dark:bg-rose-950/50 text-rose-700 dark:text-rose-300 border border-rose-200 dark:border-rose-800/70'
                           }`}>
                             {entry.documentType === 'deposit' ? (
-                              <ArrowDownLeft className="w-3 h-3 text-emerald-600" />
+                              <ArrowDownLeft className="w-3 h-3 text-emerald-600 dark:text-emerald-400" />
                             ) : entry.documentType === 'invoice' ? (
-                              <FileText className="w-3 h-3 text-purple-600" />
+                              <FileText className="w-3 h-3 text-purple-600 dark:text-purple-400" />
                             ) : entry.documentType === 'purchase_invoice' ? (
-                              <ShoppingBag className="w-3 h-3 text-amber-600" />
+                              <ShoppingBag className="w-3 h-3 text-amber-600 dark:text-amber-400" />
                             ) : entry.documentType === 'purchase_payment' ? (
-                              <ReceiptText className="w-3 h-3 text-blue-600" />
+                              <ReceiptText className="w-3 h-3 text-blue-600 dark:text-blue-400" />
                             ) : entry.documentType === 'invoice_payment' ? (
-                              <ReceiptText className="w-3 h-3 text-teal-600" />
+                              <ReceiptText className="w-3 h-3 text-teal-600 dark:text-teal-400" />
                             ) : (
-                              <ArrowUpRight className="w-3 h-3 text-rose-600" />
+                              <ArrowUpRight className="w-3 h-3 text-rose-600 dark:text-rose-400" />
                             )}
                             <span>{getDisplayDocTypeLabel(entry)}</span>
                           </span>
 
                           {serviceInfo.hasService && (
-                            <span className="inline-flex items-center gap-1 text-[10px] font-bold px-2 py-0.5 rounded-md bg-indigo-50 text-indigo-700 border border-indigo-200">
-                              <Sparkles className="w-2.5 h-2.5 text-indigo-600" />
+                            <span className="inline-flex items-center gap-1 text-[10px] font-bold px-2 py-0.5 rounded-md bg-indigo-50 dark:bg-indigo-950/50 text-indigo-700 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800/70">
+                              <Sparkles className="w-2.5 h-2.5 text-indigo-600 dark:text-indigo-400" />
                               <span>{serviceInfo.isOnlyService ? 'فاکتور خدماتی' : 'شامل خدمات'}</span>
                             </span>
                           )}
 
-                          <span className="font-mono text-xs font-bold text-slate-800 bg-slate-100 px-2 py-0.5 rounded-md">
+                          <span className="font-mono text-xs font-bold text-slate-800 dark:text-slate-100 bg-slate-100 dark:bg-slate-800 px-2 py-0.5 rounded-md">
                             #{toPersianDigits(entry.documentNumber)}
                           </span>
                         </div>
 
-                        <div className="flex items-center gap-1 text-[11px] text-slate-500 font-mono">
+                        <div className="flex items-center gap-1 text-[11px] text-slate-500 dark:text-slate-400 font-mono">
                           <Calendar className="w-3 h-3 text-slate-400" />
                           <span>{toPersianDigits(entry.date)}</span>
                         </div>
                       </div>
 
                       {/* Description & Tracking info */}
-                      <div className="text-xs text-slate-800 mb-2 leading-relaxed">
+                      <div className="text-xs text-slate-800 dark:text-slate-100 mb-2 leading-relaxed">
                         <span>{entry.description}</span>
                         {showSuppliers && entry.supplierNames && entry.supplierNames.length > 0 && (
                           <div className="mt-1 flex items-center gap-1 flex-wrap">
-                            <span className="inline-flex items-center gap-1 text-[10px] font-semibold text-amber-900 bg-amber-50 border border-amber-200 px-1.5 py-0.5 rounded-md">
-                              <Building2 className="w-3 h-3 text-amber-600" />
+                            <span className="inline-flex items-center gap-1 text-[10px] font-semibold text-amber-900 dark:text-amber-200 bg-amber-50 dark:bg-amber-950/50 border border-amber-200 dark:border-amber-800/70 px-1.5 py-0.5 rounded-md">
+                              <Building2 className="w-3 h-3 text-amber-600 dark:text-amber-400" />
                               <span>تامین‌کننده / فروشنده کالا: {entry.supplierNames.join('، ')}</span>
                             </span>
                           </div>
                         )}
                         {entry.trackingNumber && (
-                          <div className="flex items-center gap-1 mt-1 text-[10px] text-slate-500 font-mono" onClick={(e) => e.stopPropagation()}>
+                          <div className="flex items-center gap-1 mt-1 text-[10px] text-slate-500 dark:text-slate-400 font-mono" onClick={(e) => e.stopPropagation()}>
                             <span>کد پیگیری:</span>
-                            <span className="font-bold text-slate-700">{toPersianDigits(entry.trackingNumber)}</span>
+                            <span className="font-bold text-slate-700 dark:text-slate-200">{toPersianDigits(entry.trackingNumber)}</span>
                             <button
                               type="button"
                               onClick={() => handleCopy(entry.trackingNumber!, `track-${entry.id}`)}
@@ -1595,7 +1595,7 @@ export const CustomerStatementModal: React.FC<CustomerStatementModalProps> = ({
                               title="کپی شماره پیگیری"
                             >
                               {copiedText === `track-${entry.id}` ? (
-                                <Check className="w-3 h-3 text-emerald-600" />
+                                <Check className="w-3 h-3 text-emerald-600 dark:text-emerald-400" />
                               ) : (
                                 <Copy className="w-3 h-3" />
                               )}
@@ -1603,21 +1603,21 @@ export const CustomerStatementModal: React.FC<CustomerStatementModalProps> = ({
                           </div>
                         )}
                         {entry.notes && (
-                          <div className="text-[11px] text-slate-500 mt-0.5 italic">
+                          <div className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5 italic">
                             {entry.notes}
                           </div>
                         )}
                       </div>
 
                       {/* Transaction Amount & Running Balance Row */}
-                      <div className="flex items-center justify-between gap-2 p-2 bg-slate-50 rounded-xl border border-slate-100">
+                      <div className="flex items-center justify-between gap-2 p-2 bg-slate-50 dark:bg-slate-800/70 rounded-xl border border-slate-100 dark:border-slate-800">
                         {/* Entry Amount */}
                         <div>
                           <span className="text-[10px] text-slate-400 block mb-0.5">
                             {entry.debit > 0 ? 'مبلغ بدهکاری' : 'مبلغ واریزی'}
                           </span>
                           <span className={`text-xs sm:text-sm font-black font-mono ${
-                            entry.debit > 0 ? 'text-rose-700' : 'text-emerald-700'
+                            entry.debit > 0 ? 'text-rose-700 dark:text-rose-300' : 'text-emerald-700 dark:text-emerald-300'
                           }`}>
                             {entry.debit > 0
                               ? `+ ${toPersianDigits(entry.debit.toLocaleString('en-US'))}`
@@ -1630,16 +1630,16 @@ export const CustomerStatementModal: React.FC<CustomerStatementModalProps> = ({
                           <span className="text-[10px] text-slate-400 block mb-0.5">مانده پس از تراکنش</span>
                           <div className="flex items-center justify-end gap-1">
                             <span className={`text-xs sm:text-sm font-black font-mono ${
-                              entry.balance > 0 ? 'text-rose-800' : entry.balance < 0 ? 'text-blue-800' : 'text-slate-700'
+                              entry.balance > 0 ? 'text-rose-800 dark:text-rose-300' : entry.balance < 0 ? 'text-blue-800 dark:text-blue-300' : 'text-slate-700 dark:text-slate-200'
                             }`}>
                               {toPersianDigits(Math.abs(entry.balance).toLocaleString('en-US'))}
                             </span>
                             <span className={`text-[9px] font-bold px-1.5 py-0.5 rounded ${
                               entry.balance > 0 
-                                ? 'bg-rose-100 text-rose-700' 
+                                ? 'bg-rose-100 dark:bg-rose-950/70 text-rose-700 dark:text-rose-300' 
                                 : entry.balance < 0 
-                                  ? 'bg-blue-100 text-blue-700' 
-                                  : 'bg-emerald-100 text-emerald-700'
+                                  ? 'bg-blue-100 dark:bg-blue-950/70 text-blue-700 dark:text-blue-300' 
+                                  : 'bg-emerald-100 dark:bg-emerald-950/70 text-emerald-700 dark:text-emerald-300'
                             }`}>
                               {entry.balance > 0 ? 'بدهکار' : entry.balance < 0 ? 'طلبکار' : 'تسویه'}
                             </span>
@@ -1650,7 +1650,7 @@ export const CustomerStatementModal: React.FC<CustomerStatementModalProps> = ({
                       {/* Action buttons (View Invoice / Edit / Delete) */}
                       {(entry.rawInvoice || (isManualTxn && entry.rawTransaction)) && (
                         <div
-                          className="flex items-center justify-end gap-1.5 mt-2 pt-2 border-t border-slate-100 flex-wrap"
+                          className="flex items-center justify-end gap-1.5 mt-2 pt-2 border-t border-slate-100 dark:border-slate-800 flex-wrap"
                           onClick={(e) => e.stopPropagation()}
                         >
                           {/* 1. View Invoice Button */}
@@ -1658,7 +1658,7 @@ export const CustomerStatementModal: React.FC<CustomerStatementModalProps> = ({
                             <button
                               type="button"
                               onClick={() => onViewInvoice(entry.rawInvoice!)}
-                              className="flex items-center gap-1 px-2.5 py-1.5 text-xs font-bold text-emerald-700 bg-emerald-50 hover:bg-emerald-100 border border-emerald-200/70 rounded-xl transition-colors cursor-pointer"
+                              className="flex items-center gap-1 px-2.5 py-1.5 text-xs font-bold text-emerald-700 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-950/50 hover:bg-emerald-100 dark:hover:bg-emerald-900/60 border border-emerald-200/70 dark:border-emerald-800/60 rounded-xl transition-colors cursor-pointer"
                               title="مشاهده جزئیات فاکتور"
                             >
                               <Eye className="w-3.5 h-3.5" />
@@ -1672,7 +1672,7 @@ export const CustomerStatementModal: React.FC<CustomerStatementModalProps> = ({
                               <button
                                 type="button"
                                 onClick={() => handleOpenEditTransaction(entry.rawTransaction!)}
-                                className="flex items-center gap-1 px-2.5 py-1.5 text-xs font-bold text-blue-700 bg-blue-50 hover:bg-blue-100 border border-blue-200/70 rounded-xl transition-colors cursor-pointer"
+                                className="flex items-center gap-1 px-2.5 py-1.5 text-xs font-bold text-blue-700 dark:text-blue-300 bg-blue-50 dark:bg-blue-950/50 hover:bg-blue-100 dark:hover:bg-blue-900/60 border border-blue-200/70 dark:border-blue-800/60 rounded-xl transition-colors cursor-pointer"
                                 title={entry.rawTransaction.type === 'deposit' ? 'ویرایش سند واریزی' : 'ویرایش سند بدهی'}
                               >
                                 <Pencil className="w-3.5 h-3.5" />
@@ -1687,7 +1687,7 @@ export const CustomerStatementModal: React.FC<CustomerStatementModalProps> = ({
                                   title: entry.rawTransaction!.title || (entry.rawTransaction!.type === 'deposit' ? 'واریز وجه' : 'سند بدهی'),
                                   transaction: entry.rawTransaction,
                                 })}
-                                className="flex items-center gap-1 px-2.5 py-1.5 text-xs font-bold text-rose-700 bg-rose-50 hover:bg-rose-100 border border-rose-200/70 rounded-xl transition-colors cursor-pointer"
+                                className="flex items-center gap-1 px-2.5 py-1.5 text-xs font-bold text-rose-700 dark:text-rose-300 bg-rose-50 dark:bg-rose-950/50 hover:bg-rose-100 dark:hover:bg-rose-900/60 border border-rose-200/70 dark:border-rose-800/60 rounded-xl transition-colors cursor-pointer"
                                 title="حذف سند مالی"
                               >
                                 <Trash2 className="w-3.5 h-3.5" />
@@ -1702,7 +1702,7 @@ export const CustomerStatementModal: React.FC<CustomerStatementModalProps> = ({
                               <button
                                 type="button"
                                 onClick={() => handleOpenEditInvoicePayment(entry.rawInvoice!)}
-                                className="flex items-center gap-1 px-2.5 py-1.5 text-xs font-bold text-teal-700 bg-teal-50 hover:bg-teal-100 border border-teal-200/70 rounded-xl transition-colors cursor-pointer"
+                                className="flex items-center gap-1 px-2.5 py-1.5 text-xs font-bold text-teal-700 dark:text-teal-300 bg-teal-50 dark:bg-teal-950/50 hover:bg-teal-100 dark:hover:bg-teal-900/60 border border-teal-200/70 dark:border-teal-800/60 rounded-xl transition-colors cursor-pointer"
                                 title="ویرایش واریزی فاکتور"
                               >
                                 <Pencil className="w-3.5 h-3.5" />
@@ -1717,7 +1717,7 @@ export const CustomerStatementModal: React.FC<CustomerStatementModalProps> = ({
                                   title: `واریزی فاکتور شماره #${toPersianDigits(entry.rawInvoice!.invoiceNumber)}`,
                                   invoice: entry.rawInvoice,
                                 })}
-                                className="flex items-center gap-1 px-2.5 py-1.5 text-xs font-bold text-rose-700 bg-rose-50 hover:bg-rose-100 border border-rose-200/70 rounded-xl transition-colors cursor-pointer"
+                                className="flex items-center gap-1 px-2.5 py-1.5 text-xs font-bold text-rose-700 dark:text-rose-300 bg-rose-50 dark:bg-rose-950/50 hover:bg-rose-100 dark:hover:bg-rose-900/60 border border-rose-200/70 dark:border-rose-800/60 rounded-xl transition-colors cursor-pointer"
                                 title="حذف واریزی فاکتور (بازگشت به بدهکاری)"
                               >
                                 <Trash2 className="w-3.5 h-3.5" />
@@ -1733,7 +1733,7 @@ export const CustomerStatementModal: React.FC<CustomerStatementModalProps> = ({
                                 <button
                                   type="button"
                                   onClick={() => onEditInvoice(entry.rawInvoice!)}
-                                  className="flex items-center gap-1 px-2.5 py-1.5 text-xs font-bold text-blue-700 bg-blue-50 hover:bg-blue-100 border border-blue-200/70 rounded-xl transition-colors cursor-pointer"
+                                  className="flex items-center gap-1 px-2.5 py-1.5 text-xs font-bold text-blue-700 dark:text-blue-300 bg-blue-50 dark:bg-blue-950/50 hover:bg-blue-100 dark:hover:bg-blue-900/60 border border-blue-200/70 dark:border-blue-800/60 rounded-xl transition-colors cursor-pointer"
                                   title="ویرایش اقلام فاکتور فروش"
                                 >
                                   <Pencil className="w-3.5 h-3.5" />
@@ -1749,7 +1749,7 @@ export const CustomerStatementModal: React.FC<CustomerStatementModalProps> = ({
                                   title: `فاکتور فروش شماره #${toPersianDigits(entry.rawInvoice!.invoiceNumber)}`,
                                   invoice: entry.rawInvoice,
                                 })}
-                                className="flex items-center gap-1 px-2.5 py-1.5 text-xs font-bold text-rose-700 bg-rose-50 hover:bg-rose-100 border border-rose-200/70 rounded-xl transition-colors cursor-pointer"
+                                className="flex items-center gap-1 px-2.5 py-1.5 text-xs font-bold text-rose-700 dark:text-rose-300 bg-rose-50 dark:bg-rose-950/50 hover:bg-rose-100 dark:hover:bg-rose-900/60 border border-rose-200/70 dark:border-rose-800/60 rounded-xl transition-colors cursor-pointer"
                                 title="حذف کامل فاکتور و بدهی"
                               >
                                 <Trash2 className="w-3.5 h-3.5" />
@@ -1766,14 +1766,14 @@ export const CustomerStatementModal: React.FC<CustomerStatementModalProps> = ({
             </div>
           ) : (
             /* B. TABLE VIEW (Desktop / Detailed) */
-            <div className="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-xs">
+            <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-700/80 overflow-hidden shadow-xs">
               <div className="overflow-x-auto">
                 <table className="w-full text-right text-xs border-collapse min-w-[880px]">
-                  <thead className="sticky top-0 z-10 bg-slate-100 shadow-2xs">
-                    <tr className="bg-slate-100 text-slate-700 border-b border-slate-200 font-bold">
+                  <thead className="sticky top-0 z-10 bg-slate-100 dark:bg-slate-800 shadow-2xs">
+                    <tr className="bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 border-b border-slate-200 dark:border-slate-700/80 font-bold">
                       <th
                         onClick={handleResetSort}
-                        className="py-2.5 px-2 w-10 text-center font-bold text-slate-500 shrink-0 cursor-pointer hover:bg-slate-200/90 transition-colors select-none group"
+                        className="py-2.5 px-2 w-10 text-center font-bold text-slate-500 dark:text-slate-400 shrink-0 cursor-pointer hover:bg-slate-200/90 transition-colors select-none group"
                         title="کلیک جهت بازنشانی به ترتیب تاریخی اولیه حساب"
                       >
                         <div className="flex items-center justify-center gap-0.5">
@@ -1787,13 +1787,13 @@ export const CustomerStatementModal: React.FC<CustomerStatementModalProps> = ({
                       {renderSortHeader('documentType', 'نوع سند', 'py-2.5 px-2.5 w-24 whitespace-nowrap text-right shrink-0')}
                       {renderSortHeader('documentNumber', 'شماره سند/پیگیری', 'py-2.5 px-2.5 w-28 whitespace-nowrap text-right shrink-0')}
                       {renderSortHeader('description', 'شرح تراکنش', 'py-2.5 px-3 min-w-[200px] text-right')}
-                      {renderSortHeader('debit', `بدهکار (${settings.currency})`, 'py-2.5 px-3 w-32 whitespace-nowrap text-left text-rose-700 font-bold shrink-0', 'left')}
-                      {renderSortHeader('credit', `بستانکار (${settings.currency})`, 'py-2.5 px-3 w-32 whitespace-nowrap text-left text-emerald-700 font-bold shrink-0', 'left')}
+                      {renderSortHeader('debit', `بدهکار (${settings.currency})`, 'py-2.5 px-3 w-32 whitespace-nowrap text-left text-rose-700 dark:text-rose-300 font-bold shrink-0', 'left')}
+                      {renderSortHeader('credit', `بستانکار (${settings.currency})`, 'py-2.5 px-3 w-32 whitespace-nowrap text-left text-emerald-700 dark:text-emerald-300 font-bold shrink-0', 'left')}
                       {renderSortHeader('balance', 'مانده جاری', 'py-2.5 px-3 w-36 whitespace-nowrap text-left font-bold shrink-0', 'left', 'مانده لحظه‌ای حساب مشتری پس از اعمال هر ردیف')}
                       <th className="py-2.5 px-2 w-24 text-center whitespace-nowrap shrink-0">عملیات</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-slate-100">
+                  <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
                     {sortedEntries.length === 0 ? (
                       <tr>
                         <td colSpan={9} className="py-12 text-center text-slate-400">
@@ -1822,51 +1822,51 @@ export const CustomerStatementModal: React.FC<CustomerStatementModalProps> = ({
                             className={`transition-colors ${
                               hasClickableInvoice
                                 ? 'cursor-pointer hover:bg-purple-50/50'
-                                : 'hover:bg-slate-50'
+                                : 'hover:bg-slate-50 dark:hover:bg-slate-800/70'
                             } ${
-                              globalIndex % 2 === 1 ? 'bg-slate-50/40' : 'bg-white'
+                              globalIndex % 2 === 1 ? 'bg-slate-50/40 dark:bg-slate-800/40' : 'bg-white dark:bg-slate-900'
                             }`}
                           >
                             <td className="py-2.5 px-2 text-center text-slate-400 font-mono text-[11px] w-10 shrink-0">
                               {toPersianDigits(globalIndex + 1)}
                             </td>
-                            <td className="py-2.5 px-2.5 font-mono text-slate-700 font-semibold whitespace-nowrap w-24 text-right shrink-0">
+                            <td className="py-2.5 px-2.5 font-mono text-slate-700 dark:text-slate-200 font-semibold whitespace-nowrap w-24 text-right shrink-0">
                               {toPersianDigits(entry.date)}
                             </td>
                             <td className="py-2.5 px-2.5 whitespace-nowrap w-24 text-right shrink-0">
                               <span className={`inline-flex items-center gap-1 text-[10px] font-bold px-2 py-0.5 rounded-md ${
                                 entry.documentType === 'invoice'
-                                  ? 'bg-purple-50 text-purple-700 border border-purple-200'
+                                  ? 'bg-purple-50 dark:bg-purple-950/50 text-purple-700 dark:text-purple-300 border border-purple-200 dark:border-purple-800/70'
                                   : entry.documentType === 'purchase_invoice'
-                                    ? 'bg-amber-50 text-amber-800 border border-amber-300'
+                                    ? 'bg-amber-50 dark:bg-amber-950/50 text-amber-800 dark:text-amber-300 border border-amber-300 dark:border-amber-700/80'
                                     : entry.documentType === 'purchase_payment'
-                                      ? 'bg-blue-50 text-blue-700 border border-blue-200'
+                                      ? 'bg-blue-50 dark:bg-blue-950/50 text-blue-700 dark:text-blue-300 border border-blue-200 dark:border-blue-800/70'
                                       : entry.documentType === 'deposit'
-                                        ? 'bg-emerald-50 text-emerald-700 border border-emerald-200'
+                                        ? 'bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800/70'
                                         : entry.documentType === 'invoice_payment'
-                                          ? 'bg-teal-50 text-teal-700 border border-teal-200'
-                                          : 'bg-rose-50 text-rose-700 border border-rose-200'
+                                          ? 'bg-teal-50 dark:bg-teal-950/50 text-teal-700 dark:text-teal-300 border border-teal-200 dark:border-teal-800/70'
+                                          : 'bg-rose-50 dark:bg-rose-950/50 text-rose-700 dark:text-rose-300 border border-rose-200 dark:border-rose-800/70'
                               }`}>
                                 {getDisplayDocTypeLabel(entry)}
                               </span>
                             </td>
-                            <td className="py-2.5 px-2.5 font-mono text-slate-800 text-[11px] whitespace-nowrap font-medium w-28 text-right shrink-0">
+                            <td className="py-2.5 px-2.5 font-mono text-slate-800 dark:text-slate-100 text-[11px] whitespace-nowrap font-medium w-28 text-right shrink-0">
                               {toPersianDigits(entry.documentNumber)}
                             </td>
-                            <td className="py-2.5 px-3 text-slate-700 leading-relaxed min-w-[200px]">
+                            <td className="py-2.5 px-3 text-slate-700 dark:text-slate-200 leading-relaxed min-w-[200px]">
                               <div className="flex items-center gap-1.5 flex-wrap">
                                 <span>{entry.description}</span>
                                 {serviceInfo.hasService && (
-                                  <span className="inline-flex items-center gap-1 text-[10px] font-bold px-1.5 py-0.5 rounded bg-indigo-50 text-indigo-700 border border-indigo-200 shrink-0">
-                                    <Sparkles className="w-2.5 h-2.5 text-indigo-600" />
+                                  <span className="inline-flex items-center gap-1 text-[10px] font-bold px-1.5 py-0.5 rounded bg-indigo-50 dark:bg-indigo-950/50 text-indigo-700 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800/70 shrink-0">
+                                    <Sparkles className="w-2.5 h-2.5 text-indigo-600 dark:text-indigo-400" />
                                     <span>{serviceInfo.isOnlyService ? 'فاکتور خدماتی' : 'شامل خدمات'}</span>
                                   </span>
                                 )}
                               </div>
                               {showSuppliers && entry.supplierNames && entry.supplierNames.length > 0 && (
                                 <div className="mt-1 flex items-center gap-1 flex-wrap">
-                                  <span className="inline-flex items-center gap-1 text-[10px] font-semibold text-amber-900 bg-amber-50 border border-amber-200 px-1.5 py-0.5 rounded-md">
-                                    <Building2 className="w-3 h-3 text-amber-600 shrink-0" />
+                                  <span className="inline-flex items-center gap-1 text-[10px] font-semibold text-amber-900 dark:text-amber-200 bg-amber-50 dark:bg-amber-950/50 border border-amber-200 dark:border-amber-800/70 px-1.5 py-0.5 rounded-md">
+                                    <Building2 className="w-3 h-3 text-amber-600 dark:text-amber-400 shrink-0" />
                                     <span>تامین‌کننده: {entry.supplierNames.join('، ')}</span>
                                   </span>
                                 </div>
@@ -1877,23 +1877,23 @@ export const CustomerStatementModal: React.FC<CustomerStatementModalProps> = ({
                                 </span>
                               )}
                             </td>
-                            <td className="py-2.5 px-3 font-mono tabular-nums font-bold text-rose-700 whitespace-nowrap text-left w-32 shrink-0">
+                            <td className="py-2.5 px-3 font-mono tabular-nums font-bold text-rose-700 dark:text-rose-300 whitespace-nowrap text-left w-32 shrink-0">
                               {entry.debit > 0 ? toPersianDigits(entry.debit.toLocaleString('en-US')) : '—'}
                             </td>
-                            <td className="py-2.5 px-3 font-mono tabular-nums font-bold text-emerald-700 whitespace-nowrap text-left w-32 shrink-0">
+                            <td className="py-2.5 px-3 font-mono tabular-nums font-bold text-emerald-700 dark:text-emerald-300 whitespace-nowrap text-left w-32 shrink-0">
                               {entry.credit > 0 ? toPersianDigits(entry.credit.toLocaleString('en-US')) : '—'}
                             </td>
                             <td className="py-2.5 px-3 font-mono tabular-nums font-bold whitespace-nowrap text-left w-36 shrink-0">
                               <div className="flex items-center justify-end gap-1.5">
-                                <span className={entry.balance > 0 ? 'text-rose-800' : entry.balance < 0 ? 'text-blue-800' : 'text-slate-600'}>
+                                <span className={entry.balance > 0 ? 'text-rose-800 dark:text-rose-300' : entry.balance < 0 ? 'text-blue-800 dark:text-blue-300' : 'text-slate-600 dark:text-slate-300'}>
                                   {toPersianDigits(Math.abs(entry.balance).toLocaleString('en-US'))}
                                 </span>
                                 <span className={`text-[9px] font-bold px-1.5 py-0.5 rounded shrink-0 ${
                                   entry.balance > 0 
-                                    ? 'bg-rose-100 text-rose-700' 
+                                    ? 'bg-rose-100 dark:bg-rose-950/70 text-rose-700 dark:text-rose-300' 
                                     : entry.balance < 0 
-                                      ? 'bg-blue-100 text-blue-700' 
-                                      : 'bg-emerald-100 text-emerald-700'
+                                      ? 'bg-blue-100 dark:bg-blue-950/70 text-blue-700 dark:text-blue-300' 
+                                      : 'bg-emerald-100 dark:bg-emerald-950/70 text-emerald-700 dark:text-emerald-300'
                                 }`}>
                                   {entry.balance > 0 ? 'بد' : entry.balance < 0 ? 'بس' : 'تسویه'}
                                 </span>
@@ -1910,7 +1910,7 @@ export const CustomerStatementModal: React.FC<CustomerStatementModalProps> = ({
                                     type="button"
                                     onClick={() => onViewInvoice(entry.rawInvoice!)}
                                     title="مشاهده فاکتور"
-                                    className="p-1.5 text-emerald-600 hover:text-emerald-800 hover:bg-emerald-50 rounded-lg cursor-pointer transition-colors"
+                                    className="p-1.5 text-emerald-600 dark:text-emerald-400 hover:text-emerald-800 dark:hover:text-emerald-200 hover:bg-emerald-50 dark:hover:bg-emerald-950/60 rounded-lg cursor-pointer transition-colors"
                                   >
                                     <Eye className="w-4 h-4" />
                                   </button>
@@ -1923,7 +1923,7 @@ export const CustomerStatementModal: React.FC<CustomerStatementModalProps> = ({
                                       type="button"
                                       onClick={() => handleOpenEditTransaction(entry.rawTransaction!)}
                                       title={entry.rawTransaction.type === 'deposit' ? 'ویرایش سند واریزی' : 'ویرایش سند بدهی'}
-                                      className="p-1.5 text-blue-600 hover:text-blue-800 hover:bg-blue-50 rounded-lg cursor-pointer transition-colors"
+                                      className="p-1.5 text-blue-600 dark:text-blue-400 hover:text-blue-800 dark:hover:text-blue-200 hover:bg-blue-50 dark:hover:bg-blue-950/60 rounded-lg cursor-pointer transition-colors"
                                     >
                                       <Pencil className="w-4 h-4" />
                                     </button>
@@ -1937,7 +1937,7 @@ export const CustomerStatementModal: React.FC<CustomerStatementModalProps> = ({
                                         transaction: entry.rawTransaction,
                                       })}
                                       title="حذف سند مالی"
-                                      className="p-1.5 text-rose-600 hover:text-rose-800 hover:bg-rose-50 rounded-lg cursor-pointer transition-colors"
+                                      className="p-1.5 text-rose-600 dark:text-rose-400 hover:text-rose-800 dark:hover:text-rose-200 hover:bg-rose-50 dark:hover:bg-rose-950/60 rounded-lg cursor-pointer transition-colors"
                                     >
                                       <Trash2 className="w-4 h-4" />
                                     </button>
@@ -1951,7 +1951,7 @@ export const CustomerStatementModal: React.FC<CustomerStatementModalProps> = ({
                                       type="button"
                                       onClick={() => handleOpenEditInvoicePayment(entry.rawInvoice!)}
                                       title="ویرایش مبلغ واریزی فاکتور"
-                                      className="p-1.5 text-teal-600 hover:text-teal-800 hover:bg-teal-50 rounded-lg cursor-pointer transition-colors"
+                                      className="p-1.5 text-teal-600 dark:text-teal-400 hover:text-teal-800 dark:hover:text-teal-200 hover:bg-teal-50 dark:hover:bg-teal-950/60 rounded-lg cursor-pointer transition-colors"
                                     >
                                       <Pencil className="w-4 h-4" />
                                     </button>
@@ -1965,7 +1965,7 @@ export const CustomerStatementModal: React.FC<CustomerStatementModalProps> = ({
                                         invoice: entry.rawInvoice,
                                       })}
                                       title="حذف واریزی فاکتور (بازگشت به بدهکاری)"
-                                      className="p-1.5 text-rose-600 hover:text-rose-800 hover:bg-rose-50 rounded-lg cursor-pointer transition-colors"
+                                      className="p-1.5 text-rose-600 dark:text-rose-400 hover:text-rose-800 dark:hover:text-rose-200 hover:bg-rose-50 dark:hover:bg-rose-950/60 rounded-lg cursor-pointer transition-colors"
                                     >
                                       <Trash2 className="w-4 h-4" />
                                     </button>
@@ -1980,7 +1980,7 @@ export const CustomerStatementModal: React.FC<CustomerStatementModalProps> = ({
                                         type="button"
                                         onClick={() => onEditInvoice(entry.rawInvoice!)}
                                         title="ویرایش اقلام فاکتور فروش"
-                                        className="p-1.5 text-blue-600 hover:text-blue-800 hover:bg-blue-50 rounded-lg cursor-pointer transition-colors"
+                                        className="p-1.5 text-blue-600 dark:text-blue-400 hover:text-blue-800 dark:hover:text-blue-200 hover:bg-blue-50 dark:hover:bg-blue-950/60 rounded-lg cursor-pointer transition-colors"
                                       >
                                         <Pencil className="w-4 h-4" />
                                       </button>
@@ -1995,7 +1995,7 @@ export const CustomerStatementModal: React.FC<CustomerStatementModalProps> = ({
                                         invoice: entry.rawInvoice,
                                       })}
                                       title="حذف کامل فاکتور و بدهی"
-                                      className="p-1.5 text-rose-600 hover:text-rose-800 hover:bg-rose-50 rounded-lg cursor-pointer transition-colors"
+                                      className="p-1.5 text-rose-600 dark:text-rose-400 hover:text-rose-800 dark:hover:text-rose-200 hover:bg-rose-50 dark:hover:bg-rose-950/60 rounded-lg cursor-pointer transition-colors"
                                     >
                                       <Trash2 className="w-4 h-4" />
                                     </button>
@@ -2010,21 +2010,21 @@ export const CustomerStatementModal: React.FC<CustomerStatementModalProps> = ({
                   </tbody>
                   {/* Table Footer Totals */}
                   {sortedEntries.length > 0 && (
-                    <tfoot className="sticky bottom-0 z-10 bg-slate-100 shadow-2xs">
-                      <tr className="bg-slate-100 font-bold text-slate-800 border-t-2 border-slate-300">
+                    <tfoot className="sticky bottom-0 z-10 bg-slate-100 dark:bg-slate-800 shadow-2xs">
+                      <tr className="bg-slate-100 dark:bg-slate-800 font-bold text-slate-800 dark:text-slate-100 border-t-2 border-slate-300 dark:border-slate-600">
                         <td colSpan={5} className="py-2.5 px-4 text-left font-bold text-xs">
                           {isSearchOrFilterActive
                             ? `مجموع گردش و مانده نتایج جستجو (${toPersianDigits(activeTotals.entriesCount)} سند) (${settings.currency}):`
                             : `مجموع گردش و مانده نهایی (${settings.currency}):`}
                         </td>
-                        <td className="py-2.5 px-3 font-mono tabular-nums font-black text-rose-800 text-xs whitespace-nowrap text-left w-32 shrink-0">
+                        <td className="py-2.5 px-3 font-mono tabular-nums font-black text-rose-800 dark:text-rose-300 text-xs whitespace-nowrap text-left w-32 shrink-0">
                           {toPersianDigits(activeTotals.totalDebit.toLocaleString('en-US'))}
                         </td>
-                        <td className="py-2.5 px-3 font-mono tabular-nums font-black text-emerald-800 text-xs whitespace-nowrap text-left w-32 shrink-0">
+                        <td className="py-2.5 px-3 font-mono tabular-nums font-black text-emerald-800 dark:text-emerald-300 text-xs whitespace-nowrap text-left w-32 shrink-0">
                           {toPersianDigits(activeTotals.totalCredit.toLocaleString('en-US'))}
                         </td>
                         <td colSpan={2} className="py-2.5 px-3 font-mono tabular-nums font-black text-xs whitespace-nowrap text-left w-60">
-                          <span className={activeTotals.netBalance > 0 ? 'text-rose-800' : activeTotals.netBalance < 0 ? 'text-blue-800' : 'text-emerald-800'}>
+                          <span className={activeTotals.netBalance > 0 ? 'text-rose-800 dark:text-rose-300' : activeTotals.netBalance < 0 ? 'text-blue-800 dark:text-blue-300' : 'text-emerald-800 dark:text-emerald-300'}>
                             {toPersianDigits(Math.abs(activeTotals.netBalance).toLocaleString('en-US'))} {settings.currency} (
                             {activeTotals.netBalance > 0 ? 'بدهکار' : activeTotals.netBalance < 0 ? 'بستانکار' : 'تسویه'})
                           </span>
@@ -2052,10 +2052,10 @@ export const CustomerStatementModal: React.FC<CustomerStatementModalProps> = ({
         </div>
 
         {/* MODAL FOOTER & MOBILE STICKY SUMMARY BAR */}
-        <div className="no-print p-3 sm:p-4 bg-slate-50 border-t border-slate-200 flex items-center justify-between gap-2.5 shrink-0">
-          <div className="text-[11px] sm:text-xs text-slate-500 truncate min-w-0">
+        <div className="no-print p-3 sm:p-4 bg-slate-50 dark:bg-slate-800/70 border-t border-slate-200 dark:border-slate-700/80 flex items-center justify-between gap-2.5 shrink-0">
+          <div className="text-[11px] sm:text-xs text-slate-500 dark:text-slate-400 truncate min-w-0">
             {isSearchOrFilterActive ? 'مانده نتایج جستجو به حروف: ' : 'مانده به حروف: '}
-            <strong className="text-slate-800">
+            <strong className="text-slate-800 dark:text-slate-100">
               {activeTotals.netBalance === 0 
                 ? 'تسویه کامل (بی‌حساب)' 
                 : `${numberToPersianWords(Math.abs(activeTotals.netBalance))} ${settings.currency} ${activeTotals.netBalance > 0 ? 'بدهکار' : 'طلبکار (بستانکار)'}`}
@@ -2082,7 +2082,7 @@ export const CustomerStatementModal: React.FC<CustomerStatementModalProps> = ({
             <button
               type="button"
               onClick={onClose}
-              className="px-4 sm:px-5 py-1.5 sm:py-2 text-xs font-semibold text-slate-700 bg-white border border-slate-300 rounded-xl hover:bg-slate-100 cursor-pointer transition-all"
+              className="px-4 sm:px-5 py-1.5 sm:py-2 text-xs font-semibold text-slate-700 dark:text-slate-200 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-600 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer transition-all"
             >
               بستن
             </button>
@@ -2201,32 +2201,32 @@ export const CustomerStatementModal: React.FC<CustomerStatementModalProps> = ({
       {/* UNIVERSAL DELETE CONFIRMATION MODAL (DEPOSIT, DEBT, INVOICE PAYMENT, INVOICE) */}
       {itemToDelete && (
         <div className="fixed inset-0 z-60 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs">
-          <div className="bg-white rounded-3xl max-w-sm w-full p-5 sm:p-6 shadow-2xl border border-slate-200 text-right animate-in zoom-in-95">
-            <div className="w-12 h-12 rounded-2xl bg-rose-100 text-rose-600 flex items-center justify-center mb-3.5 mx-auto">
+          <div className="bg-white dark:bg-slate-900 rounded-3xl max-w-sm w-full p-5 sm:p-6 shadow-2xl border border-slate-200 dark:border-slate-700/80 text-right animate-in zoom-in-95">
+            <div className="w-12 h-12 rounded-2xl bg-rose-100 dark:bg-rose-950/70 text-rose-600 dark:text-rose-400 flex items-center justify-center mb-3.5 mx-auto">
               <Trash2 className="w-6 h-6 stroke-[2.2]" />
             </div>
-            <h4 className="text-sm sm:text-base font-extrabold text-slate-900 text-center mb-1.5">
+            <h4 className="text-sm sm:text-base font-extrabold text-slate-900 dark:text-slate-100 text-center mb-1.5">
               {itemToDelete.type === 'transaction'
                 ? 'حذف سند تراکنش مالی'
                 : itemToDelete.type === 'invoice_payment'
                 ? 'حذف واریزی ثبت شده فاکتور'
                 : 'حذف فاکتور فروش'}
             </h4>
-            <div className="text-xs text-slate-600 text-center mb-4 leading-relaxed space-y-2">
+            <div className="text-xs text-slate-600 dark:text-slate-300 text-center mb-4 leading-relaxed space-y-2">
               <p>
                 آیا از حذف «<strong>{itemToDelete.title}</strong>» به مبلغ{' '}
-                <strong className="font-mono font-bold text-rose-700">
+                <strong className="font-mono font-bold text-rose-700 dark:text-rose-300">
                   {formatPrice(itemToDelete.amount, settings.currency)}
                 </strong>{' '}
                 اطمینان دارید؟
               </p>
               {itemToDelete.type === 'invoice_payment' && (
-                <div className="p-2.5 rounded-xl bg-amber-50 border border-amber-200 text-[11px] text-amber-900 font-medium text-right leading-relaxed">
+                <div className="p-2.5 rounded-xl bg-amber-50 dark:bg-amber-950/50 border border-amber-200 dark:border-amber-800/70 text-[11px] text-amber-900 dark:text-amber-200 font-medium text-right leading-relaxed">
                   توجه: با حذف این واریزی، فاکتور به حالت پرداخت‌نشده تغییر یافته و مانده بدهی مشتری افزایش خواهد یافت.
                 </div>
               )}
               {itemToDelete.type === 'invoice' && (
-                <div className="p-2.5 rounded-xl bg-rose-50 border border-rose-200 text-[11px] text-rose-900 font-medium text-right leading-relaxed">
+                <div className="p-2.5 rounded-xl bg-rose-50 dark:bg-rose-950/50 border border-rose-200 dark:border-rose-800/70 text-[11px] text-rose-900 dark:text-rose-200 font-medium text-right leading-relaxed">
                   هشدار: این فاکتور و کل مبلغ بدهی آن به طور قطعی از سیستم و صورتحساب مشتری حذف خواهد شد.
                 </div>
               )}
@@ -2235,7 +2235,7 @@ export const CustomerStatementModal: React.FC<CustomerStatementModalProps> = ({
               <button
                 type="button"
                 onClick={() => setItemToDelete(null)}
-                className="flex-1 py-2.5 px-3 rounded-xl text-xs font-semibold text-slate-600 bg-slate-100 hover:bg-slate-200 cursor-pointer transition-colors"
+                className="flex-1 py-2.5 px-3 rounded-xl text-xs font-semibold text-slate-600 dark:text-slate-300 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 cursor-pointer transition-colors"
               >
                 انصراف
               </button>
@@ -2254,18 +2254,18 @@ export const CustomerStatementModal: React.FC<CustomerStatementModalProps> = ({
       {/* EDIT INVOICE PAYMENT MODAL */}
       {invoicePaymentToEdit && (
         <div className="fixed inset-0 z-60 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs">
-          <div className="bg-white rounded-3xl max-w-md w-full p-5 sm:p-6 shadow-2xl border border-slate-200 text-right space-y-4 animate-in zoom-in-95">
+          <div className="bg-white dark:bg-slate-900 rounded-3xl max-w-md w-full p-5 sm:p-6 shadow-2xl border border-slate-200 dark:border-slate-700/80 text-right space-y-4 animate-in zoom-in-95">
             {/* Header */}
-            <div className="flex items-center justify-between pb-3 border-b border-slate-100">
+            <div className="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-slate-800">
               <div className="flex items-center gap-2.5">
-                <div className="w-10 h-10 rounded-2xl bg-teal-100 text-teal-700 flex items-center justify-center shadow-xs">
+                <div className="w-10 h-10 rounded-2xl bg-teal-100 dark:bg-teal-950/70 text-teal-700 dark:text-teal-300 flex items-center justify-center shadow-xs">
                   <Coins className="w-5 h-5 stroke-[2.2]" />
                 </div>
                 <div>
-                  <h4 className="text-sm sm:text-base font-extrabold text-slate-900">
+                  <h4 className="text-sm sm:text-base font-extrabold text-slate-900 dark:text-slate-100">
                     ویرایش مبلغ واریزی فاکتور
                   </h4>
-                  <span className="text-[11px] text-slate-500 font-mono">
+                  <span className="text-[11px] text-slate-500 dark:text-slate-400 font-mono">
                     فاکتور شماره #{toPersianDigits(invoicePaymentToEdit.invoiceNumber)}
                   </span>
                 </div>
@@ -2273,22 +2273,22 @@ export const CustomerStatementModal: React.FC<CustomerStatementModalProps> = ({
               <button
                 type="button"
                 onClick={() => setInvoicePaymentToEdit(null)}
-                className="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-500 flex items-center justify-center transition-colors cursor-pointer"
+                className="w-8 h-8 rounded-full bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-500 dark:text-slate-400 flex items-center justify-center transition-colors cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
 
             <div className="space-y-3.5">
-              <div className="bg-slate-50 p-3 rounded-2xl border border-slate-100 text-xs flex justify-between items-center">
-                <span className="text-slate-500 font-medium">مبلغ کل فاکتور:</span>
-                <span className="font-black text-slate-800 font-mono">
+              <div className="bg-slate-50 dark:bg-slate-800/70 p-3 rounded-2xl border border-slate-100 dark:border-slate-800 text-xs flex justify-between items-center">
+                <span className="text-slate-500 dark:text-slate-400 font-medium">مبلغ کل فاکتور:</span>
+                <span className="font-black text-slate-800 dark:text-slate-100 font-mono">
                   {formatPrice(invoicePaymentToEdit.finalTotal, settings.currency)}
                 </span>
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-slate-700 mb-1.5">
+                <label className="block text-xs font-bold text-slate-700 dark:text-slate-200 mb-1.5">
                   مبلغ واریز شده جدید ({settings.currency}):
                 </label>
                 <NumericInput
@@ -2296,24 +2296,24 @@ export const CustomerStatementModal: React.FC<CustomerStatementModalProps> = ({
                   max={invoicePaymentToEdit.finalTotal * 1.5}
                   value={editPaymentAmount}
                   onChange={(val) => setEditPaymentAmount(val)}
-                  className="w-full bg-white border border-slate-300 rounded-xl px-3 py-2 text-sm font-bold text-slate-800 focus:ring-2 focus:ring-teal-500 focus:outline-hidden"
+                  className="w-full bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-600 rounded-xl px-3 py-2 text-sm font-bold text-slate-800 dark:text-slate-100 focus:ring-2 focus:ring-teal-500 focus:outline-hidden"
                 />
                 <div className="mt-1 flex items-center justify-between text-[11px] text-slate-400">
                   <span>مانده بدهی پس از ویرایش:</span>
-                  <span className={`font-mono font-bold ${invoicePaymentToEdit.finalTotal - editPaymentAmount > 0 ? 'text-rose-600' : 'text-emerald-600'}`}>
+                  <span className={`font-mono font-bold ${invoicePaymentToEdit.finalTotal - editPaymentAmount > 0 ? 'text-rose-600 dark:text-rose-400' : 'text-emerald-600 dark:text-emerald-400'}`}>
                     {formatPrice(Math.max(0, invoicePaymentToEdit.finalTotal - editPaymentAmount), settings.currency)}
                   </span>
                 </div>
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-slate-700 mb-1.5">
+                <label className="block text-xs font-bold text-slate-700 dark:text-slate-200 mb-1.5">
                   روش پرداخت / تسویه:
                 </label>
                 <select
                   value={editPaymentMethod}
                   onChange={(e) => setEditPaymentMethod(e.target.value)}
-                  className="w-full bg-white border border-slate-300 rounded-xl px-3 py-2 text-xs font-bold text-slate-800 focus:ring-2 focus:ring-teal-500 focus:outline-hidden"
+                  className="w-full bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-600 rounded-xl px-3 py-2 text-xs font-bold text-slate-800 dark:text-slate-100 focus:ring-2 focus:ring-teal-500 focus:outline-hidden"
                 >
                   <option value="cash">نقدی</option>
                   <option value="pos">دستگاه کارتخوان (POS)</option>
@@ -2326,37 +2326,37 @@ export const CustomerStatementModal: React.FC<CustomerStatementModalProps> = ({
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-slate-700 mb-1.5">
+                <label className="block text-xs font-bold text-slate-700 dark:text-slate-200 mb-1.5">
                   شماره پیگیری / شماره چک (اختیاری):
                 </label>
                 <input
                   type="text"
                   value={editPaymentTracking}
                   onChange={(e) => setEditPaymentTracking(e.target.value)}
-                  className="w-full bg-white border border-slate-300 rounded-xl px-3 py-2 text-xs font-medium text-slate-800 focus:ring-2 focus:ring-teal-500 focus:outline-hidden"
+                  className="w-full bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-600 rounded-xl px-3 py-2 text-xs font-medium text-slate-800 dark:text-slate-100 focus:ring-2 focus:ring-teal-500 focus:outline-hidden"
                   placeholder="مثال: ۲۵۸۷۴۱ یا سریال چک"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-slate-700 mb-1.5">
+                <label className="block text-xs font-bold text-slate-700 dark:text-slate-200 mb-1.5">
                   توضیحات واریزی:
                 </label>
                 <input
                   type="text"
                   value={editPaymentNote}
                   onChange={(e) => setEditPaymentNote(e.target.value)}
-                  className="w-full bg-white border border-slate-300 rounded-xl px-3 py-2 text-xs font-medium text-slate-800 focus:ring-2 focus:ring-teal-500 focus:outline-hidden"
+                  className="w-full bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-600 rounded-xl px-3 py-2 text-xs font-medium text-slate-800 dark:text-slate-100 focus:ring-2 focus:ring-teal-500 focus:outline-hidden"
                   placeholder="توضیحاتی در مورد نحوه تسویه یا حساب..."
                 />
               </div>
             </div>
 
-            <div className="flex items-center gap-2 pt-2 border-t border-slate-100">
+            <div className="flex items-center gap-2 pt-2 border-t border-slate-100 dark:border-slate-800">
               <button
                 type="button"
                 onClick={() => setInvoicePaymentToEdit(null)}
-                className="flex-1 py-2.5 px-4 rounded-xl text-xs font-semibold text-slate-600 bg-slate-100 hover:bg-slate-200 transition-colors cursor-pointer"
+                className="flex-1 py-2.5 px-4 rounded-xl text-xs font-semibold text-slate-600 dark:text-slate-300 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors cursor-pointer"
               >
                 انصراف
               </button>
@@ -2893,11 +2893,11 @@ export const CustomerStatementModal: React.FC<CustomerStatementModalProps> = ({
             onClick={() => setBriefInvoiceEntry(null)}
           >
             <div
-              className="bg-white w-full max-w-md rounded-2xl shadow-2xl border border-slate-200 overflow-hidden text-right animate-in zoom-in-95 duration-150"
+              className="bg-white dark:bg-slate-900 w-full max-w-md rounded-2xl shadow-2xl border border-slate-200 dark:border-slate-700/80 overflow-hidden text-right animate-in zoom-in-95 duration-150"
               onClick={(e) => e.stopPropagation()}
             >
               {/* Compact Header */}
-              <div className="bg-slate-900 text-white px-4 py-3 flex items-center justify-between gap-2">
+              <div className="bg-slate-900 dark:bg-slate-800 text-white px-4 py-3 flex items-center justify-between gap-2">
                 <div className="flex items-center gap-2 min-w-0">
                   <div className="w-8 h-8 rounded-xl bg-purple-500/20 text-purple-300 border border-purple-500/30 flex items-center justify-center shrink-0">
                     <FileText className="w-4 h-4" />
@@ -2936,46 +2936,46 @@ export const CustomerStatementModal: React.FC<CustomerStatementModalProps> = ({
               {/* Compact Body */}
               <div className="p-3.5 space-y-3 max-h-[70vh] overflow-y-auto text-xs">
                 {/* Items List */}
-                <div className="border border-slate-200 rounded-xl overflow-hidden">
-                  <div className="bg-slate-50 px-3 py-1.5 border-b border-slate-200 flex items-center justify-between text-[11px] font-bold text-slate-700">
+                <div className="border border-slate-200 dark:border-slate-700/80 rounded-xl overflow-hidden">
+                  <div className="bg-slate-50 dark:bg-slate-800/70 px-3 py-1.5 border-b border-slate-200 dark:border-slate-700/80 flex items-center justify-between text-[11px] font-bold text-slate-700 dark:text-slate-200">
                     <span>اقلام فاکتور</span>
-                    <span className="font-mono text-slate-500">
+                    <span className="font-mono text-slate-500 dark:text-slate-400">
                       {toPersianDigits(salesInv ? salesInv.items.length : purchaseInv!.items.length)} ردیف
                     </span>
                   </div>
 
-                  <div className="divide-y divide-slate-100 max-h-52 overflow-y-auto">
+                  <div className="divide-y divide-slate-100 dark:divide-slate-800 max-h-52 overflow-y-auto">
                     {salesInv
                       ? salesInv.items.map((it, i) => {
                           const isSrv = isServiceItem(it);
                           const unitPrice = it.unitPrice ?? it.price ?? 0;
                           const rowTotal = it.total ?? it.quantity * unitPrice;
                           return (
-                            <div key={it.id || i} className="px-3 py-2 flex items-center justify-between gap-2 bg-white hover:bg-slate-50/70">
+                            <div key={it.id || i} className="px-3 py-2 flex items-center justify-between gap-2 bg-white dark:bg-slate-900 hover:bg-slate-50/70 dark:hover:bg-slate-800/60">
                               <div className="min-w-0 flex-1">
                                 <div className="flex items-center gap-1.5 flex-wrap">
                                   <span className="font-mono text-[10px] text-slate-400">{toPersianDigits(i + 1)}.</span>
-                                  <span className="font-bold text-slate-900 truncate">
+                                  <span className="font-bold text-slate-900 dark:text-slate-100 truncate">
                                     {it.productName || it.name || 'آیتم'}
                                   </span>
                                   {isSrv && (
-                                    <span className="text-[9px] font-bold px-1.5 py-0.5 rounded bg-indigo-50 text-indigo-700 border border-indigo-200">
+                                    <span className="text-[9px] font-bold px-1.5 py-0.5 rounded bg-indigo-50 dark:bg-indigo-950/50 text-indigo-700 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800/70">
                                       خدمات
                                     </span>
                                   )}
                                 </div>
                                 {(it.description || it.notes) && (
-                                  <div className="text-[10px] text-slate-500 truncate mt-0.5">
+                                  <div className="text-[10px] text-slate-500 dark:text-slate-400 truncate mt-0.5">
                                     {it.description || it.notes}
                                   </div>
                                 )}
                               </div>
 
                               <div className="text-left shrink-0 font-mono">
-                                <div className="font-black text-slate-900 text-xs">
+                                <div className="font-black text-slate-900 dark:text-slate-100 text-xs">
                                   {toPersianDigits(rowTotal.toLocaleString('en-US'))} <span className="text-[9px] font-normal text-slate-400">{settings.currency}</span>
                                 </div>
-                                <div className="text-[10px] text-slate-500">
+                                <div className="text-[10px] text-slate-500 dark:text-slate-400">
                                   {toPersianDigits(it.quantity)} {it.unit || 'عدد'} × {toPersianDigits(unitPrice.toLocaleString('en-US'))}
                                 </div>
                               </div>
@@ -2983,16 +2983,16 @@ export const CustomerStatementModal: React.FC<CustomerStatementModalProps> = ({
                           );
                         })
                       : purchaseInv!.items.map((it, i) => (
-                          <div key={it.id || i} className="px-3 py-2 flex items-center justify-between gap-2 bg-white">
+                          <div key={it.id || i} className="px-3 py-2 flex items-center justify-between gap-2 bg-white dark:bg-slate-900">
                             <div className="min-w-0 flex-1">
                               <span className="font-mono text-[10px] text-slate-400 ml-1">{toPersianDigits(i + 1)}.</span>
-                              <span className="font-bold text-slate-900 truncate">{it.productName}</span>
+                              <span className="font-bold text-slate-900 dark:text-slate-100 truncate">{it.productName}</span>
                             </div>
                             <div className="text-left shrink-0 font-mono">
-                              <div className="font-black text-slate-900 text-xs">
+                              <div className="font-black text-slate-900 dark:text-slate-100 text-xs">
                                 {toPersianDigits(it.total.toLocaleString('en-US'))} <span className="text-[9px] font-normal text-slate-400">{settings.currency}</span>
                               </div>
-                              <div className="text-[10px] text-slate-500">
+                              <div className="text-[10px] text-slate-500 dark:text-slate-400">
                                 {toPersianDigits(it.quantity)} {it.unit || 'عدد'} × {toPersianDigits(it.buyPrice.toLocaleString('en-US'))}
                               </div>
                             </div>
@@ -3002,35 +3002,35 @@ export const CustomerStatementModal: React.FC<CustomerStatementModalProps> = ({
                 </div>
 
                 {/* Financial Summary Box */}
-                <div className="bg-slate-50 rounded-xl p-2.5 border border-slate-200 space-y-1.5 text-[11px]">
+                <div className="bg-slate-50 dark:bg-slate-800/70 rounded-xl p-2.5 border border-slate-200 dark:border-slate-700/80 space-y-1.5 text-[11px]">
                   {totalDiscount > 0 && (
-                    <div className="flex items-center justify-between text-rose-600">
+                    <div className="flex items-center justify-between text-rose-600 dark:text-rose-400">
                       <span>تخفیف فاکتور:</span>
                       <span className="font-mono font-bold">{formatPrice(totalDiscount, settings.currency)}</span>
                     </div>
                   )}
                   {taxAmount > 0 && (
-                    <div className="flex items-center justify-between text-slate-600">
+                    <div className="flex items-center justify-between text-slate-600 dark:text-slate-300">
                       <span>مالیات بر ارزش افزوده:</span>
                       <span className="font-mono font-bold">{formatPrice(taxAmount, settings.currency)}</span>
                     </div>
                   )}
-                  <div className="flex items-center justify-between font-bold text-slate-900 text-xs pt-0.5">
+                  <div className="flex items-center justify-between font-bold text-slate-900 dark:text-slate-100 text-xs pt-0.5">
                     <span>مبلغ نهایی فاکتور:</span>
                     <span className="font-mono font-black">{formatPrice(finalTotal, settings.currency)}</span>
                   </div>
-                  <div className="flex items-center justify-between text-emerald-700 pt-1 border-t border-slate-200/80">
+                  <div className="flex items-center justify-between text-emerald-700 dark:text-emerald-300 pt-1 border-t border-slate-200/80 dark:border-slate-700/80">
                     <span>پرداخت شده:</span>
                     <span className="font-mono font-bold">{formatPrice(paidAmount, settings.currency)}</span>
                   </div>
-                  <div className="flex items-center justify-between pt-1 border-t border-slate-200/80">
-                    <span className="font-bold text-slate-700">وضعیت تسویه این فاکتور:</span>
+                  <div className="flex items-center justify-between pt-1 border-t border-slate-200/80 dark:border-slate-700/80">
+                    <span className="font-bold text-slate-700 dark:text-slate-200">وضعیت تسویه این فاکتور:</span>
                     {remaining > 0 ? (
-                      <span className="font-mono font-black text-rose-700 bg-rose-50 px-2 py-0.5 rounded-md border border-rose-200">
+                      <span className="font-mono font-black text-rose-700 dark:text-rose-300 bg-rose-50 dark:bg-rose-950/50 px-2 py-0.5 rounded-md border border-rose-200 dark:border-rose-800/70">
                         مانده: {formatPrice(remaining, settings.currency)}
                       </span>
                     ) : (
-                      <span className="font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-md border border-emerald-200">
+                      <span className="font-bold text-emerald-700 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-950/50 px-2 py-0.5 rounded-md border border-emerald-200 dark:border-emerald-800/70">
                         تسویه کامل
                       </span>
                     )}
@@ -3038,15 +3038,15 @@ export const CustomerStatementModal: React.FC<CustomerStatementModalProps> = ({
                 </div>
 
                 {notes && (
-                  <div className="bg-amber-50/70 border border-amber-200/80 rounded-xl p-2.5 text-[11px] text-slate-700">
-                    <span className="font-bold text-amber-900 ml-1">توضیحات فاکتور:</span>
+                  <div className="bg-amber-50/70 dark:bg-amber-950/45 border border-amber-200/80 dark:border-amber-800/70 rounded-xl p-2.5 text-[11px] text-slate-700 dark:text-slate-200">
+                    <span className="font-bold text-amber-900 dark:text-amber-200 ml-1">توضیحات فاکتور:</span>
                     <span>{notes}</span>
                   </div>
                 )}
               </div>
 
               {/* Compact Footer */}
-              <div className="px-3.5 py-2.5 bg-slate-50 border-t border-slate-200 flex items-center justify-between gap-2">
+              <div className="px-3.5 py-2.5 bg-slate-50 dark:bg-slate-800/70 border-t border-slate-200 dark:border-slate-700/80 flex items-center justify-between gap-2">
                 {salesInv && onViewInvoice ? (
                   <button
                     type="button"
@@ -3065,7 +3065,7 @@ export const CustomerStatementModal: React.FC<CustomerStatementModalProps> = ({
                 <button
                   type="button"
                   onClick={() => setBriefInvoiceEntry(null)}
-                  className="py-2 px-4 rounded-xl bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 font-bold text-xs transition-colors cursor-pointer"
+                  className="py-2 px-4 rounded-xl bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-300 dark:border-slate-600 font-bold text-xs transition-colors cursor-pointer"
                 >
                   بستن
                 </button>

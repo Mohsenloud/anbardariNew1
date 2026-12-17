@@ -1042,26 +1042,26 @@ export const CategoryManagerModal: React.FC<CategoryManagerProps> = ({
 
   // Main UI Content Body
   const contentBody = (
-    <div className="flex flex-col h-full overflow-hidden bg-white">
+    <div className="flex flex-col h-full overflow-hidden bg-white dark:bg-slate-900">
       {/* Clean Single-Elevation Header */}
-      <div className="shrink-0 bg-white border-b border-slate-200 px-4 sm:px-6 py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <div className="shrink-0 bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-700/80 px-4 sm:px-6 py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div className="flex items-center gap-3 min-w-0">
-          <div className="w-9 h-9 rounded-xl bg-slate-900 text-white flex items-center justify-center shrink-0">
+          <div className="w-9 h-9 rounded-xl bg-slate-900 dark:bg-slate-800 text-white flex items-center justify-center shrink-0">
             <FolderTree className="w-4 h-4" />
           </div>
           <div className="min-w-0">
             <div className="flex items-center gap-2">
-              <h3 className="font-black text-sm sm:text-base text-slate-900 truncate">
+              <h3 className="font-black text-sm sm:text-base text-slate-900 dark:text-slate-100 truncate">
                 مدیریت کالاها و دسته‌بندی‌ها
               </h3>
               {!canManage && (
-                <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-amber-700">
+                <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-amber-700 dark:text-amber-300">
                   <Lock className="w-3 h-3" />
                   <span>فقط مشاهده</span>
                 </span>
               )}
             </div>
-            <p className="text-[11px] text-slate-500 mt-0.5 tabular-nums">
+            <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5 tabular-nums">
               {toPersianDigits(categories.length)} دسته‌بندی • {toPersianDigits(products.length)} قلم کالا •{' '}
               {toPersianDigits(totalAllStock)} واحد موجودی
             </p>
@@ -1084,7 +1084,7 @@ export const CategoryManagerModal: React.FC<CategoryManagerProps> = ({
             <button
               type="button"
               onClick={onNavigateToInventory}
-              className="flex items-center gap-1.5 px-3 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl text-xs font-bold transition-colors cursor-pointer whitespace-nowrap shrink-0"
+              className="flex items-center gap-1.5 px-3 py-2 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 rounded-xl text-xs font-bold transition-colors cursor-pointer whitespace-nowrap shrink-0"
             >
               <Package className="w-3.5 h-3.5" />
               <span>رفتن به انبار</span>
@@ -1095,7 +1095,7 @@ export const CategoryManagerModal: React.FC<CategoryManagerProps> = ({
             <button
               type="button"
               onClick={onClose}
-              className="p-2 text-slate-400 hover:text-slate-800 hover:bg-slate-100 rounded-xl transition-colors cursor-pointer"
+              className="p-2 text-slate-400 hover:text-slate-800 dark:hover:text-slate-100 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-xl transition-colors cursor-pointer"
               title="بستن پنجره (Esc)"
             >
               <X className="w-5 h-5" />
@@ -1105,20 +1105,20 @@ export const CategoryManagerModal: React.FC<CategoryManagerProps> = ({
       </div>
 
       {/* Hairline-Divided Flat KPI Summary Strip (no nested cards) */}
-      <div className="shrink-0 bg-slate-50/70 border-b border-slate-200 grid grid-cols-2 lg:grid-cols-4 divide-y lg:divide-y-0 lg:divide-x lg:divide-x-reverse divide-slate-200">
+      <div className="shrink-0 bg-slate-50/70 dark:bg-slate-800/60 border-b border-slate-200 dark:border-slate-700/80 grid grid-cols-2 lg:grid-cols-4 divide-y lg:divide-y-0 lg:divide-x lg:divide-x-reverse divide-slate-200 dark:divide-slate-700/80">
         <div className="px-4 py-2.5 flex items-center justify-between gap-2">
           <div>
-            <div className="text-[11px] text-slate-500 font-medium">دسته‌بندی‌ها</div>
-            <div className="text-sm font-black text-slate-900 mt-0.5 tabular-nums">
+            <div className="text-[11px] text-slate-500 dark:text-slate-400 font-medium">دسته‌بندی‌ها</div>
+            <div className="text-sm font-black text-slate-900 dark:text-slate-100 mt-0.5 tabular-nums">
               {toPersianDigits(categories.length)}{' '}
-              <span className="text-[11px] font-normal text-slate-500">گروه</span>
+              <span className="text-[11px] font-normal text-slate-500 dark:text-slate-400">گروه</span>
             </div>
           </div>
           {canManage && healthMetrics.emptyCategoriesCount > 0 && (
             <button
               type="button"
               onClick={handleCleanupEmptyCategories}
-              className="text-[11px] font-bold text-amber-700 hover:text-amber-900 hover:underline cursor-pointer whitespace-nowrap"
+              className="text-[11px] font-bold text-amber-700 dark:text-amber-300 hover:text-amber-900 dark:hover:text-amber-200 hover:underline cursor-pointer whitespace-nowrap"
               title="حذف خودکار دسته‌بندی‌های بدون کالا"
             >
               پاکسازی {toPersianDigits(healthMetrics.emptyCategoriesCount)} خالی
@@ -1127,21 +1127,21 @@ export const CategoryManagerModal: React.FC<CategoryManagerProps> = ({
         </div>
 
         <div className="px-4 py-2.5">
-          <div className="text-[11px] text-slate-500 font-medium">اقلام و موجودی کل</div>
-          <div className="text-sm font-black text-slate-900 mt-0.5 tabular-nums">
+          <div className="text-[11px] text-slate-500 dark:text-slate-400 font-medium">اقلام و موجودی کل</div>
+          <div className="text-sm font-black text-slate-900 dark:text-slate-100 mt-0.5 tabular-nums">
             {toPersianDigits(products.length)} کالا{' '}
-            <span className="text-xs font-semibold text-slate-500">({toPersianDigits(totalAllStock)} واحد)</span>
+            <span className="text-xs font-semibold text-slate-500 dark:text-slate-400">({toPersianDigits(totalAllStock)} واحد)</span>
           </div>
         </div>
 
         <div className="px-4 py-2.5">
-          <div className="text-[11px] text-slate-500 font-medium">وضعیت هشدار انبار</div>
+          <div className="text-[11px] text-slate-500 dark:text-slate-400 font-medium">وضعیت هشدار انبار</div>
           <div className="flex items-center gap-2 mt-0.5 tabular-nums">
             <button
               type="button"
               onClick={() => jumpToProductsFilter('all', 'out_of_stock')}
               className={`text-xs font-black hover:underline cursor-pointer ${
-                healthMetrics.outOfStockProductsCount > 0 ? 'text-rose-600' : 'text-slate-700'
+                healthMetrics.outOfStockProductsCount > 0 ? 'text-rose-600 dark:text-rose-400' : 'text-slate-700 dark:text-slate-200'
               }`}
             >
               {toPersianDigits(healthMetrics.outOfStockProductsCount)} ناموجود
@@ -1151,7 +1151,7 @@ export const CategoryManagerModal: React.FC<CategoryManagerProps> = ({
               type="button"
               onClick={() => jumpToProductsFilter('all', 'low_stock')}
               className={`text-xs font-bold hover:underline cursor-pointer ${
-                healthMetrics.lowStockProductsCount > 0 ? 'text-amber-600' : 'text-slate-500'
+                healthMetrics.lowStockProductsCount > 0 ? 'text-amber-600 dark:text-amber-400' : 'text-slate-500 dark:text-slate-400'
               }`}
             >
               {toPersianDigits(healthMetrics.lowStockProductsCount)} کمبود
@@ -1160,15 +1160,15 @@ export const CategoryManagerModal: React.FC<CategoryManagerProps> = ({
         </div>
 
         <div className="px-4 py-2.5">
-          <div className="text-[11px] text-slate-500 font-medium">ارزش فروش موجودی</div>
-          <div className="text-sm font-black font-mono tabular-nums text-emerald-700 truncate mt-0.5">
-            {formatPrice(totalAllValue, '')} <span className="text-[11px] font-sans font-normal text-slate-500">{currency}</span>
+          <div className="text-[11px] text-slate-500 dark:text-slate-400 font-medium">ارزش فروش موجودی</div>
+          <div className="text-sm font-black font-mono tabular-nums text-emerald-700 dark:text-emerald-300 truncate mt-0.5">
+            {formatPrice(totalAllValue, '')} <span className="text-[11px] font-sans font-normal text-slate-500 dark:text-slate-400">{currency}</span>
           </div>
         </div>
       </div>
 
       {/* Navigation Tabs */}
-      <div className="shrink-0 bg-white border-b border-slate-200 px-3 sm:px-6 flex items-center gap-1 overflow-x-auto no-scrollbar">
+      <div className="shrink-0 bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-700/80 px-3 sm:px-6 flex items-center gap-1 overflow-x-auto no-scrollbar">
         {[
           { id: 'list', label: 'دسته‌بندی‌ها', count: categories.length, icon: FolderTree },
           { id: 'batch_assign', label: 'مدیریت و ویرایش گروهی کالاها', count: products.length, icon: Layers },
@@ -1184,8 +1184,8 @@ export const CategoryManagerModal: React.FC<CategoryManagerProps> = ({
               onClick={() => setActiveTab(tab.id as any)}
               className={`flex items-center gap-1.5 px-3.5 py-2.5 text-xs font-bold border-b-2 transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
                 isActive
-                  ? 'text-indigo-700 border-indigo-600'
-                  : 'text-slate-500 hover:text-slate-900 border-transparent'
+                  ? 'text-indigo-700 dark:text-indigo-300 border-indigo-600'
+                  : 'text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white border-transparent'
               }`}
             >
               <Icon className="w-3.5 h-3.5" />
@@ -1204,24 +1204,24 @@ export const CategoryManagerModal: React.FC<CategoryManagerProps> = ({
       <div className="flex-1 overflow-y-auto p-4 sm:p-5 space-y-4">
         {/* Notifications */}
         {errorMessage && (
-          <div className="px-3.5 py-2.5 bg-rose-50 border border-rose-200 rounded-xl text-rose-800 text-xs font-bold flex items-center justify-between gap-2">
+          <div className="px-3.5 py-2.5 bg-rose-50 dark:bg-rose-950/50 border border-rose-200 dark:border-rose-800/70 rounded-xl text-rose-800 dark:text-rose-300 text-xs font-bold flex items-center justify-between gap-2">
             <div className="flex items-center gap-2">
-              <AlertCircle className="w-4 h-4 text-rose-600 shrink-0" />
+              <AlertCircle className="w-4 h-4 text-rose-600 dark:text-rose-400 shrink-0" />
               <span>{errorMessage}</span>
             </div>
-            <button type="button" onClick={() => setErrorMessage(null)} className="text-rose-400 hover:text-rose-700 cursor-pointer">
+            <button type="button" onClick={() => setErrorMessage(null)} className="text-rose-400 hover:text-rose-700 dark:hover:text-rose-300 cursor-pointer">
               <X className="w-4 h-4" />
             </button>
           </div>
         )}
 
         {successMessage && (
-          <div className="px-3.5 py-2.5 bg-emerald-50 border border-emerald-200 rounded-xl text-emerald-800 text-xs font-bold flex items-center justify-between gap-2">
+          <div className="px-3.5 py-2.5 bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200 dark:border-emerald-800/70 rounded-xl text-emerald-800 dark:text-emerald-300 text-xs font-bold flex items-center justify-between gap-2">
             <div className="flex items-center gap-2">
-              <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
+              <CheckCircle2 className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0" />
               <span>{successMessage}</span>
             </div>
-            <button type="button" onClick={() => setSuccessMessage(null)} className="text-emerald-400 hover:text-emerald-700 cursor-pointer">
+            <button type="button" onClick={() => setSuccessMessage(null)} className="text-emerald-400 hover:text-emerald-700 dark:hover:text-emerald-300 cursor-pointer">
               <X className="w-4 h-4" />
             </button>
           </div>
@@ -1232,7 +1232,7 @@ export const CategoryManagerModal: React.FC<CategoryManagerProps> = ({
           <div className="space-y-4">
             {/* Compact Add Category & Tools Bar */}
             {canManage && (
-              <div className="bg-slate-50/70 border border-slate-200 rounded-xl p-3 space-y-2.5">
+              <div className="bg-slate-50/70 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/80 rounded-xl p-3 space-y-2.5">
                 <form
                   onSubmit={(e) => {
                     e.preventDefault();
@@ -1248,7 +1248,7 @@ export const CategoryManagerModal: React.FC<CategoryManagerProps> = ({
                       setErrorMessage(null);
                     }}
                     placeholder="نام دسته‌بندی جدید (مثلاً: قطعات یدکی، ابزارآلات...)"
-                    className="flex-1 h-9 bg-white border border-slate-300 rounded-lg px-3 text-xs text-slate-900 placeholder-slate-400 outline-none focus:border-indigo-500 transition-colors font-medium"
+                    className="flex-1 h-9 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-600 rounded-lg px-3 text-xs text-slate-900 dark:text-slate-100 placeholder-slate-400 outline-none focus:border-indigo-500 transition-colors font-medium"
                   />
                   <div className="flex items-center gap-1.5 shrink-0">
                     <button
@@ -1263,8 +1263,8 @@ export const CategoryManagerModal: React.FC<CategoryManagerProps> = ({
                       onClick={() => setShowSuggestions((prev) => !prev)}
                       className={`h-9 px-2.5 border rounded-lg text-xs font-bold transition-colors cursor-pointer flex items-center gap-1 whitespace-nowrap ${
                         showSuggestions
-                          ? 'bg-amber-50 border-amber-300 text-amber-800'
-                          : 'bg-white border-slate-200 text-slate-600 hover:bg-slate-100'
+                          ? 'bg-amber-50 dark:bg-amber-950/50 border-amber-300 dark:border-amber-700/80 text-amber-800 dark:text-amber-300'
+                          : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-700/80 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'
                       }`}
                       title="نمایش پیشنهادهای آماده دسته‌بندی"
                     >
@@ -1274,17 +1274,17 @@ export const CategoryManagerModal: React.FC<CategoryManagerProps> = ({
                     <button
                       type="button"
                       onClick={handleNormalizeCategories}
-                      className="h-9 px-2.5 bg-white hover:bg-indigo-50 text-slate-600 hover:text-indigo-700 border border-slate-200 rounded-lg text-xs font-bold transition-colors cursor-pointer flex items-center gap-1 whitespace-nowrap"
+                      className="h-9 px-2.5 bg-white dark:bg-slate-900 hover:bg-indigo-50 dark:hover:bg-indigo-950/60 text-slate-600 dark:text-slate-300 hover:text-indigo-700 dark:hover:text-indigo-300 border border-slate-200 dark:border-slate-700/80 rounded-lg text-xs font-bold transition-colors cursor-pointer flex items-center gap-1 whitespace-nowrap"
                       title="استانداردسازی حروف فارسی/عربی (ي/ی و ك/ک)، حذف فاصله اضافه و ادغام تکراری‌ها"
                     >
-                      <Wand2 className="w-3.5 h-3.5 text-indigo-600" />
+                      <Wand2 className="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400" />
                       <span className="hidden md:inline">یکپارچه‌سازی</span>
                     </button>
                   </div>
                 </form>
 
                 {showSuggestions && (
-                  <div className="pt-2 border-t border-slate-200/80 flex flex-wrap gap-1.5">
+                  <div className="pt-2 border-t border-slate-200/80 dark:border-slate-700/80 flex flex-wrap gap-1.5">
                     {SUGGESTED_CATEGORIES.map((sug) => {
                       const exists = categories.some((c) => categoryKey(c) === categoryKey(sug));
                       return (
@@ -1295,8 +1295,8 @@ export const CategoryManagerModal: React.FC<CategoryManagerProps> = ({
                           onClick={() => handleAddCategorySubmit(sug)}
                           className={`text-[11px] px-2.5 py-1 rounded-lg font-medium transition-colors ${
                             exists
-                              ? 'bg-slate-200/70 text-slate-400 cursor-default'
-                              : 'bg-white hover:bg-indigo-50 text-slate-700 hover:text-indigo-700 border border-slate-200 hover:border-indigo-300 cursor-pointer'
+                              ? 'bg-slate-200/70 dark:bg-slate-700/70 text-slate-400 cursor-default'
+                              : 'bg-white dark:bg-slate-900 hover:bg-indigo-50 dark:hover:bg-indigo-950/60 text-slate-700 dark:text-slate-200 hover:text-indigo-700 dark:hover:text-indigo-300 border border-slate-200 dark:border-slate-700/80 hover:border-indigo-300 dark:hover:border-indigo-700 cursor-pointer'
                           }`}
                         >
                           {exists ? `✓ ${sug}` : `+ ${sug}`}
@@ -1318,11 +1318,11 @@ export const CategoryManagerModal: React.FC<CategoryManagerProps> = ({
                     value={searchFilter}
                     onChange={(e) => setSearchFilter(e.target.value)}
                     placeholder="جستجو در نام دسته‌بندی‌ها..."
-                    className="w-full h-9 bg-white border border-slate-200 rounded-lg pr-8 pl-3 text-xs text-slate-800 outline-none focus:border-indigo-500"
+                    className="w-full h-9 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700/80 rounded-lg pr-8 pl-3 text-xs text-slate-800 dark:text-slate-100 outline-none focus:border-indigo-500"
                   />
                 </div>
 
-                <div className="flex items-center gap-0.5 bg-slate-100 p-0.5 rounded-lg border border-slate-200 overflow-x-auto">
+                <div className="flex items-center gap-0.5 bg-slate-100 dark:bg-slate-800 p-0.5 rounded-lg border border-slate-200 dark:border-slate-700/80 overflow-x-auto">
                   {[
                     { id: 'all', label: 'همه' },
                     { id: 'with_items', label: 'دارای کالا' },
@@ -1335,8 +1335,8 @@ export const CategoryManagerModal: React.FC<CategoryManagerProps> = ({
                       onClick={() => setCategoryStatusFilter(f.id as any)}
                       className={`px-2.5 py-1 rounded-md text-[11px] font-bold transition-colors cursor-pointer whitespace-nowrap ${
                         categoryStatusFilter === f.id
-                          ? 'bg-white text-indigo-700 shadow-2xs'
-                          : 'text-slate-600 hover:text-slate-900'
+                          ? 'bg-white dark:bg-slate-900 text-indigo-700 dark:text-indigo-300 shadow-2xs'
+                          : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
                       }`}
                     >
                       {f.label}
@@ -1346,12 +1346,12 @@ export const CategoryManagerModal: React.FC<CategoryManagerProps> = ({
               </div>
 
               <div className="flex items-center gap-2 justify-between sm:justify-end">
-                <div className="flex items-center gap-1.5 h-9 text-xs text-slate-600 bg-white border border-slate-200 rounded-lg px-2.5">
+                <div className="flex items-center gap-1.5 h-9 text-xs text-slate-600 dark:text-slate-300 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700/80 rounded-lg px-2.5">
                   <SlidersHorizontal className="w-3.5 h-3.5 text-slate-400" />
                   <select
                     value={sortBy}
                     onChange={(e) => setSortBy(e.target.value as any)}
-                    className="bg-transparent font-bold text-slate-800 outline-none cursor-pointer text-xs"
+                    className="bg-transparent font-bold text-slate-800 dark:text-slate-100 outline-none cursor-pointer text-xs"
                   >
                     <option value="default">ترتیب دستی</option>
                     <option value="name">حروف الفبا</option>
@@ -1364,10 +1364,10 @@ export const CategoryManagerModal: React.FC<CategoryManagerProps> = ({
                 <button
                   type="button"
                   onClick={handleExportAnalyticsToCsv}
-                  className="h-9 flex items-center gap-1 px-3 bg-white hover:bg-slate-50 text-slate-700 border border-slate-200 rounded-lg text-xs font-bold transition-colors cursor-pointer shrink-0"
+                  className="h-9 flex items-center gap-1 px-3 bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800/70 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700/80 rounded-lg text-xs font-bold transition-colors cursor-pointer shrink-0"
                   title="خروجی اکسل گزارش دسته‌بندی‌ها"
                 >
-                  <Download className="w-3.5 h-3.5 text-slate-500" />
+                  <Download className="w-3.5 h-3.5 text-slate-500 dark:text-slate-400" />
                   <span>خروجی اکسل</span>
                 </button>
               </div>
@@ -1375,28 +1375,28 @@ export const CategoryManagerModal: React.FC<CategoryManagerProps> = ({
 
             {/* Inline Merge Panel */}
             {canManage && mergingSourceCat && (
-              <div className="p-3.5 bg-indigo-50/70 border border-indigo-200 rounded-xl space-y-2.5">
-                <div className="flex items-center justify-between text-indigo-950 font-bold text-xs">
+              <div className="p-3.5 bg-indigo-50/70 dark:bg-indigo-950/45 border border-indigo-200 dark:border-indigo-800/70 rounded-xl space-y-2.5">
+                <div className="flex items-center justify-between text-indigo-950 dark:text-indigo-200 font-bold text-xs">
                   <div className="flex items-center gap-1.5">
-                    <Merge className="w-4 h-4 text-indigo-600" />
+                    <Merge className="w-4 h-4 text-indigo-600 dark:text-indigo-400" />
                     <span>ادغام دسته‌بندی «{mergingSourceCat}» در دسته‌بندی مقصد</span>
                   </div>
                   <button
                     type="button"
                     onClick={() => setMergingSourceCat(null)}
-                    className="text-slate-400 hover:text-slate-700 cursor-pointer"
+                    className="text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 cursor-pointer"
                   >
                     <X className="w-4 h-4" />
                   </button>
                 </div>
-                <p className="text-[11px] text-slate-600">
+                <p className="text-[11px] text-slate-600 dark:text-slate-300">
                   تمامی کالاهای دسته «{mergingSourceCat}» به دسته‌بندی مقصد منتقل شده و دسته مبدا حذف می‌شود.
                 </p>
                 <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
                   <select
                     value={mergingTargetCat}
                     onChange={(e) => setMergingTargetCat(e.target.value)}
-                    className="flex-1 h-9 bg-white border border-indigo-200 rounded-lg px-3 text-xs font-bold text-slate-800 outline-none cursor-pointer"
+                    className="flex-1 h-9 bg-white dark:bg-slate-900 border border-indigo-200 dark:border-indigo-800/70 rounded-lg px-3 text-xs font-bold text-slate-800 dark:text-slate-100 outline-none cursor-pointer"
                   >
                     <option value="">-- انتخاب دسته‌بندی مقصد --</option>
                     {categories
@@ -1420,7 +1420,7 @@ export const CategoryManagerModal: React.FC<CategoryManagerProps> = ({
             )}
 
             {/* Categories Table / Flat List Container */}
-            <div className="border border-slate-200 rounded-xl overflow-hidden bg-white divide-y divide-slate-200">
+            <div className="border border-slate-200 dark:border-slate-700/80 rounded-xl overflow-hidden bg-white dark:bg-slate-900 divide-y divide-slate-200 dark:divide-slate-700/80">
               {processedCategories.length === 0 ? (
                 <div className="text-center py-10 text-slate-400 text-xs">
                   هیچ دسته‌بندی مطابق با جستجو یا فیلتر انتخابی یافت نشد.
@@ -1435,14 +1435,14 @@ export const CategoryManagerModal: React.FC<CategoryManagerProps> = ({
                   const stockShare = totalAllStock > 0 ? Math.round((stat.totalStock / totalAllStock) * 100) : 0;
 
                   return (
-                    <div key={cat} className="px-3.5 py-3 hover:bg-slate-50/70 transition-colors">
+                    <div key={cat} className="px-3.5 py-3 hover:bg-slate-50/70 dark:hover:bg-slate-800/60 transition-colors">
                       {isEditing ? (
                         <div className="flex items-center gap-2">
                           <input
                             type="text"
                             value={renamedValue}
                             onChange={(e) => setRenamedValue(e.target.value)}
-                            className="flex-1 h-9 bg-white border border-indigo-400 rounded-lg px-3 text-xs text-slate-900 font-bold outline-none focus:ring-2 focus:ring-indigo-500/20"
+                            className="flex-1 h-9 bg-white dark:bg-slate-900 border border-indigo-400 rounded-lg px-3 text-xs text-slate-900 dark:text-slate-100 font-bold outline-none focus:ring-2 focus:ring-indigo-500/20"
                             autoFocus
                             onKeyDown={(e) => {
                               if (e.key === 'Enter') handleSaveRename(cat);
@@ -1460,27 +1460,27 @@ export const CategoryManagerModal: React.FC<CategoryManagerProps> = ({
                           <button
                             type="button"
                             onClick={() => setEditingCatName(null)}
-                            className="h-9 px-2.5 bg-slate-100 text-slate-600 rounded-lg hover:bg-slate-200 transition-colors cursor-pointer"
+                            className="h-9 px-2.5 bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 rounded-lg hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors cursor-pointer"
                             title="انصراف"
                           >
                             <X className="w-4 h-4" />
                           </button>
                         </div>
                       ) : isDeleting ? (
-                        <div className="p-3 bg-rose-50/80 border border-rose-200 rounded-xl space-y-2.5">
-                          <div className="flex items-center gap-2 text-rose-800 text-xs font-bold">
-                            <AlertCircle className="w-4 h-4 text-rose-600 shrink-0" />
+                        <div className="p-3 bg-rose-50/80 dark:bg-rose-950/50 border border-rose-200 dark:border-rose-800/70 rounded-xl space-y-2.5">
+                          <div className="flex items-center gap-2 text-rose-800 dark:text-rose-300 text-xs font-bold">
+                            <AlertCircle className="w-4 h-4 text-rose-600 dark:text-rose-400 shrink-0" />
                             <span>حذف دسته‌بندی «{cat}»</span>
                           </div>
                           {stat.count > 0 ? (
-                            <div className="text-xs text-slate-700 space-y-2">
-                              <p className="text-[11px] text-slate-600">
-                                این دسته دارای <strong className="text-rose-700">{toPersianDigits(stat.count)} قلم کالا</strong> است. کالاها به کدام دسته منتقل شوند؟
+                            <div className="text-xs text-slate-700 dark:text-slate-200 space-y-2">
+                              <p className="text-[11px] text-slate-600 dark:text-slate-300">
+                                این دسته دارای <strong className="text-rose-700 dark:text-rose-300">{toPersianDigits(stat.count)} قلم کالا</strong> است. کالاها به کدام دسته منتقل شوند؟
                               </p>
                               <select
                                 value={reassignTarget}
                                 onChange={(e) => setReassignTarget(e.target.value)}
-                                className="w-full h-9 bg-white border border-slate-300 rounded-lg px-3 text-xs text-slate-800 font-medium outline-none cursor-pointer"
+                                className="w-full h-9 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-600 rounded-lg px-3 text-xs text-slate-800 dark:text-slate-100 font-medium outline-none cursor-pointer"
                               >
                                 {categories
                                   .filter((c) => categoryKey(c) !== categoryKey(cat))
@@ -1492,7 +1492,7 @@ export const CategoryManagerModal: React.FC<CategoryManagerProps> = ({
                               </select>
                             </div>
                           ) : (
-                            <p className="text-[11px] text-slate-600">
+                            <p className="text-[11px] text-slate-600 dark:text-slate-300">
                               این دسته‌بندی بدون کالاست و حذف آن اثری بر موجودی ندارد.
                             </p>
                           )}
@@ -1500,7 +1500,7 @@ export const CategoryManagerModal: React.FC<CategoryManagerProps> = ({
                             <button
                               type="button"
                               onClick={() => setDeletingCat(null)}
-                              className="px-3 py-1.5 text-xs font-bold text-slate-600 bg-white border border-slate-300 rounded-lg hover:bg-slate-100 cursor-pointer"
+                              className="px-3 py-1.5 text-xs font-bold text-slate-600 dark:text-slate-300 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-600 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer"
                             >
                               انصراف
                             </button>
@@ -1528,46 +1528,46 @@ export const CategoryManagerModal: React.FC<CategoryManagerProps> = ({
                                 }}
                                 className={`w-7 h-7 mt-0.5 sm:mt-0 rounded-lg border flex items-center justify-center shrink-0 transition-colors ${
                                   stat.count > 0
-                                    ? 'bg-slate-50 border-slate-200 text-slate-500 hover:text-indigo-700 hover:border-indigo-300 cursor-pointer'
-                                    : 'bg-slate-50/50 border-slate-100 text-slate-300 cursor-default'
+                                    ? 'bg-slate-50 dark:bg-slate-800/70 border-slate-200 dark:border-slate-700/80 text-slate-500 dark:text-slate-400 hover:text-indigo-700 dark:hover:text-indigo-300 hover:border-indigo-300 dark:hover:border-indigo-700 cursor-pointer'
+                                    : 'bg-slate-50/50 dark:bg-slate-800/40 border-slate-100 dark:border-slate-800 text-slate-300 cursor-default'
                                 }`}
                                 title={stat.count > 0 ? 'مشاهده سریع کالاهای این دسته' : 'بدون کالا'}
                               >
                                 <ChevronDown
                                   className={`w-3.5 h-3.5 transition-transform ${
-                                    viewingCategoryProducts === cat ? 'rotate-180 text-indigo-600' : ''
+                                    viewingCategoryProducts === cat ? 'rotate-180 text-indigo-600 dark:text-indigo-400' : ''
                                   }`}
                                 />
                               </button>
 
                               <div className="min-w-0">
                                 <div className="flex flex-wrap items-center gap-2">
-                                  <span className="font-bold text-sm text-slate-900">{cat}</span>
+                                  <span className="font-bold text-sm text-slate-900 dark:text-slate-100">{cat}</span>
                                   {isDefault && (
-                                    <span className="text-[10px] font-semibold text-slate-500">پیش‌فرض سیستم</span>
+                                    <span className="text-[10px] font-semibold text-slate-500 dark:text-slate-400">پیش‌فرض سیستم</span>
                                   )}
                                   {stat.outOfStockCount > 0 && (
-                                    <span className="text-[11px] font-bold text-rose-600 tabular-nums">
+                                    <span className="text-[11px] font-bold text-rose-600 dark:text-rose-400 tabular-nums">
                                       • {toPersianDigits(stat.outOfStockCount)} ناموجود
                                     </span>
                                   )}
                                   {stat.lowStockCount > 0 && (
-                                    <span className="text-[11px] font-bold text-amber-600 tabular-nums">
+                                    <span className="text-[11px] font-bold text-amber-600 dark:text-amber-400 tabular-nums">
                                       • {toPersianDigits(stat.lowStockCount)} کمبود
                                     </span>
                                   )}
                                 </div>
-                                <div className="flex flex-wrap items-center gap-x-3 gap-y-0.5 text-[11px] text-slate-500 mt-0.5 tabular-nums">
+                                <div className="flex flex-wrap items-center gap-x-3 gap-y-0.5 text-[11px] text-slate-500 dark:text-slate-400 mt-0.5 tabular-nums">
                                   <span>
-                                    <strong className="text-slate-800">{toPersianDigits(stat.count)}</strong> کالا
+                                    <strong className="text-slate-800 dark:text-slate-100">{toPersianDigits(stat.count)}</strong> کالا
                                   </span>
                                   <span>
-                                    موجودی: <strong className="font-mono text-slate-700">{toPersianDigits(stat.totalStock)}</strong> ({toPersianDigits(stockShare)}٪)
+                                    موجودی: <strong className="font-mono text-slate-700 dark:text-slate-200">{toPersianDigits(stat.totalStock)}</strong> ({toPersianDigits(stockShare)}٪)
                                   </span>
                                   {stat.totalInventoryValue > 0 && (
                                     <span>
                                       ارزش فروش:{' '}
-                                      <strong className="font-mono text-emerald-700">
+                                      <strong className="font-mono text-emerald-700 dark:text-emerald-300">
                                         {formatPrice(stat.totalInventoryValue, '')}
                                       </strong>{' '}
                                       {currency}
@@ -1580,12 +1580,12 @@ export const CategoryManagerModal: React.FC<CategoryManagerProps> = ({
                             {/* Streamlined Actions */}
                             <div className="flex flex-wrap items-center gap-1 shrink-0 mr-9 md:mr-0">
                               {canReorderNow && (
-                                <div className="flex items-center border border-slate-200 rounded-lg overflow-hidden bg-white ml-1">
+                                <div className="flex items-center border border-slate-200 dark:border-slate-700/80 rounded-lg overflow-hidden bg-white dark:bg-slate-900 ml-1">
                                   <button
                                     type="button"
                                     disabled={globalIdx <= 0}
                                     onClick={() => handleMoveCategory(cat, 'up')}
-                                    className="p-1.5 text-slate-500 hover:bg-slate-100 hover:text-slate-900 disabled:opacity-25 cursor-pointer"
+                                    className="p-1.5 text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-white disabled:opacity-25 cursor-pointer"
                                     title="انتقال به بالا"
                                   >
                                     <ArrowUp className="w-3 h-3" />
@@ -1594,7 +1594,7 @@ export const CategoryManagerModal: React.FC<CategoryManagerProps> = ({
                                     type="button"
                                     disabled={globalIdx === -1 || globalIdx >= categories.length - 1}
                                     onClick={() => handleMoveCategory(cat, 'down')}
-                                    className="p-1.5 text-slate-500 hover:bg-slate-100 hover:text-slate-900 disabled:opacity-25 cursor-pointer border-r border-slate-200"
+                                    className="p-1.5 text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-white disabled:opacity-25 cursor-pointer border-r border-slate-200 dark:border-slate-700/80"
                                     title="انتقال به پایین"
                                   >
                                     <ArrowDown className="w-3 h-3" />
@@ -1606,7 +1606,7 @@ export const CategoryManagerModal: React.FC<CategoryManagerProps> = ({
                                 <button
                                   type="button"
                                   onClick={() => handleOpenQuickProductModal(undefined, cat)}
-                                  className="px-2 py-1.5 text-[11px] font-bold text-emerald-700 hover:bg-emerald-50 rounded-lg transition-colors cursor-pointer flex items-center gap-1"
+                                  className="px-2 py-1.5 text-[11px] font-bold text-emerald-700 dark:text-emerald-300 hover:bg-emerald-50 dark:hover:bg-emerald-950/60 rounded-lg transition-colors cursor-pointer flex items-center gap-1"
                                   title={`افزودن کالا در دسته «${cat}»`}
                                 >
                                   <Plus className="w-3.5 h-3.5" />
@@ -1618,7 +1618,7 @@ export const CategoryManagerModal: React.FC<CategoryManagerProps> = ({
                                 <button
                                   type="button"
                                   onClick={() => jumpToProductsFilter(cat, 'all')}
-                                  className="px-2 py-1.5 text-[11px] font-bold text-indigo-700 hover:bg-indigo-50 rounded-lg transition-colors cursor-pointer flex items-center gap-1"
+                                  className="px-2 py-1.5 text-[11px] font-bold text-indigo-700 dark:text-indigo-300 hover:bg-indigo-50 dark:hover:bg-indigo-950/60 rounded-lg transition-colors cursor-pointer flex items-center gap-1"
                                   title="مدیریت گروهی کالاهای این دسته"
                                 >
                                   <Layers className="w-3.5 h-3.5" />
@@ -1633,7 +1633,7 @@ export const CategoryManagerModal: React.FC<CategoryManagerProps> = ({
                                     onSelectCategory(cat);
                                     if (onClose) onClose();
                                   }}
-                                  className="p-1.5 text-slate-500 hover:text-indigo-700 hover:bg-indigo-50 rounded-lg transition-colors cursor-pointer"
+                                  className="p-1.5 text-slate-500 dark:text-slate-400 hover:text-indigo-700 dark:hover:text-indigo-300 hover:bg-indigo-50 dark:hover:bg-indigo-950/60 rounded-lg transition-colors cursor-pointer"
                                   title="فیلتر این دسته در صفحه انبار"
                                 >
                                   <Filter className="w-3.5 h-3.5" />
@@ -1644,7 +1644,7 @@ export const CategoryManagerModal: React.FC<CategoryManagerProps> = ({
                                 <button
                                   type="button"
                                   onClick={() => handleExportCategoryToCsv(cat)}
-                                  className="p-1.5 text-slate-500 hover:text-slate-800 hover:bg-slate-100 rounded-lg transition-colors cursor-pointer"
+                                  className="p-1.5 text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-100 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg transition-colors cursor-pointer"
                                   title="خروجی اکسل کالاهای این دسته"
                                 >
                                   <Download className="w-3.5 h-3.5" />
@@ -1653,7 +1653,7 @@ export const CategoryManagerModal: React.FC<CategoryManagerProps> = ({
 
                               {canManage && !isDefault && (
                                 <>
-                                  <span className="w-px h-4 bg-slate-200 mx-0.5" />
+                                  <span className="w-px h-4 bg-slate-200 dark:bg-slate-700 mx-0.5" />
                                   {categories.length > 1 && (
                                     <button
                                       type="button"
@@ -1665,7 +1665,7 @@ export const CategoryManagerModal: React.FC<CategoryManagerProps> = ({
                                           categories.find((c) => categoryKey(c) !== categoryKey(cat)) || ''
                                         );
                                       }}
-                                      className="p-1.5 text-slate-500 hover:text-indigo-700 hover:bg-indigo-50 rounded-lg transition-colors cursor-pointer"
+                                      className="p-1.5 text-slate-500 dark:text-slate-400 hover:text-indigo-700 dark:hover:text-indigo-300 hover:bg-indigo-50 dark:hover:bg-indigo-950/60 rounded-lg transition-colors cursor-pointer"
                                       title="ادغام در دسته‌بندی دیگر"
                                     >
                                       <Merge className="w-3.5 h-3.5" />
@@ -1674,7 +1674,7 @@ export const CategoryManagerModal: React.FC<CategoryManagerProps> = ({
                                   <button
                                     type="button"
                                     onClick={() => handleStartRename(cat)}
-                                    className="p-1.5 text-slate-500 hover:text-indigo-700 hover:bg-indigo-50 rounded-lg transition-colors cursor-pointer"
+                                    className="p-1.5 text-slate-500 dark:text-slate-400 hover:text-indigo-700 dark:hover:text-indigo-300 hover:bg-indigo-50 dark:hover:bg-indigo-950/60 rounded-lg transition-colors cursor-pointer"
                                     title="تغییر نام"
                                   >
                                     <Edit2 className="w-3.5 h-3.5" />
@@ -1689,7 +1689,7 @@ export const CategoryManagerModal: React.FC<CategoryManagerProps> = ({
                                         categories.find((c) => categoryKey(c) !== categoryKey(cat)) || DEFAULT_CAT
                                       );
                                     }}
-                                    className="p-1.5 text-slate-400 hover:text-rose-600 hover:bg-rose-50 rounded-lg transition-colors cursor-pointer"
+                                    className="p-1.5 text-slate-400 hover:text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/60 rounded-lg transition-colors cursor-pointer"
                                     title="حذف دسته‌بندی"
                                   >
                                     <Trash2 className="w-3.5 h-3.5" />
@@ -1701,9 +1701,9 @@ export const CategoryManagerModal: React.FC<CategoryManagerProps> = ({
 
                           {/* Expandable Product Preview */}
                           {viewingCategoryProducts === cat && stat.products.length > 0 && (
-                            <div className="mt-3 pt-2.5 border-t border-slate-100 mr-0 sm:mr-9 space-y-2">
+                            <div className="mt-3 pt-2.5 border-t border-slate-100 dark:border-slate-800 mr-0 sm:mr-9 space-y-2">
                               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                                <span className="text-[11px] font-bold text-slate-600">
+                                <span className="text-[11px] font-bold text-slate-600 dark:text-slate-300">
                                   اقلام دسته «{cat}» ({toPersianDigits(stat.products.length)} مورد)
                                 </span>
                                 <input
@@ -1711,10 +1711,10 @@ export const CategoryManagerModal: React.FC<CategoryManagerProps> = ({
                                   value={accordionSearch}
                                   onChange={(e) => setAccordionSearch(e.target.value)}
                                   placeholder="جستجو در اقلام این دسته..."
-                                  className="bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1 text-[11px] outline-none focus:bg-white focus:border-indigo-400 sm:w-52"
+                                  className="bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700/80 rounded-lg px-2.5 py-1 text-[11px] outline-none focus:bg-white dark:focus:bg-slate-900 focus:border-indigo-400 sm:w-52"
                                 />
                               </div>
-                              <div className="max-h-52 overflow-y-auto divide-y divide-slate-100 text-xs">
+                              <div className="max-h-52 overflow-y-auto divide-y divide-slate-100 dark:divide-slate-800 text-xs">
                                 {stat.products
                                   .filter((p) => {
                                     const q = categoryKey(accordionSearch);
@@ -1730,15 +1730,15 @@ export const CategoryManagerModal: React.FC<CategoryManagerProps> = ({
                                         <span className="text-[11px] text-slate-400 font-mono tabular-nums">
                                           {toPersianDigits(p.code)}
                                         </span>
-                                        <span className="font-semibold text-slate-800 truncate">{p.name}</span>
+                                        <span className="font-semibold text-slate-800 dark:text-slate-100 truncate">{p.name}</span>
                                       </div>
                                       <div className="flex items-center gap-3 shrink-0 tabular-nums">
-                                        <span className="font-mono text-[11px] text-slate-600">
+                                        <span className="font-mono text-[11px] text-slate-600 dark:text-slate-300">
                                           {formatPrice(p.sellPrice || 0)}
                                         </span>
                                         <span
                                           className={`font-mono text-[11px] font-bold ${
-                                            (p.stock || 0) <= 0 ? 'text-rose-600' : 'text-slate-700'
+                                            (p.stock || 0) <= 0 ? 'text-rose-600 dark:text-rose-400' : 'text-slate-700 dark:text-slate-200'
                                           }`}
                                         >
                                           {toPersianDigits(p.stock)} {p.unit || 'عدد'}
@@ -1774,13 +1774,13 @@ export const CategoryManagerModal: React.FC<CategoryManagerProps> = ({
           <div className="space-y-3.5">
             {/* Bulk Action Toolbar (only for users with manage permission) */}
             {canManage && (
-              <div className="p-3 bg-slate-50/70 rounded-xl border border-slate-200 space-y-2.5">
+              <div className="p-3 bg-slate-50/70 dark:bg-slate-800/60 rounded-xl border border-slate-200 dark:border-slate-700/80 space-y-2.5">
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <span className="text-xs font-bold text-slate-800 tabular-nums">
+                  <span className="text-xs font-bold text-slate-800 dark:text-slate-100 tabular-nums">
                     عملیات گروهی ({toPersianDigits(selectedProductIds.length)} کالای انتخاب‌شده)
                   </span>
 
-                  <div className="flex items-center gap-0.5 bg-white p-0.5 rounded-lg border border-slate-200">
+                  <div className="flex items-center gap-0.5 bg-white dark:bg-slate-900 p-0.5 rounded-lg border border-slate-200 dark:border-slate-700/80">
                     {[
                       { id: 'category', label: 'تغییر دسته‌بندی' },
                       { id: 'unit', label: 'تغییر واحد' },
@@ -1793,7 +1793,7 @@ export const CategoryManagerModal: React.FC<CategoryManagerProps> = ({
                         className={`px-2.5 py-1 rounded-md text-[11px] font-bold transition-colors cursor-pointer ${
                           batchActionMode === m.id
                             ? 'bg-indigo-600 text-white'
-                            : 'text-slate-600 hover:text-slate-900'
+                            : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
                         }`}
                       >
                         {m.label}
@@ -1802,15 +1802,15 @@ export const CategoryManagerModal: React.FC<CategoryManagerProps> = ({
                   </div>
                 </div>
 
-                <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2 pt-2 border-t border-slate-200/80">
+                <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2 pt-2 border-t border-slate-200/80 dark:border-slate-700/80">
                   <div className="flex items-center gap-2 flex-1">
                     {batchActionMode === 'category' && (
                       <>
-                        <span className="text-xs font-semibold text-slate-600 whitespace-nowrap">انتقال به دسته:</span>
+                        <span className="text-xs font-semibold text-slate-600 dark:text-slate-300 whitespace-nowrap">انتقال به دسته:</span>
                         <select
                           value={batchTargetCategory}
                           onChange={(e) => setBatchTargetCategory(e.target.value)}
-                          className="flex-1 sm:max-w-xs h-9 bg-white border border-slate-300 rounded-lg px-3 text-xs font-bold text-slate-800 outline-none cursor-pointer"
+                          className="flex-1 sm:max-w-xs h-9 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-600 rounded-lg px-3 text-xs font-bold text-slate-800 dark:text-slate-100 outline-none cursor-pointer"
                         >
                           {categories.map((c) => (
                             <option key={c} value={c}>
@@ -1823,11 +1823,11 @@ export const CategoryManagerModal: React.FC<CategoryManagerProps> = ({
 
                     {batchActionMode === 'unit' && (
                       <>
-                        <span className="text-xs font-semibold text-slate-600 whitespace-nowrap">واحد جدید:</span>
+                        <span className="text-xs font-semibold text-slate-600 dark:text-slate-300 whitespace-nowrap">واحد جدید:</span>
                         <select
                           value={batchTargetUnit}
                           onChange={(e) => setBatchTargetUnit(e.target.value)}
-                          className="flex-1 sm:max-w-xs h-9 bg-white border border-slate-300 rounded-lg px-3 text-xs font-bold text-slate-800 outline-none cursor-pointer"
+                          className="flex-1 sm:max-w-xs h-9 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-600 rounded-lg px-3 text-xs font-bold text-slate-800 dark:text-slate-100 outline-none cursor-pointer"
                         >
                           {COMMON_PRODUCT_UNITS.map((u) => (
                             <option key={u} value={u}>
@@ -1840,13 +1840,13 @@ export const CategoryManagerModal: React.FC<CategoryManagerProps> = ({
 
                     {batchActionMode === 'minStock' && (
                       <>
-                        <span className="text-xs font-semibold text-slate-600 whitespace-nowrap">حد هشدار:</span>
+                        <span className="text-xs font-semibold text-slate-600 dark:text-slate-300 whitespace-nowrap">حد هشدار:</span>
                         <input
                           type="number"
                           min={0}
                           value={batchTargetMinStock}
                           onChange={(e) => setBatchTargetMinStock(Math.max(0, Number(e.target.value)))}
-                          className="w-28 h-9 bg-white border border-slate-300 rounded-lg px-3 text-xs font-mono tabular-nums font-bold text-slate-800 outline-none"
+                          className="w-28 h-9 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-600 rounded-lg px-3 text-xs font-mono tabular-nums font-bold text-slate-800 dark:text-slate-100 outline-none"
                         />
                       </>
                     )}
@@ -1875,14 +1875,14 @@ export const CategoryManagerModal: React.FC<CategoryManagerProps> = ({
                     value={batchSearchProduct}
                     onChange={(e) => setBatchSearchProduct(e.target.value)}
                     placeholder="جستجوی نام، کد یا دسته‌بندی کالا..."
-                    className="w-full h-9 bg-white border border-slate-200 rounded-lg pr-8 pl-3 text-xs outline-none focus:border-indigo-500"
+                    className="w-full h-9 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700/80 rounded-lg pr-8 pl-3 text-xs outline-none focus:border-indigo-500"
                   />
                 </div>
 
                 <select
                   value={batchFilterCurrentCat}
                   onChange={(e) => setBatchFilterCurrentCat(e.target.value)}
-                  className="h-9 bg-white border border-slate-200 rounded-lg px-3 text-xs font-bold text-slate-700 outline-none cursor-pointer"
+                  className="h-9 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700/80 rounded-lg px-3 text-xs font-bold text-slate-700 dark:text-slate-200 outline-none cursor-pointer"
                 >
                   <option value="all">همه دسته‌بندی‌ها ({toPersianDigits(products.length)})</option>
                   {categories.map((c) => (
@@ -1905,7 +1905,7 @@ export const CategoryManagerModal: React.FC<CategoryManagerProps> = ({
                         );
                       }
                     }}
-                    className="h-9 px-3 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg text-xs font-bold transition-colors cursor-pointer whitespace-nowrap"
+                    className="h-9 px-3 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 rounded-lg text-xs font-bold transition-colors cursor-pointer whitespace-nowrap"
                   >
                     {allBatchVisibleSelected ? 'لغو انتخاب نتایج' : 'انتخاب همه نتایج'}
                   </button>
@@ -1934,8 +1934,8 @@ export const CategoryManagerModal: React.FC<CategoryManagerProps> = ({
                     onClick={() => setBatchHealthFilter(f.id as any)}
                     className={`px-2.5 py-1 rounded-lg text-[11px] font-bold transition-colors cursor-pointer border tabular-nums ${
                       batchHealthFilter === f.id
-                        ? 'bg-slate-900 text-white border-slate-900'
-                        : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50'
+                        ? 'bg-slate-900 dark:bg-slate-800 text-white border-slate-900'
+                        : 'bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700/80 hover:bg-slate-50 dark:hover:bg-slate-800/70'
                     }`}
                   >
                     {f.label}
@@ -1945,10 +1945,10 @@ export const CategoryManagerModal: React.FC<CategoryManagerProps> = ({
             </div>
 
             {/* Compact High-Density Products Data Grid */}
-            <div className="border border-slate-200 rounded-xl overflow-hidden bg-white">
+            <div className="border border-slate-200 dark:border-slate-700/80 rounded-xl overflow-hidden bg-white dark:bg-slate-900">
               <div className="overflow-x-auto">
                 <table className="w-full text-right text-xs border-collapse">
-                  <thead className="bg-slate-50 text-slate-600 border-b border-slate-200">
+                  <thead className="bg-slate-50 dark:bg-slate-800/70 text-slate-600 dark:text-slate-300 border-b border-slate-200 dark:border-slate-700/80">
                     <tr>
                       {canManage && (
                         <th className="px-3 py-2.5 w-10 text-center">
@@ -1964,7 +1964,7 @@ export const CategoryManagerModal: React.FC<CategoryManagerProps> = ({
                                 setSelectedProductIds((prev) => prev.filter((id) => !visibleSet.has(id)));
                               }
                             }}
-                            className="w-4 h-4 rounded text-indigo-600 cursor-pointer"
+                            className="w-4 h-4 rounded text-indigo-600 dark:text-indigo-400 cursor-pointer"
                           />
                         </th>
                       )}
@@ -1977,7 +1977,7 @@ export const CategoryManagerModal: React.FC<CategoryManagerProps> = ({
                       {canManage && <th className="px-3 py-2.5 font-bold text-center w-20">عملیات</th>}
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-slate-100">
+                  <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
                     {paginatedBatchProducts.length === 0 ? (
                       <tr>
                         <td
@@ -2006,7 +2006,7 @@ export const CategoryManagerModal: React.FC<CategoryManagerProps> = ({
                               );
                             }}
                             className={`transition-colors ${canManage ? 'cursor-pointer' : ''} ${
-                              isChecked ? 'bg-indigo-50/60' : 'hover:bg-slate-50/80'
+                              isChecked ? 'bg-indigo-50/60 dark:bg-indigo-950/40' : 'hover:bg-slate-50/80 dark:hover:bg-slate-800/70'
                             }`}
                           >
                             {canManage && (
@@ -2019,17 +2019,17 @@ export const CategoryManagerModal: React.FC<CategoryManagerProps> = ({
                                       e.target.checked ? [...prev, p.id] : prev.filter((id) => id !== p.id)
                                     );
                                   }}
-                                  className="w-4 h-4 rounded text-indigo-600 cursor-pointer"
+                                  className="w-4 h-4 rounded text-indigo-600 dark:text-indigo-400 cursor-pointer"
                                 />
                               </td>
                             )}
-                            <td className="px-3 py-2 font-mono tabular-nums text-slate-500 font-semibold">
+                            <td className="px-3 py-2 font-mono tabular-nums text-slate-500 dark:text-slate-400 font-semibold">
                               {toPersianDigits(p.code)}
                             </td>
                             <td className="px-3 py-2">
-                              <div className="font-bold text-slate-900">{p.name}</div>
+                              <div className="font-bold text-slate-900 dark:text-slate-100">{p.name}</div>
                               {isUnderCost && (
-                                <span className="text-[10px] text-rose-600 font-bold">
+                                <span className="text-[10px] text-rose-600 dark:text-rose-400 font-bold">
                                   فروش کمتر از خرید
                                 </span>
                               )}
@@ -2042,7 +2042,7 @@ export const CategoryManagerModal: React.FC<CategoryManagerProps> = ({
                                     StorageService.batchAssignCategory([p.id], e.target.value);
                                     triggerReload();
                                   }}
-                                  className="bg-slate-100 hover:bg-slate-200 text-slate-700 px-2 py-1 rounded-md font-semibold text-[11px] outline-none cursor-pointer"
+                                  className="bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 px-2 py-1 rounded-md font-semibold text-[11px] outline-none cursor-pointer"
                                 >
                                   {categories.map((c) => (
                                     <option key={c} value={c}>
@@ -2051,25 +2051,25 @@ export const CategoryManagerModal: React.FC<CategoryManagerProps> = ({
                                   ))}
                                 </select>
                               ) : (
-                                <span className="text-slate-600 font-medium">{matchedCat}</span>
+                                <span className="text-slate-600 dark:text-slate-300 font-medium">{matchedCat}</span>
                               )}
                             </td>
                             {canViewBuyPrices && (
-                              <td className="px-3 py-2 text-center font-mono tabular-nums text-slate-600">
+                              <td className="px-3 py-2 text-center font-mono tabular-nums text-slate-600 dark:text-slate-300">
                                 {formatPrice(buy)}
                               </td>
                             )}
-                            <td className="px-3 py-2 text-center font-mono tabular-nums font-bold text-emerald-700">
+                            <td className="px-3 py-2 text-center font-mono tabular-nums font-bold text-emerald-700 dark:text-emerald-300">
                               {sell > 0 ? formatPrice(sell) : <span className="text-rose-500 text-[10px] font-sans">تعیین نشده</span>}
                             </td>
                             <td className="px-3 py-2 text-center font-mono tabular-nums font-bold">
                               <span
                                 className={
                                   (p.stock || 0) <= 0
-                                    ? 'text-rose-600'
+                                    ? 'text-rose-600 dark:text-rose-400'
                                     : (p.stock || 0) <= (p.minStockAlert || 0)
-                                    ? 'text-amber-600'
-                                    : 'text-slate-700'
+                                    ? 'text-amber-600 dark:text-amber-400'
+                                    : 'text-slate-700 dark:text-slate-200'
                                 }
                               >
                                 {toPersianDigits(p.stock)} {p.unit || 'عدد'}
@@ -2081,7 +2081,7 @@ export const CategoryManagerModal: React.FC<CategoryManagerProps> = ({
                                   <button
                                     type="button"
                                     onClick={() => handleOpenQuickProductModal(p)}
-                                    className="p-1.5 text-slate-500 hover:text-indigo-600 hover:bg-indigo-50 rounded-lg transition-colors cursor-pointer"
+                                    className="p-1.5 text-slate-500 dark:text-slate-400 hover:text-indigo-600 hover:bg-indigo-50 dark:hover:bg-indigo-950/60 rounded-lg transition-colors cursor-pointer"
                                     title="ویرایش سریع"
                                   >
                                     <Edit2 className="w-3.5 h-3.5" />
@@ -2089,7 +2089,7 @@ export const CategoryManagerModal: React.FC<CategoryManagerProps> = ({
                                   <button
                                     type="button"
                                     onClick={() => setDeletingProductTarget(p)}
-                                    className="p-1.5 text-slate-400 hover:text-rose-600 hover:bg-rose-50 rounded-lg transition-colors cursor-pointer"
+                                    className="p-1.5 text-slate-400 hover:text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/60 rounded-lg transition-colors cursor-pointer"
                                     title="حذف کالا"
                                   >
                                     <Trash2 className="w-3.5 h-3.5" />
@@ -2105,7 +2105,7 @@ export const CategoryManagerModal: React.FC<CategoryManagerProps> = ({
                 </table>
               </div>
 
-              <div className="px-3 py-2.5 border-t border-slate-100 bg-slate-50/50">
+              <div className="px-3 py-2.5 border-t border-slate-100 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-800/40">
                 <SmartPagination
                   currentPage={batchPage}
                   totalItems={batchFilteredProducts.length}
@@ -2122,19 +2122,19 @@ export const CategoryManagerModal: React.FC<CategoryManagerProps> = ({
         {/* ===================== TAB 3: SMART BATCH REPRICING ===================== */}
         {activeTab === 'batch_reprice' && canManage && (
           <div className="space-y-4">
-            <div className="bg-slate-50/70 border border-slate-200 rounded-xl p-4 space-y-3.5">
-              <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-200">
-                <span className="text-xs font-bold text-slate-800 flex items-center gap-1.5">
-                  <Percent className="w-4 h-4 text-emerald-600" />
+            <div className="bg-slate-50/70 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/80 rounded-xl p-4 space-y-3.5">
+              <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-200 dark:border-slate-700/80">
+                <span className="text-xs font-bold text-slate-800 dark:text-slate-100 flex items-center gap-1.5">
+                  <Percent className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
                   <span>روش تعدیل گروهی قیمت‌ها</span>
                 </span>
 
-                <div className="flex flex-wrap items-center gap-0.5 bg-white p-0.5 rounded-lg border border-slate-200">
+                <div className="flex flex-wrap items-center gap-0.5 bg-white dark:bg-slate-900 p-0.5 rounded-lg border border-slate-200 dark:border-slate-700/80">
                   <button
                     type="button"
                     onClick={() => setRepriceMode('percent')}
                     className={`px-3 py-1 rounded-md text-[11px] font-bold transition-colors cursor-pointer ${
-                      repriceMode === 'percent' ? 'bg-emerald-600 text-white' : 'text-slate-600 hover:text-slate-900'
+                      repriceMode === 'percent' ? 'bg-emerald-600 text-white' : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
                     }`}
                   >
                     تغییر درصدی (٪)
@@ -2143,7 +2143,7 @@ export const CategoryManagerModal: React.FC<CategoryManagerProps> = ({
                     type="button"
                     onClick={() => setRepriceMode('fixed_amount')}
                     className={`px-3 py-1 rounded-md text-[11px] font-bold transition-colors cursor-pointer ${
-                      repriceMode === 'fixed_amount' ? 'bg-emerald-600 text-white' : 'text-slate-600 hover:text-slate-900'
+                      repriceMode === 'fixed_amount' ? 'bg-emerald-600 text-white' : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
                     }`}
                   >
                     مبلغ ثابت ({currency})
@@ -2155,7 +2155,7 @@ export const CategoryManagerModal: React.FC<CategoryManagerProps> = ({
                       className={`px-3 py-1 rounded-md text-[11px] font-bold transition-colors cursor-pointer ${
                         repriceMode === 'margin_from_buy'
                           ? 'bg-emerald-600 text-white'
-                          : 'text-slate-600 hover:text-slate-900'
+                          : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
                       }`}
                     >
                       ٪ سود روی خرید
@@ -2166,14 +2166,14 @@ export const CategoryManagerModal: React.FC<CategoryManagerProps> = ({
 
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
                 <div>
-                  <label className="block text-[11px] font-bold text-slate-700 mb-1">دسته‌بندی هدف</label>
+                  <label className="block text-[11px] font-bold text-slate-700 dark:text-slate-200 mb-1">دسته‌بندی هدف</label>
                   <select
                     value={repriceCategory}
                     onChange={(e) => {
                       setRepriceCategory(e.target.value);
                       setRepricePage(1);
                     }}
-                    className="w-full h-9 bg-white border border-slate-300 rounded-lg px-2.5 text-xs font-bold text-slate-800 outline-none cursor-pointer"
+                    className="w-full h-9 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-600 rounded-lg px-2.5 text-xs font-bold text-slate-800 dark:text-slate-100 outline-none cursor-pointer"
                   >
                     <option value="__ALL__">همه دسته‌بندی‌ها ({toPersianDigits(products.length)} کالا)</option>
                     {categories.map((c) => (
@@ -2185,16 +2185,16 @@ export const CategoryManagerModal: React.FC<CategoryManagerProps> = ({
                 </div>
 
                 <div>
-                  <label className="block text-[11px] font-bold text-slate-700 mb-1">نوع قیمت مورد تغییر</label>
+                  <label className="block text-[11px] font-bold text-slate-700 dark:text-slate-200 mb-1">نوع قیمت مورد تغییر</label>
                   {repriceMode === 'margin_from_buy' ? (
-                    <div className="w-full h-9 flex items-center bg-emerald-50 border border-emerald-200 rounded-lg px-2.5 text-xs font-bold text-emerald-800">
+                    <div className="w-full h-9 flex items-center bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200 dark:border-emerald-800/70 rounded-lg px-2.5 text-xs font-bold text-emerald-800 dark:text-emerald-300">
                       محاسبه فروش از روی خرید
                     </div>
                   ) : (
                     <select
                       value={repriceTarget}
                       onChange={(e) => setRepriceTarget(e.target.value as any)}
-                      className="w-full h-9 bg-white border border-slate-300 rounded-lg px-2.5 text-xs font-bold text-slate-800 outline-none cursor-pointer"
+                      className="w-full h-9 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-600 rounded-lg px-2.5 text-xs font-bold text-slate-800 dark:text-slate-100 outline-none cursor-pointer"
                     >
                       <option value="sellPrice">قیمت فروش عادی</option>
                       {canViewBuyPrices && <option value="buyPrice">قیمت خرید</option>}
@@ -2205,7 +2205,7 @@ export const CategoryManagerModal: React.FC<CategoryManagerProps> = ({
                 </div>
 
                 <div>
-                  <label className="block text-[11px] font-bold text-slate-700 mb-1">
+                  <label className="block text-[11px] font-bold text-slate-700 dark:text-slate-200 mb-1">
                     {repriceMode === 'margin_from_buy'
                       ? 'درصد سود هدف روی خرید'
                       : repriceMode === 'fixed_amount'
@@ -2240,20 +2240,20 @@ export const CategoryManagerModal: React.FC<CategoryManagerProps> = ({
                       step={repriceMode === 'fixed_amount' ? 1000 : 0.5}
                       value={repriceValue}
                       onChange={(e) => setRepriceValue(Math.max(0, Number(e.target.value)))}
-                      className="flex-1 min-w-0 h-9 bg-white border border-slate-300 rounded-lg px-2.5 text-xs font-mono tabular-nums font-bold text-slate-800 outline-none"
+                      className="flex-1 min-w-0 h-9 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-600 rounded-lg px-2.5 text-xs font-mono tabular-nums font-bold text-slate-800 dark:text-slate-100 outline-none"
                     />
-                    <span className="text-xs font-bold text-slate-500 shrink-0">
+                    <span className="text-xs font-bold text-slate-500 dark:text-slate-400 shrink-0">
                       {repriceMode === 'fixed_amount' ? currency : '٪'}
                     </span>
                   </div>
                 </div>
 
                 <div>
-                  <label className="block text-[11px] font-bold text-slate-700 mb-1">گرد کردن مبالغ نهایی</label>
+                  <label className="block text-[11px] font-bold text-slate-700 dark:text-slate-200 mb-1">گرد کردن مبالغ نهایی</label>
                   <select
                     value={repriceRounding}
                     onChange={(e) => setRepriceRounding(Number(e.target.value))}
-                    className="w-full h-9 bg-white border border-slate-300 rounded-lg px-2.5 text-xs font-bold text-slate-800 outline-none cursor-pointer"
+                    className="w-full h-9 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-600 rounded-lg px-2.5 text-xs font-bold text-slate-800 dark:text-slate-100 outline-none cursor-pointer"
                   >
                     <option value={1}>دقیق (بدون گرد کردن)</option>
                     <option value={100}>گرد به ۱۰۰ {currency}</option>
@@ -2265,20 +2265,20 @@ export const CategoryManagerModal: React.FC<CategoryManagerProps> = ({
                 </div>
               </div>
 
-              <div className="pt-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-t border-slate-200">
-                <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs text-slate-600 tabular-nums">
+              <div className="pt-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-t border-slate-200 dark:border-slate-700/80">
+                <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs text-slate-600 dark:text-slate-300 tabular-nums">
                   <span>
                     مشمول تغییر:{' '}
-                    <strong className="text-emerald-700 font-black">{toPersianDigits(repriceWillChangeCount)}</strong> از{' '}
-                    <strong className="text-slate-900">{toPersianDigits(repricePreviewAllProducts.length)}</strong> کالا
+                    <strong className="text-emerald-700 dark:text-emerald-300 font-black">{toPersianDigits(repriceWillChangeCount)}</strong> از{' '}
+                    <strong className="text-slate-900 dark:text-slate-100">{toPersianDigits(repricePreviewAllProducts.length)}</strong> کالا
                   </span>
                   {repriceMode !== 'margin_from_buy' && (
-                    <label className="inline-flex items-center gap-1.5 cursor-pointer text-[11px] text-slate-600 select-none">
+                    <label className="inline-flex items-center gap-1.5 cursor-pointer text-[11px] text-slate-600 dark:text-slate-300 select-none">
                       <input
                         type="checkbox"
                         checked={includeVariantPrices}
                         onChange={(e) => setIncludeVariantPrices(e.target.checked)}
-                        className="w-3.5 h-3.5 rounded text-emerald-600 cursor-pointer"
+                        className="w-3.5 h-3.5 rounded text-emerald-600 dark:text-emerald-400 cursor-pointer"
                       />
                       <span>اعمال روی نرخ اختصاصی تنوع‌ها</span>
                     </label>
@@ -2300,8 +2300,8 @@ export const CategoryManagerModal: React.FC<CategoryManagerProps> = ({
             {/* Live Reprice Preview Table */}
             <div className="space-y-2">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                <span className="text-xs font-bold text-slate-700 flex items-center gap-1.5">
-                  <Tag className="w-3.5 h-3.5 text-indigo-600" />
+                <span className="text-xs font-bold text-slate-700 dark:text-slate-200 flex items-center gap-1.5">
+                  <Tag className="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400" />
                   <span>پیش‌نمایش زنده تغییرات قیمت</span>
                 </span>
                 <div className="relative sm:w-60">
@@ -2311,15 +2311,15 @@ export const CategoryManagerModal: React.FC<CategoryManagerProps> = ({
                     value={repriceSearch}
                     onChange={(e) => setRepriceSearch(e.target.value)}
                     placeholder="جستجو در پیش‌نمایش..."
-                    className="w-full h-8 bg-white border border-slate-200 rounded-lg pr-8 pl-3 text-xs outline-none focus:border-indigo-500"
+                    className="w-full h-8 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700/80 rounded-lg pr-8 pl-3 text-xs outline-none focus:border-indigo-500"
                   />
                 </div>
               </div>
 
-              <div className="border border-slate-200 rounded-xl overflow-hidden bg-white">
+              <div className="border border-slate-200 dark:border-slate-700/80 rounded-xl overflow-hidden bg-white dark:bg-slate-900">
                 <div className="overflow-x-auto">
                   <table className="w-full text-right text-xs border-collapse">
-                    <thead className="bg-slate-50 text-slate-600 border-b border-slate-200">
+                    <thead className="bg-slate-50 dark:bg-slate-800/70 text-slate-600 dark:text-slate-300 border-b border-slate-200 dark:border-slate-700/80">
                       <tr>
                         <th className="px-3 py-2.5 font-bold">کد</th>
                         <th className="px-3 py-2.5 font-bold">نام کالا</th>
@@ -2341,7 +2341,7 @@ export const CategoryManagerModal: React.FC<CategoryManagerProps> = ({
                         )}
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-slate-100">
+                    <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
                       {paginatedRepricePreview.length === 0 ? (
                         <tr>
                           <td colSpan={7} className="text-center py-6 text-slate-400">
@@ -2353,35 +2353,35 @@ export const CategoryManagerModal: React.FC<CategoryManagerProps> = ({
                           const sellDiff = p.newSell - p.oldSell;
                           const wholeDiff = p.newWholesale - p.oldWholesale;
                           return (
-                            <tr key={p.id} className="hover:bg-slate-50/70 transition-colors">
-                              <td className="px-3 py-2 font-mono tabular-nums text-slate-500 font-semibold">
+                            <tr key={p.id} className="hover:bg-slate-50/70 dark:hover:bg-slate-800/60 transition-colors">
+                              <td className="px-3 py-2 font-mono tabular-nums text-slate-500 dark:text-slate-400 font-semibold">
                                 {toPersianDigits(p.code)}
                               </td>
-                              <td className="px-3 py-2 font-bold text-slate-900">{p.name}</td>
-                              <td className="px-3 py-2 text-slate-500 text-[11px]">{p.category}</td>
+                              <td className="px-3 py-2 font-bold text-slate-900 dark:text-slate-100">{p.name}</td>
+                              <td className="px-3 py-2 text-slate-500 dark:text-slate-400 text-[11px]">{p.category}</td>
                               {showBuyColumn && (
-                                <td className="px-3 py-2 text-center font-mono tabular-nums text-slate-600">
+                                <td className="px-3 py-2 text-center font-mono tabular-nums text-slate-600 dark:text-slate-300">
                                   {formatPrice(p.oldBuy)}
                                   {p.newBuy !== p.oldBuy && (
-                                    <span className="text-indigo-700 font-bold"> ← {formatPrice(p.newBuy)}</span>
+                                    <span className="text-indigo-700 dark:text-indigo-300 font-bold"> ← {formatPrice(p.newBuy)}</span>
                                   )}
                                 </td>
                               )}
                               {showSellColumn && (
                                 <>
-                                  <td className="px-3 py-2 text-center font-mono tabular-nums text-slate-600">
+                                  <td className="px-3 py-2 text-center font-mono tabular-nums text-slate-600 dark:text-slate-300">
                                     {formatPrice(p.oldSell)}
                                   </td>
-                                  <td className="px-3 py-2 text-center font-mono tabular-nums font-bold text-emerald-700">
+                                  <td className="px-3 py-2 text-center font-mono tabular-nums font-bold text-emerald-700 dark:text-emerald-300">
                                     {formatPrice(p.newSell)}
                                   </td>
                                   <td className="px-3 py-2 text-center font-mono tabular-nums font-bold">
                                     <span
                                       className={
                                         sellDiff > 0
-                                          ? 'text-emerald-600'
+                                          ? 'text-emerald-600 dark:text-emerald-400'
                                           : sellDiff < 0
-                                          ? 'text-rose-600'
+                                          ? 'text-rose-600 dark:text-rose-400'
                                           : 'text-slate-400'
                                       }
                                     >
@@ -2393,19 +2393,19 @@ export const CategoryManagerModal: React.FC<CategoryManagerProps> = ({
                               )}
                               {showWholesaleColumn && (
                                 <>
-                                  <td className="px-3 py-2 text-center font-mono tabular-nums text-slate-600">
+                                  <td className="px-3 py-2 text-center font-mono tabular-nums text-slate-600 dark:text-slate-300">
                                     {p.oldWholesale > 0 ? formatPrice(p.oldWholesale) : '—'}
                                   </td>
-                                  <td className="px-3 py-2 text-center font-mono tabular-nums font-bold text-indigo-700">
+                                  <td className="px-3 py-2 text-center font-mono tabular-nums font-bold text-indigo-700 dark:text-indigo-300">
                                     {p.newWholesale > 0 ? formatPrice(p.newWholesale) : '—'}
                                   </td>
                                   <td className="px-3 py-2 text-center font-mono tabular-nums font-bold">
                                     <span
                                       className={
                                         wholeDiff > 0
-                                          ? 'text-emerald-600'
+                                          ? 'text-emerald-600 dark:text-emerald-400'
                                           : wholeDiff < 0
-                                          ? 'text-rose-600'
+                                          ? 'text-rose-600 dark:text-rose-400'
                                           : 'text-slate-400'
                                       }
                                     >
@@ -2422,7 +2422,7 @@ export const CategoryManagerModal: React.FC<CategoryManagerProps> = ({
                     </tbody>
                   </table>
                 </div>
-                <div className="px-3 py-2.5 border-t border-slate-100 bg-slate-50/50">
+                <div className="px-3 py-2.5 border-t border-slate-100 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-800/40">
                   <SmartPagination
                     currentPage={repricePage}
                     totalItems={repricePreviewAllProducts.length}
@@ -2442,62 +2442,62 @@ export const CategoryManagerModal: React.FC<CategoryManagerProps> = ({
           <div className="space-y-4">
             {/* Flat Divided Capital Summary */}
             <div
-              className={`border border-slate-200 rounded-xl bg-white grid grid-cols-1 ${
+              className={`border border-slate-200 dark:border-slate-700/80 rounded-xl bg-white dark:bg-slate-900 grid grid-cols-1 ${
                 canViewBuyPrices ? 'sm:grid-cols-4' : 'sm:grid-cols-2'
-              } divide-y sm:divide-y-0 sm:divide-x sm:divide-x-reverse divide-slate-200`}
+              } divide-y sm:divide-y-0 sm:divide-x sm:divide-x-reverse divide-slate-200 dark:divide-slate-700/80`}
             >
               <div className="p-3.5">
-                <div className="text-[11px] text-slate-500 font-semibold">ارزش کل موجودی (فروش)</div>
-                <div className="text-base font-black text-emerald-700 mt-1 font-mono tabular-nums">
+                <div className="text-[11px] text-slate-500 dark:text-slate-400 font-semibold">ارزش کل موجودی (فروش)</div>
+                <div className="text-base font-black text-emerald-700 dark:text-emerald-300 mt-1 font-mono tabular-nums">
                   {formatPrice(totalAllValue, '')}{' '}
-                  <span className="text-[11px] font-sans font-normal text-slate-500">{currency}</span>
+                  <span className="text-[11px] font-sans font-normal text-slate-500 dark:text-slate-400">{currency}</span>
                 </div>
               </div>
 
               {canViewBuyPrices && (
                 <>
                   <div className="p-3.5">
-                    <div className="text-[11px] text-slate-500 font-semibold">بهای تمام‌شده (خرید)</div>
-                    <div className="text-base font-black text-slate-900 mt-1 font-mono tabular-nums">
+                    <div className="text-[11px] text-slate-500 dark:text-slate-400 font-semibold">بهای تمام‌شده (خرید)</div>
+                    <div className="text-base font-black text-slate-900 dark:text-slate-100 mt-1 font-mono tabular-nums">
                       {formatPrice(totalAllPurchaseValue, '')}{' '}
-                      <span className="text-[11px] font-sans font-normal text-slate-500">{currency}</span>
+                      <span className="text-[11px] font-sans font-normal text-slate-500 dark:text-slate-400">{currency}</span>
                     </div>
                   </div>
 
                   <div className="p-3.5">
-                    <div className="text-[11px] text-slate-500 font-semibold">سود ناخالص نهفته</div>
-                    <div className="text-base font-black text-indigo-700 mt-1 font-mono tabular-nums">
+                    <div className="text-[11px] text-slate-500 dark:text-slate-400 font-semibold">سود ناخالص نهفته</div>
+                    <div className="text-base font-black text-indigo-700 dark:text-indigo-300 mt-1 font-mono tabular-nums">
                       {formatPrice(Math.max(0, totalAllValue - totalAllPurchaseValue), '')}{' '}
-                      <span className="text-[11px] font-sans font-normal text-slate-500">{currency}</span>
+                      <span className="text-[11px] font-sans font-normal text-slate-500 dark:text-slate-400">{currency}</span>
                     </div>
                   </div>
                 </>
               )}
 
               <div className="p-3.5">
-                <div className="text-[11px] text-slate-500 font-semibold">نیازمند شارژ یا قیمت‌گذاری</div>
-                <div className="text-base font-black text-amber-700 mt-1 font-mono tabular-nums">
+                <div className="text-[11px] text-slate-500 dark:text-slate-400 font-semibold">نیازمند شارژ یا قیمت‌گذاری</div>
+                <div className="text-base font-black text-amber-700 dark:text-amber-300 mt-1 font-mono tabular-nums">
                   {toPersianDigits(
                     healthMetrics.outOfStockProductsCount +
                       healthMetrics.lowStockProductsCount +
                       healthMetrics.zeroSellPriceCount
                   )}{' '}
-                  <span className="text-[11px] font-sans font-normal text-slate-500">مورد</span>
+                  <span className="text-[11px] font-sans font-normal text-slate-500 dark:text-slate-400">مورد</span>
                 </div>
               </div>
             </div>
 
             {/* Flat Health Checklist Bar (no card sandwiches) */}
-            <div className="border border-slate-200 rounded-xl bg-white overflow-hidden">
-              <div className="px-4 py-2.5 bg-slate-50 border-b border-slate-200 flex items-center gap-1.5">
-                <ShieldAlert className="w-4 h-4 text-indigo-600" />
-                <span className="text-xs font-bold text-slate-800">پایش سلامت شناسنامه کالاها</span>
+            <div className="border border-slate-200 dark:border-slate-700/80 rounded-xl bg-white dark:bg-slate-900 overflow-hidden">
+              <div className="px-4 py-2.5 bg-slate-50 dark:bg-slate-800/70 border-b border-slate-200 dark:border-slate-700/80 flex items-center gap-1.5">
+                <ShieldAlert className="w-4 h-4 text-indigo-600 dark:text-indigo-400" />
+                <span className="text-xs font-bold text-slate-800 dark:text-slate-100">پایش سلامت شناسنامه کالاها</span>
               </div>
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x sm:divide-x-reverse divide-slate-200">
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x sm:divide-x-reverse divide-slate-200 dark:divide-slate-700/80">
                 <div className="px-4 py-3 flex items-center justify-between gap-2">
                   <div>
-                    <div className="text-[11px] text-slate-500 font-medium">بدون قیمت فروش</div>
-                    <div className="text-sm font-black font-mono tabular-nums text-slate-900 mt-0.5">
+                    <div className="text-[11px] text-slate-500 dark:text-slate-400 font-medium">بدون قیمت فروش</div>
+                    <div className="text-sm font-black font-mono tabular-nums text-slate-900 dark:text-slate-100 mt-0.5">
                       {toPersianDigits(healthMetrics.zeroSellPriceCount)} کالا
                     </div>
                   </div>
@@ -2505,7 +2505,7 @@ export const CategoryManagerModal: React.FC<CategoryManagerProps> = ({
                     <button
                       type="button"
                       onClick={() => jumpToProductsFilter('all', 'zero_price')}
-                      className="text-[11px] font-bold text-indigo-600 hover:underline cursor-pointer"
+                      className="text-[11px] font-bold text-indigo-600 dark:text-indigo-400 hover:underline cursor-pointer"
                     >
                       اصلاح
                     </button>
@@ -2515,8 +2515,8 @@ export const CategoryManagerModal: React.FC<CategoryManagerProps> = ({
                 {canViewBuyPrices && (
                   <div className="px-4 py-3 flex items-center justify-between gap-2">
                     <div>
-                      <div className="text-[11px] text-slate-500 font-medium">فروش زیر خرید</div>
-                      <div className="text-sm font-black font-mono tabular-nums text-rose-600 mt-0.5">
+                      <div className="text-[11px] text-slate-500 dark:text-slate-400 font-medium">فروش زیر خرید</div>
+                      <div className="text-sm font-black font-mono tabular-nums text-rose-600 dark:text-rose-400 mt-0.5">
                         {toPersianDigits(healthMetrics.underCostCount)} کالا
                       </div>
                     </div>
@@ -2524,7 +2524,7 @@ export const CategoryManagerModal: React.FC<CategoryManagerProps> = ({
                       <button
                         type="button"
                         onClick={() => jumpToProductsFilter('all', 'under_cost')}
-                        className="text-[11px] font-bold text-rose-600 hover:underline cursor-pointer"
+                        className="text-[11px] font-bold text-rose-600 dark:text-rose-400 hover:underline cursor-pointer"
                       >
                         بررسی
                       </button>
@@ -2534,8 +2534,8 @@ export const CategoryManagerModal: React.FC<CategoryManagerProps> = ({
 
                 <div className="px-4 py-3 flex items-center justify-between gap-2">
                   <div>
-                    <div className="text-[11px] text-slate-500 font-medium">کالاهای ناموجود</div>
-                    <div className="text-sm font-black font-mono tabular-nums text-amber-600 mt-0.5">
+                    <div className="text-[11px] text-slate-500 dark:text-slate-400 font-medium">کالاهای ناموجود</div>
+                    <div className="text-sm font-black font-mono tabular-nums text-amber-600 dark:text-amber-400 mt-0.5">
                       {toPersianDigits(healthMetrics.outOfStockProductsCount)} کالا
                     </div>
                   </div>
@@ -2543,7 +2543,7 @@ export const CategoryManagerModal: React.FC<CategoryManagerProps> = ({
                     <button
                       type="button"
                       onClick={() => jumpToProductsFilter('all', 'out_of_stock')}
-                      className="text-[11px] font-bold text-amber-700 hover:underline cursor-pointer"
+                      className="text-[11px] font-bold text-amber-700 dark:text-amber-300 hover:underline cursor-pointer"
                     >
                       مشاهده
                     </button>
@@ -2552,8 +2552,8 @@ export const CategoryManagerModal: React.FC<CategoryManagerProps> = ({
 
                 <div className="px-4 py-3 flex items-center justify-between gap-2">
                   <div>
-                    <div className="text-[11px] text-slate-500 font-medium">دسته‌های بدون کالا</div>
-                    <div className="text-sm font-black font-mono tabular-nums text-slate-900 mt-0.5">
+                    <div className="text-[11px] text-slate-500 dark:text-slate-400 font-medium">دسته‌های بدون کالا</div>
+                    <div className="text-sm font-black font-mono tabular-nums text-slate-900 dark:text-slate-100 mt-0.5">
                       {toPersianDigits(healthMetrics.emptyCategoriesCount)} دسته
                     </div>
                   </div>
@@ -2561,7 +2561,7 @@ export const CategoryManagerModal: React.FC<CategoryManagerProps> = ({
                     <button
                       type="button"
                       onClick={handleCleanupEmptyCategories}
-                      className="text-[11px] font-bold text-rose-600 hover:underline cursor-pointer"
+                      className="text-[11px] font-bold text-rose-600 dark:text-rose-400 hover:underline cursor-pointer"
                     >
                       پاکسازی
                     </button>
@@ -2573,7 +2573,7 @@ export const CategoryManagerModal: React.FC<CategoryManagerProps> = ({
             {/* Breakdown Table */}
             <div className="space-y-2">
               <div className="flex items-center justify-between">
-                <span className="text-xs font-bold text-slate-700">
+                <span className="text-xs font-bold text-slate-700 dark:text-slate-200">
                   تفکیک سهم، موجودی و ارزش به تفکیک دسته‌بندی
                 </span>
                 <button
@@ -2586,10 +2586,10 @@ export const CategoryManagerModal: React.FC<CategoryManagerProps> = ({
                 </button>
               </div>
 
-              <div className="border border-slate-200 rounded-xl overflow-hidden bg-white">
+              <div className="border border-slate-200 dark:border-slate-700/80 rounded-xl overflow-hidden bg-white dark:bg-slate-900">
                 <div className="overflow-x-auto">
                   <table className="w-full text-right text-xs border-collapse">
-                    <thead className="bg-slate-50 text-slate-600 border-b border-slate-200">
+                    <thead className="bg-slate-50 dark:bg-slate-800/70 text-slate-600 dark:text-slate-300 border-b border-slate-200 dark:border-slate-700/80">
                       <tr>
                         <th className="px-3 py-2.5 font-bold">دسته‌بندی</th>
                         <th className="px-3 py-2.5 font-bold text-center">تعداد کالا</th>
@@ -2601,15 +2601,15 @@ export const CategoryManagerModal: React.FC<CategoryManagerProps> = ({
                         <th className="px-3 py-2.5 font-bold text-center">وضعیت</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-slate-100">
+                    <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
                       {categories.map((cat) => {
                         const stat = getCatStat(cat);
                         const percentage = totalAllStock > 0 ? Math.round((stat.totalStock / totalAllStock) * 100) : 0;
                         const profit = stat.totalInventoryValue - stat.totalPurchaseValue;
 
                         return (
-                          <tr key={cat} className="hover:bg-slate-50/70 transition-colors">
-                            <td className="px-3 py-2.5 font-bold text-slate-900">
+                          <tr key={cat} className="hover:bg-slate-50/70 dark:hover:bg-slate-800/60 transition-colors">
+                            <td className="px-3 py-2.5 font-bold text-slate-900 dark:text-slate-100">
                               <button
                                 type="button"
                                 onClick={() => jumpToProductsFilter(cat, 'all')}
@@ -2618,49 +2618,49 @@ export const CategoryManagerModal: React.FC<CategoryManagerProps> = ({
                                 {cat}
                               </button>
                             </td>
-                            <td className="px-3 py-2.5 text-center font-mono tabular-nums font-bold text-slate-700">
+                            <td className="px-3 py-2.5 text-center font-mono tabular-nums font-bold text-slate-700 dark:text-slate-200">
                               {toPersianDigits(stat.count)}
                             </td>
-                            <td className="px-3 py-2.5 text-center font-mono tabular-nums font-bold text-slate-800">
+                            <td className="px-3 py-2.5 text-center font-mono tabular-nums font-bold text-slate-800 dark:text-slate-100">
                               {toPersianDigits(stat.totalStock)}
                             </td>
                             <td className="px-3 py-2.5 text-center">
                               <div className="flex items-center justify-center gap-2">
-                                <div className="w-14 bg-slate-200 rounded-full h-1.5 overflow-hidden hidden sm:block">
+                                <div className="w-14 bg-slate-200 dark:bg-slate-700 rounded-full h-1.5 overflow-hidden hidden sm:block">
                                   <div
                                     className="bg-indigo-600 h-1.5 rounded-full"
                                     style={{ width: `${Math.min(100, percentage)}%` }}
                                   />
                                 </div>
-                                <span className="font-mono tabular-nums text-slate-600 font-bold">
+                                <span className="font-mono tabular-nums text-slate-600 dark:text-slate-300 font-bold">
                                   {toPersianDigits(percentage)}٪
                                 </span>
                               </div>
                             </td>
-                            <td className="px-3 py-2.5 text-center font-mono tabular-nums font-bold text-emerald-700">
+                            <td className="px-3 py-2.5 text-center font-mono tabular-nums font-bold text-emerald-700 dark:text-emerald-300">
                               {formatPrice(stat.totalInventoryValue)}
                             </td>
                             {canViewBuyPrices && (
-                              <td className="px-3 py-2.5 text-center font-mono tabular-nums text-slate-600">
+                              <td className="px-3 py-2.5 text-center font-mono tabular-nums text-slate-600 dark:text-slate-300">
                                 {formatPrice(stat.totalPurchaseValue)}
                               </td>
                             )}
                             {canViewBuyPrices && (
-                              <td className="px-3 py-2.5 text-center font-mono tabular-nums font-bold text-indigo-700">
+                              <td className="px-3 py-2.5 text-center font-mono tabular-nums font-bold text-indigo-700 dark:text-indigo-300">
                                 {formatPrice(profit)}
                               </td>
                             )}
                             <td className="px-3 py-2.5 text-center tabular-nums">
                               {stat.outOfStockCount > 0 ? (
-                                <span className="text-rose-600 font-bold text-[11px]">
+                                <span className="text-rose-600 dark:text-rose-400 font-bold text-[11px]">
                                   {toPersianDigits(stat.outOfStockCount)} ناموجود
                                 </span>
                               ) : stat.lowStockCount > 0 ? (
-                                <span className="text-amber-600 font-bold text-[11px]">
+                                <span className="text-amber-600 dark:text-amber-400 font-bold text-[11px]">
                                   {toPersianDigits(stat.lowStockCount)} کمبود
                                 </span>
                               ) : (
-                                <span className="text-emerald-600 font-semibold text-[11px]">مطلوب</span>
+                                <span className="text-emerald-600 dark:text-emerald-400 font-semibold text-[11px]">مطلوب</span>
                               )}
                             </td>
                           </tr>
@@ -2677,15 +2677,15 @@ export const CategoryManagerModal: React.FC<CategoryManagerProps> = ({
 
       {/* Modal Footer */}
       {!embedded && (
-        <div className="shrink-0 bg-slate-50 border-t border-slate-200 px-5 py-3 flex items-center justify-between">
-          <span className="text-[11px] text-slate-500">
+        <div className="shrink-0 bg-slate-50 dark:bg-slate-800/70 border-t border-slate-200 dark:border-slate-700/80 px-5 py-3 flex items-center justify-between">
+          <span className="text-[11px] text-slate-500 dark:text-slate-400">
             تغییرات به‌صورت آنی در انبار، فاکتورها و گزارش‌ها ذخیره می‌شوند.
           </span>
           {onClose && (
             <button
               type="button"
               onClick={onClose}
-              className="px-4 py-1.5 text-xs font-bold text-slate-700 bg-white border border-slate-300 rounded-lg hover:bg-slate-100 transition-colors cursor-pointer"
+              className="px-4 py-1.5 text-xs font-bold text-slate-700 dark:text-slate-200 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-600 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer"
             >
               بستن
             </button>
@@ -2696,18 +2696,18 @@ export const CategoryManagerModal: React.FC<CategoryManagerProps> = ({
       {/* ===================== MODAL 1: QUICK ADD / EDIT PRODUCT ===================== */}
       {quickProductModal && canManage && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs">
-          <div className="bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-lg overflow-hidden">
-            <div className="bg-slate-50 border-b border-slate-200 px-5 py-3.5 flex items-center justify-between">
+          <div className="bg-white dark:bg-slate-900 rounded-2xl shadow-2xl border border-slate-200 dark:border-slate-700/80 w-full max-w-lg overflow-hidden">
+            <div className="bg-slate-50 dark:bg-slate-800/70 border-b border-slate-200 dark:border-slate-700/80 px-5 py-3.5 flex items-center justify-between">
               <div className="flex items-center gap-2">
-                <Package className="w-4 h-4 text-emerald-600" />
-                <h4 className="font-black text-sm text-slate-900">
+                <Package className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
+                <h4 className="font-black text-sm text-slate-900 dark:text-slate-100">
                   {quickProductModal.id ? 'ویرایش سریع مشخصات کالا' : 'تعریف سریع کالای جدید'}
                 </h4>
               </div>
               <button
                 type="button"
                 onClick={() => setQuickProductModal(null)}
-                className="p-1 text-slate-400 hover:text-slate-700 rounded-lg cursor-pointer"
+                className="p-1 text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 rounded-lg cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -2716,37 +2716,37 @@ export const CategoryManagerModal: React.FC<CategoryManagerProps> = ({
             <form onSubmit={handleSaveQuickProduct} className="p-5 space-y-3.5 text-xs">
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                 <div className="sm:col-span-2">
-                  <label className="block font-bold text-slate-700 mb-1">نام کالا *</label>
+                  <label className="block font-bold text-slate-700 dark:text-slate-200 mb-1">نام کالا *</label>
                   <input
                     type="text"
                     required
                     value={quickProductModal.name}
                     onChange={(e) => setQuickProductModal({ ...quickProductModal, name: e.target.value })}
                     placeholder="مثلاً: پمپ آب صنعتی ۲ اسب"
-                    className="w-full h-9 bg-white border border-slate-300 rounded-lg px-3 font-bold text-slate-900 outline-none focus:border-indigo-500"
+                    className="w-full h-9 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-600 rounded-lg px-3 font-bold text-slate-900 dark:text-slate-100 outline-none focus:border-indigo-500"
                     autoFocus
                   />
                 </div>
                 <div>
-                  <label className="block font-bold text-slate-700 mb-1">کد کالا</label>
+                  <label className="block font-bold text-slate-700 dark:text-slate-200 mb-1">کد کالا</label>
                   <input
                     type="text"
                     value={quickProductModal.code}
                     onChange={(e) => setQuickProductModal({ ...quickProductModal, code: e.target.value })}
                     placeholder="تولید خودکار"
                     dir="ltr"
-                    className="w-full h-9 bg-white border border-slate-300 rounded-lg px-3 font-mono text-center text-slate-800 outline-none focus:border-indigo-500"
+                    className="w-full h-9 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-600 rounded-lg px-3 font-mono text-center text-slate-800 dark:text-slate-100 outline-none focus:border-indigo-500"
                   />
                 </div>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label className="block font-bold text-slate-700 mb-1">دسته‌بندی</label>
+                  <label className="block font-bold text-slate-700 dark:text-slate-200 mb-1">دسته‌بندی</label>
                   <select
                     value={quickProductModal.category}
                     onChange={(e) => setQuickProductModal({ ...quickProductModal, category: e.target.value })}
-                    className="w-full h-9 bg-white border border-slate-300 rounded-lg px-2.5 font-bold text-slate-800 outline-none cursor-pointer"
+                    className="w-full h-9 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-600 rounded-lg px-2.5 font-bold text-slate-800 dark:text-slate-100 outline-none cursor-pointer"
                   >
                     {categories.map((c) => (
                       <option key={c} value={c}>
@@ -2756,11 +2756,11 @@ export const CategoryManagerModal: React.FC<CategoryManagerProps> = ({
                   </select>
                 </div>
                 <div>
-                  <label className="block font-bold text-slate-700 mb-1">واحد شمارش</label>
+                  <label className="block font-bold text-slate-700 dark:text-slate-200 mb-1">واحد شمارش</label>
                   <select
                     value={quickProductModal.unit}
                     onChange={(e) => setQuickProductModal({ ...quickProductModal, unit: e.target.value })}
-                    className="w-full h-9 bg-white border border-slate-300 rounded-lg px-2.5 font-bold text-slate-800 outline-none cursor-pointer"
+                    className="w-full h-9 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-600 rounded-lg px-2.5 font-bold text-slate-800 dark:text-slate-100 outline-none cursor-pointer"
                   >
                     {quickModalUnitOptions.map((u) => (
                       <option key={u} value={u}>
@@ -2774,43 +2774,43 @@ export const CategoryManagerModal: React.FC<CategoryManagerProps> = ({
               <div className={`grid grid-cols-1 ${canViewBuyPrices ? 'sm:grid-cols-3' : 'sm:grid-cols-2'} gap-3`}>
                 {canViewBuyPrices && (
                   <div>
-                    <label className="block font-bold text-slate-700 mb-1">قیمت خرید ({currency})</label>
+                    <label className="block font-bold text-slate-700 dark:text-slate-200 mb-1">قیمت خرید ({currency})</label>
                     <NumericInput
                       min={0}
                       value={quickProductModal.buyPrice}
                       onChange={(num) => setQuickProductModal({ ...quickProductModal, buyPrice: num })}
                       currency={currency}
-                      className="w-full h-9 bg-white border border-slate-300 rounded-lg px-2.5 font-mono tabular-nums font-bold text-slate-800 outline-none focus:border-indigo-500"
+                      className="w-full h-9 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-600 rounded-lg px-2.5 font-mono tabular-nums font-bold text-slate-800 dark:text-slate-100 outline-none focus:border-indigo-500"
                     />
                   </div>
                 )}
                 <div>
-                  <label className="block font-bold text-emerald-700 mb-1">قیمت فروش ({currency})</label>
+                  <label className="block font-bold text-emerald-700 dark:text-emerald-300 mb-1">قیمت فروش ({currency})</label>
                   <NumericInput
                     min={0}
                     value={quickProductModal.sellPrice}
                     onChange={(num) => setQuickProductModal({ ...quickProductModal, sellPrice: num })}
                     currency={currency}
-                    className="w-full h-9 bg-emerald-50/40 border border-emerald-300 rounded-lg px-2.5 font-mono tabular-nums font-bold text-emerald-900 outline-none focus:border-emerald-500"
+                    className="w-full h-9 bg-emerald-50/40 dark:bg-emerald-950/30 border border-emerald-300 dark:border-emerald-700/80 rounded-lg px-2.5 font-mono tabular-nums font-bold text-emerald-900 dark:text-emerald-200 outline-none focus:border-emerald-500"
                   />
                 </div>
                 <div>
-                  <label className="block font-bold text-slate-700 mb-1">قیمت همکار ({currency})</label>
+                  <label className="block font-bold text-slate-700 dark:text-slate-200 mb-1">قیمت همکار ({currency})</label>
                   <NumericInput
                     min={0}
                     value={quickProductModal.wholesalePrice}
                     onChange={(num) => setQuickProductModal({ ...quickProductModal, wholesalePrice: num })}
                     currency={currency}
-                    className="w-full h-9 bg-white border border-slate-300 rounded-lg px-2.5 font-mono tabular-nums font-bold text-slate-800 outline-none focus:border-indigo-500"
+                    className="w-full h-9 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-600 rounded-lg px-2.5 font-mono tabular-nums font-bold text-slate-800 dark:text-slate-100 outline-none focus:border-indigo-500"
                   />
                 </div>
               </div>
 
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="block font-bold text-slate-700 mb-1">موجودی فعلی</label>
+                  <label className="block font-bold text-slate-700 dark:text-slate-200 mb-1">موجودی فعلی</label>
                   {quickProductModal.hasVariants ? (
-                    <div className="h-9 bg-slate-100 border border-slate-200 rounded-lg px-3 flex items-center justify-between text-slate-600 font-mono tabular-nums">
+                    <div className="h-9 bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700/80 rounded-lg px-3 flex items-center justify-between text-slate-600 dark:text-slate-300 font-mono tabular-nums">
                       <span className="font-bold">{toPersianDigits(quickProductModal.stock)}</span>
                       <span className="text-[10px] font-sans">مجموع {toPersianDigits(quickProductModal.variantCount)} تنوع</span>
                     </div>
@@ -2820,27 +2820,27 @@ export const CategoryManagerModal: React.FC<CategoryManagerProps> = ({
                       value={quickProductModal.stock}
                       onChange={(num) => setQuickProductModal({ ...quickProductModal, stock: num })}
                       textAlign="center"
-                      className="w-full h-9 bg-white border border-slate-300 rounded-lg px-3 font-mono tabular-nums font-bold text-slate-800 outline-none focus:border-indigo-500 text-center"
+                      className="w-full h-9 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-600 rounded-lg px-3 font-mono tabular-nums font-bold text-slate-800 dark:text-slate-100 outline-none focus:border-indigo-500 text-center"
                     />
                   )}
                 </div>
                 <div>
-                  <label className="block font-bold text-slate-700 mb-1">حداقل موجودی هشدار</label>
+                  <label className="block font-bold text-slate-700 dark:text-slate-200 mb-1">حداقل موجودی هشدار</label>
                   <NumericInput
                     min={0}
                     value={quickProductModal.minStockAlert}
                     onChange={(num) => setQuickProductModal({ ...quickProductModal, minStockAlert: num })}
                     textAlign="center"
-                    className="w-full h-9 bg-white border border-slate-300 rounded-lg px-3 font-mono tabular-nums font-bold text-slate-800 outline-none focus:border-indigo-500 text-center"
+                    className="w-full h-9 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-600 rounded-lg px-3 font-mono tabular-nums font-bold text-slate-800 dark:text-slate-100 outline-none focus:border-indigo-500 text-center"
                   />
                 </div>
               </div>
 
-              <div className="flex items-center justify-end gap-2 pt-3 border-t border-slate-200">
+              <div className="flex items-center justify-end gap-2 pt-3 border-t border-slate-200 dark:border-slate-700/80">
                 <button
                   type="button"
                   onClick={() => setQuickProductModal(null)}
-                  className="h-9 px-4 rounded-lg border border-slate-300 text-slate-600 font-bold hover:bg-slate-100 cursor-pointer"
+                  className="h-9 px-4 rounded-lg border border-slate-300 dark:border-slate-600 text-slate-600 dark:text-slate-300 font-bold hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer"
                 >
                   انصراف
                 </button>
@@ -2860,12 +2860,12 @@ export const CategoryManagerModal: React.FC<CategoryManagerProps> = ({
       {/* ===================== MODAL 2: CONFIRM DELETE PRODUCT ===================== */}
       {deletingProductTarget && canManage && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs">
-          <div className="bg-white rounded-2xl shadow-2xl border border-rose-200 w-full max-w-md p-5 space-y-4">
-            <div className="flex items-center gap-2 text-rose-700 font-black text-sm">
-              <AlertTriangle className="w-5 h-5 text-rose-600 shrink-0" />
+          <div className="bg-white dark:bg-slate-900 rounded-2xl shadow-2xl border border-rose-200 dark:border-rose-800/70 w-full max-w-md p-5 space-y-4">
+            <div className="flex items-center gap-2 text-rose-700 dark:text-rose-300 font-black text-sm">
+              <AlertTriangle className="w-5 h-5 text-rose-600 dark:text-rose-400 shrink-0" />
               <span>تایید حذف کالا</span>
             </div>
-            <p className="text-xs text-slate-600 leading-relaxed">
+            <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
               آیا از حذف کالای <strong>«{deletingProductTarget.name}»</strong> (کد:{' '}
               {toPersianDigits(deletingProductTarget.code)}) اطمینان دارید؟
             </p>
@@ -2873,7 +2873,7 @@ export const CategoryManagerModal: React.FC<CategoryManagerProps> = ({
               <button
                 type="button"
                 onClick={() => setDeletingProductTarget(null)}
-                className="px-4 py-2 text-xs font-bold text-slate-600 bg-slate-100 hover:bg-slate-200 rounded-lg cursor-pointer"
+                className="px-4 py-2 text-xs font-bold text-slate-600 dark:text-slate-300 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 rounded-lg cursor-pointer"
               >
                 انصراف
               </button>
@@ -2892,21 +2892,21 @@ export const CategoryManagerModal: React.FC<CategoryManagerProps> = ({
       {/* ===================== MODAL 3: CONFIRM BATCH REPRICE ===================== */}
       {showRepriceConfirmModal && canManage && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs">
-          <div className="bg-white rounded-2xl shadow-2xl border border-emerald-200 w-full max-w-md p-5 space-y-4">
-            <div className="flex items-center gap-2 text-emerald-800 font-black text-sm">
-              <Percent className="w-5 h-5 text-emerald-600 shrink-0" />
+          <div className="bg-white dark:bg-slate-900 rounded-2xl shadow-2xl border border-emerald-200 dark:border-emerald-800/70 w-full max-w-md p-5 space-y-4">
+            <div className="flex items-center gap-2 text-emerald-800 dark:text-emerald-300 font-black text-sm">
+              <Percent className="w-5 h-5 text-emerald-600 dark:text-emerald-400 shrink-0" />
               <span>تایید نهایی تعدیل قیمت‌ها</span>
             </div>
-            <p className="text-xs text-slate-600 leading-relaxed">
+            <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
               تغییرات قیمت روی{' '}
-              <strong className="text-slate-900">{toPersianDigits(repriceWillChangeCount)} قلم کالا</strong> در{' '}
+              <strong className="text-slate-900 dark:text-slate-100">{toPersianDigits(repriceWillChangeCount)} قلم کالا</strong> در{' '}
               <strong>{repriceCategory === '__ALL__' ? 'همه دسته‌بندی‌ها' : `دسته «${repriceCategory}»`}</strong> اعمال شده و در تاریخچه قیمت هر کالا ثبت خواهد شد.
             </p>
             <div className="flex items-center justify-end gap-2 pt-2">
               <button
                 type="button"
                 onClick={() => setShowRepriceConfirmModal(false)}
-                className="px-4 py-2 text-xs font-bold text-slate-600 bg-slate-100 hover:bg-slate-200 rounded-lg cursor-pointer"
+                className="px-4 py-2 text-xs font-bold text-slate-600 dark:text-slate-300 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 rounded-lg cursor-pointer"
               >
                 انصراف
               </button>
@@ -2927,7 +2927,7 @@ export const CategoryManagerModal: React.FC<CategoryManagerProps> = ({
 
   if (embedded) {
     return (
-      <div className="bg-white rounded-2xl border border-slate-200 overflow-hidden">
+      <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-700/80 overflow-hidden">
         {contentBody}
       </div>
     );
@@ -2935,7 +2935,7 @@ export const CategoryManagerModal: React.FC<CategoryManagerProps> = ({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-slate-900/70 backdrop-blur-xs">
-      <div className="bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-5xl max-h-[92vh] flex flex-col overflow-hidden">
+      <div className="bg-white dark:bg-slate-900 rounded-2xl shadow-2xl border border-slate-200 dark:border-slate-700/80 w-full max-w-5xl max-h-[92vh] flex flex-col overflow-hidden">
         {contentBody}
       </div>
     </div>

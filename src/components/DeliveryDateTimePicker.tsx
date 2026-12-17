@@ -113,8 +113,8 @@ export const DeliveryDateTimePicker: React.FC<DeliveryDateTimePickerProps> = ({
     <div className="space-y-1.5 font-['Vazirmatn'] text-xs">
       {/* 1. Header with Label & Instant 1-Click Chips */}
       <div className="flex items-center justify-between mb-1 gap-1">
-        <label className="font-bold text-slate-700 flex items-center gap-1 text-xs shrink-0">
-          <Calendar className="w-3.5 h-3.5 text-blue-600" />
+        <label className="font-bold text-slate-700 dark:text-slate-200 flex items-center gap-1 text-xs shrink-0">
+          <Calendar className="w-3.5 h-3.5 text-blue-600 dark:text-blue-400" />
           <span>تاریخ و زمان تحویل</span>
         </label>
 
@@ -129,7 +129,7 @@ export const DeliveryDateTimePicker: React.FC<DeliveryDateTimePickerProps> = ({
             className={`px-1.5 py-0.5 rounded text-[10px] font-bold transition-all cursor-pointer ${
               currentDate === todayDate
                 ? 'bg-blue-600 text-white shadow-2xs'
-                : 'bg-slate-100 hover:bg-slate-200 text-slate-600'
+                : 'bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300'
             }`}
             title="تنظیم تاریخ به امروز"
           >
@@ -145,7 +145,7 @@ export const DeliveryDateTimePicker: React.FC<DeliveryDateTimePickerProps> = ({
             className={`px-1.5 py-0.5 rounded text-[10px] font-bold transition-all cursor-pointer ${
               currentDate === yesterdayDate
                 ? 'bg-blue-600 text-white shadow-2xs'
-                : 'bg-slate-100 hover:bg-slate-200 text-slate-600'
+                : 'bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300'
             }`}
             title="تنظیم تاریخ به دیروز"
           >
@@ -155,10 +155,10 @@ export const DeliveryDateTimePicker: React.FC<DeliveryDateTimePickerProps> = ({
           <button
             type="button"
             onClick={handleResetToNow}
-            className="px-1.5 py-0.5 rounded text-[10px] font-bold bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 flex items-center gap-0.5 transition-all cursor-pointer"
+            className="px-1.5 py-0.5 rounded text-[10px] font-bold bg-amber-50 dark:bg-amber-950/50 hover:bg-amber-100 dark:hover:bg-amber-900/60 text-amber-800 dark:text-amber-300 border border-amber-200 dark:border-amber-800/70 flex items-center gap-0.5 transition-all cursor-pointer"
             title="تنظیم خودکار به تاریخ و ساعت اکنون"
           >
-            <Zap className="w-2.5 h-2.5 text-amber-600 fill-amber-500" />
+            <Zap className="w-2.5 h-2.5 text-amber-600 dark:text-amber-400 fill-amber-500" />
             <span>اکنون</span>
           </button>
         </div>
@@ -171,7 +171,7 @@ export const DeliveryDateTimePicker: React.FC<DeliveryDateTimePickerProps> = ({
           type="button"
           onClick={(e) => handleStepDay(-1, e)}
           disabled={disabled}
-          className="p-1.5 rounded-lg border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-600 hover:text-blue-600 transition-all cursor-pointer shrink-0"
+          className="p-1.5 rounded-lg border border-slate-200 dark:border-slate-700/80 bg-slate-50 dark:bg-slate-800/70 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300 hover:text-blue-600 transition-all cursor-pointer shrink-0"
           title="یک روز قبل"
         >
           <ChevronRight className="w-3.5 h-3.5" />
@@ -189,22 +189,22 @@ export const DeliveryDateTimePicker: React.FC<DeliveryDateTimePickerProps> = ({
               }}
               onBlur={() => setIsDirectTyping(false)}
               autoFocus
-              className="w-full px-2.5 py-1.5 bg-white border border-blue-400 rounded-lg text-xs font-['Vazirmatn'] text-slate-800 focus:outline-hidden"
+              className="w-full px-2.5 py-1.5 bg-white dark:bg-slate-900 border border-blue-400 rounded-lg text-xs font-['Vazirmatn'] text-slate-800 dark:text-slate-100 focus:outline-hidden"
               placeholder="۱۴۰۳/۰۷/۰۴ - ساعت ۱۴:۳۰"
             />
           ) : (
             <div
               onClick={() => setIsExpanded(!isExpanded)}
-              className="w-full px-2.5 py-1.5 bg-slate-50 hover:bg-slate-100/90 border border-slate-200 rounded-lg transition-all cursor-pointer flex items-center justify-between gap-1 select-none"
+              className="w-full px-2.5 py-1.5 bg-slate-50 dark:bg-slate-800/70 hover:bg-slate-100/90 border border-slate-200 dark:border-slate-700/80 rounded-lg transition-all cursor-pointer flex items-center justify-between gap-1 select-none"
               title="کلیک برای تنظیم دقیق‌تر تاریخ و ساعت"
             >
               <div className="flex items-center gap-1.5 truncate">
                 <Clock className="w-3.5 h-3.5 text-blue-500 shrink-0" />
-                <span className="font-['Vazirmatn'] font-bold text-slate-800 text-xs truncate">
+                <span className="font-['Vazirmatn'] font-bold text-slate-800 dark:text-slate-100 text-xs truncate">
                   {toPersianDigits(currentDate)} - ساعت {toPersianDigits(currentTime)}
                 </span>
                 {parsed.relativeLabel && (
-                  <span className="text-[10px] bg-blue-100 text-blue-800 font-bold px-1.5 py-0.2 rounded-md shrink-0">
+                  <span className="text-[10px] bg-blue-100 dark:bg-blue-950/70 text-blue-800 dark:text-blue-300 font-bold px-1.5 py-0.2 rounded-md shrink-0">
                     {parsed.relativeLabel}
                   </span>
                 )}
@@ -218,7 +218,7 @@ export const DeliveryDateTimePicker: React.FC<DeliveryDateTimePickerProps> = ({
           type="button"
           onClick={(e) => handleStepDay(1, e)}
           disabled={disabled}
-          className="p-1.5 rounded-lg border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-600 hover:text-blue-600 transition-all cursor-pointer shrink-0"
+          className="p-1.5 rounded-lg border border-slate-200 dark:border-slate-700/80 bg-slate-50 dark:bg-slate-800/70 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300 hover:text-blue-600 transition-all cursor-pointer shrink-0"
           title="یک روز بعد"
         >
           <ChevronLeft className="w-3.5 h-3.5" />
@@ -231,7 +231,7 @@ export const DeliveryDateTimePicker: React.FC<DeliveryDateTimePickerProps> = ({
           className={`p-1.5 rounded-lg border transition-all cursor-pointer shrink-0 flex items-center gap-1 ${
             isExpanded
               ? 'bg-blue-600 text-white border-blue-600'
-              : 'bg-white hover:bg-slate-100 text-slate-600 border-slate-200'
+              : 'bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700/80'
           }`}
           title={isExpanded ? 'بستن تنظیمات' : 'تنظیم روز، ماه یا ساعت'}
         >
@@ -241,10 +241,10 @@ export const DeliveryDateTimePicker: React.FC<DeliveryDateTimePickerProps> = ({
 
       {/* 3. Collapsible Compact Adjuster Panel (Opens only when user clicks icon) */}
       {isExpanded && (
-        <div className="p-2.5 bg-white border border-blue-200 rounded-xl shadow-xs space-y-2 animate-fadeIn">
+        <div className="p-2.5 bg-white dark:bg-slate-900 border border-blue-200 dark:border-blue-800/70 rounded-xl shadow-xs space-y-2 animate-fadeIn">
           {/* Header of Drawer */}
-          <div className="flex items-center justify-between border-b border-slate-100 pb-1.5 text-[11px]">
-            <span className="font-bold text-slate-800 flex items-center gap-1">
+          <div className="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-1.5 text-[11px]">
+            <span className="font-bold text-slate-800 dark:text-slate-100 flex items-center gap-1">
               <span>تنظیم دقیق تاریخ و ساعت تحویل</span>
             </span>
             <div className="flex items-center gap-1">
@@ -254,7 +254,7 @@ export const DeliveryDateTimePicker: React.FC<DeliveryDateTimePickerProps> = ({
                   setIsDirectTyping(true);
                   setIsExpanded(false);
                 }}
-                className="text-[10px] text-blue-600 hover:underline cursor-pointer"
+                className="text-[10px] text-blue-600 dark:text-blue-400 hover:underline cursor-pointer"
               >
                 تایپ دستی
               </button>
@@ -262,7 +262,7 @@ export const DeliveryDateTimePicker: React.FC<DeliveryDateTimePickerProps> = ({
               <button
                 type="button"
                 onClick={() => setIsExpanded(false)}
-                className="p-0.5 text-slate-400 hover:text-slate-700 cursor-pointer"
+                className="p-0.5 text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 cursor-pointer"
                 title="بستن"
               >
                 <X className="w-3 h-3" />
@@ -273,12 +273,12 @@ export const DeliveryDateTimePicker: React.FC<DeliveryDateTimePickerProps> = ({
           {/* Row 1: Date Selectors (Day, Month, Year) */}
           <div>
             <div className="flex items-center justify-between mb-1">
-              <span className="text-[10px] font-bold text-slate-500">تاریخ شمسی:</span>
+              <span className="text-[10px] font-bold text-slate-500 dark:text-slate-400">تاریخ شمسی:</span>
               <div className="flex gap-1 text-[10px]">
                 <button
                   type="button"
                   onClick={() => handleSetDate(tomorrowDate)}
-                  className="text-slate-500 hover:text-blue-600 hover:underline cursor-pointer"
+                  className="text-slate-500 dark:text-slate-400 hover:text-blue-600 hover:underline cursor-pointer"
                 >
                   فردا
                 </button>
@@ -291,7 +291,7 @@ export const DeliveryDateTimePicker: React.FC<DeliveryDateTimePickerProps> = ({
                   const pad = (n: number) => (n < 10 ? `0${n}` : `${n}`);
                   handleSetDate(`${year}/${pad(month)}/${pad(Number(e.target.value))}`);
                 }}
-                className="px-1.5 py-1 bg-slate-50 border border-slate-200 rounded text-xs font-bold text-slate-800 cursor-pointer"
+                className="px-1.5 py-1 bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700/80 rounded text-xs font-bold text-slate-800 dark:text-slate-100 cursor-pointer"
               >
                 {Array.from({ length: daysInCurrentMonth }, (_, i) => i + 1).map((d) => (
                   <option key={d} value={d}>
@@ -309,7 +309,7 @@ export const DeliveryDateTimePicker: React.FC<DeliveryDateTimePickerProps> = ({
                   const pad = (n: number) => (n < 10 ? `0${n}` : `${n}`);
                   handleSetDate(`${year}/${pad(newM)}/${pad(validD)}`);
                 }}
-                className="px-1.5 py-1 bg-slate-50 border border-slate-200 rounded text-xs font-bold text-slate-800 cursor-pointer"
+                className="px-1.5 py-1 bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700/80 rounded text-xs font-bold text-slate-800 dark:text-slate-100 cursor-pointer"
               >
                 {JALALI_MONTH_NAMES.map((name, idx) => (
                   <option key={idx + 1} value={idx + 1}>
@@ -327,7 +327,7 @@ export const DeliveryDateTimePicker: React.FC<DeliveryDateTimePickerProps> = ({
                   const pad = (n: number) => (n < 10 ? `0${n}` : `${n}`);
                   handleSetDate(`${newY}/${pad(month)}/${pad(validD)}`);
                 }}
-                className="px-1.5 py-1 bg-slate-50 border border-slate-200 rounded text-xs font-bold text-slate-800 cursor-pointer"
+                className="px-1.5 py-1 bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700/80 rounded text-xs font-bold text-slate-800 dark:text-slate-100 cursor-pointer"
               >
                 {[1402, 1403, 1404, 1405, 1406, 1407].map((y) => (
                   <option key={y} value={y}>
@@ -341,19 +341,19 @@ export const DeliveryDateTimePicker: React.FC<DeliveryDateTimePickerProps> = ({
           {/* Row 2: Time Selectors (Hour, Minute) & Quick Stepper */}
           <div>
             <div className="flex items-center justify-between mb-1">
-              <span className="text-[10px] font-bold text-slate-500">ساعت و دقیقه:</span>
+              <span className="text-[10px] font-bold text-slate-500 dark:text-slate-400">ساعت و دقیقه:</span>
               <div className="flex items-center gap-1 text-[10px]">
                 <button
                   type="button"
                   onClick={(e) => handleStepMinutes(-15, e)}
-                  className="px-1 py-0.2 bg-slate-100 hover:bg-slate-200 rounded text-slate-600"
+                  className="px-1 py-0.2 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 rounded text-slate-600 dark:text-slate-300"
                 >
                   -۱۵ دقیقه
                 </button>
                 <button
                   type="button"
                   onClick={(e) => handleStepMinutes(15, e)}
-                  className="px-1 py-0.2 bg-slate-100 hover:bg-slate-200 rounded text-slate-600"
+                  className="px-1 py-0.2 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 rounded text-slate-600 dark:text-slate-300"
                 >
                   +۱۵ دقیقه
                 </button>
@@ -367,7 +367,7 @@ export const DeliveryDateTimePicker: React.FC<DeliveryDateTimePickerProps> = ({
                   const pad = (n: number) => (n < 10 ? `0${n}` : `${n}`);
                   handleSetTime(`${pad(Number(e.target.value))}:${pad(minute)}`);
                 }}
-                className="px-1.5 py-1 bg-slate-50 border border-slate-200 rounded text-xs font-bold text-slate-800 cursor-pointer"
+                className="px-1.5 py-1 bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700/80 rounded text-xs font-bold text-slate-800 dark:text-slate-100 cursor-pointer"
               >
                 {Array.from({ length: 24 }, (_, i) => i).map((h) => {
                   const pad = (n: number) => (n < 10 ? `0${n}` : `${n}`);
@@ -385,7 +385,7 @@ export const DeliveryDateTimePicker: React.FC<DeliveryDateTimePickerProps> = ({
                   const pad = (n: number) => (n < 10 ? `0${n}` : `${n}`);
                   handleSetTime(`${pad(hour)}:${pad(Number(e.target.value))}`);
                 }}
-                className="px-1.5 py-1 bg-slate-50 border border-slate-200 rounded text-xs font-bold text-slate-800 cursor-pointer"
+                className="px-1.5 py-1 bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700/80 rounded text-xs font-bold text-slate-800 dark:text-slate-100 cursor-pointer"
               >
                 {Array.from({ length: 12 }, (_, i) => i * 5)
                   .concat(minute % 5 !== 0 ? [minute] : [])
@@ -403,7 +403,7 @@ export const DeliveryDateTimePicker: React.FC<DeliveryDateTimePickerProps> = ({
           </div>
 
           {/* Quick Time Presets Strip */}
-          <div className="flex flex-wrap gap-1 pt-1 border-t border-slate-100 items-center">
+          <div className="flex flex-wrap gap-1 pt-1 border-t border-slate-100 dark:border-slate-800 items-center">
             <span className="text-[9.5px] text-slate-400">ساعات رایج:</span>
             {[
               { label: '۰۹:۰۰', t: '09:00' },
@@ -418,7 +418,7 @@ export const DeliveryDateTimePicker: React.FC<DeliveryDateTimePickerProps> = ({
                 className={`px-1.5 py-0.2 rounded text-[10px] font-medium transition-all ${
                   currentTime === preset.t
                     ? 'bg-blue-600 text-white'
-                    : 'bg-slate-100 hover:bg-slate-200 text-slate-600'
+                    : 'bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300'
                 }`}
               >
                 {toPersianDigits(preset.label)}

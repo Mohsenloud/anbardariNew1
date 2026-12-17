@@ -556,11 +556,11 @@ export const CustomerExportModal: React.FC<CustomerExportModalProps> = ({
     >
       <div
         id="customer-export-modal-container"
-        className="bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-5xl overflow-hidden flex flex-col max-h-[94vh] animate-in fade-in zoom-in-95 duration-200"
+        className="bg-white dark:bg-slate-900 rounded-2xl shadow-2xl border border-slate-200 dark:border-slate-700/80 w-full max-w-5xl overflow-hidden flex flex-col max-h-[94vh] animate-in fade-in zoom-in-95 duration-200"
         dir="rtl"
       >
         {/* Modal Header */}
-        <div className="px-3.5 py-2.5 sm:px-5 sm:py-4 border-b border-slate-800 bg-slate-900 text-white flex items-center justify-between shrink-0">
+        <div className="px-3.5 py-2.5 sm:px-5 sm:py-4 border-b border-slate-800 bg-slate-900 dark:bg-slate-800 text-white flex items-center justify-between shrink-0">
           <div className="flex items-center gap-2.5 sm:gap-3 min-w-0">
             <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-lg sm:rounded-xl bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 flex items-center justify-center shrink-0">
               <FileSpreadsheet className="w-4 h-4 sm:w-5 sm:h-5 stroke-[2.2]" />
@@ -604,24 +604,24 @@ export const CustomerExportModal: React.FC<CustomerExportModalProps> = ({
         )}
 
         {/* Modal Body */}
-        <div className="p-4 sm:p-5 overflow-y-auto space-y-4 text-slate-800 flex-1 bg-slate-50/60">
+        <div className="p-4 sm:p-5 overflow-y-auto space-y-4 text-slate-800 dark:text-slate-100 flex-1 bg-slate-50/60 dark:bg-slate-800/50">
           
           {/* PANEL 1: SCOPE & DOCUMENT TYPE */}
-          <div className="bg-white rounded-2xl p-4 border border-slate-200/90 shadow-2xs">
+          <div className="bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-200/90 dark:border-slate-700/80 shadow-2xs">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-center">
               
               {/* Customer Scope Selector (7 cols) */}
               <div className="lg:col-span-7 space-y-2">
                 <div className="flex items-center justify-between">
-                  <label className="text-xs font-black text-slate-800 flex items-center gap-1.5">
-                    <User className="w-4 h-4 text-emerald-600" />
+                  <label className="text-xs font-black text-slate-800 dark:text-slate-100 flex items-center gap-1.5">
+                    <User className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
                     <span>محدوده طرف حساب / مشتری:</span>
                   </label>
                   {customerSearch && (
                     <button
                       type="button"
                       onClick={() => setCustomerSearch('')}
-                      className="text-[10px] font-bold text-slate-400 hover:text-slate-600 cursor-pointer"
+                      className="text-[10px] font-bold text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 cursor-pointer"
                     >
                       پاک کردن جستجو
                     </button>
@@ -634,7 +634,7 @@ export const CustomerExportModal: React.FC<CustomerExportModalProps> = ({
                       id="customer-export-select"
                       value={selectedCustomerId}
                       onChange={(e) => setSelectedCustomerId(e.target.value)}
-                      className="w-full h-10 pr-3 pl-8 bg-slate-50 border border-slate-200 rounded-xl text-xs font-bold text-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:bg-white transition-all shadow-2xs cursor-pointer"
+                      className="w-full h-10 pr-3 pl-8 bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700/80 rounded-xl text-xs font-bold text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:bg-white dark:focus:bg-slate-900 transition-all shadow-2xs cursor-pointer"
                     >
                       <option value="all">
                         🌐 کلیه مشتریان و طرف‌های حساب (گزارش عمومی)
@@ -661,7 +661,7 @@ export const CustomerExportModal: React.FC<CustomerExportModalProps> = ({
                         }
                       }}
                       placeholder="جستجوی مشتری..."
-                      className="w-full h-10 pr-8 pl-3 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:bg-white transition-all shadow-2xs"
+                      className="w-full h-10 pr-8 pl-3 bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700/80 rounded-xl text-xs text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:bg-white dark:focus:bg-slate-900 transition-all shadow-2xs"
                     />
                     <Search className="w-3.5 h-3.5 text-slate-400 absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none" />
                   </div>
@@ -669,14 +669,14 @@ export const CustomerExportModal: React.FC<CustomerExportModalProps> = ({
 
                 {/* Selected customer details pill */}
                 {currentCustomer && (
-                  <div className="p-2 bg-emerald-50/70 border border-emerald-200/80 rounded-xl text-xs flex items-center justify-between text-emerald-950 flex-wrap gap-2">
+                  <div className="p-2 bg-emerald-50/70 dark:bg-emerald-950/45 border border-emerald-200/80 dark:border-emerald-800/70 rounded-xl text-xs flex items-center justify-between text-emerald-950 dark:text-emerald-200 flex-wrap gap-2">
                     <div className="flex items-center gap-3 flex-wrap font-medium text-[11px]">
-                      <span className="font-bold text-emerald-900 flex items-center gap-1">
-                        <Check className="w-3.5 h-3.5 text-emerald-600" />
+                      <span className="font-bold text-emerald-900 dark:text-emerald-200 flex items-center gap-1">
+                        <Check className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
                         {currentCustomer.name}
                       </span>
                       {currentCustomer.phone && (
-                        <span className="font-mono text-slate-600">تلفن: {toPersianDigits(currentCustomer.phone)}</span>
+                        <span className="font-mono text-slate-600 dark:text-slate-300">تلفن: {toPersianDigits(currentCustomer.phone)}</span>
                       )}
                     </div>
                     <button
@@ -685,7 +685,7 @@ export const CustomerExportModal: React.FC<CustomerExportModalProps> = ({
                         setSelectedCustomerId('all');
                         setCustomerSearch('');
                       }}
-                      className="text-[10px] font-bold text-indigo-700 hover:text-indigo-900 underline cursor-pointer"
+                      className="text-[10px] font-bold text-indigo-700 dark:text-indigo-300 hover:text-indigo-900 dark:hover:text-indigo-200 underline cursor-pointer"
                     >
                       نمایش کلیه اسناد
                     </button>
@@ -695,12 +695,12 @@ export const CustomerExportModal: React.FC<CustomerExportModalProps> = ({
 
               {/* PDF Document Mode Switch (5 cols) */}
               <div className="lg:col-span-5 space-y-2">
-                <label className="text-xs font-black text-slate-800 flex items-center gap-1.5">
-                  <ShieldCheck className="w-4 h-4 text-indigo-600" />
+                <label className="text-xs font-black text-slate-800 dark:text-slate-100 flex items-center gap-1.5">
+                  <ShieldCheck className="w-4 h-4 text-indigo-600 dark:text-indigo-400" />
                   <span>نوع سند خروجی (PDF / چاپ):</span>
                 </label>
 
-                <div className="grid grid-cols-2 gap-1.5 bg-slate-100 p-1 rounded-xl border border-slate-200">
+                <div className="grid grid-cols-2 gap-1.5 bg-slate-100 dark:bg-slate-800 p-1 rounded-xl border border-slate-200 dark:border-slate-700/80">
                   <button
                     id="report-type-exit-slips-btn"
                     type="button"
@@ -708,7 +708,7 @@ export const CustomerExportModal: React.FC<CustomerExportModalProps> = ({
                     className={`flex items-center justify-center gap-1.5 h-8 px-2.5 rounded-lg text-xs font-extrabold transition-all cursor-pointer ${
                       reportType === 'exit_slips'
                         ? 'bg-amber-600 text-white shadow-xs'
-                        : 'text-slate-600 hover:bg-slate-200/70'
+                        : 'text-slate-600 dark:text-slate-300 hover:bg-slate-200/70'
                     }`}
                     title="حواله خروج انبار (فاقد ستون قیمت)"
                   >
@@ -723,7 +723,7 @@ export const CustomerExportModal: React.FC<CustomerExportModalProps> = ({
                     className={`flex items-center justify-center gap-1.5 h-8 px-2.5 rounded-lg text-xs font-extrabold transition-all cursor-pointer ${
                       reportType === 'invoices'
                         ? 'bg-indigo-700 text-white shadow-xs'
-                        : 'text-slate-600 hover:bg-slate-200/70'
+                        : 'text-slate-600 dark:text-slate-300 hover:bg-slate-200/70'
                     }`}
                     title="فاکتورهای فروش (با ستون قیمت و مبالغ مالی)"
                   >
@@ -736,10 +736,10 @@ export const CustomerExportModal: React.FC<CustomerExportModalProps> = ({
           </div>
 
           {/* PANEL 2: FILTERS */}
-          <div className="bg-white rounded-2xl p-4 border border-slate-200/90 shadow-2xs space-y-3">
-            <div className="flex items-center justify-between flex-wrap gap-2 pb-2 border-b border-slate-100">
-              <div className="flex items-center gap-1.5 text-xs font-black text-slate-800">
-                <Filter className="w-3.5 h-3.5 text-indigo-600" />
+          <div className="bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-200/90 dark:border-slate-700/80 shadow-2xs space-y-3">
+            <div className="flex items-center justify-between flex-wrap gap-2 pb-2 border-b border-slate-100 dark:border-slate-800">
+              <div className="flex items-center gap-1.5 text-xs font-black text-slate-800 dark:text-slate-100">
+                <Filter className="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400" />
                 <span>فیلترهای سفارشی</span>
               </div>
 
@@ -755,7 +755,7 @@ export const CustomerExportModal: React.FC<CustomerExportModalProps> = ({
                     setItemTypeFilter('all');
                     setSelectedItemFilter('all');
                   }}
-                  className="text-[11px] font-extrabold text-rose-600 hover:text-rose-800 hover:underline cursor-pointer"
+                  className="text-[11px] font-extrabold text-rose-600 dark:text-rose-400 hover:text-rose-800 dark:hover:text-rose-200 hover:underline cursor-pointer"
                 >
                   ✕ پاک کردن فیلترها
                 </button>
@@ -765,7 +765,7 @@ export const CustomerExportModal: React.FC<CustomerExportModalProps> = ({
             <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 text-xs">
               {/* Search input */}
               <div className="col-span-2 sm:col-span-1 lg:col-span-1">
-                <label className="text-[11px] font-bold text-slate-600 block mb-1">جستجو:</label>
+                <label className="text-[11px] font-bold text-slate-600 dark:text-slate-300 block mb-1">جستجو:</label>
                 <div className="relative">
                   <input
                     id="export-search-input"
@@ -773,14 +773,14 @@ export const CustomerExportModal: React.FC<CustomerExportModalProps> = ({
                     value={itemSearch}
                     onChange={(e) => setItemSearch(e.target.value)}
                     placeholder="نام کالا، کد، شماره..."
-                    className="w-full h-9 pr-8 pl-7 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-900 focus:bg-white focus:outline-none focus:ring-1 focus:ring-indigo-500"
+                    className="w-full h-9 pr-8 pl-7 bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700/80 rounded-xl text-xs text-slate-900 dark:text-slate-100 focus:bg-white dark:focus:bg-slate-900 focus:outline-none focus:ring-1 focus:ring-indigo-500"
                   />
                   <Search className="w-3.5 h-3.5 text-slate-400 absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none" />
                   {itemSearch && (
                     <button
                       type="button"
                       onClick={() => setItemSearch('')}
-                      className="absolute left-2 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 p-0.5 cursor-pointer"
+                      className="absolute left-2 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 p-0.5 cursor-pointer"
                     >
                       <X className="w-3.5 h-3.5" />
                     </button>
@@ -790,40 +790,40 @@ export const CustomerExportModal: React.FC<CustomerExportModalProps> = ({
 
               {/* Date From */}
               <div>
-                <label className="text-[11px] font-bold text-slate-600 block mb-1">از تاریخ:</label>
+                <label className="text-[11px] font-bold text-slate-600 dark:text-slate-300 block mb-1">از تاریخ:</label>
                 <input
                   id="filter-date-from"
                   type="text"
                   value={dateFrom}
                   onChange={(e) => setDateFrom(e.target.value)}
                   placeholder="۱۴۰۳/۰۱/۰۱"
-                  className="w-full h-9 px-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-mono text-slate-900 focus:bg-white focus:outline-none focus:ring-1 focus:ring-indigo-500 text-center"
+                  className="w-full h-9 px-2.5 bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700/80 rounded-xl text-xs font-mono text-slate-900 dark:text-slate-100 focus:bg-white dark:focus:bg-slate-900 focus:outline-none focus:ring-1 focus:ring-indigo-500 text-center"
                 />
               </div>
 
               {/* Date To */}
               <div>
-                <label className="text-[11px] font-bold text-slate-600 block mb-1">تا تاریخ:</label>
+                <label className="text-[11px] font-bold text-slate-600 dark:text-slate-300 block mb-1">تا تاریخ:</label>
                 <input
                   id="filter-date-to"
                   type="text"
                   value={dateTo}
                   onChange={(e) => setDateTo(e.target.value)}
                   placeholder="۱۴۰۳/۱۲/۲۹"
-                  className="w-full h-9 px-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-mono text-slate-900 focus:bg-white focus:outline-none focus:ring-1 focus:ring-indigo-500 text-center"
+                  className="w-full h-9 px-2.5 bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700/80 rounded-xl text-xs font-mono text-slate-900 dark:text-slate-100 focus:bg-white dark:focus:bg-slate-900 focus:outline-none focus:ring-1 focus:ring-indigo-500 text-center"
                 />
               </div>
 
               {/* Item Type (همه / کالا / خدمات) */}
               <div>
-                <label className="text-[11px] font-bold text-slate-600 block mb-1">نوع قلم:</label>
+                <label className="text-[11px] font-bold text-slate-600 dark:text-slate-300 block mb-1">نوع قلم:</label>
                 <select
                   value={itemTypeFilter}
                   onChange={(e) => {
                     setItemTypeFilter(e.target.value as any);
                     setSelectedItemFilter('all');
                   }}
-                  className="w-full h-9 px-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-bold text-slate-800 focus:bg-white focus:outline-none focus:ring-1 focus:ring-indigo-500 cursor-pointer"
+                  className="w-full h-9 px-2 bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700/80 rounded-xl text-xs font-bold text-slate-800 dark:text-slate-100 focus:bg-white dark:focus:bg-slate-900 focus:outline-none focus:ring-1 focus:ring-indigo-500 cursor-pointer"
                 >
                   <option value="all">همه اقلام</option>
                   <option value="products">فقط کالا</option>
@@ -833,12 +833,12 @@ export const CustomerExportModal: React.FC<CustomerExportModalProps> = ({
 
               {/* Specific Item Select */}
               <div>
-                <label className="text-[11px] font-bold text-slate-600 block mb-1">کالا / خدمت خاص:</label>
+                <label className="text-[11px] font-bold text-slate-600 dark:text-slate-300 block mb-1">کالا / خدمت خاص:</label>
                 <select
                   id="product-service-filter-select"
                   value={selectedItemFilter}
                   onChange={(e) => setSelectedItemFilter(e.target.value)}
-                  className="w-full h-9 px-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-bold text-slate-800 focus:bg-white focus:outline-none focus:ring-1 focus:ring-indigo-500 cursor-pointer truncate"
+                  className="w-full h-9 px-2 bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700/80 rounded-xl text-xs font-bold text-slate-800 dark:text-slate-100 focus:bg-white dark:focus:bg-slate-900 focus:outline-none focus:ring-1 focus:ring-indigo-500 cursor-pointer truncate"
                 >
                   <option value="all">همه موارد</option>
                   {itemTypeFilter !== 'services' && physicalProductsList.length > 0 && (
@@ -866,32 +866,32 @@ export const CustomerExportModal: React.FC<CustomerExportModalProps> = ({
 
           {/* STATS RIBBON */}
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-xs font-medium">
-            <div className="p-3 bg-white border border-slate-200/90 rounded-xl flex items-center justify-between shadow-2xs">
-              <span className="text-[11px] text-slate-500 font-bold">تعداد کل اسناد:</span>
-              <span className="font-mono font-black text-slate-900 text-sm">
+            <div className="p-3 bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-700/80 rounded-xl flex items-center justify-between shadow-2xs">
+              <span className="text-[11px] text-slate-500 dark:text-slate-400 font-bold">تعداد کل اسناد:</span>
+              <span className="font-mono font-black text-slate-900 dark:text-slate-100 text-sm">
                 {toPersianDigits(stats.totalInvoices)} <span className="text-[10px] text-slate-400 font-normal">سند</span>
               </span>
             </div>
 
-            <div className="p-3 bg-blue-50/60 border border-blue-200/70 rounded-xl flex items-center justify-between shadow-2xs">
-              <span className="text-[11px] text-blue-800 font-bold">اقلام فیزیکی:</span>
-              <span className="font-mono font-black text-blue-950 text-sm">
-                {toPersianDigits(stats.totalPhysicalQty)} <span className="text-[10px] text-blue-600 font-normal">واحد</span>
+            <div className="p-3 bg-blue-50/60 dark:bg-blue-950/40 border border-blue-200/70 dark:border-blue-800/60 rounded-xl flex items-center justify-between shadow-2xs">
+              <span className="text-[11px] text-blue-800 dark:text-blue-300 font-bold">اقلام فیزیکی:</span>
+              <span className="font-mono font-black text-blue-950 dark:text-blue-200 text-sm">
+                {toPersianDigits(stats.totalPhysicalQty)} <span className="text-[10px] text-blue-600 dark:text-blue-400 font-normal">واحد</span>
               </span>
             </div>
 
-            <div className="p-3 bg-amber-50/60 border border-amber-200/70 rounded-xl flex items-center justify-between shadow-2xs">
-              <span className="text-[11px] text-amber-800 font-bold">وضعیت تحویل:</span>
-              <span className="font-mono font-black text-amber-950 text-xs">
+            <div className="p-3 bg-amber-50/60 dark:bg-amber-950/40 border border-amber-200/70 dark:border-amber-800/60 rounded-xl flex items-center justify-between shadow-2xs">
+              <span className="text-[11px] text-amber-800 dark:text-amber-300 font-bold">وضعیت تحویل:</span>
+              <span className="font-mono font-black text-amber-950 dark:text-amber-200 text-xs">
                 {toPersianDigits(stats.deliveredSlips)} تحویل / {toPersianDigits(stats.pendingSlips)} معوق
               </span>
             </div>
 
-            <div className="p-3 bg-emerald-50/60 border border-emerald-200/70 rounded-xl flex items-center justify-between shadow-2xs">
-              <span className="text-[11px] text-emerald-800 font-bold">
+            <div className="p-3 bg-emerald-50/60 dark:bg-emerald-950/40 border border-emerald-200/70 dark:border-emerald-800/60 rounded-xl flex items-center justify-between shadow-2xs">
+              <span className="text-[11px] text-emerald-800 dark:text-emerald-300 font-bold">
                 {reportType === 'exit_slips' ? 'بار مالی:' : 'جمع مالی فاکتورها:'}
               </span>
-              <span className="font-mono font-black text-emerald-950 text-xs">
+              <span className="font-mono font-black text-emerald-950 dark:text-emerald-200 text-xs">
                 {reportType === 'exit_slips' 
                   ? 'گردش کالا (بدون قیمت)' 
                   : toPersianDigits(formatPrice(stats.totalFinal, settings.currency))}
@@ -900,10 +900,10 @@ export const CustomerExportModal: React.FC<CustomerExportModalProps> = ({
           </div>
 
           {/* LIVE PREVIEW SECTION */}
-          <div className="bg-white rounded-2xl border border-slate-200/90 shadow-2xs overflow-hidden">
-            <div className="p-3 border-b border-slate-200 bg-slate-50/80 flex items-center justify-between flex-wrap gap-2">
+          <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/90 dark:border-slate-700/80 shadow-2xs overflow-hidden">
+            <div className="p-3 border-b border-slate-200 dark:border-slate-700/80 bg-slate-50/80 dark:bg-slate-800/70 flex items-center justify-between flex-wrap gap-2">
               {/* Preview Tabs */}
-              <div className="flex items-center gap-1 bg-slate-200/70 p-1 rounded-xl">
+              <div className="flex items-center gap-1 bg-slate-200/70 dark:bg-slate-700/70 p-1 rounded-xl">
                 <button
                   id="preview-tab-items"
                   type="button"
@@ -911,7 +911,7 @@ export const CustomerExportModal: React.FC<CustomerExportModalProps> = ({
                   className={`px-3 py-1.5 rounded-lg text-xs font-black transition-all cursor-pointer flex items-center gap-1.5 ${
                     activePreviewTab === 'items'
                       ? (reportType === 'exit_slips' ? 'bg-amber-600 text-white shadow-xs' : 'bg-indigo-700 text-white shadow-xs')
-                      : 'text-slate-600 hover:bg-slate-100'
+                      : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'
                   }`}
                 >
                   <Layers className="w-3.5 h-3.5" />
@@ -930,7 +930,7 @@ export const CustomerExportModal: React.FC<CustomerExportModalProps> = ({
                   className={`px-3 py-1.5 rounded-lg text-xs font-black transition-all cursor-pointer flex items-center gap-1.5 ${
                     activePreviewTab === 'invoices'
                       ? 'bg-indigo-700 text-white shadow-xs'
-                      : 'text-slate-600 hover:bg-slate-100'
+                      : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'
                   }`}
                 >
                   <FileText className="w-3.5 h-3.5" />
@@ -947,7 +947,7 @@ export const CustomerExportModal: React.FC<CustomerExportModalProps> = ({
                   className={`px-3 py-1.5 rounded-lg text-xs font-black transition-all cursor-pointer flex items-center gap-1.5 ${
                     activePreviewTab === 'slips'
                       ? 'bg-amber-600 text-white shadow-xs'
-                      : 'text-slate-600 hover:bg-slate-100'
+                      : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'
                   }`}
                 >
                   <Truck className="w-3.5 h-3.5" />
@@ -957,13 +957,13 @@ export const CustomerExportModal: React.FC<CustomerExportModalProps> = ({
 
               {/* PDF Orientation Selector */}
               <div className="flex items-center gap-2 text-xs">
-                <span className="text-[11px] text-slate-500 font-bold">جهت کاغذ PDF:</span>
-                <div className="inline-flex bg-slate-200/80 p-0.5 rounded-lg">
+                <span className="text-[11px] text-slate-500 dark:text-slate-400 font-bold">جهت کاغذ PDF:</span>
+                <div className="inline-flex bg-slate-200/80 dark:bg-slate-700/80 p-0.5 rounded-lg">
                   <button
                     type="button"
                     onClick={() => setPdfOrientation('landscape')}
                     className={`px-2.5 py-1 rounded-md text-[11px] font-extrabold transition-all cursor-pointer ${
-                      pdfOrientation === 'landscape' ? 'bg-white text-slate-900 shadow-2xs' : 'text-slate-500'
+                      pdfOrientation === 'landscape' ? 'bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 shadow-2xs' : 'text-slate-500 dark:text-slate-400'
                     }`}
                   >
                     افقی
@@ -972,7 +972,7 @@ export const CustomerExportModal: React.FC<CustomerExportModalProps> = ({
                     type="button"
                     onClick={() => setPdfOrientation('portrait')}
                     className={`px-2.5 py-1 rounded-md text-[11px] font-extrabold transition-all cursor-pointer ${
-                      pdfOrientation === 'portrait' ? 'bg-white text-slate-900 shadow-2xs' : 'text-slate-500'
+                      pdfOrientation === 'portrait' ? 'bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 shadow-2xs' : 'text-slate-500 dark:text-slate-400'
                     }`}
                   >
                     عمودی
@@ -983,15 +983,15 @@ export const CustomerExportModal: React.FC<CustomerExportModalProps> = ({
 
             {/* Tab 1: Detailed Items Table Preview */}
             {activePreviewTab === 'items' && (
-              <div className="overflow-x-auto max-h-60 divide-y divide-slate-200">
+              <div className="overflow-x-auto max-h-60 divide-y divide-slate-200 dark:divide-slate-700/80">
                 <table className="w-full text-right text-xs">
-                  <thead className="bg-slate-100/90 text-slate-700 font-bold sticky top-0 z-10 border-b border-slate-200">
+                  <thead className="bg-slate-100/90 dark:bg-slate-800/90 text-slate-700 dark:text-slate-200 font-bold sticky top-0 z-10 border-b border-slate-200 dark:border-slate-700/80">
                     <tr>
                       <th className="p-2.5 w-10 text-center">#</th>
                       <th className="p-2.5 w-24">تاریخ</th>
                       {reportType === 'exit_slips' ? (
                         <>
-                          <th className="p-2.5 w-24 text-amber-900 font-bold">شماره حواله</th>
+                          <th className="p-2.5 w-24 text-amber-900 dark:text-amber-200 font-bold">شماره حواله</th>
                           <th className="p-2.5 w-24">شماره فاکتور</th>
                           <th className="p-2.5 w-36">تحویل‌گیرنده / طرف حساب</th>
                           <th className="p-2.5">عنوان کالا</th>
@@ -1001,7 +1001,7 @@ export const CustomerExportModal: React.FC<CustomerExportModalProps> = ({
                         </>
                       ) : (
                         <>
-                          <th className="p-2.5 w-24 font-bold text-indigo-900">شماره فاکتور</th>
+                          <th className="p-2.5 w-24 font-bold text-indigo-900 dark:text-indigo-200">شماره فاکتور</th>
                           <th className="p-2.5 w-24">شماره حواله</th>
                           <th className="p-2.5 w-36">خریدار / طرف حساب</th>
                           <th className="p-2.5">عنوان کالا / خدمت</th>
@@ -1013,7 +1013,7 @@ export const CustomerExportModal: React.FC<CustomerExportModalProps> = ({
                       )}
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-slate-100 bg-white">
+                  <tbody className="divide-y divide-slate-100 dark:divide-slate-800 bg-white dark:bg-slate-900">
                     {detailedReportItems.length === 0 ? (
                       <tr>
                         <td colSpan={reportType === 'exit_slips' ? 9 : 10} className="p-8 text-center text-slate-400">
@@ -1022,35 +1022,35 @@ export const CustomerExportModal: React.FC<CustomerExportModalProps> = ({
                       </tr>
                     ) : (
                       detailedReportItems.map((item, idx) => (
-                        <tr key={item.id} className="hover:bg-slate-50 transition-colors">
+                        <tr key={item.id} className="hover:bg-slate-50 dark:hover:bg-slate-800/70 transition-colors">
                           <td className="p-2 text-center text-slate-400 font-mono text-[11px]">{toPersianDigits(idx + 1)}</td>
-                          <td className="p-2 font-mono text-slate-600 text-[11px]">{toPersianDigits(item.date)}</td>
+                          <td className="p-2 font-mono text-slate-600 dark:text-slate-300 text-[11px]">{toPersianDigits(item.date)}</td>
 
                           {reportType === 'exit_slips' ? (
                             <>
-                              <td className="p-2 font-mono text-amber-700 font-extrabold">{toPersianDigits(item.slipNumber)}</td>
-                              <td className="p-2 font-mono text-slate-600">{toPersianDigits(item.invoiceNumber)}</td>
-                              <td className="p-2 font-bold text-slate-800 truncate max-w-[130px]">{item.customerName}</td>
+                              <td className="p-2 font-mono text-amber-700 dark:text-amber-300 font-extrabold">{toPersianDigits(item.slipNumber)}</td>
+                              <td className="p-2 font-mono text-slate-600 dark:text-slate-300">{toPersianDigits(item.invoiceNumber)}</td>
+                              <td className="p-2 font-bold text-slate-800 dark:text-slate-100 truncate max-w-[130px]">{item.customerName}</td>
                               <td className="p-2">
-                                <span className="font-extrabold text-slate-900">{item.productName}</span>
+                                <span className="font-extrabold text-slate-900 dark:text-slate-100">{item.productName}</span>
                                 {item.variantName && (
-                                  <span className="text-[10px] text-amber-700 bg-amber-50 px-1 py-0.2 rounded mr-1">
+                                  <span className="text-[10px] text-amber-700 dark:text-amber-300 bg-amber-50 dark:bg-amber-950/50 px-1 py-0.2 rounded mr-1">
                                     {item.variantName}
                                   </span>
                                 )}
                               </td>
-                              <td className="p-2 text-center font-black text-slate-900">
+                              <td className="p-2 text-center font-black text-slate-900 dark:text-slate-100">
                                 {toPersianDigits(item.quantity)}{' '}
                                 <span className="text-[10px] text-slate-400 font-normal">{item.unit}</span>
                               </td>
                               <td className="p-2 text-center">
                                 <span className={`inline-block px-1.5 py-0.2 rounded text-[10px] font-bold ${
-                                  item.isDelivered ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'
+                                  item.isDelivered ? 'bg-emerald-100 dark:bg-emerald-950/70 text-emerald-800 dark:text-emerald-300' : 'bg-amber-100 dark:bg-amber-950/70 text-amber-800 dark:text-amber-300'
                                 }`}>
                                   {item.isDelivered ? 'تحویل شد' : 'در انتظار'}
                                 </span>
                               </td>
-                              <td className="p-2 text-center text-[11px] text-slate-600 truncate max-w-[120px]">
+                              <td className="p-2 text-center text-[11px] text-slate-600 dark:text-slate-300 truncate max-w-[120px]">
                                 {item.receiverName || item.vehicleInfo ? (
                                   <span>{item.receiverName || ''}{item.vehicleInfo ? ` (${item.vehicleInfo})` : ''}</span>
                                 ) : (
@@ -1060,34 +1060,34 @@ export const CustomerExportModal: React.FC<CustomerExportModalProps> = ({
                             </>
                           ) : (
                             <>
-                              <td className="p-2 font-mono font-black text-slate-900">{toPersianDigits(item.invoiceNumber)}</td>
-                              <td className="p-2 font-mono text-indigo-700 font-bold">{toPersianDigits(item.slipNumber)}</td>
-                              <td className="p-2 font-bold text-slate-800 truncate max-w-[130px]">{item.customerName}</td>
+                              <td className="p-2 font-mono font-black text-slate-900 dark:text-slate-100">{toPersianDigits(item.invoiceNumber)}</td>
+                              <td className="p-2 font-mono text-indigo-700 dark:text-indigo-300 font-bold">{toPersianDigits(item.slipNumber)}</td>
+                              <td className="p-2 font-bold text-slate-800 dark:text-slate-100 truncate max-w-[130px]">{item.customerName}</td>
                               <td className="p-2">
-                                <span className="font-extrabold text-slate-900">{item.productName}</span>
+                                <span className="font-extrabold text-slate-900 dark:text-slate-100">{item.productName}</span>
                                 {item.variantName && (
-                                  <span className="text-[10px] text-indigo-600 bg-indigo-50 px-1 py-0.2 rounded mr-1">
+                                  <span className="text-[10px] text-indigo-600 dark:text-indigo-400 bg-indigo-50 dark:bg-indigo-950/50 px-1 py-0.2 rounded mr-1">
                                     {item.variantName}
                                   </span>
                                 )}
                               </td>
-                              <td className="p-2 text-center font-black text-slate-900">
+                              <td className="p-2 text-center font-black text-slate-900 dark:text-slate-100">
                                 {toPersianDigits(item.quantity)}{' '}
                                 <span className="text-[10px] text-slate-400 font-normal">{item.unit}</span>
                               </td>
-                              <td className="p-2 text-left font-mono text-slate-700 text-[11px]">
+                              <td className="p-2 text-left font-mono text-slate-700 dark:text-slate-200 text-[11px]">
                                 {toPersianDigits(formatPrice(item.unitPrice, ''))}
                               </td>
-                              <td className="p-2 text-left font-mono font-black text-slate-900">
+                              <td className="p-2 text-left font-mono font-black text-slate-900 dark:text-slate-100">
                                 {toPersianDigits(formatPrice(item.total, ''))}
                               </td>
                               <td className="p-2 text-center">
                                 <span className={`inline-block px-1.5 py-0.2 rounded text-[10px] font-bold ${
                                   item.paymentStatus === 'paid'
-                                    ? 'bg-emerald-100 text-emerald-800'
+                                    ? 'bg-emerald-100 dark:bg-emerald-950/70 text-emerald-800 dark:text-emerald-300'
                                     : item.paymentStatus === 'partial'
-                                    ? 'bg-amber-100 text-amber-800'
-                                    : 'bg-rose-100 text-rose-800'
+                                    ? 'bg-amber-100 dark:bg-amber-950/70 text-amber-800 dark:text-amber-300'
+                                    : 'bg-rose-100 dark:bg-rose-950/70 text-rose-800 dark:text-rose-300'
                                 }`}>
                                   {item.paymentStatus === 'paid' ? 'تسویه' : item.paymentStatus === 'partial' ? 'ناقص' : 'نسیه'}
                                 </span>
@@ -1104,7 +1104,7 @@ export const CustomerExportModal: React.FC<CustomerExportModalProps> = ({
 
             {/* Tab 2: Invoices Preview */}
             {activePreviewTab === 'invoices' && (
-              <div className="max-h-60 overflow-y-auto divide-y divide-slate-100">
+              <div className="max-h-60 overflow-y-auto divide-y divide-slate-100 dark:divide-slate-800">
                 {filteredCustomerInvoices.length === 0 ? (
                   <div className="text-center py-8 text-slate-400 text-xs">
                     هیچ فاکتوری یافت نشد.
@@ -1115,35 +1115,35 @@ export const CustomerExportModal: React.FC<CustomerExportModalProps> = ({
                     const isPartial = inv.paymentStatus === 'partial';
 
                     return (
-                      <div key={inv.id} className="p-2.5 bg-white hover:bg-slate-50 transition-colors flex items-center justify-between text-xs">
+                      <div key={inv.id} className="p-2.5 bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800/70 transition-colors flex items-center justify-between text-xs">
                         <div className="space-y-0.5">
                           <div className="flex items-center gap-2">
-                            <span className="font-extrabold text-slate-900 font-mono">
+                            <span className="font-extrabold text-slate-900 dark:text-slate-100 font-mono">
                               فاکتور: {toPersianDigits(inv.invoiceNumber)}
                             </span>
                             <span className={`px-1.5 py-0.2 rounded text-[10px] font-bold ${
-                              inv.isProforma ? 'bg-amber-100 text-amber-800' : 'bg-blue-100 text-blue-800'
+                              inv.isProforma ? 'bg-amber-100 dark:bg-amber-950/70 text-amber-800 dark:text-amber-300' : 'bg-blue-100 dark:bg-blue-950/70 text-blue-800 dark:text-blue-300'
                             }`}>
                               {inv.isProforma ? 'پیش‌فاکتور' : 'رسمی'}
                             </span>
                             <span className="text-slate-400 text-[11px] font-mono">{toPersianDigits(inv.date)}</span>
-                            <span className="text-slate-800 font-bold">{inv.customerName}</span>
+                            <span className="text-slate-800 dark:text-slate-100 font-bold">{inv.customerName}</span>
                           </div>
-                          <div className="text-[11px] text-slate-500">
+                          <div className="text-[11px] text-slate-500 dark:text-slate-400">
                             {toPersianDigits(inv.items.length)} قلم کالا ({toPersianDigits(inv.items.reduce((s, it) => s + (Number(it.quantity) || 0), 0))} واحد)
                           </div>
                         </div>
 
                         <div className="text-left space-y-0.5">
-                          <div className="font-black text-slate-900 font-mono">
+                          <div className="font-black text-slate-900 dark:text-slate-100 font-mono">
                             {toPersianDigits(formatPrice(inv.finalTotal, settings.currency))}
                           </div>
                           <span className={`inline-block px-1.5 py-0.2 rounded text-[10px] font-bold ${
                             isPaid
-                              ? 'bg-emerald-100 text-emerald-800'
+                              ? 'bg-emerald-100 dark:bg-emerald-950/70 text-emerald-800 dark:text-emerald-300'
                               : isPartial
-                              ? 'bg-amber-100 text-amber-800'
-                              : 'bg-rose-100 text-rose-800'
+                              ? 'bg-amber-100 dark:bg-amber-950/70 text-amber-800 dark:text-amber-300'
+                              : 'bg-rose-100 dark:bg-rose-950/70 text-rose-800 dark:text-rose-300'
                           }`}>
                             {isPaid ? 'تسویه کامل' : isPartial ? 'تسویه ناقص' : 'پرداخت نشده'}
                           </span>
@@ -1157,7 +1157,7 @@ export const CustomerExportModal: React.FC<CustomerExportModalProps> = ({
 
             {/* Tab 3: Exit Slips Preview */}
             {activePreviewTab === 'slips' && (
-              <div className="max-h-60 overflow-y-auto divide-y divide-slate-100">
+              <div className="max-h-60 overflow-y-auto divide-y divide-slate-100 dark:divide-slate-800">
                 {filteredCustomerInvoices.length === 0 ? (
                   <div className="text-center py-8 text-slate-400 text-xs">
                     هیچ حواله‌ای یافت نشد.
@@ -1169,19 +1169,19 @@ export const CustomerExportModal: React.FC<CustomerExportModalProps> = ({
                     const isDelivered = Boolean(slip.isDelivered);
 
                     return (
-                      <div key={inv.id} className="p-2.5 bg-white hover:bg-slate-50 transition-colors flex items-center justify-between text-xs">
+                      <div key={inv.id} className="p-2.5 bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800/70 transition-colors flex items-center justify-between text-xs">
                         <div className="space-y-0.5">
                           <div className="flex items-center gap-2">
-                            <span className="font-extrabold text-slate-900 font-mono">
+                            <span className="font-extrabold text-slate-900 dark:text-slate-100 font-mono">
                               حواله خروج: {toPersianDigits(slipNum)}
                             </span>
                             <span className="text-[11px] text-slate-400 font-mono">
                               (فاکتور {toPersianDigits(inv.invoiceNumber)})
                             </span>
                             <span className="text-slate-400 text-[11px] font-mono">{toPersianDigits(inv.date)}</span>
-                            <span className="text-slate-800 font-bold">{inv.customerName}</span>
+                            <span className="text-slate-800 dark:text-slate-100 font-bold">{inv.customerName}</span>
                           </div>
-                          <div className="text-[11px] text-slate-600 flex flex-wrap gap-x-3">
+                          <div className="text-[11px] text-slate-600 dark:text-slate-300 flex flex-wrap gap-x-3">
                             <span>کالاها: {toPersianDigits(inv.items.length)} ردیف</span>
                             {slip.receiverName && <span>تحویل‌گیرنده: {slip.receiverName}</span>}
                             {slip.vehicleInfo && <span>خودرو: {slip.vehicleInfo}</span>}
@@ -1191,8 +1191,8 @@ export const CustomerExportModal: React.FC<CustomerExportModalProps> = ({
                         <div className="text-left">
                           <span className={`inline-flex items-center gap-1 px-2 py-0.5 rounded text-[10px] font-bold ${
                             isDelivered
-                              ? 'bg-emerald-100 text-emerald-800 border border-emerald-200'
-                              : 'bg-amber-100 text-amber-800 border border-amber-200'
+                              ? 'bg-emerald-100 dark:bg-emerald-950/70 text-emerald-800 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800/70'
+                              : 'bg-amber-100 dark:bg-amber-950/70 text-amber-800 dark:text-amber-300 border border-amber-200 dark:border-amber-800/70'
                           }`}>
                             {isDelivered ? 'تحویل شد' : 'در انتظار تحویل'}
                           </span>
@@ -1207,13 +1207,13 @@ export const CustomerExportModal: React.FC<CustomerExportModalProps> = ({
         </div>
 
         {/* Modal Footer */}
-        <div className="p-3 sm:p-4 border-t border-slate-200 bg-slate-50/80 sm:bg-white flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 shrink-0">
-          <div className="text-xs text-slate-600 flex items-center justify-between sm:justify-start gap-2 px-1 sm:px-0">
+        <div className="p-3 sm:p-4 border-t border-slate-200 dark:border-slate-700/80 bg-slate-50/80 dark:bg-slate-800/70 sm:bg-white flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 shrink-0">
+          <div className="text-xs text-slate-600 dark:text-slate-300 flex items-center justify-between sm:justify-start gap-2 px-1 sm:px-0">
             <span>
               {isAllCustomers ? (
-                <>مجموع: <strong className="text-slate-900">{toPersianDigits(filteredCustomerInvoices.length)} سند</strong> ({toPersianDigits(detailedReportItems.length)} قلم کالا)</>
+                <>مجموع: <strong className="text-slate-900 dark:text-slate-100">{toPersianDigits(filteredCustomerInvoices.length)} سند</strong> ({toPersianDigits(detailedReportItems.length)} قلم کالا)</>
               ) : currentCustomer ? (
-                <>طرف حساب: <strong className="text-slate-900">{currentCustomer.name}</strong> ({toPersianDigits(filteredCustomerInvoices.length)} سند)</>
+                <>طرف حساب: <strong className="text-slate-900 dark:text-slate-100">{currentCustomer.name}</strong> ({toPersianDigits(filteredCustomerInvoices.length)} سند)</>
               ) : null}
             </span>
           </div>
@@ -1260,10 +1260,10 @@ export const CustomerExportModal: React.FC<CustomerExportModalProps> = ({
                 type="button"
                 onClick={handlePrint}
                 disabled={detailedReportItems.length === 0}
-                className="w-full sm:w-auto px-3 sm:px-3.5 py-2.5 sm:py-2 text-xs font-bold text-slate-800 bg-white hover:bg-slate-100 active:bg-slate-200 border border-slate-300 rounded-xl transition-all flex items-center justify-center gap-1.5 cursor-pointer disabled:opacity-50 shadow-2xs"
+                className="w-full sm:w-auto px-3 sm:px-3.5 py-2.5 sm:py-2 text-xs font-bold text-slate-800 dark:text-slate-100 bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 active:bg-slate-200 border border-slate-300 dark:border-slate-600 rounded-xl transition-all flex items-center justify-center gap-1.5 cursor-pointer disabled:opacity-50 shadow-2xs"
                 title="پیش‌نمایش و چاپ مستقیم بر روی کاغذ A4"
               >
-                <Printer className="w-4 h-4 text-slate-600 shrink-0" />
+                <Printer className="w-4 h-4 text-slate-600 dark:text-slate-300 shrink-0" />
                 <span className="truncate">چاپ مستقیم</span>
               </button>
 
@@ -1272,7 +1272,7 @@ export const CustomerExportModal: React.FC<CustomerExportModalProps> = ({
                 id="cancel-customer-export-btn"
                 type="button"
                 onClick={onClose}
-                className="w-full sm:w-auto px-4 py-2.5 sm:py-2 text-xs font-bold text-slate-700 bg-slate-100 hover:bg-slate-200 active:bg-slate-300 border border-slate-300 rounded-xl transition-colors cursor-pointer text-center"
+                className="w-full sm:w-auto px-4 py-2.5 sm:py-2 text-xs font-bold text-slate-700 dark:text-slate-200 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 active:bg-slate-300 border border-slate-300 dark:border-slate-600 rounded-xl transition-colors cursor-pointer text-center"
               >
                 بستن
               </button>

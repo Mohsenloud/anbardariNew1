@@ -207,7 +207,7 @@ export const TelegramSendPdfModal: React.FC<TelegramSendPdfModalProps> = ({
 
   return (
     <div className="fixed inset-0 z-60 flex items-center justify-center p-3 sm:p-4 bg-slate-900/60 backdrop-blur-xs font-['Vazirmatn']">
-      <div className="bg-white w-full max-w-lg rounded-2xl shadow-2xl overflow-hidden border border-slate-200 animate-scaleUp flex flex-col max-h-[92vh]">
+      <div className="bg-white dark:bg-slate-900 w-full max-w-lg rounded-2xl shadow-2xl overflow-hidden border border-slate-200 dark:border-slate-700/80 animate-scaleUp flex flex-col max-h-[92vh]">
         {/* Header */}
         <div className="bg-[#229ED9] text-white px-5 py-4 flex items-center justify-between shrink-0">
           <div className="flex items-center gap-3">
@@ -237,20 +237,20 @@ export const TelegramSendPdfModal: React.FC<TelegramSendPdfModalProps> = ({
           
           {/* Status Message If Not Configured */}
           {!configured ? (
-            <div className="p-4 bg-amber-50 border border-amber-200 rounded-xl space-y-3">
+            <div className="p-4 bg-amber-50 dark:bg-amber-950/50 border border-amber-200 dark:border-amber-800/70 rounded-xl space-y-3">
               <div className="flex items-start gap-2.5">
-                <AlertCircle className="w-5 h-5 text-amber-600 shrink-0 mt-0.5" />
+                <AlertCircle className="w-5 h-5 text-amber-600 dark:text-amber-400 shrink-0 mt-0.5" />
                 <div className="space-y-1">
-                  <h4 className="font-bold text-amber-900 text-xs sm:text-sm">
+                  <h4 className="font-bold text-amber-900 dark:text-amber-200 text-xs sm:text-sm">
                     ربات تلگرام هنوز پیکربندی نشده است
                   </h4>
-                  <p className="text-xs text-amber-800 leading-relaxed">
+                  <p className="text-xs text-amber-800 dark:text-amber-300 leading-relaxed">
                     جهت ارسال خودکار و مستقیم فایل‌های PDF به تلگرام، باید توکن ربات و شناسه چت را در پنل مدیریت ثبت فرمایید.
                   </p>
                 </div>
               </div>
 
-              <div className="pt-2 border-t border-amber-200 flex flex-wrap gap-2">
+              <div className="pt-2 border-t border-amber-200 dark:border-amber-800/70 flex flex-wrap gap-2">
                 {onNavigateToAdmin && (
                   <button
                     type="button"
@@ -276,7 +276,7 @@ export const TelegramSendPdfModal: React.FC<TelegramSendPdfModalProps> = ({
                     a.click();
                     onClose();
                   }}
-                  className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-white hover:bg-amber-100 text-amber-900 border border-amber-300 font-bold transition-all cursor-pointer text-xs"
+                  className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-white dark:bg-slate-900 hover:bg-amber-100 dark:hover:bg-amber-900/60 text-amber-900 dark:text-amber-200 border border-amber-300 dark:border-amber-700/80 font-bold transition-all cursor-pointer text-xs"
                 >
                   <ExternalLink className="w-3.5 h-3.5" />
                   <span>اشتراک‌گذاری معمولی متن در تلگرام</span>
@@ -286,19 +286,19 @@ export const TelegramSendPdfModal: React.FC<TelegramSendPdfModalProps> = ({
           ) : (
             <>
               {/* Bot Active Banner */}
-              <div className="p-2.5 bg-emerald-50 border border-emerald-200 rounded-xl flex items-center justify-between text-xs text-emerald-800">
+              <div className="p-2.5 bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200 dark:border-emerald-800/70 rounded-xl flex items-center justify-between text-xs text-emerald-800 dark:text-emerald-300">
                 <div className="flex items-center gap-2">
-                  <Bot className="w-4 h-4 text-emerald-600" />
+                  <Bot className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
                   <span>ربات تلگرام متصل و آماده ارسال فایل است.</span>
                 </div>
-                <span className="text-[10px] font-bold bg-emerald-200/70 text-emerald-900 px-2 py-0.5 rounded-md">
+                <span className="text-[10px] font-bold bg-emerald-200/70 text-emerald-900 dark:text-emerald-200 px-2 py-0.5 rounded-md">
                   سرویس فعال
                 </span>
               </div>
 
               {/* Target Destination Choice */}
               <div className="space-y-2">
-                <label className="font-bold text-slate-700 flex items-center gap-1 text-xs">
+                <label className="font-bold text-slate-700 dark:text-slate-200 flex items-center gap-1 text-xs">
                   <span>مقصد ارسال فایل:</span>
                 </label>
 
@@ -307,8 +307,8 @@ export const TelegramSendPdfModal: React.FC<TelegramSendPdfModalProps> = ({
                   <label
                     className={`p-2.5 rounded-xl border flex items-center justify-between gap-2 cursor-pointer transition-all ${
                       destType === 'default'
-                        ? 'border-[#229ED9] bg-blue-50/60 shadow-2xs'
-                        : 'border-slate-200 hover:bg-slate-50'
+                        ? 'border-[#229ED9] bg-blue-50/60 dark:bg-blue-950/40 shadow-2xs'
+                        : 'border-slate-200 dark:border-slate-700/80 hover:bg-slate-50 dark:hover:bg-slate-800/70'
                     }`}
                   >
                     <div className="flex items-center gap-2.5">
@@ -320,16 +320,16 @@ export const TelegramSendPdfModal: React.FC<TelegramSendPdfModalProps> = ({
                         className="w-4 h-4 text-[#229ED9] focus:ring-[#229ED9]"
                       />
                       <div>
-                        <div className="font-bold text-slate-800 flex items-center gap-1">
-                          <Building2 className="w-3.5 h-3.5 text-slate-500" />
+                        <div className="font-bold text-slate-800 dark:text-slate-100 flex items-center gap-1">
+                          <Building2 className="w-3.5 h-3.5 text-slate-500 dark:text-slate-400" />
                           <span>کانال یا گروه پیش‌فرض فروشگاه</span>
                         </div>
-                        <p className="text-[11px] text-slate-500 font-mono mt-0.5">
+                        <p className="text-[11px] text-slate-500 dark:text-slate-400 font-mono mt-0.5">
                           {settings?.telegramChatId || 'تنظیم نشده'}
                         </p>
                       </div>
                     </div>
-                    <span className="text-[10px] bg-slate-100 text-slate-600 px-2 py-0.5 rounded font-bold">
+                    <span className="text-[10px] bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 px-2 py-0.5 rounded font-bold">
                       پیش‌فرض سیستم
                     </span>
                   </label>
@@ -339,8 +339,8 @@ export const TelegramSendPdfModal: React.FC<TelegramSendPdfModalProps> = ({
                     <label
                       className={`p-2.5 rounded-xl border flex items-center justify-between gap-2 cursor-pointer transition-all ${
                         destType === 'customer'
-                          ? 'border-[#229ED9] bg-blue-50/60 shadow-2xs'
-                          : 'border-slate-200 hover:bg-slate-50'
+                          ? 'border-[#229ED9] bg-blue-50/60 dark:bg-blue-950/40 shadow-2xs'
+                          : 'border-slate-200 dark:border-slate-700/80 hover:bg-slate-50 dark:hover:bg-slate-800/70'
                       }`}
                     >
                       <div className="flex items-center gap-2.5">
@@ -352,16 +352,16 @@ export const TelegramSendPdfModal: React.FC<TelegramSendPdfModalProps> = ({
                           className="w-4 h-4 text-[#229ED9] focus:ring-[#229ED9]"
                         />
                         <div>
-                          <div className="font-bold text-slate-800 flex items-center gap-1">
-                            <User className="w-3.5 h-3.5 text-slate-500" />
+                          <div className="font-bold text-slate-800 dark:text-slate-100 flex items-center gap-1">
+                            <User className="w-3.5 h-3.5 text-slate-500 dark:text-slate-400" />
                             <span>چت‌آیدی اختصاصی خریدار ({customerName || 'مشتری'})</span>
                           </div>
-                          <p className="text-[11px] text-slate-500 font-mono mt-0.5">
+                          <p className="text-[11px] text-slate-500 dark:text-slate-400 font-mono mt-0.5">
                             {customerTelegramChatId}
                           </p>
                         </div>
                       </div>
-                      <span className="text-[10px] bg-blue-100 text-blue-700 px-2 py-0.5 rounded font-bold">
+                      <span className="text-[10px] bg-blue-100 dark:bg-blue-950/70 text-blue-700 dark:text-blue-300 px-2 py-0.5 rounded font-bold">
                         مشتری
                       </span>
                     </label>
@@ -371,8 +371,8 @@ export const TelegramSendPdfModal: React.FC<TelegramSendPdfModalProps> = ({
                   <label
                     className={`p-2.5 rounded-xl border flex flex-col gap-2 cursor-pointer transition-all ${
                       destType === 'custom'
-                        ? 'border-[#229ED9] bg-blue-50/60 shadow-2xs'
-                        : 'border-slate-200 hover:bg-slate-50'
+                        ? 'border-[#229ED9] bg-blue-50/60 dark:bg-blue-950/40 shadow-2xs'
+                        : 'border-slate-200 dark:border-slate-700/80 hover:bg-slate-50 dark:hover:bg-slate-800/70'
                     }`}
                   >
                     <div className="flex items-center gap-2.5">
@@ -383,7 +383,7 @@ export const TelegramSendPdfModal: React.FC<TelegramSendPdfModalProps> = ({
                         onChange={() => setDestType('custom')}
                         className="w-4 h-4 text-[#229ED9] focus:ring-[#229ED9]"
                       />
-                      <div className="font-bold text-slate-800">
+                      <div className="font-bold text-slate-800 dark:text-slate-100">
                         ارسال به شناسه یا کانال دلخواه دیگر
                       </div>
                     </div>
@@ -395,7 +395,7 @@ export const TelegramSendPdfModal: React.FC<TelegramSendPdfModalProps> = ({
                           placeholder="مثال: @MyChannel یا 123456789 یا -1001234567890"
                           value={customChatId}
                           onChange={(e) => setCustomChatId(e.target.value)}
-                          className="w-full px-3 py-1.5 bg-white border border-blue-300 rounded-lg text-xs font-mono text-left focus:outline-hidden focus:ring-1 focus:ring-blue-500"
+                          className="w-full px-3 py-1.5 bg-white dark:bg-slate-900 border border-blue-300 dark:border-blue-700/80 rounded-lg text-xs font-mono text-left focus:outline-hidden focus:ring-1 focus:ring-blue-500"
                         />
                       </div>
                     )}
@@ -405,17 +405,17 @@ export const TelegramSendPdfModal: React.FC<TelegramSendPdfModalProps> = ({
 
               {/* Send Format Switcher (Text Only vs PDF vs Both) */}
               <div className="space-y-1">
-                <label className="text-[11px] font-bold text-slate-700 block">
+                <label className="text-[11px] font-bold text-slate-700 dark:text-slate-200 block">
                   فرمت ارسال به تلگرام:
                 </label>
-                <div className="p-1 bg-slate-100 rounded-xl grid grid-cols-3 gap-1 border border-slate-200">
+                <div className="p-1 bg-slate-100 dark:bg-slate-800 rounded-xl grid grid-cols-3 gap-1 border border-slate-200 dark:border-slate-700/80">
                   <button
                     type="button"
                     onClick={() => setSendFormat('text_only')}
                     className={`py-1.5 px-2 rounded-lg text-xs font-bold transition-all flex items-center justify-center gap-1 cursor-pointer ${
                       sendFormat === 'text_only'
                         ? 'bg-emerald-600 text-white shadow-xs'
-                        : 'text-slate-600 hover:text-slate-900'
+                        : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
                     }`}
                   >
                     <Zap className="w-3.5 h-3.5" />
@@ -427,7 +427,7 @@ export const TelegramSendPdfModal: React.FC<TelegramSendPdfModalProps> = ({
                     className={`py-1.5 px-2 rounded-lg text-xs font-bold transition-all flex items-center justify-center gap-1 cursor-pointer ${
                       sendFormat === 'pdf'
                         ? 'bg-[#229ED9] text-white shadow-xs'
-                        : 'text-slate-600 hover:text-slate-900'
+                        : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
                     }`}
                   >
                     <FileText className="w-3.5 h-3.5" />
@@ -439,7 +439,7 @@ export const TelegramSendPdfModal: React.FC<TelegramSendPdfModalProps> = ({
                     className={`py-1.5 px-2 rounded-lg text-xs font-bold transition-all flex items-center justify-center gap-1 cursor-pointer ${
                       sendFormat === 'both'
                         ? 'bg-purple-600 text-white shadow-xs'
-                        : 'text-slate-600 hover:text-slate-900'
+                        : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
                     }`}
                   >
                     <Sparkles className="w-3.5 h-3.5" />
@@ -451,8 +451,8 @@ export const TelegramSendPdfModal: React.FC<TelegramSendPdfModalProps> = ({
               {/* Caption / Text Report Box */}
               <div className="space-y-1.5">
                 <div className="flex items-center justify-between">
-                  <label className="font-bold text-slate-700 flex items-center gap-1">
-                    <MessageSquare className="w-3.5 h-3.5 text-slate-500" />
+                  <label className="font-bold text-slate-700 dark:text-slate-200 flex items-center gap-1">
+                    <MessageSquare className="w-3.5 h-3.5 text-slate-500 dark:text-slate-400" />
                     <span>{sendFormat === 'text_only' ? 'متن گزارش ارسالی به تلگرام:' : 'متن کپشن پیام ارسالی:'}</span>
                   </label>
                   <span className="text-[10px] text-slate-400">
@@ -463,28 +463,28 @@ export const TelegramSendPdfModal: React.FC<TelegramSendPdfModalProps> = ({
                   rows={4}
                   value={caption}
                   onChange={(e) => setCaption(e.target.value)}
-                  className="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-800 leading-relaxed focus:bg-white focus:outline-hidden focus:ring-1 focus:ring-blue-500"
+                  className="w-full p-2.5 bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700/80 rounded-xl text-xs text-slate-800 dark:text-slate-100 leading-relaxed focus:bg-white dark:focus:bg-slate-900 focus:outline-hidden focus:ring-1 focus:ring-blue-500"
                 />
               </div>
 
               {/* Format Badge */}
               {sendFormat === 'pdf' ? (
-                <div className="p-2.5 bg-slate-100 rounded-xl border border-slate-200 flex items-center justify-between text-xs">
-                  <div className="flex items-center gap-2 text-slate-700">
-                    <FileText className="w-4 h-4 text-rose-600" />
-                    <span className="font-mono text-[11px] font-bold text-slate-800">{defaultFilename}</span>
+                <div className="p-2.5 bg-slate-100 dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700/80 flex items-center justify-between text-xs">
+                  <div className="flex items-center gap-2 text-slate-700 dark:text-slate-200">
+                    <FileText className="w-4 h-4 text-rose-600 dark:text-rose-400" />
+                    <span className="font-mono text-[11px] font-bold text-slate-800 dark:text-slate-100">{defaultFilename}</span>
                   </div>
-                  <span className="text-[10px] text-slate-500 bg-white px-2 py-0.5 rounded border border-slate-200">
+                  <span className="text-[10px] text-slate-500 dark:text-slate-400 bg-white dark:bg-slate-900 px-2 py-0.5 rounded border border-slate-200 dark:border-slate-700/80">
                     فرمت استاندارد PDF
                   </span>
                 </div>
               ) : (
-                <div className="p-2.5 bg-emerald-50 rounded-xl border border-emerald-200 flex items-center justify-between text-xs text-emerald-800">
+                <div className="p-2.5 bg-emerald-50 dark:bg-emerald-950/50 rounded-xl border border-emerald-200 dark:border-emerald-800/70 flex items-center justify-between text-xs text-emerald-800 dark:text-emerald-300">
                   <div className="flex items-center gap-2">
-                    <Zap className="w-4 h-4 text-emerald-600" />
+                    <Zap className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
                     <span className="font-bold">ارسال متن خلاصه گزارش (بدون نیاز به ساخت PDF)</span>
                   </div>
-                  <span className="text-[10px] bg-emerald-200/70 text-emerald-900 px-2 py-0.5 rounded font-bold">
+                  <span className="text-[10px] bg-emerald-200/70 text-emerald-900 dark:text-emerald-200 px-2 py-0.5 rounded font-bold">
                     فوق‌سریع
                   </span>
                 </div>
@@ -492,15 +492,15 @@ export const TelegramSendPdfModal: React.FC<TelegramSendPdfModalProps> = ({
 
               {/* Status Alert */}
               {status.type === 'error' && (
-                <div className="p-3 bg-rose-50 border border-rose-200 text-rose-800 rounded-xl flex items-center gap-2 text-xs animate-shake">
-                  <AlertCircle className="w-4 h-4 text-rose-600 shrink-0" />
+                <div className="p-3 bg-rose-50 dark:bg-rose-950/50 border border-rose-200 dark:border-rose-800/70 text-rose-800 dark:text-rose-300 rounded-xl flex items-center gap-2 text-xs animate-shake">
+                  <AlertCircle className="w-4 h-4 text-rose-600 dark:text-rose-400 shrink-0" />
                   <span>{status.message}</span>
                 </div>
               )}
 
               {status.type === 'success' && (
-                <div className="p-3 bg-emerald-50 border border-emerald-200 text-emerald-800 rounded-xl flex items-center gap-2 text-xs animate-fadeIn">
-                  <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
+                <div className="p-3 bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200 dark:border-emerald-800/70 text-emerald-800 dark:text-emerald-300 rounded-xl flex items-center gap-2 text-xs animate-fadeIn">
+                  <CheckCircle2 className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0" />
                   <span>{status.message}</span>
                 </div>
               )}
@@ -510,12 +510,12 @@ export const TelegramSendPdfModal: React.FC<TelegramSendPdfModalProps> = ({
         </div>
 
         {/* Modal Footer Actions */}
-        <div className="p-3 sm:p-4 bg-slate-50 border-t border-slate-200 flex flex-col sm:flex-row items-center justify-end gap-2 shrink-0">
+        <div className="p-3 sm:p-4 bg-slate-50 dark:bg-slate-800/70 border-t border-slate-200 dark:border-slate-700/80 flex flex-col sm:flex-row items-center justify-end gap-2 shrink-0">
           <button
             type="button"
             onClick={onClose}
             disabled={isSending}
-            className="w-full sm:w-auto px-4 py-2 rounded-xl border border-slate-200 text-slate-600 hover:bg-slate-100 font-bold transition-all cursor-pointer text-center text-xs"
+            className="w-full sm:w-auto px-4 py-2 rounded-xl border border-slate-200 dark:border-slate-700/80 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 font-bold transition-all cursor-pointer text-center text-xs"
           >
             بستن
           </button>

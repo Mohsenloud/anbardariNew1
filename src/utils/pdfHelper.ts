@@ -635,6 +635,8 @@ function setupClonedDocumentForPdfCapture(
   const effectiveBg = isBorderless || isCustomerStatementPdf ? '#ffffff' : pageBg;
 
   if (clonedDoc.documentElement) {
+    clonedDoc.documentElement.classList.remove('dark');
+    clonedDoc.documentElement.style.setProperty('color-scheme', 'light', 'important');
     clonedDoc.documentElement.style.setProperty('background-color', '#ffffff', 'important');
     clonedDoc.documentElement.style.setProperty('background', '#ffffff', 'important');
   }
@@ -1346,6 +1348,11 @@ export const printElementDirectly = (
         }
       }
     `;
+    const hadDarkClass = document.documentElement.classList.contains('dark');
+    if (hadDarkClass) {
+      document.documentElement.classList.remove('dark');
+    }
+
     document.head.appendChild(styleEl);
     document.body.classList.add('printing-active-element');
 
@@ -1355,6 +1362,9 @@ export const printElementDirectly = (
       cleaned = true;
       styleEl.remove();
       document.body.classList.remove('printing-active-element');
+      if (hadDarkClass) {
+        document.documentElement.classList.add('dark');
+      }
       window.removeEventListener('afterprint', cleanup);
     };
 

@@ -226,7 +226,7 @@ export const PurchaseInvoiceViewModal: React.FC<PurchaseInvoiceViewModalProps> =
   const getStatusBadge = () => {
     if (isServiceOnly) {
       return (
-        <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-100 text-amber-800 border border-amber-300">
+        <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-100 dark:bg-amber-950/70 text-amber-800 dark:text-amber-300 border border-amber-300 dark:border-amber-700/80">
           <Wrench className="w-3.5 h-3.5" />
           ثبت قطعی خدمات (بدون نیاز به انبار)
         </span>
@@ -235,14 +235,14 @@ export const PurchaseInvoiceViewModal: React.FC<PurchaseInvoiceViewModalProps> =
     switch (invoice.status) {
       case 'completed':
         return (
-          <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-800 border border-emerald-300">
+          <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 dark:bg-emerald-950/70 text-emerald-800 dark:text-emerald-300 border border-emerald-300 dark:border-emerald-700/80">
             <CheckCircle2 className="w-3.5 h-3.5" />
             تحویل کامل و ثبت در انبار
           </span>
         );
       case 'has_discrepancy':
         return (
-          <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-100 text-amber-800 border border-amber-300">
+          <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-100 dark:bg-amber-950/70 text-amber-800 dark:text-amber-300 border border-amber-300 dark:border-amber-700/80">
             <AlertTriangle className="w-3.5 h-3.5" />
             دارای مغایرت اقلام
           </span>
@@ -250,7 +250,7 @@ export const PurchaseInvoiceViewModal: React.FC<PurchaseInvoiceViewModalProps> =
       case 'pending_receipt':
       default:
         return (
-          <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-blue-100 text-blue-800 border border-blue-300">
+          <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-blue-100 dark:bg-blue-950/70 text-blue-800 dark:text-blue-300 border border-blue-300 dark:border-blue-700/80">
             <Clock className="w-3.5 h-3.5" />
             در انتظار ورود به انبار
           </span>
@@ -276,17 +276,17 @@ export const PurchaseInvoiceViewModal: React.FC<PurchaseInvoiceViewModalProps> =
       {/* Toast Notification */}
       {toastMessage && (
         <div className="fixed top-5 left-1/2 -translate-x-1/2 z-60 pointer-events-none animate-in fade-in slide-in-from-top-3 w-[90vw] max-w-md">
-          <div className="bg-slate-900 text-white px-4 py-2.5 rounded-2xl shadow-2xl border border-slate-700 text-xs font-bold flex items-center justify-center gap-2 text-center">
+          <div className="bg-slate-900 dark:bg-slate-800 text-white px-4 py-2.5 rounded-2xl shadow-2xl border border-slate-700 text-xs font-bold flex items-center justify-center gap-2 text-center">
             <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
             <span>{toastMessage}</span>
           </div>
         </div>
       )}
 
-      <div className="bg-white w-full max-w-5xl rounded-none sm:rounded-3xl shadow-2xl overflow-hidden flex flex-col h-[100dvh] sm:h-auto max-h-[100dvh] sm:max-h-[96vh] border-0 sm:border border-slate-200">
+      <div className="bg-white dark:bg-slate-900 w-full max-w-5xl rounded-none sm:rounded-3xl shadow-2xl overflow-hidden flex flex-col h-[100dvh] sm:h-auto max-h-[100dvh] sm:max-h-[96vh] border-0 sm:border border-slate-200 dark:border-slate-700/80">
         
         {/* Top Control Bar (Hidden in Print) */}
-        <div className="no-print bg-slate-900 text-white px-3 sm:px-6 py-2.5 sm:py-3 flex flex-col gap-2 border-b border-slate-800 shrink-0 select-none">
+        <div className="no-print bg-slate-900 dark:bg-slate-800 text-white px-3 sm:px-6 py-2.5 sm:py-3 flex flex-col gap-2 border-b border-slate-800 shrink-0 select-none">
           
           {/* Row 1: Title & Primary Actions + Close Button */}
           <div className="flex items-center justify-between gap-2">
@@ -511,13 +511,13 @@ export const PurchaseInvoiceViewModal: React.FC<PurchaseInvoiceViewModalProps> =
           {mobileDisplayMode === 'readable' && (
             <div className="sm:hidden w-full space-y-3 pb-4">
               {/* Mobile Summary Header Card */}
-              <div className="bg-white rounded-2xl p-3.5 border border-slate-200 shadow-xs space-y-2.5">
-                <div className="flex items-center justify-between gap-2 border-b border-slate-100 pb-2.5">
+              <div className="bg-white dark:bg-slate-900 rounded-2xl p-3.5 border border-slate-200 dark:border-slate-700/80 shadow-xs space-y-2.5">
+                <div className="flex items-center justify-between gap-2 border-b border-slate-100 dark:border-slate-800 pb-2.5">
                   <div>
                     <span className="text-[10px] font-bold text-slate-400 block">
                       {isServiceOnly ? 'مجری خدمات / طرف حساب:' : 'فروشنده / تامین‌کننده:'}
                     </span>
-                    <h3 className="font-black text-slate-900 text-sm">
+                    <h3 className="font-black text-slate-900 dark:text-slate-100 text-sm">
                       {invoice.supplierName || 'تامین‌کننده متفرقه'}
                     </h3>
                   </div>
@@ -525,33 +525,33 @@ export const PurchaseInvoiceViewModal: React.FC<PurchaseInvoiceViewModalProps> =
                 </div>
 
                 <div className="grid grid-cols-2 gap-2 text-xs">
-                  <div className="bg-slate-50 rounded-xl p-2 border border-slate-100">
+                  <div className="bg-slate-50 dark:bg-slate-800/70 rounded-xl p-2 border border-slate-100 dark:border-slate-800">
                     <span className="text-[10px] text-slate-400 block">تاریخ فاکتور:</span>
-                    <strong className="font-mono text-slate-800">{toPersianDigits(invoice.date)}</strong>
+                    <strong className="font-mono text-slate-800 dark:text-slate-100">{toPersianDigits(invoice.date)}</strong>
                   </div>
-                  <div className="bg-slate-50 rounded-xl p-2 border border-slate-100">
+                  <div className="bg-slate-50 dark:bg-slate-800/70 rounded-xl p-2 border border-slate-100 dark:border-slate-800">
                     <span className="text-[10px] text-slate-400 block">ثبت‌کننده سند:</span>
-                    <strong className="text-slate-800">{invoice.createdByName || 'مدیر سیستم'}</strong>
+                    <strong className="text-slate-800 dark:text-slate-100">{invoice.createdByName || 'مدیر سیستم'}</strong>
                   </div>
                   {invoice.supplierPhone && (
-                    <div className="bg-slate-50 rounded-xl p-2 border border-slate-100">
+                    <div className="bg-slate-50 dark:bg-slate-800/70 rounded-xl p-2 border border-slate-100 dark:border-slate-800">
                       <span className="text-[10px] text-slate-400 block">تلفن تماس:</span>
-                      <strong className="font-mono text-slate-800">{toPersianDigits(invoice.supplierPhone)}</strong>
+                      <strong className="font-mono text-slate-800 dark:text-slate-100">{toPersianDigits(invoice.supplierPhone)}</strong>
                     </div>
                   )}
                   {invoice.dueDate && (
-                    <div className="bg-rose-50/70 rounded-xl p-2 border border-rose-100">
+                    <div className="bg-rose-50/70 dark:bg-rose-950/45 rounded-xl p-2 border border-rose-100 dark:border-rose-900/50">
                       <span className="text-[10px] text-rose-500 block">سررسید تسویه:</span>
-                      <strong className="font-mono text-rose-800">{toPersianDigits(invoice.dueDate)}</strong>
+                      <strong className="font-mono text-rose-800 dark:text-rose-300">{toPersianDigits(invoice.dueDate)}</strong>
                     </div>
                   )}
                 </div>
               </div>
 
               {/* Mobile Items List */}
-              <div className="bg-white rounded-2xl p-3.5 border border-slate-200 shadow-xs space-y-2">
-                <div className="flex items-center justify-between border-b border-slate-100 pb-2">
-                  <span className="font-black text-xs text-slate-800">
+              <div className="bg-white dark:bg-slate-900 rounded-2xl p-3.5 border border-slate-200 dark:border-slate-700/80 shadow-xs space-y-2">
+                <div className="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-2">
+                  <span className="font-black text-xs text-slate-800 dark:text-slate-100">
                     اقلام و خدمات فاکتور ({toPersianDigits(invoice.items.length)} ردیف)
                   </span>
                 </div>
@@ -563,8 +563,8 @@ export const PurchaseInvoiceViewModal: React.FC<PurchaseInvoiceViewModalProps> =
                         key={item.id || idx}
                         className={`p-2.5 rounded-xl border text-xs space-y-1.5 ${
                           itemIsService
-                            ? 'bg-amber-50/40 border-amber-200/80'
-                            : 'bg-slate-50/80 border-slate-200/70'
+                            ? 'bg-amber-50/40 dark:bg-amber-950/30 border-amber-200/80 dark:border-amber-800/70'
+                            : 'bg-slate-50/80 dark:bg-slate-800/70 border-slate-200/70 dark:border-slate-700/70'
                         }`}
                       >
                         <div className="flex items-start justify-between gap-2">
@@ -572,12 +572,12 @@ export const PurchaseInvoiceViewModal: React.FC<PurchaseInvoiceViewModalProps> =
                             <span className="w-5 h-5 rounded-md bg-slate-800 text-white font-mono text-[10px] font-bold flex items-center justify-center shrink-0">
                               {toPersianDigits(idx + 1)}
                             </span>
-                            <span className="font-black text-slate-900 leading-snug">
+                            <span className="font-black text-slate-900 dark:text-slate-100 leading-snug">
                               {item.productName}
                             </span>
                           </div>
                           {itemIsService ? (
-                            <span className="text-[10px] font-bold px-1.5 py-0.5 rounded bg-amber-100 text-amber-800 shrink-0">
+                            <span className="text-[10px] font-bold px-1.5 py-0.5 rounded bg-amber-100 dark:bg-amber-950/70 text-amber-800 dark:text-amber-300 shrink-0">
                               خدمات
                             </span>
                           ) : (
@@ -587,9 +587,9 @@ export const PurchaseInvoiceViewModal: React.FC<PurchaseInvoiceViewModalProps> =
                           )}
                         </div>
 
-                        <div className="flex items-center justify-between pt-1.5 border-t border-slate-200/60 text-[11px]">
-                          <div className="text-slate-600">
-                            <strong className="font-mono text-slate-900">{toPersianDigits(item.quantity)}</strong>{' '}
+                        <div className="flex items-center justify-between pt-1.5 border-t border-slate-200/60 dark:border-slate-700/60 text-[11px]">
+                          <div className="text-slate-600 dark:text-slate-300">
+                            <strong className="font-mono text-slate-900 dark:text-slate-100">{toPersianDigits(item.quantity)}</strong>{' '}
                             {item.unit || (itemIsService ? 'سرویس' : 'عدد')}
                             {canViewBuyPrices && (
                               <>
@@ -598,7 +598,7 @@ export const PurchaseInvoiceViewModal: React.FC<PurchaseInvoiceViewModalProps> =
                             )}
                           </div>
                           {canViewBuyPrices && (
-                            <div className="font-mono font-black text-emerald-800">
+                            <div className="font-mono font-black text-emerald-800 dark:text-emerald-300">
                               {toPersianDigits(formatPrice(item.total, ''))} {currencyLabel}
                             </div>
                           )}
@@ -610,23 +610,23 @@ export const PurchaseInvoiceViewModal: React.FC<PurchaseInvoiceViewModalProps> =
               </div>
 
               {/* Mobile Payment & Totals Card */}
-              <div className="bg-white rounded-2xl p-3.5 border border-slate-200 shadow-xs space-y-2 text-xs">
+              <div className="bg-white dark:bg-slate-900 rounded-2xl p-3.5 border border-slate-200 dark:border-slate-700/80 shadow-xs space-y-2 text-xs">
                 {canViewBuyPrices && (
                   <>
-                    <div className="flex justify-between text-slate-600">
+                    <div className="flex justify-between text-slate-600 dark:text-slate-300">
                       <span>جمع ناخالص اقلام:</span>
-                      <span className="font-mono font-bold text-slate-900">
+                      <span className="font-mono font-bold text-slate-900 dark:text-slate-100">
                         {toPersianDigits(formatPrice(invoice.subtotal, ''))} {currencyLabel}
                       </span>
                     </div>
                     {invoice.totalDiscount > 0 && (
-                      <div className="flex justify-between text-rose-600">
+                      <div className="flex justify-between text-rose-600 dark:text-rose-400">
                         <span>مجموع تخفیفات:</span>
                         <span className="font-mono font-bold">-{toPersianDigits(formatPrice(invoice.totalDiscount, ''))} {currencyLabel}</span>
                       </div>
                     )}
                     {invoice.shippingCost && invoice.shippingCost > 0 ? (
-                      <div className="flex justify-between text-slate-600">
+                      <div className="flex justify-between text-slate-600 dark:text-slate-300">
                         <span>کرایه حمل و باربری:</span>
                         <span className="font-mono font-bold">+{toPersianDigits(formatPrice(invoice.shippingCost, ''))} {currencyLabel}</span>
                       </div>
@@ -648,10 +648,10 @@ export const PurchaseInvoiceViewModal: React.FC<PurchaseInvoiceViewModalProps> =
                   const modalRemainingDebt = debtSummary ? debtSummary.remainingDebt : Math.max(0, invoice.finalTotal - fallbackPaid);
                   const modalStatus = debtSummary ? debtSummary.effectivePaymentStatus : invoice.paymentStatus;
                   return (
-                    <div className={`${canViewBuyPrices ? 'pt-2 border-t border-slate-100' : ''} space-y-1.5 text-[11px]`}>
+                    <div className={`${canViewBuyPrices ? 'pt-2 border-t border-slate-100 dark:border-slate-800' : ''} space-y-1.5 text-[11px]`}>
                       <div className="flex justify-between">
-                        <span className="text-slate-500">وضعیت تسویه:</span>
-                        <strong className={modalStatus === 'paid' ? 'text-emerald-700' : 'text-amber-700'}>
+                        <span className="text-slate-500 dark:text-slate-400">وضعیت تسویه:</span>
+                        <strong className={modalStatus === 'paid' ? 'text-emerald-700 dark:text-emerald-300' : 'text-amber-700 dark:text-amber-300'}>
                           {modalStatus === 'paid'
                             ? 'تسویه کامل'
                             : modalStatus === 'partial'
@@ -662,13 +662,13 @@ export const PurchaseInvoiceViewModal: React.FC<PurchaseInvoiceViewModalProps> =
                       {canViewBuyPrices && (
                         <>
                           <div className="flex justify-between">
-                            <span className="text-slate-500">مبلغ پرداخت / تسویه‌شده:</span>
-                            <strong className="font-mono text-slate-900">
+                            <span className="text-slate-500 dark:text-slate-400">مبلغ پرداخت / تسویه‌شده:</span>
+                            <strong className="font-mono text-slate-900 dark:text-slate-100">
                               {toPersianDigits(formatPrice(modalEffectivePaid, ''))} {currencyLabel}
                             </strong>
                           </div>
                           {modalRemainingDebt > 0 && (
-                            <div className="flex justify-between text-rose-700 font-black">
+                            <div className="flex justify-between text-rose-700 dark:text-rose-300 font-black">
                               <span>مانده بدهی به طرف حساب:</span>
                               <span className="font-mono">
                                 {toPersianDigits(formatPrice(modalRemainingDebt, ''))} {currencyLabel}
@@ -678,7 +678,7 @@ export const PurchaseInvoiceViewModal: React.FC<PurchaseInvoiceViewModalProps> =
                         </>
                       )}
                       {invoice.notes && (
-                        <div className="p-2 rounded-lg bg-slate-50 text-slate-600 text-[11px]">
+                        <div className="p-2 rounded-lg bg-slate-50 dark:bg-slate-800/70 text-slate-600 dark:text-slate-300 text-[11px]">
                           یادداشت: {invoice.notes}
                         </div>
                       )}

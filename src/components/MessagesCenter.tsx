@@ -65,15 +65,15 @@ const PRIORITY_META: Record<
 > = {
   normal: {
     label: 'عادی',
-    pillClass: 'bg-slate-100 text-slate-700 border-slate-200',
+    pillClass: 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 border-slate-200 dark:border-slate-700/80',
   },
   important: {
     label: 'مهم',
-    pillClass: 'bg-amber-100 text-amber-800 border-amber-200',
+    pillClass: 'bg-amber-100 dark:bg-amber-950/70 text-amber-800 dark:text-amber-300 border-amber-200 dark:border-amber-800/70',
   },
   urgent: {
     label: 'فوری',
-    pillClass: 'bg-rose-100 text-rose-800 border-rose-200',
+    pillClass: 'bg-rose-100 dark:bg-rose-950/70 text-rose-800 dark:text-rose-300 border-rose-200 dark:border-rose-800/70',
   },
 };
 
@@ -373,17 +373,17 @@ export const MessagesCenter: React.FC<MessagesCenterProps> = ({
   return (
     <div className="space-y-4">
       {/* Top Header & KPI Strip */}
-      <div className="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5">
+      <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-700/80 p-4 sm:p-5">
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
           <div className="flex items-start gap-3">
-            <div className="w-11 h-11 rounded-2xl bg-emerald-50 text-emerald-700 border border-emerald-200 flex items-center justify-center shrink-0">
+            <div className="w-11 h-11 rounded-2xl bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800/70 flex items-center justify-center shrink-0">
               <BellRing className="w-5 h-5" />
             </div>
             <div>
-              <h2 className="text-base sm:text-lg font-black text-slate-900">
+              <h2 className="text-base sm:text-lg font-black text-slate-900 dark:text-slate-100">
                 پیام‌رسان داخلی کاربران و اعلانات ورود
               </h2>
-              <p className="text-xs text-slate-500 mt-1 leading-relaxed">
+              <p className="text-xs text-slate-500 dark:text-slate-400 mt-1 leading-relaxed">
                 ارسال پیام متنی به یک یا چند کاربر (یا همه پرسنل) با قابلیت نمایش خودکار در زمان ورود کاربر به سامانه
               </p>
             </div>
@@ -395,7 +395,7 @@ export const MessagesCenter: React.FC<MessagesCenterProps> = ({
               id="messages-refresh-btn"
               onClick={handleRefresh}
               disabled={isRefreshing}
-              className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition-colors cursor-pointer whitespace-nowrap shrink-0"
+              className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-xs font-bold transition-colors cursor-pointer whitespace-nowrap shrink-0"
             >
               <RefreshCw className={`w-3.5 h-3.5 ${isRefreshing ? 'animate-spin' : ''}`} />
               <span>بروزرسانی</span>
@@ -407,7 +407,7 @@ export const MessagesCenter: React.FC<MessagesCenterProps> = ({
                 id="messages-mark-all-read-btn"
                 onClick={handleMarkAllRead}
                 disabled={isMarkingAll}
-                className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 text-xs font-bold transition-colors cursor-pointer whitespace-nowrap shrink-0 disabled:opacity-60"
+                className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-emerald-50 dark:bg-emerald-950/50 hover:bg-emerald-100 dark:hover:bg-emerald-900/60 text-emerald-800 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800/70 text-xs font-bold transition-colors cursor-pointer whitespace-nowrap shrink-0 disabled:opacity-60"
               >
                 {isMarkingAll ? (
                   <Loader2 className="w-3.5 h-3.5 animate-spin" />
@@ -433,21 +433,21 @@ export const MessagesCenter: React.FC<MessagesCenterProps> = ({
         </div>
 
         {/* Summary Metrics Row (Clean tabular-nums, single elevation) */}
-        <div className="mt-4 pt-4 border-t border-slate-100 flex flex-wrap items-center gap-3 sm:gap-6 text-xs text-slate-600">
+        <div className="mt-4 pt-4 border-t border-slate-100 dark:border-slate-800 flex flex-wrap items-center gap-3 sm:gap-6 text-xs text-slate-600 dark:text-slate-300">
           <div className="flex items-center gap-2 tabular-nums">
             <Inbox className="w-4 h-4 text-slate-400" />
             <span>دریافتی‌ها:</span>
-            <strong className="font-black text-slate-900">
+            <strong className="font-black text-slate-900 dark:text-slate-100">
               {toPersianDigits(incomingMessages.length)}
             </strong>
           </div>
           <span className="text-slate-300 hidden sm:inline">·</span>
           <div className="flex items-center gap-2 tabular-nums">
-            <Mail className="w-4 h-4 text-amber-600" />
+            <Mail className="w-4 h-4 text-amber-600 dark:text-amber-400" />
             <span>خوانده‌نشده:</span>
             <strong
               className={`font-black ${
-                unreadMessages.length > 0 ? 'text-rose-700' : 'text-emerald-700'
+                unreadMessages.length > 0 ? 'text-rose-700 dark:text-rose-300' : 'text-emerald-700 dark:text-emerald-300'
               }`}
             >
               {toPersianDigits(unreadMessages.length)}
@@ -455,9 +455,9 @@ export const MessagesCenter: React.FC<MessagesCenterProps> = ({
           </div>
           <span className="text-slate-300 hidden sm:inline">·</span>
           <div className="flex items-center gap-2 tabular-nums">
-            <Send className="w-4 h-4 text-emerald-600" />
+            <Send className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
             <span>ارسالی‌های شما:</span>
-            <strong className="font-black text-slate-900">
+            <strong className="font-black text-slate-900 dark:text-slate-100">
               {toPersianDigits(sentMessages.length)}
             </strong>
           </div>
@@ -465,7 +465,7 @@ export const MessagesCenter: React.FC<MessagesCenterProps> = ({
       </div>
 
       {/* Filter Toolbar */}
-      <div className="bg-white rounded-2xl border border-slate-200 p-3 sm:p-4 flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3">
+      <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-700/80 p-3 sm:p-4 flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3">
         {/* Box Tabs */}
         <div className="flex flex-wrap items-center gap-1.5">
           {[
@@ -486,13 +486,13 @@ export const MessagesCenter: React.FC<MessagesCenterProps> = ({
                 className={`inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
                   active
                     ? 'bg-emerald-600 text-white'
-                    : 'bg-slate-100 hover:bg-slate-200 text-slate-700'
+                    : 'bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200'
                 }`}
               >
                 <span>{tab.label}</span>
                 <span
                   className={`px-1.5 py-0.2 rounded-md text-[10px] font-mono tabular-nums ${
-                    active ? 'bg-white/20 text-white' : 'bg-white text-slate-700'
+                    active ? 'bg-white/20 text-white' : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200'
                   }`}
                 >
                   {toPersianDigits(tab.count)}
@@ -512,7 +512,7 @@ export const MessagesCenter: React.FC<MessagesCenterProps> = ({
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="جستجو در عنوان، متن یا کاربر..."
-              className="w-full bg-slate-50 border border-slate-200 rounded-xl pr-9 pl-3 py-2 text-xs text-slate-800 focus:outline-hidden focus:ring-2 focus:ring-emerald-500"
+              className="w-full bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700/80 rounded-xl pr-9 pl-3 py-2 text-xs text-slate-800 dark:text-slate-100 focus:outline-hidden focus:ring-2 focus:ring-emerald-500"
             />
           </div>
 
@@ -520,7 +520,7 @@ export const MessagesCenter: React.FC<MessagesCenterProps> = ({
             id="messages-priority-filter"
             value={priorityFilter}
             onChange={(e) => setPriorityFilter(e.target.value as PriorityFilter)}
-            className="bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs font-bold text-slate-700 focus:outline-hidden focus:ring-2 focus:ring-emerald-500 cursor-pointer"
+            className="bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700/80 rounded-xl px-3 py-2 text-xs font-bold text-slate-700 dark:text-slate-200 focus:outline-hidden focus:ring-2 focus:ring-emerald-500 cursor-pointer"
           >
             <option value="all">همه اولویت‌ها</option>
             <option value="urgent">فقط فوری</option>
@@ -532,11 +532,11 @@ export const MessagesCenter: React.FC<MessagesCenterProps> = ({
 
       {/* Main Content Split View: List + Detail */}
       {filteredMessages.length === 0 ? (
-        <div className="bg-white rounded-2xl border border-slate-200 p-10 text-center">
-          <div className="w-12 h-12 rounded-2xl bg-slate-100 text-slate-400 flex items-center justify-center mx-auto mb-3">
+        <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-700/80 p-10 text-center">
+          <div className="w-12 h-12 rounded-2xl bg-slate-100 dark:bg-slate-800 text-slate-400 flex items-center justify-center mx-auto mb-3">
             <MailOpen className="w-6 h-6" />
           </div>
-          <h3 className="text-sm font-black text-slate-800 mb-1">
+          <h3 className="text-sm font-black text-slate-800 dark:text-slate-100 mb-1">
             {searchQuery || priorityFilter !== 'all'
               ? 'پیامی مطابق فیلترهای انتخابی یافت نشد'
               : boxFilter === 'unread'
@@ -545,7 +545,7 @@ export const MessagesCenter: React.FC<MessagesCenterProps> = ({
               ? 'هنوز پیامی ارسال نکرده‌اید'
               : 'صندوق پیام‌های دریافتی خالی است'}
           </h3>
-          <p className="text-xs text-slate-500 max-w-md mx-auto leading-relaxed mb-4">
+          <p className="text-xs text-slate-500 dark:text-slate-400 max-w-md mx-auto leading-relaxed mb-4">
             {canSend
               ? 'می‌توانید برای همکاران یا همه کاربران سیستم پیام متنی بفرستید تا بلافاصله یا در زمان ورود به سیستم به آن‌ها نمایش داده شود.'
               : 'پیام‌ها و اطلاعیه‌های ارسال‌شده از سوی مدیران و همکاران در این بخش نمایش داده می‌شوند.'}
@@ -581,10 +581,10 @@ export const MessagesCenter: React.FC<MessagesCenterProps> = ({
                   onClick={() => handleSelectMessage(msg)}
                   className={`w-full text-right rounded-2xl border p-3.5 transition-colors cursor-pointer block ${
                     isSelected
-                      ? 'bg-emerald-50/80 border-emerald-400'
+                      ? 'bg-emerald-50/80 dark:bg-emerald-950/50 border-emerald-400'
                       : isUnread
-                      ? 'bg-white border-amber-300 hover:bg-amber-50/30'
-                      : 'bg-white border-slate-200 hover:bg-slate-50'
+                      ? 'bg-white dark:bg-slate-900 border-amber-300 dark:border-amber-700/80 hover:bg-amber-50/30'
+                      : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-700/80 hover:bg-slate-50 dark:hover:bg-slate-800/70'
                   }`}
                 >
                   <div className="flex items-start justify-between gap-2 mb-1.5">
@@ -606,7 +606,7 @@ export const MessagesCenter: React.FC<MessagesCenterProps> = ({
                       </div>
                       <div className="min-w-0">
                         <div className="flex items-center gap-1.5">
-                          <span className="text-xs font-extrabold text-slate-900 truncate">
+                          <span className="text-xs font-extrabold text-slate-900 dark:text-slate-100 truncate">
                             {isSentByMe
                               ? msg.recipientType === 'all'
                                 ? 'به: همه کاربران'
@@ -614,7 +614,7 @@ export const MessagesCenter: React.FC<MessagesCenterProps> = ({
                               : msg.senderName}
                           </span>
                           {isUnread && (
-                            <span className="text-[9px] font-black px-1.5 py-0.5 rounded bg-rose-100 text-rose-700 shrink-0">
+                            <span className="text-[9px] font-black px-1.5 py-0.5 rounded bg-rose-100 dark:bg-rose-950/70 text-rose-700 dark:text-rose-300 shrink-0">
                               جدید
                             </span>
                           )}
@@ -632,26 +632,26 @@ export const MessagesCenter: React.FC<MessagesCenterProps> = ({
                     </span>
                   </div>
 
-                  <div className="text-xs font-black text-slate-800 truncate mb-1">
+                  <div className="text-xs font-black text-slate-800 dark:text-slate-100 truncate mb-1">
                     {msg.title}
                   </div>
 
-                  <p className="text-[11px] text-slate-500 line-clamp-2 leading-relaxed">
+                  <p className="text-[11px] text-slate-500 dark:text-slate-400 line-clamp-2 leading-relaxed">
                     {msg.body}
                   </p>
 
-                  <div className="mt-2 pt-2 border-t border-slate-100 flex items-center justify-between text-[10px] text-slate-500">
+                  <div className="mt-2 pt-2 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-[10px] text-slate-500 dark:text-slate-400">
                     <span>
                       {msg.showOnLogin
                         ? 'نمایش هنگام ورود: فعال'
                         : 'فقط در صندوق پیام'}
                     </span>
                     {isSentByMe ? (
-                      <span className="tabular-nums font-bold text-emerald-700">
+                      <span className="tabular-nums font-bold text-emerald-700 dark:text-emerald-300">
                         خوانده شده: {toPersianDigits(readCount)} از {toPersianDigits(targetCount)}
                       </span>
                     ) : (
-                      <span className={isUnread ? 'text-amber-700 font-bold' : 'text-slate-400'}>
+                      <span className={isUnread ? 'text-amber-700 dark:text-amber-300 font-bold' : 'text-slate-400'}>
                         {isUnread ? 'خوانده‌نشده' : 'مطالعه‌شده'}
                       </span>
                     )}
@@ -664,25 +664,25 @@ export const MessagesCenter: React.FC<MessagesCenterProps> = ({
           {/* Selected Message Reader Column */}
           <div className="lg:col-span-7">
             {selectedMessage && (
-              <div className="bg-white rounded-2xl border border-slate-200 p-5 space-y-4">
+              <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-700/80 p-5 space-y-4">
                 {/* Reader Top Header */}
-                <div className="flex flex-wrap items-start justify-between gap-3 pb-4 border-b border-slate-100">
+                <div className="flex flex-wrap items-start justify-between gap-3 pb-4 border-b border-slate-100 dark:border-slate-800">
                   <div className="flex items-start gap-3 min-w-0">
                     <div className="w-10 h-10 rounded-xl bg-emerald-600 text-white flex items-center justify-center font-bold text-sm shrink-0">
                       {(selectedMessage.senderName || 'ک').slice(0, 1)}
                     </div>
                     <div className="min-w-0">
                       <div className="flex flex-wrap items-center gap-2">
-                        <span className="text-sm font-black text-slate-900">
+                        <span className="text-sm font-black text-slate-900 dark:text-slate-100">
                           {selectedMessage.senderName}
                         </span>
                         {selectedMessage.senderRoleTitle && (
-                          <span className="text-[11px] text-slate-500">
+                          <span className="text-[11px] text-slate-500 dark:text-slate-400">
                             · {selectedMessage.senderRoleTitle}
                           </span>
                         )}
                       </div>
-                      <div className="text-[11px] text-slate-500 mt-1 flex flex-wrap items-center gap-2 tabular-nums">
+                      <div className="text-[11px] text-slate-500 dark:text-slate-400 mt-1 flex flex-wrap items-center gap-2 tabular-nums">
                         <span className="inline-flex items-center gap-1">
                           <Clock className="w-3.5 h-3.5 text-slate-400" />
                           {toPersianDigits(selectedMessage.jalaliDate)} ساعت{' '}
@@ -691,7 +691,7 @@ export const MessagesCenter: React.FC<MessagesCenterProps> = ({
                         <span>·</span>
                         <span>
                           گیرنده:{' '}
-                          <strong className="text-slate-700">
+                          <strong className="text-slate-700 dark:text-slate-200">
                             {selectedMessage.recipientType === 'all'
                               ? 'همه کاربران سیستم'
                               : (selectedMessage.recipientNames || []).join('، ')}
@@ -710,7 +710,7 @@ export const MessagesCenter: React.FC<MessagesCenterProps> = ({
                       اولویت {PRIORITY_META[selectedMessage.priority || 'normal'].label}
                     </span>
                     {selectedMessage.showOnLogin && (
-                      <span className="inline-flex items-center gap-1 text-[11px] font-bold px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-700 border border-emerald-200">
+                      <span className="inline-flex items-center gap-1 text-[11px] font-bold px-2.5 py-1 rounded-lg bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800/70">
                         <BellRing className="w-3 h-3" />
                         پاپ‌آپ هنگام ورود
                       </span>
@@ -720,7 +720,7 @@ export const MessagesCenter: React.FC<MessagesCenterProps> = ({
 
                 {/* Reply Reference */}
                 {selectedMessage.replyToTitle && (
-                  <div className="px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-600 flex items-center gap-2">
+                  <div className="px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700/80 text-xs text-slate-600 dark:text-slate-300 flex items-center gap-2">
                     <Reply className="w-4 h-4 text-slate-400 shrink-0" />
                     <span>در پاسخ به پیام: «{selectedMessage.replyToTitle}»</span>
                   </div>
@@ -728,23 +728,23 @@ export const MessagesCenter: React.FC<MessagesCenterProps> = ({
 
                 {/* Subject & Body */}
                 <div className="space-y-2.5">
-                  <h3 className="text-base font-black text-slate-900">
+                  <h3 className="text-base font-black text-slate-900 dark:text-slate-100">
                     {selectedMessage.title}
                   </h3>
-                  <div className="text-xs sm:text-sm text-slate-700 leading-7 whitespace-pre-wrap break-words bg-slate-50/60 border border-slate-200/80 rounded-xl p-4">
+                  <div className="text-xs sm:text-sm text-slate-700 dark:text-slate-200 leading-7 whitespace-pre-wrap break-words bg-slate-50/60 dark:bg-slate-800/50 border border-slate-200/80 dark:border-slate-700/80 rounded-xl p-4">
                     {selectedMessage.body}
                   </div>
                 </div>
 
                 {/* Read Receipts (for Sender) */}
                 {selectedMessage.senderId === currentUser.id && (
-                  <div className="rounded-xl border border-slate-200 p-3.5 bg-slate-50/50 space-y-2.5">
+                  <div className="rounded-xl border border-slate-200 dark:border-slate-700/80 p-3.5 bg-slate-50/50 dark:bg-slate-800/40 space-y-2.5">
                     <div className="flex items-center justify-between text-xs">
-                      <span className="font-bold text-slate-800 flex items-center gap-1.5">
-                        <CheckCheck className="w-4 h-4 text-emerald-600" />
+                      <span className="font-bold text-slate-800 dark:text-slate-100 flex items-center gap-1.5">
+                        <CheckCheck className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
                         وضعیت مشاهده و تایید توسط گیرندگان
                       </span>
-                      <span className="font-bold text-emerald-700 tabular-nums">
+                      <span className="font-bold text-emerald-700 dark:text-emerald-300 tabular-nums">
                         {toPersianDigits(Object.keys(selectedMessage.readBy || {}).length)} از{' '}
                         {toPersianDigits((selectedMessage.recipientIds || []).length)} نفر
                       </span>
@@ -767,18 +767,18 @@ export const MessagesCenter: React.FC<MessagesCenterProps> = ({
                             key={rid}
                             className={`px-2.5 py-1.5 rounded-xl border text-[11px] flex items-center gap-1.5 ${
                               isRead
-                                ? 'bg-emerald-50 border-emerald-200 text-emerald-800'
-                                : 'bg-white border-slate-200 text-slate-600'
+                                ? 'bg-emerald-50 dark:bg-emerald-950/50 border-emerald-200 dark:border-emerald-800/70 text-emerald-800 dark:text-emerald-300'
+                                : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-700/80 text-slate-600 dark:text-slate-300'
                             }`}
                           >
                             {isRead ? (
-                              <Check className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
+                              <Check className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400 shrink-0" />
                             ) : (
                               <Clock className="w-3.5 h-3.5 text-slate-400 shrink-0" />
                             )}
                             <span className="font-bold">{displayName}</span>
                             {isRead && readJalali && (
-                              <span className="text-[10px] text-emerald-700 tabular-nums">
+                              <span className="text-[10px] text-emerald-700 dark:text-emerald-300 tabular-nums">
                                 ({toPersianDigits(readJalali)})
                               </span>
                             )}
@@ -793,7 +793,7 @@ export const MessagesCenter: React.FC<MessagesCenterProps> = ({
                 )}
 
                 {/* Action Footer */}
-                <div className="pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2">
+                <div className="pt-3 border-t border-slate-100 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2">
                   <div className="flex flex-wrap items-center gap-2">
                     {selectedMessage.senderId !== currentUser.id &&
                       !(selectedMessage.readBy && selectedMessage.readBy[currentUser.id]) && (
@@ -813,9 +813,9 @@ export const MessagesCenter: React.FC<MessagesCenterProps> = ({
                         type="button"
                         id="message-reader-reply-btn"
                         onClick={() => handleOpenReply(selectedMessage)}
-                        className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold transition-colors cursor-pointer whitespace-nowrap shrink-0"
+                        className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-100 text-xs font-bold transition-colors cursor-pointer whitespace-nowrap shrink-0"
                       >
-                        <Reply className="w-4 h-4 text-slate-600" />
+                        <Reply className="w-4 h-4 text-slate-600 dark:text-slate-300" />
                         <span>پاسخ به فرستنده</span>
                       </button>
                     )}
@@ -826,7 +826,7 @@ export const MessagesCenter: React.FC<MessagesCenterProps> = ({
                     id="message-reader-delete-btn"
                     disabled={busyActionId === selectedMessage.id}
                     onClick={() => handleDeleteMessage(selectedMessage)}
-                    className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-bold transition-colors cursor-pointer whitespace-nowrap shrink-0 disabled:opacity-60"
+                    className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-rose-50 dark:bg-rose-950/50 hover:bg-rose-100 dark:hover:bg-rose-900/60 text-rose-700 dark:text-rose-300 border border-rose-200 dark:border-rose-800/70 text-xs font-bold transition-colors cursor-pointer whitespace-nowrap shrink-0 disabled:opacity-60"
                   >
                     <Trash2 className="w-4 h-4" />
                     <span>
@@ -851,20 +851,20 @@ export const MessagesCenter: React.FC<MessagesCenterProps> = ({
           aria-modal="true"
           aria-labelledby="compose-message-modal-title"
         >
-          <div className="bg-white rounded-2xl max-w-xl w-full p-5 sm:p-6 shadow-2xl border border-slate-200 text-right my-auto max-h-[92vh] overflow-y-auto">
-            <div className="flex items-center justify-between pb-3.5 border-b border-slate-100 mb-4">
+          <div className="bg-white dark:bg-slate-900 rounded-2xl max-w-xl w-full p-5 sm:p-6 shadow-2xl border border-slate-200 dark:border-slate-700/80 text-right my-auto max-h-[92vh] overflow-y-auto">
+            <div className="flex items-center justify-between pb-3.5 border-b border-slate-100 dark:border-slate-800 mb-4">
               <div className="flex items-center gap-2.5">
-                <div className="w-9 h-9 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center">
+                <div className="w-9 h-9 rounded-xl bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-300 flex items-center justify-center">
                   <Send className="w-4 h-4" />
                 </div>
                 <div>
                   <h3
                     id="compose-message-modal-title"
-                    className="text-sm sm:text-base font-black text-slate-900"
+                    className="text-sm sm:text-base font-black text-slate-900 dark:text-slate-100"
                   >
                     {replyToMessageId ? 'ارسال پاسخ به پیام' : 'ارسال پیام جدید به کاربران'}
                   </h3>
-                  <p className="text-[11px] text-slate-500">
+                  <p className="text-[11px] text-slate-500 dark:text-slate-400">
                     گیرنده بلافاصله یا به محض ورود به سیستم پیغام را مشاهده خواهد کرد.
                   </p>
                 </div>
@@ -872,7 +872,7 @@ export const MessagesCenter: React.FC<MessagesCenterProps> = ({
               <button
                 type="button"
                 onClick={() => setIsComposeOpen(false)}
-                className="w-8 h-8 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-500 flex items-center justify-center cursor-pointer"
+                className="w-8 h-8 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-500 dark:text-slate-400 flex items-center justify-center cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -880,7 +880,7 @@ export const MessagesCenter: React.FC<MessagesCenterProps> = ({
 
             <form onSubmit={handleSendSubmit} className="space-y-4">
               {replyToTitle && (
-                <div className="px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-600 flex items-center gap-2">
+                <div className="px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700/80 text-xs text-slate-600 dark:text-slate-300 flex items-center gap-2">
                   <Reply className="w-3.5 h-3.5 text-slate-400 shrink-0" />
                   <span className="truncate">در پاسخ به: {replyToTitle}</span>
                 </div>
@@ -888,7 +888,7 @@ export const MessagesCenter: React.FC<MessagesCenterProps> = ({
 
               {/* Recipient Mode */}
               <div>
-                <label className="block text-xs font-bold text-slate-700 mb-1.5">
+                <label className="block text-xs font-bold text-slate-700 dark:text-slate-200 mb-1.5">
                   گیرنده پیام
                 </label>
                 <div className="grid grid-cols-2 gap-2">
@@ -899,7 +899,7 @@ export const MessagesCenter: React.FC<MessagesCenterProps> = ({
                     className={`py-2 px-3 rounded-xl border text-xs font-bold transition-colors cursor-pointer flex items-center justify-center gap-1.5 ${
                       recipientType === 'specific'
                         ? 'bg-emerald-600 text-white border-emerald-600'
-                        : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-50'
+                        : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 border-slate-200 dark:border-slate-700/80 hover:bg-slate-50 dark:hover:bg-slate-800/70'
                     }`}
                   >
                     <span>کاربران مشخص</span>
@@ -911,7 +911,7 @@ export const MessagesCenter: React.FC<MessagesCenterProps> = ({
                     className={`py-2 px-3 rounded-xl border text-xs font-bold transition-colors cursor-pointer flex items-center justify-center gap-1.5 ${
                       recipientType === 'all'
                         ? 'bg-emerald-600 text-white border-emerald-600'
-                        : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-50'
+                        : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 border-slate-200 dark:border-slate-700/80 hover:bg-slate-50 dark:hover:bg-slate-800/70'
                     }`}
                   >
                     <Users className="w-3.5 h-3.5" />
@@ -922,7 +922,7 @@ export const MessagesCenter: React.FC<MessagesCenterProps> = ({
 
               {/* Specific Recipients Picker */}
               {recipientType === 'specific' && (
-                <div className="border border-slate-200 rounded-xl p-3 bg-slate-50/60 space-y-2.5">
+                <div className="border border-slate-200 dark:border-slate-700/80 rounded-xl p-3 bg-slate-50/60 dark:bg-slate-800/50 space-y-2.5">
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <div className="relative flex-1 min-w-[180px]">
                       <Search className="w-3.5 h-3.5 text-slate-400 absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none" />
@@ -931,7 +931,7 @@ export const MessagesCenter: React.FC<MessagesCenterProps> = ({
                         value={recipientSearch}
                         onChange={(e) => setRecipientSearch(e.target.value)}
                         placeholder="جستجوی نام یا سمت کاربر..."
-                        className="w-full bg-white border border-slate-200 rounded-lg pr-8 pl-2.5 py-1.5 text-xs text-slate-800 focus:outline-hidden focus:ring-2 focus:ring-emerald-500"
+                        className="w-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700/80 rounded-lg pr-8 pl-2.5 py-1.5 text-xs text-slate-800 dark:text-slate-100 focus:outline-hidden focus:ring-2 focus:ring-emerald-500"
                       />
                     </div>
                     <div className="flex items-center gap-1.5 text-[11px]">
@@ -940,14 +940,14 @@ export const MessagesCenter: React.FC<MessagesCenterProps> = ({
                         onClick={() =>
                           setSelectedRecipientIds(activeRecipients.map((r) => r.id))
                         }
-                        className="px-2 py-1 rounded-lg bg-white border border-slate-200 text-slate-700 hover:bg-slate-100 font-bold cursor-pointer"
+                        className="px-2 py-1 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700/80 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 font-bold cursor-pointer"
                       >
                         انتخاب همه
                       </button>
                       <button
                         type="button"
                         onClick={() => setSelectedRecipientIds([])}
-                        className="px-2 py-1 rounded-lg bg-white border border-slate-200 text-slate-500 hover:bg-slate-100 font-bold cursor-pointer"
+                        className="px-2 py-1 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700/80 text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 font-bold cursor-pointer"
                       >
                         پاک کردن
                       </button>
@@ -969,15 +969,15 @@ export const MessagesCenter: React.FC<MessagesCenterProps> = ({
                             onClick={() => handleToggleRecipient(r.id)}
                             className={`flex items-center justify-between gap-2 p-2 rounded-xl border text-right transition-colors cursor-pointer ${
                               checked
-                                ? 'bg-emerald-50 border-emerald-400 text-emerald-900'
-                                : 'bg-white border-slate-200 text-slate-700 hover:bg-slate-50'
+                                ? 'bg-emerald-50 dark:bg-emerald-950/50 border-emerald-400 text-emerald-900 dark:text-emerald-200'
+                                : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-700/80 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800/70'
                             }`}
                           >
                             <div className="min-w-0">
                               <span className="text-xs font-bold block truncate">
                                 {r.fullName}
                               </span>
-                              <span className="text-[10px] text-slate-500 block truncate">
+                              <span className="text-[10px] text-slate-500 dark:text-slate-400 block truncate">
                                 {r.roleTitle}
                               </span>
                             </div>
@@ -985,7 +985,7 @@ export const MessagesCenter: React.FC<MessagesCenterProps> = ({
                               className={`w-4 h-4 rounded-md border flex items-center justify-center shrink-0 ${
                                 checked
                                   ? 'bg-emerald-600 border-emerald-600 text-white'
-                                  : 'bg-white border-slate-300'
+                                  : 'bg-white dark:bg-slate-900 border-slate-300 dark:border-slate-600'
                               }`}
                             >
                               {checked && <Check className="w-3 h-3" />}
@@ -1001,7 +1001,7 @@ export const MessagesCenter: React.FC<MessagesCenterProps> = ({
               {/* Subject & Priority */}
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                 <div className="sm:col-span-2">
-                  <label className="block text-xs font-bold text-slate-700 mb-1">
+                  <label className="block text-xs font-bold text-slate-700 dark:text-slate-200 mb-1">
                     موضوع پیام
                   </label>
                   <input
@@ -1011,18 +1011,18 @@ export const MessagesCenter: React.FC<MessagesCenterProps> = ({
                     onChange={(e) => setTitle(e.target.value)}
                     maxLength={160}
                     placeholder="مثلاً: هماهنگی ارسال سفارش یا یادآوری انبار"
-                    className="w-full bg-white border border-slate-300 rounded-xl px-3 py-2 text-xs text-slate-800 focus:outline-hidden focus:ring-2 focus:ring-emerald-500"
+                    className="w-full bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-600 rounded-xl px-3 py-2 text-xs text-slate-800 dark:text-slate-100 focus:outline-hidden focus:ring-2 focus:ring-emerald-500"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-bold text-slate-700 mb-1">
+                  <label className="block text-xs font-bold text-slate-700 dark:text-slate-200 mb-1">
                     اولویت پیام
                   </label>
                   <select
                     id="compose-message-priority-select"
                     value={priority}
                     onChange={(e) => setPriority(e.target.value as UserMessagePriority)}
-                    className="w-full bg-white border border-slate-300 rounded-xl px-3 py-2 text-xs font-bold text-slate-800 focus:outline-hidden focus:ring-2 focus:ring-emerald-500 cursor-pointer"
+                    className="w-full bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-600 rounded-xl px-3 py-2 text-xs font-bold text-slate-800 dark:text-slate-100 focus:outline-hidden focus:ring-2 focus:ring-emerald-500 cursor-pointer"
                   >
                     <option value="normal">عادی</option>
                     <option value="important">مهم</option>
@@ -1034,7 +1034,7 @@ export const MessagesCenter: React.FC<MessagesCenterProps> = ({
               {/* Body */}
               <div>
                 <div className="flex items-center justify-between mb-1">
-                  <label className="text-xs font-bold text-slate-700">متن پیام</label>
+                  <label className="text-xs font-bold text-slate-700 dark:text-slate-200">متن پیام</label>
                   <span className="text-[10px] text-slate-400 tabular-nums">
                     {toPersianDigits(body.length)} / {toPersianDigits(4000)}
                   </span>
@@ -1046,12 +1046,12 @@ export const MessagesCenter: React.FC<MessagesCenterProps> = ({
                   value={body}
                   onChange={(e) => setBody(e.target.value)}
                   placeholder="متن پیغام خود را بنویسید..."
-                  className="w-full bg-white border border-slate-300 rounded-xl px-3 py-2.5 text-xs text-slate-800 leading-relaxed focus:outline-hidden focus:ring-2 focus:ring-emerald-500"
+                  className="w-full bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-600 rounded-xl px-3 py-2.5 text-xs text-slate-800 dark:text-slate-100 leading-relaxed focus:outline-hidden focus:ring-2 focus:ring-emerald-500"
                 />
               </div>
 
               {/* Show on Login Toggle */}
-              <label className="flex items-start gap-2.5 p-3 rounded-xl bg-emerald-50/70 border border-emerald-200 cursor-pointer">
+              <label className="flex items-start gap-2.5 p-3 rounded-xl bg-emerald-50/70 dark:bg-emerald-950/45 border border-emerald-200 dark:border-emerald-800/70 cursor-pointer">
                 <input
                   type="checkbox"
                   id="compose-message-show-on-login-checkbox"
@@ -1060,7 +1060,7 @@ export const MessagesCenter: React.FC<MessagesCenterProps> = ({
                   className="mt-0.5 w-4 h-4 accent-emerald-600 rounded cursor-pointer"
                 />
                 <div className="text-xs">
-                  <span className="font-bold text-emerald-950 block">
+                  <span className="font-bold text-emerald-950 dark:text-emerald-200 block">
                     نمایش خودکار پیغام در زمان ورود کاربر گیرنده
                   </span>
                   <span className="text-[11px] text-emerald-800/80 block mt-0.5">
@@ -1070,17 +1070,17 @@ export const MessagesCenter: React.FC<MessagesCenterProps> = ({
               </label>
 
               {composeError && (
-                <div className="p-2.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs font-bold flex items-center gap-2">
+                <div className="p-2.5 rounded-xl bg-rose-50 dark:bg-rose-950/50 border border-rose-200 dark:border-rose-800/70 text-rose-700 dark:text-rose-300 text-xs font-bold flex items-center gap-2">
                   <ShieldAlert className="w-4 h-4 shrink-0" />
                   <span>{composeError}</span>
                 </div>
               )}
 
-              <div className="pt-2 border-t border-slate-100 flex items-center justify-end gap-2">
+              <div className="pt-2 border-t border-slate-100 dark:border-slate-800 flex items-center justify-end gap-2">
                 <button
                   type="button"
                   onClick={() => setIsComposeOpen(false)}
-                  className="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition-colors cursor-pointer"
+                  className="px-4 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-xs font-bold transition-colors cursor-pointer"
                 >
                   انصراف
                 </button>

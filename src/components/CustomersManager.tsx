@@ -692,18 +692,18 @@ export const CustomersManager: React.FC<CustomersManagerProps> = ({
   return (
     <div className="max-w-7xl mx-auto space-y-6 pb-12">
       {/* Header */}
-      <div className="bg-white p-3 sm:p-4 rounded-2xl border border-slate-200/80 shadow-xs">
+      <div className="bg-white dark:bg-slate-900 p-3 sm:p-4 rounded-2xl border border-slate-200/80 dark:border-slate-700/80 shadow-xs">
         <div className="flex items-center justify-between gap-3">
           {/* Title */}
           <div className="flex items-center gap-2 sm:gap-2.5 min-w-0">
-            <span className="p-1.5 sm:p-2 rounded-xl bg-purple-50 text-purple-700 shrink-0">
+            <span className="p-1.5 sm:p-2 rounded-xl bg-purple-50 dark:bg-purple-950/50 text-purple-700 dark:text-purple-300 shrink-0">
               <Users className="w-4 h-4 sm:w-5 sm:h-5" />
             </span>
-            <h2 className="text-sm sm:text-lg font-bold text-slate-800 truncate">
+            <h2 className="text-sm sm:text-lg font-bold text-slate-800 dark:text-slate-100 truncate">
               مدیریت مشتریان و خریداران
             </h2>
             {isReadOnly && (
-              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg bg-purple-50 text-purple-700 border border-purple-200 text-[11px] font-bold shrink-0">
+              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg bg-purple-50 dark:bg-purple-950/50 text-purple-700 dark:text-purple-300 border border-purple-200 dark:border-purple-800/70 text-[11px] font-bold shrink-0">
                 <Eye className="w-3 h-3" />
                 <span>فقط مشاهده</span>
               </span>
@@ -716,17 +716,17 @@ export const CustomersManager: React.FC<CustomersManagerProps> = ({
               type="button"
               id="customers-actions-dropdown-btn"
               onClick={() => setIsActionsDropdownOpen(!isActionsDropdownOpen)}
-              className="flex items-center gap-1.5 bg-purple-50 hover:bg-purple-100 active:scale-95 text-purple-900 border border-purple-200/90 px-3 py-2 rounded-xl text-xs font-bold transition-all shadow-2xs cursor-pointer"
+              className="flex items-center gap-1.5 bg-purple-50 dark:bg-purple-950/50 hover:bg-purple-100 dark:hover:bg-purple-900/60 active:scale-95 text-purple-900 dark:text-purple-200 border border-purple-200/90 px-3 py-2 rounded-xl text-xs font-bold transition-all shadow-2xs cursor-pointer"
               title="عملیات و امکانات"
             >
-              <SlidersHorizontal className="w-3.5 h-3.5 text-purple-700" />
+              <SlidersHorizontal className="w-3.5 h-3.5 text-purple-700 dark:text-purple-300" />
               <span>{isReadOnly ? 'گزارش و خروجی' : 'عملیات'}</span>
-              <ChevronDown className={`w-3.5 h-3.5 text-purple-600 transition-transform duration-200 ${isActionsDropdownOpen ? 'rotate-180' : ''}`} />
+              <ChevronDown className={`w-3.5 h-3.5 text-purple-600 dark:text-purple-400 transition-transform duration-200 ${isActionsDropdownOpen ? 'rotate-180' : ''}`} />
             </button>
 
             {/* Dropdown Menu */}
             {isActionsDropdownOpen && (
-              <div className="absolute left-0 top-full mt-1.5 w-56 sm:w-60 bg-white rounded-2xl border border-slate-200/90 shadow-xl z-50 p-1.5 space-y-1 animate-in fade-in zoom-in-95 duration-100">
+              <div className="absolute left-0 top-full mt-1.5 w-56 sm:w-60 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/90 dark:border-slate-700/80 shadow-xl z-50 p-1.5 space-y-1 animate-in fade-in zoom-in-95 duration-100">
                 {/* 1. مشتری جدید */}
                 {!isReadOnly && (
                   <>
@@ -737,13 +737,13 @@ export const CustomersManager: React.FC<CustomersManagerProps> = ({
                         setIsActionsDropdownOpen(false);
                         handleOpenNew();
                       }}
-                      className="w-full flex items-center gap-2.5 px-3 py-2 text-xs font-bold rounded-xl text-emerald-800 bg-emerald-50 hover:bg-emerald-100 transition-colors cursor-pointer text-right"
+                      className="w-full flex items-center gap-2.5 px-3 py-2 text-xs font-bold rounded-xl text-emerald-800 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-950/50 hover:bg-emerald-100 dark:hover:bg-emerald-900/60 transition-colors cursor-pointer text-right"
                     >
-                      <UserPlus className="w-4 h-4 text-emerald-600 shrink-0" />
+                      <UserPlus className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0" />
                       <span>مشتری جدید</span>
                     </button>
 
-                    <div className="my-1 border-t border-slate-100" />
+                    <div className="my-1 border-t border-slate-100 dark:border-slate-800" />
                   </>
                 )}
 
@@ -756,9 +756,9 @@ export const CustomersManager: React.FC<CustomersManagerProps> = ({
                     setIsStatementsReportOpen(true);
                   }}
                   title="مشاهده گزارش کلی بدهکاران، واریزی‌ها و صورتحساب همه مشتریان"
-                  className="w-full flex items-center gap-2.5 px-3 py-2 text-xs font-bold rounded-xl text-slate-700 hover:text-purple-900 hover:bg-purple-50 transition-colors cursor-pointer text-right"
+                  className="w-full flex items-center gap-2.5 px-3 py-2 text-xs font-bold rounded-xl text-slate-700 dark:text-slate-200 hover:text-purple-900 dark:hover:text-purple-200 hover:bg-purple-50 dark:hover:bg-purple-950/60 transition-colors cursor-pointer text-right"
                 >
-                  <ReceiptText className="w-4 h-4 text-purple-600 shrink-0" />
+                  <ReceiptText className="w-4 h-4 text-purple-600 dark:text-purple-400 shrink-0" />
                   <span>گزارش صورتحساب مشتریان</span>
                 </button>
 
@@ -772,13 +772,13 @@ export const CustomersManager: React.FC<CustomersManagerProps> = ({
                     setIsExportModalOpen(true);
                   }}
                   title="خروجی فاکتورها و حواله‌های خروج یک شخص با جزییات کامل اکسل"
-                  className="w-full flex items-center gap-2.5 px-3 py-2 text-xs font-bold rounded-xl text-slate-700 hover:text-purple-900 hover:bg-purple-50 transition-colors cursor-pointer text-right"
+                  className="w-full flex items-center gap-2.5 px-3 py-2 text-xs font-bold rounded-xl text-slate-700 dark:text-slate-200 hover:text-purple-900 dark:hover:text-purple-200 hover:bg-purple-50 dark:hover:bg-purple-950/60 transition-colors cursor-pointer text-right"
                 >
-                  <FileSpreadsheet className="w-3.5 h-3.5 text-purple-600 shrink-0" />
+                  <FileSpreadsheet className="w-3.5 h-3.5 text-purple-600 dark:text-purple-400 shrink-0" />
                   <span>اکسپورت اسناد و حواله‌ها</span>
                 </button>
 
-                <div className="my-1 border-t border-slate-100" />
+                <div className="my-1 border-t border-slate-100 dark:border-slate-800" />
 
                 {/* 4. خروجی فایل اکسل مشتریان */}
                 <button
@@ -789,9 +789,9 @@ export const CustomersManager: React.FC<CustomersManagerProps> = ({
                     exportCustomersToExcel(customers);
                   }}
                   title="خروجی فایل اکسل مشتریان"
-                  className="w-full flex items-center gap-2.5 px-3 py-2 text-xs font-bold rounded-xl text-slate-700 hover:bg-slate-100 transition-colors cursor-pointer text-right"
+                  className="w-full flex items-center gap-2.5 px-3 py-2 text-xs font-bold rounded-xl text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer text-right"
                 >
-                  <Download className="w-3.5 h-3.5 text-slate-500 shrink-0" />
+                  <Download className="w-3.5 h-3.5 text-slate-500 dark:text-slate-400 shrink-0" />
                   <span>خروجی اکسل مشتریان</span>
                 </button>
 
@@ -805,9 +805,9 @@ export const CustomersManager: React.FC<CustomersManagerProps> = ({
                       setIsImportModalOpen(true);
                     }}
                     title="ورود مشتریان از فایل اکسل"
-                    className="w-full flex items-center gap-2.5 px-3 py-2 text-xs font-bold rounded-xl text-slate-700 hover:bg-slate-100 transition-colors cursor-pointer text-right"
+                    className="w-full flex items-center gap-2.5 px-3 py-2 text-xs font-bold rounded-xl text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer text-right"
                   >
-                    <FileSpreadsheet className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
+                    <FileSpreadsheet className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400 shrink-0" />
                     <span>ورود از اکسل</span>
                   </button>
                 )}
@@ -817,21 +817,21 @@ export const CustomersManager: React.FC<CustomersManagerProps> = ({
         </div>
 
         {/* Navigation Sub-Tabs: مشتریان | مانده حساب تامین‌کنندگان | یادداشت مذاکره و یادآور تماس */}
-        <div className="mt-2.5 pt-2.5 border-t border-slate-100 flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+        <div className="mt-2.5 pt-2.5 border-t border-slate-100 dark:border-slate-800 flex items-center gap-1.5 overflow-x-auto no-scrollbar">
           <button
             type="button"
             onClick={() => setActiveSubSection('customers')}
             className={`flex items-center justify-center gap-1.5 py-1.5 px-3 rounded-xl text-xs whitespace-nowrap transition-all cursor-pointer ${
               activeSubSection === 'customers'
                 ? 'bg-purple-600 text-white font-bold shadow-2xs'
-                : 'bg-slate-50 hover:bg-slate-100 text-slate-600 font-semibold border border-slate-200/80'
+                : 'bg-slate-50 dark:bg-slate-800/70 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300 font-semibold border border-slate-200/80 dark:border-slate-700/80'
             }`}
           >
             <Users className="w-3.5 h-3.5 shrink-0" />
             <span>مشتریان و خریداران</span>
             <span
               className={`px-1.5 py-0.2 rounded-md text-[10px] font-mono ${
-                activeSubSection === 'customers' ? 'bg-white/20 text-white' : 'bg-slate-200/80 text-slate-700'
+                activeSubSection === 'customers' ? 'bg-white/20 text-white' : 'bg-slate-200/80 dark:bg-slate-700/80 text-slate-700 dark:text-slate-200'
               }`}
             >
               {toPersianDigits(customers.length)}
@@ -844,14 +844,14 @@ export const CustomersManager: React.FC<CustomersManagerProps> = ({
             className={`flex items-center justify-center gap-1.5 py-1.5 px-3 rounded-xl text-xs whitespace-nowrap transition-all cursor-pointer ${
               activeSubSection === 'suppliers'
                 ? 'bg-indigo-600 text-white font-bold shadow-2xs'
-                : 'bg-slate-50 hover:bg-slate-100 text-slate-600 font-semibold border border-slate-200/80'
+                : 'bg-slate-50 dark:bg-slate-800/70 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300 font-semibold border border-slate-200/80 dark:border-slate-700/80'
             }`}
           >
             <Building2 className="w-3.5 h-3.5 shrink-0" />
             <span>مانده حساب تامین‌کنندگان</span>
             <span
               className={`px-1.5 py-0.2 rounded-md text-[10px] font-mono ${
-                activeSubSection === 'suppliers' ? 'bg-white/20 text-white' : 'bg-indigo-100 text-indigo-800'
+                activeSubSection === 'suppliers' ? 'bg-white/20 text-white' : 'bg-indigo-100 dark:bg-indigo-950/70 text-indigo-800 dark:text-indigo-300'
               }`}
             >
               {toPersianDigits(suppliersList.length)}
@@ -864,7 +864,7 @@ export const CustomersManager: React.FC<CustomersManagerProps> = ({
             className={`flex items-center justify-center gap-1.5 py-1.5 px-3 rounded-xl text-xs whitespace-nowrap transition-all cursor-pointer ${
               activeSubSection === 'followups'
                 ? 'bg-amber-600 text-white font-bold shadow-2xs'
-                : 'bg-slate-50 hover:bg-slate-100 text-slate-600 font-semibold border border-slate-200/80'
+                : 'bg-slate-50 dark:bg-slate-800/70 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300 font-semibold border border-slate-200/80 dark:border-slate-700/80'
             }`}
           >
             <Bell className="w-3.5 h-3.5 shrink-0" />
@@ -885,12 +885,12 @@ export const CustomersManager: React.FC<CustomersManagerProps> = ({
         <div className="space-y-4">
           {/* 3 KPI Cards: چقدر خریده‌ایم، چقدر پرداخت کرده‌ایم، چقدر بدهکاریم */}
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
-            <div className="bg-white p-4 rounded-2xl border border-slate-200 shadow-xs space-y-1">
-              <div className="flex items-center justify-between text-xs text-slate-500 font-bold">
+            <div className="bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200 dark:border-slate-700/80 shadow-xs space-y-1">
+              <div className="flex items-center justify-between text-xs text-slate-500 dark:text-slate-400 font-bold">
                 <span>کل خرید کالا از تامین‌کنندگان</span>
-                <Truck className="w-4 h-4 text-indigo-600" />
+                <Truck className="w-4 h-4 text-indigo-600 dark:text-indigo-400" />
               </div>
-              <div className="text-lg font-black font-mono text-slate-900">
+              <div className="text-lg font-black font-mono text-slate-900 dark:text-slate-100">
                 {canViewBuyPrices ? formatPrice(suppliersTotals.totalPurchased, settings.currency) : 'محرمانه'}
               </div>
               <div className="text-[11px] text-slate-400">
@@ -900,12 +900,12 @@ export const CustomersManager: React.FC<CustomersManagerProps> = ({
               </div>
             </div>
 
-            <div className="bg-white p-4 rounded-2xl border border-emerald-200 shadow-xs space-y-1">
-              <div className="flex items-center justify-between text-xs text-emerald-700 font-bold">
+            <div className="bg-white dark:bg-slate-900 p-4 rounded-2xl border border-emerald-200 dark:border-emerald-800/70 shadow-xs space-y-1">
+              <div className="flex items-center justify-between text-xs text-emerald-700 dark:text-emerald-300 font-bold">
                 <span>کل مبالغ پرداخت‌شده به تامین‌کنندگان</span>
-                <CheckCircle2 className="w-4 h-4 text-emerald-600" />
+                <CheckCircle2 className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
               </div>
-              <div className="text-lg font-black font-mono text-emerald-700">
+              <div className="text-lg font-black font-mono text-emerald-700 dark:text-emerald-300">
                 {canViewBuyPrices ? formatPrice(suppliersTotals.totalPaid, settings.currency) : 'محرمانه'}
               </div>
               <div className="text-[11px] text-slate-400">
@@ -913,12 +913,12 @@ export const CustomersManager: React.FC<CustomersManagerProps> = ({
               </div>
             </div>
 
-            <div className="bg-rose-50/70 p-4 rounded-2xl border border-rose-200 shadow-xs space-y-1">
-              <div className="flex items-center justify-between text-xs text-rose-800 font-bold">
+            <div className="bg-rose-50/70 dark:bg-rose-950/45 p-4 rounded-2xl border border-rose-200 dark:border-rose-800/70 shadow-xs space-y-1">
+              <div className="flex items-center justify-between text-xs text-rose-800 dark:text-rose-300 font-bold">
                 <span>مانده بدهی ما به تامین‌کنندگان (بستانکاران)</span>
-                <Wallet className="w-4 h-4 text-rose-600" />
+                <Wallet className="w-4 h-4 text-rose-600 dark:text-rose-400" />
               </div>
-              <div className="text-lg font-black font-mono text-rose-700">
+              <div className="text-lg font-black font-mono text-rose-700 dark:text-rose-300">
                 {canViewBuyPrices ? formatPrice(suppliersTotals.remainingDebt, settings.currency) : 'محرمانه'}
               </div>
               <div className="text-[11px] text-rose-600/80 font-medium">
@@ -932,8 +932,8 @@ export const CustomersManager: React.FC<CustomersManagerProps> = ({
           </div>
 
           {/* Suppliers Table Card */}
-          <div className="bg-white rounded-2xl border border-slate-200/80 shadow-xs overflow-hidden">
-            <div className="p-3.5 border-b border-slate-200/80 bg-slate-50/70 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2.5">
+          <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-700/80 shadow-xs overflow-hidden">
+            <div className="p-3.5 border-b border-slate-200/80 dark:border-slate-700/80 bg-slate-50/70 dark:bg-slate-800/60 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2.5">
               <div className="relative flex-1 max-w-md">
                 <Search className="w-4 h-4 text-slate-400 absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none" />
                 <input
@@ -941,10 +941,10 @@ export const CustomersManager: React.FC<CustomersManagerProps> = ({
                   value={supplierSearchQuery}
                   onChange={(e) => setSupplierSearchQuery(e.target.value)}
                   placeholder="جستجوی نام یا شماره تماس تامین‌کننده..."
-                  className="w-full bg-white border border-slate-200 rounded-xl pr-9 pl-3 py-1.5 text-xs outline-none focus:border-indigo-500"
+                  className="w-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700/80 rounded-xl pr-9 pl-3 py-1.5 text-xs outline-none focus:border-indigo-500"
                 />
               </div>
-              <span className="text-[11px] text-slate-500 font-medium">
+              <span className="text-[11px] text-slate-500 dark:text-slate-400 font-medium">
                 لیست تفکیکی مانده حساب، خریدها و پرداختی‌های هر تامین‌کننده
               </span>
             </div>
@@ -952,7 +952,7 @@ export const CustomersManager: React.FC<CustomersManagerProps> = ({
             {suppliersList.length === 0 ? (
               <div className="text-center py-14 p-6 space-y-2 text-slate-400">
                 <Building2 className="w-10 h-10 mx-auto text-slate-300" />
-                <div className="text-sm font-bold text-slate-600">هنوز فاکتور خریدی از تامین‌کنندگان ثبت نشده است</div>
+                <div className="text-sm font-bold text-slate-600 dark:text-slate-300">هنوز فاکتور خریدی از تامین‌کنندگان ثبت نشده است</div>
                 <p className="text-xs text-slate-400 max-w-md mx-auto">
                   با ثبت فاکتور خرید در بخش «فاکتور خرید و ورود کالا»، حساب هر تامین‌کننده (مجموع خرید، پرداختی و مانده بدهی شما) به صورت خودکار در این بخش ایجاد می‌شود.
                 </p>
@@ -961,7 +961,7 @@ export const CustomersManager: React.FC<CustomersManagerProps> = ({
               <div className="overflow-x-auto">
                 <table className="w-full text-right border-collapse text-xs">
                   <thead>
-                    <tr className="bg-slate-100/80 text-slate-700 border-b border-slate-200">
+                    <tr className="bg-slate-100/80 dark:bg-slate-800/80 text-slate-700 dark:text-slate-200 border-b border-slate-200 dark:border-slate-700/80">
                       <th className="py-3 px-3 font-bold text-center w-10">#</th>
                       <th className="py-3 px-3 font-bold">نام تامین‌کننده / فروشنده</th>
                       <th className="py-3 px-3 font-bold text-center">تعداد فاکتور خرید</th>
@@ -971,14 +971,14 @@ export const CustomersManager: React.FC<CustomersManagerProps> = ({
                       <th className="py-3 px-3 font-bold text-center">عملیات</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-slate-100">
+                  <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
                     {suppliersList.map((sup, idx) => (
                       <tr key={sup.key} className="hover:bg-indigo-50/30 transition-colors">
                         <td className="py-3 px-3 text-center font-mono text-slate-400 font-bold">
                           {toPersianDigits(idx + 1)}
                         </td>
                         <td className="py-3 px-3">
-                          <div className="font-black text-slate-900 text-xs sm:text-sm">{sup.supplierName}</div>
+                          <div className="font-black text-slate-900 dark:text-slate-100 text-xs sm:text-sm">{sup.supplierName}</div>
                           <div className="flex items-center gap-2 text-[11px] text-slate-400 mt-0.5">
                             {sup.supplierPhone && <span className="font-mono">{toPersianDigits(sup.supplierPhone)}</span>}
                             {sup.lastPurchaseDate && (
@@ -986,27 +986,27 @@ export const CustomersManager: React.FC<CustomersManagerProps> = ({
                             )}
                           </div>
                         </td>
-                        <td className="py-3 px-3 text-center font-mono font-bold text-slate-700">
+                        <td className="py-3 px-3 text-center font-mono font-bold text-slate-700 dark:text-slate-200">
                           {toPersianDigits(sup.invoices.length)} فاکتور
                         </td>
-                        <td className="py-3 px-3 text-left font-mono font-bold text-slate-900">
+                        <td className="py-3 px-3 text-left font-mono font-bold text-slate-900 dark:text-slate-100">
                           {canViewBuyPrices ? formatPrice(sup.totalPurchased, settings.currency) : <span className="text-slate-400 text-[11px]">محرمانه</span>}
                         </td>
-                        <td className="py-3 px-3 text-left font-mono font-bold text-emerald-700">
+                        <td className="py-3 px-3 text-left font-mono font-bold text-emerald-700 dark:text-emerald-300">
                           {canViewBuyPrices ? formatPrice(sup.totalPaid, settings.currency) : <span className="text-slate-400 text-[11px]">محرمانه</span>}
                         </td>
                         <td className="py-3 px-3 text-left whitespace-nowrap">
                           {!canViewBuyPrices ? (
-                            <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-xl bg-slate-100 text-slate-500 border border-slate-200 font-bold text-[11px]">
+                            <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 border border-slate-200 dark:border-slate-700/80 font-bold text-[11px]">
                               محرمانه
                             </span>
                           ) : sup.remainingDebt > 0 ? (
-                            <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-xl bg-rose-50 text-rose-700 border border-rose-200 font-mono font-black text-xs">
+                            <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-xl bg-rose-50 dark:bg-rose-950/50 text-rose-700 dark:text-rose-300 border border-rose-200 dark:border-rose-800/70 font-mono font-black text-xs">
                               <span>بدهکاریم:</span>
                               <span>{formatPrice(sup.remainingDebt, settings.currency)}</span>
                             </span>
                           ) : (
-                            <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-xl bg-emerald-50 text-emerald-700 border border-emerald-200 font-bold text-[11px]">
+                            <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-xl bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800/70 font-bold text-[11px]">
                               <CheckCircle2 className="w-3.5 h-3.5" />
                               <span>تسویه کامل</span>
                             </span>
@@ -1016,9 +1016,9 @@ export const CustomersManager: React.FC<CustomersManagerProps> = ({
                           <button
                             type="button"
                             onClick={() => setSelectedSupplierKey(sup.key)}
-                            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-800 border border-indigo-200 text-xs font-bold transition-colors cursor-pointer"
+                            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-indigo-50 dark:bg-indigo-950/50 hover:bg-indigo-100 dark:hover:bg-indigo-900/60 text-indigo-800 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800/70 text-xs font-bold transition-colors cursor-pointer"
                           >
-                            <ReceiptText className="w-3.5 h-3.5 text-indigo-600" />
+                            <ReceiptText className="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400" />
                             <span>{isReadOnly || !canViewBuyPrices ? 'مشاهده ریز حساب' : 'ریز حساب و ثبت پرداخت'}</span>
                           </button>
                         </td>
@@ -1036,24 +1036,24 @@ export const CustomersManager: React.FC<CustomersManagerProps> = ({
           SECTION C: CUSTOMER NEGOTIATION NOTES & CALL REMINDERS (یادداشت مذاکره و یادآور تماس)
           ===================================================================== */}
       {activeSubSection === 'followups' && (
-        <div className="bg-white rounded-2xl border border-slate-200/80 shadow-xs overflow-hidden">
-          <div className="p-3.5 sm:p-4 border-b border-slate-200/80 bg-slate-50/70 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-700/80 shadow-xs overflow-hidden">
+          <div className="p-3.5 sm:p-4 border-b border-slate-200/80 dark:border-slate-700/80 bg-slate-50/70 dark:bg-slate-800/60 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>
-              <h3 className="text-xs sm:text-sm font-black text-slate-900 flex items-center gap-1.5">
-                <Bell className="w-4 h-4 text-amber-600" />
+              <h3 className="text-xs sm:text-sm font-black text-slate-900 dark:text-slate-100 flex items-center gap-1.5">
+                <Bell className="w-4 h-4 text-amber-600 dark:text-amber-400" />
                 <span>مدیریت یادداشت‌های مذاکره و یادآوری تماس بعدی مشتریان</span>
               </h3>
-              <p className="text-[11px] text-slate-500 mt-0.5">
+              <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">
                 ثبت خلاصه مذاکرات تلفنی یا حضوری به همراه تاریخ یادآوری تماس بعدی برای پیگیری فروش و وصول مطالبات
               </p>
             </div>
 
-            <div className="flex items-center gap-1.5 bg-slate-200/60 p-1 rounded-xl border border-slate-200 text-xs self-start sm:self-auto">
+            <div className="flex items-center gap-1.5 bg-slate-200/60 dark:bg-slate-700/60 p-1 rounded-xl border border-slate-200 dark:border-slate-700/80 text-xs self-start sm:self-auto">
               <button
                 type="button"
                 onClick={() => setFollowUpFilter('all')}
                 className={`px-2.5 py-1 rounded-lg font-bold transition-all cursor-pointer ${
-                  followUpFilter === 'all' ? 'bg-white text-slate-900 shadow-2xs' : 'text-slate-600'
+                  followUpFilter === 'all' ? 'bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 shadow-2xs' : 'text-slate-600 dark:text-slate-300'
                 }`}
               >
                 همه پیگیری‌ها
@@ -1062,12 +1062,12 @@ export const CustomersManager: React.FC<CustomersManagerProps> = ({
                 type="button"
                 onClick={() => setFollowUpFilter('due')}
                 className={`px-2.5 py-1 rounded-lg font-bold transition-all cursor-pointer flex items-center gap-1 ${
-                  followUpFilter === 'due' ? 'bg-rose-600 text-white shadow-2xs' : 'text-slate-600'
+                  followUpFilter === 'due' ? 'bg-rose-600 text-white shadow-2xs' : 'text-slate-600 dark:text-slate-300'
                 }`}
               >
                 <span>موعد تماس (امروز و معوق)</span>
                 {dueFollowUpsCount > 0 && (
-                  <span className="px-1.5 py-0.2 rounded-full text-[10px] font-mono bg-rose-100 text-rose-800">
+                  <span className="px-1.5 py-0.2 rounded-full text-[10px] font-mono bg-rose-100 dark:bg-rose-950/70 text-rose-800 dark:text-rose-300">
                     {toPersianDigits(dueFollowUpsCount)}
                   </span>
                 )}
@@ -1076,7 +1076,7 @@ export const CustomersManager: React.FC<CustomersManagerProps> = ({
                 type="button"
                 onClick={() => setFollowUpFilter('upcoming')}
                 className={`px-2.5 py-1 rounded-lg font-bold transition-all cursor-pointer ${
-                  followUpFilter === 'upcoming' ? 'bg-amber-600 text-white shadow-2xs' : 'text-slate-600'
+                  followUpFilter === 'upcoming' ? 'bg-amber-600 text-white shadow-2xs' : 'text-slate-600 dark:text-slate-300'
                 }`}
               >
                 یادآوری‌های آینده
@@ -1087,13 +1087,13 @@ export const CustomersManager: React.FC<CustomersManagerProps> = ({
           {customersWithFollowUps.length === 0 ? (
             <div className="text-center py-14 p-6 space-y-2 text-slate-400">
               <MessageSquarePlus className="w-10 h-10 mx-auto text-slate-300" />
-              <div className="text-sm font-bold text-slate-600">هیچ یادداشت مذاکره یا یادآور تماسی در این بخش وجود ندارد</div>
+              <div className="text-sm font-bold text-slate-600 dark:text-slate-300">هیچ یادداشت مذاکره یا یادآور تماسی در این بخش وجود ندارد</div>
               <p className="text-xs text-slate-400 max-w-md mx-auto">
                 با باز کردن «جزئیات» هر مشتری می‌توانید یادداشت مذاکرات و تاریخ تماس بعدی را ثبت نمایید.
               </p>
             </div>
           ) : (
-            <div className="divide-y divide-slate-100">
+            <div className="divide-y divide-slate-100 dark:divide-slate-800">
               {customersWithFollowUps.map((cust) => {
                 const isDue = !!cust.nextFollowUpDate && cust.nextFollowUpDate <= todayJalali;
                 const latestNote = cust.followUps && cust.followUps.length > 0 ? cust.followUps[0] : null;
@@ -1101,14 +1101,14 @@ export const CustomersManager: React.FC<CustomersManagerProps> = ({
                   <div key={cust.id} className="p-4 hover:bg-amber-50/20 transition-colors flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                     <div className="space-y-1.5 flex-1">
                       <div className="flex items-center gap-2 flex-wrap">
-                        <span className="font-black text-slate-900 text-sm">{cust.name}</span>
+                        <span className="font-black text-slate-900 dark:text-slate-100 text-sm">{cust.name}</span>
                         {cust.customerType === 'colleague' && (
-                          <span className="px-2 py-0.5 rounded-md bg-indigo-50 text-indigo-700 border border-indigo-200 text-[10px] font-bold">
+                          <span className="px-2 py-0.5 rounded-md bg-indigo-50 dark:bg-indigo-950/50 text-indigo-700 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800/70 text-[10px] font-bold">
                             همکار / عمده
                           </span>
                         )}
                         {cust.phone && (
-                          <a href={`tel:${cust.phone}`} className="font-mono text-xs text-emerald-700 font-bold hover:underline">
+                          <a href={`tel:${cust.phone}`} className="font-mono text-xs text-emerald-700 dark:text-emerald-300 font-bold hover:underline">
                             {toPersianDigits(cust.phone)}
                           </a>
                         )}
@@ -1116,8 +1116,8 @@ export const CustomersManager: React.FC<CustomersManagerProps> = ({
                           <span
                             className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-lg text-[11px] font-bold border ${
                               isDue
-                                ? 'bg-rose-100 text-rose-800 border-rose-300'
-                                : 'bg-amber-50 text-amber-800 border-amber-200'
+                                ? 'bg-rose-100 dark:bg-rose-950/70 text-rose-800 dark:text-rose-300 border-rose-300 dark:border-rose-700/80'
+                                : 'bg-amber-50 dark:bg-amber-950/50 text-amber-800 dark:text-amber-300 border-amber-200 dark:border-amber-800/70'
                             }`}
                           >
                             <Bell className="w-3 h-3" />
@@ -1128,25 +1128,25 @@ export const CustomersManager: React.FC<CustomersManagerProps> = ({
                         )}
                         {(latestNote?.telegramReminderSentAt ||
                           (cust.nextFollowUpDate && cust.lastTelegramReminderForDate === cust.nextFollowUpDate)) ? (
-                          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg bg-sky-50 text-sky-700 border border-sky-200 text-[10px] font-bold">
+                          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg bg-sky-50 dark:bg-sky-950/50 text-sky-700 dark:text-sky-300 border border-sky-200 dark:border-sky-800/70 text-[10px] font-bold">
                             <Send className="w-2.5 h-2.5" />
                             <span>یادآور تلگرام ارسال شد ✓</span>
                           </span>
                         ) : cust.nextFollowUpDate ? (
-                          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg bg-slate-100 text-slate-600 border border-slate-200 text-[10px] font-medium">
-                            <Send className="w-2.5 h-2.5 text-sky-600" />
+                          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700/80 text-[10px] font-medium">
+                            <Send className="w-2.5 h-2.5 text-sky-600 dark:text-sky-400" />
                             <span>ارسال خودکار به تلگرام در موعد</span>
                           </span>
                         ) : null}
                       </div>
 
                       {latestNote && (
-                        <div className="bg-slate-50 border border-slate-200/80 rounded-xl p-2.5 text-xs text-slate-700">
+                        <div className="bg-slate-50 dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-700/80 rounded-xl p-2.5 text-xs text-slate-700 dark:text-slate-200">
                           <div className="flex items-center justify-between text-[10px] text-slate-400 mb-1">
                             <span>آخرین مذاکره ثبت‌شده ({toPersianDigits(latestNote.date)}):</span>
                             <span>ثبت توسط: {latestNote.createdBy || 'کاربر'}</span>
                           </div>
-                          <p className="font-medium text-slate-800 leading-relaxed">{latestNote.note}</p>
+                          <p className="font-medium text-slate-800 dark:text-slate-100 leading-relaxed">{latestNote.note}</p>
                         </div>
                       )}
                     </div>
@@ -1157,7 +1157,7 @@ export const CustomersManager: React.FC<CustomersManagerProps> = ({
                           type="button"
                           disabled={sendingFollowUpTelegramId === (latestNote?.id || cust.id)}
                           onClick={() => handleManualSendFollowUpTelegram(cust, latestNote || undefined)}
-                          className="px-2.5 py-1.5 rounded-xl bg-sky-50 hover:bg-sky-100 text-sky-700 border border-sky-200 text-xs font-bold flex items-center gap-1 cursor-pointer disabled:opacity-50"
+                          className="px-2.5 py-1.5 rounded-xl bg-sky-50 dark:bg-sky-950/50 hover:bg-sky-100 dark:hover:bg-sky-900/60 text-sky-700 dark:text-sky-300 border border-sky-200 dark:border-sky-800/70 text-xs font-bold flex items-center gap-1 cursor-pointer disabled:opacity-50"
                           title="ارسال فوری پیام یادآوری تماس به تلگرام"
                         >
                           <Send className="w-3.5 h-3.5" />
@@ -1172,7 +1172,7 @@ export const CustomersManager: React.FC<CustomersManagerProps> = ({
                         <button
                           type="button"
                           onClick={() => handleToggleCompleteFollowUp(cust)}
-                          className="px-3 py-1.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 text-xs font-bold flex items-center gap-1 cursor-pointer"
+                          className="px-3 py-1.5 rounded-xl bg-emerald-50 dark:bg-emerald-950/50 hover:bg-emerald-100 dark:hover:bg-emerald-900/60 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800/70 text-xs font-bold flex items-center gap-1 cursor-pointer"
                           title="علامت‌گذاری تماس به عنوان انجام‌شده"
                         >
                           <Check className="w-3.5 h-3.5" />
@@ -1200,9 +1200,9 @@ export const CustomersManager: React.FC<CustomersManagerProps> = ({
 
       {/* Customer List Card */}
       {activeSubSection === 'customers' && (
-      <div className="bg-white rounded-2xl border border-slate-200/80 shadow-xs overflow-hidden">
+      <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-700/80 shadow-xs overflow-hidden">
         {/* Compact Single-Bar Search, Filter, Sort & View Mode Toolbar */}
-        <div className="p-2.5 sm:p-3 border-b border-slate-200/80 bg-slate-50/70 flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-2">
+        <div className="p-2.5 sm:p-3 border-b border-slate-200/80 dark:border-slate-700/80 bg-slate-50/70 dark:bg-slate-800/60 flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-2">
           {/* Search Input */}
           <div className="relative flex-1 min-w-0">
             <Search className="w-3.5 h-3.5 text-slate-400 absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none" />
@@ -1212,13 +1212,13 @@ export const CustomersManager: React.FC<CustomersManagerProps> = ({
               placeholder="جستجوی نام، شماره تماس یا کد ملی مشتری..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full bg-white border border-slate-200/90 rounded-xl pr-8 pl-7 py-1.5 text-xs text-slate-800 placeholder:text-slate-400 focus:ring-2 focus:ring-purple-500/20 focus:border-purple-500 outline-none transition-all shadow-2xs"
+              className="w-full bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-700/80 rounded-xl pr-8 pl-7 py-1.5 text-xs text-slate-800 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:ring-2 focus:ring-purple-500/20 focus:border-purple-500 outline-none transition-all shadow-2xs"
             />
             {searchQuery && (
               <button
                 type="button"
                 onClick={() => setSearchQuery('')}
-                className="absolute left-2 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 p-0.5 rounded-full hover:bg-slate-100 transition-colors cursor-pointer"
+                className="absolute left-2 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 p-0.5 rounded-full hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer"
                 title="پاک کردن جستجو"
               >
                 <X className="w-3.5 h-3.5" />
@@ -1229,15 +1229,15 @@ export const CustomersManager: React.FC<CustomersManagerProps> = ({
           {/* Unified Status Filter + Sort + View Mode */}
           <div className="flex items-center justify-between lg:justify-end gap-1.5 flex-wrap sm:flex-nowrap">
             {/* Status Segmented Filter */}
-            <div className="flex items-center bg-slate-200/60 p-0.5 rounded-xl border border-slate-200/80 text-[11px] shadow-2xs overflow-x-auto no-scrollbar">
+            <div className="flex items-center bg-slate-200/60 dark:bg-slate-700/60 p-0.5 rounded-xl border border-slate-200/80 dark:border-slate-700/80 text-[11px] shadow-2xs overflow-x-auto no-scrollbar">
               <button
                 type="button"
                 id="filter-cust-all"
                 onClick={() => setStatusFilter('all')}
                 className={`px-2 py-1 rounded-lg transition-all cursor-pointer whitespace-nowrap font-medium ${
                   statusFilter === 'all'
-                    ? 'bg-white text-slate-900 shadow-2xs font-bold'
-                    : 'text-slate-600 hover:text-slate-900'
+                    ? 'bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 shadow-2xs font-bold'
+                    : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
                 }`}
               >
                 همه ({toPersianDigits(customers.length)})
@@ -1250,12 +1250,12 @@ export const CustomersManager: React.FC<CustomersManagerProps> = ({
                 className={`px-2 py-1 rounded-lg transition-all cursor-pointer flex items-center gap-1 whitespace-nowrap font-medium ${
                   statusFilter === 'debtors'
                     ? 'bg-rose-600 text-white shadow-2xs font-bold'
-                    : 'text-slate-600 hover:text-slate-900'
+                    : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
                 }`}
               >
                 <span>بدهکار</span>
                 <span className={`px-1 rounded-full text-[10px] font-mono ${
-                  statusFilter === 'debtors' ? 'bg-white/25 text-white' : 'bg-rose-100 text-rose-700'
+                  statusFilter === 'debtors' ? 'bg-white/25 text-white' : 'bg-rose-100 dark:bg-rose-950/70 text-rose-700 dark:text-rose-300'
                 }`}>
                   {toPersianDigits(totalDebtorsCount)}
                 </span>
@@ -1268,12 +1268,12 @@ export const CustomersManager: React.FC<CustomersManagerProps> = ({
                 className={`px-2 py-1 rounded-lg transition-all cursor-pointer flex items-center gap-1 whitespace-nowrap font-medium ${
                   statusFilter === 'creditors'
                     ? 'bg-blue-600 text-white shadow-2xs font-bold'
-                    : 'text-slate-600 hover:text-slate-900'
+                    : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
                 }`}
               >
                 <span>بستانکار</span>
                 <span className={`px-1 rounded-full text-[10px] font-mono ${
-                  statusFilter === 'creditors' ? 'bg-white/25 text-white' : 'bg-blue-100 text-blue-700'
+                  statusFilter === 'creditors' ? 'bg-white/25 text-white' : 'bg-blue-100 dark:bg-blue-950/70 text-blue-700 dark:text-blue-300'
                 }`}>
                   {toPersianDigits(totalCreditorsCount)}
                 </span>
@@ -1286,12 +1286,12 @@ export const CustomersManager: React.FC<CustomersManagerProps> = ({
                 className={`px-2 py-1 rounded-lg transition-all cursor-pointer flex items-center gap-1 whitespace-nowrap font-medium ${
                   statusFilter === 'settled'
                     ? 'bg-emerald-600 text-white shadow-2xs font-bold'
-                    : 'text-slate-600 hover:text-slate-900'
+                    : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
                 }`}
               >
                 <span>تسویه</span>
                 <span className={`px-1 rounded-full text-[10px] font-mono ${
-                  statusFilter === 'settled' ? 'bg-white/25 text-white' : 'bg-emerald-100 text-emerald-700'
+                  statusFilter === 'settled' ? 'bg-white/25 text-white' : 'bg-emerald-100 dark:bg-emerald-950/70 text-emerald-700 dark:text-emerald-300'
                 }`}>
                   {toPersianDigits(totalSettledCount)}
                 </span>
@@ -1304,7 +1304,7 @@ export const CustomersManager: React.FC<CustomersManagerProps> = ({
                 id="customer-sort-select"
                 value={sortBy}
                 onChange={(e) => setSortBy(e.target.value as any)}
-                className="w-full appearance-none bg-white border border-slate-200/90 rounded-xl pr-6 pl-5 py-1.5 text-[11px] font-semibold text-slate-700 focus:ring-2 focus:ring-purple-500/20 focus:border-purple-500 outline-none cursor-pointer shadow-2xs truncate"
+                className="w-full appearance-none bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-700/80 rounded-xl pr-6 pl-5 py-1.5 text-[11px] font-semibold text-slate-700 dark:text-slate-200 focus:ring-2 focus:ring-purple-500/20 focus:border-purple-500 outline-none cursor-pointer shadow-2xs truncate"
               >
                 <option value="name-asc">نام (الفبا)</option>
                 <option value="debt-desc">بیشترین بدهی</option>
@@ -1316,15 +1316,15 @@ export const CustomersManager: React.FC<CustomersManagerProps> = ({
             </div>
 
             {/* View Mode Toggle Switcher (Icon-only compact on desktop) */}
-            <div className="hidden sm:flex items-center bg-slate-200/60 p-0.5 rounded-xl border border-slate-200/80 text-xs shadow-2xs shrink-0">
+            <div className="hidden sm:flex items-center bg-slate-200/60 dark:bg-slate-700/60 p-0.5 rounded-xl border border-slate-200/80 dark:border-slate-700/80 text-xs shadow-2xs shrink-0">
               <button
                 type="button"
                 id="customers-view-table-btn"
                 onClick={() => handleToggleViewMode('table')}
                 className={`p-1.5 rounded-lg transition-all cursor-pointer ${
                   viewMode === 'table'
-                    ? 'bg-white text-purple-800 shadow-2xs'
-                    : 'text-slate-500 hover:text-slate-900'
+                    ? 'bg-white dark:bg-slate-900 text-purple-800 dark:text-purple-300 shadow-2xs'
+                    : 'text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
                 }`}
                 title="نمایش ردیفی (جدولی)"
               >
@@ -1336,8 +1336,8 @@ export const CustomersManager: React.FC<CustomersManagerProps> = ({
                 onClick={() => handleToggleViewMode('grid')}
                 className={`p-1.5 rounded-lg transition-all cursor-pointer ${
                   viewMode === 'grid'
-                    ? 'bg-white text-purple-800 shadow-2xs'
-                    : 'text-slate-500 hover:text-slate-900'
+                    ? 'bg-white dark:bg-slate-900 text-purple-800 dark:text-purple-300 shadow-2xs'
+                    : 'text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
                 }`}
                 title="نمایش کارتی"
               >
@@ -1351,7 +1351,7 @@ export const CustomersManager: React.FC<CustomersManagerProps> = ({
         {filteredCustomers.length === 0 ? (
           <div className="text-center py-16 text-slate-400 space-y-3 p-6">
             <Users className="w-12 h-12 mx-auto text-slate-300" />
-            <div className="text-sm font-bold text-slate-600">هیچ مشتری با این مشخصات یافت نشد</div>
+            <div className="text-sm font-bold text-slate-600 dark:text-slate-300">هیچ مشتری با این مشخصات یافت نشد</div>
             <p className="text-xs text-slate-400 max-w-sm mx-auto">
               می‌توانید عبارت جستجو یا فیلتر وضعیت بدهی را تغییر دهید یا مشتری جدید ثبت نمایید.
             </p>
@@ -1362,7 +1362,7 @@ export const CustomersManager: React.FC<CustomersManagerProps> = ({
                   setSearchQuery('');
                   setStatusFilter('all');
                 }}
-                className="px-4 py-2 bg-slate-900 hover:bg-slate-800 text-white rounded-xl text-xs font-bold transition-all cursor-pointer"
+                className="px-4 py-2 bg-slate-900 dark:bg-slate-800 hover:bg-slate-800 text-white rounded-xl text-xs font-bold transition-all cursor-pointer"
               >
                 پاک کردن فیلترها
               </button>
@@ -1377,7 +1377,7 @@ export const CustomersManager: React.FC<CustomersManagerProps> = ({
             <div className="hidden sm:block overflow-x-auto">
               <table className="w-full text-right border-collapse text-xs">
                 <thead>
-                  <tr className="bg-slate-100/80 text-slate-700 border-b border-slate-200 select-none">
+                  <tr className="bg-slate-100/80 dark:bg-slate-800/80 text-slate-700 dark:text-slate-200 border-b border-slate-200 dark:border-slate-700/80 select-none">
                     <th className="py-3 px-3 font-bold text-center w-10">#</th>
                     <th className="py-3 px-3 font-bold">نام خریدار / مشتری</th>
                     <th className="py-3 px-3 font-bold">شماره تماس</th>
@@ -1385,7 +1385,7 @@ export const CustomersManager: React.FC<CustomersManagerProps> = ({
                     <th className="py-3 px-3 font-bold text-center w-44">عملیات</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-100">
+                <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
                   {paginateArray(filteredCustomers, customersPage, customersPageSize).map((cust, index) => {
                     const globalIndex = customersPageSize > 0 ? (customersPage - 1) * customersPageSize + index : index;
                     const m = customerMetrics.get(cust.id);
@@ -1399,7 +1399,7 @@ export const CustomersManager: React.FC<CustomersManagerProps> = ({
                       <tr
                         key={cust.id}
                         className={`${
-                          globalIndex % 2 === 1 ? 'bg-slate-50/70' : 'bg-white'
+                          globalIndex % 2 === 1 ? 'bg-slate-50/70 dark:bg-slate-800/60' : 'bg-white dark:bg-slate-900'
                         } hover:bg-purple-50/40 transition-colors group`}
                       >
                         {/* Index */}
@@ -1414,16 +1414,16 @@ export const CustomersManager: React.FC<CustomersManagerProps> = ({
                             className="flex items-center gap-2.5 cursor-pointer"
                             title="مشاهده جزئیات کامل مشتری"
                           >
-                            <div className="w-7 h-7 rounded-full bg-gradient-to-br from-purple-100 to-indigo-100 text-purple-700 font-black text-xs flex items-center justify-center shrink-0 border border-purple-200/70 shadow-2xs group-hover:scale-105 transition-transform">
+                            <div className="w-7 h-7 rounded-full bg-gradient-to-br from-purple-100 dark:from-purple-950/70 to-indigo-100 dark:to-indigo-950/60 text-purple-700 dark:text-purple-300 font-black text-xs flex items-center justify-center shrink-0 border border-purple-200/70 dark:border-purple-800/60 shadow-2xs group-hover:scale-105 transition-transform">
                               {cust.name.trim().charAt(0) || 'م'}
                             </div>
                             <div>
                               <div className="flex items-center gap-1.5 flex-wrap">
-                                <span className="font-bold text-slate-900 text-xs sm:text-sm group-hover:text-purple-800 transition-colors">
+                                <span className="font-bold text-slate-900 dark:text-slate-100 text-xs sm:text-sm group-hover:text-purple-800 transition-colors">
                                   {cust.name}
                                 </span>
                                 {cust.customerType === 'colleague' && (
-                                  <span className="px-1.5 py-0.5 rounded-md bg-indigo-50 text-indigo-700 border border-indigo-200 text-[10px] font-bold">
+                                  <span className="px-1.5 py-0.5 rounded-md bg-indigo-50 dark:bg-indigo-950/50 text-indigo-700 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800/70 text-[10px] font-bold">
                                     همکار
                                   </span>
                                 )}
@@ -1435,8 +1435,8 @@ export const CustomersManager: React.FC<CustomersManagerProps> = ({
                                     }}
                                     className={`inline-flex items-center gap-1 px-1.5 py-0.5 rounded-md text-[10px] font-bold border cursor-pointer ${
                                       cust.nextFollowUpDate <= todayJalali
-                                        ? 'bg-rose-50 text-rose-700 border-rose-200'
-                                        : 'bg-amber-50 text-amber-800 border-amber-200'
+                                        ? 'bg-rose-50 dark:bg-rose-950/50 text-rose-700 dark:text-rose-300 border-rose-200 dark:border-rose-800/70'
+                                        : 'bg-amber-50 dark:bg-amber-950/50 text-amber-800 dark:text-amber-300 border-amber-200 dark:border-amber-800/70'
                                     }`}
                                     title="یادآور تماس بعدی - کلیک برای مشاهده مذاکرات"
                                   >
@@ -1458,10 +1458,10 @@ export const CustomersManager: React.FC<CustomersManagerProps> = ({
                         <td className="py-2.5 px-3 whitespace-nowrap">
                           {cust.phone ? (
                             <div className="flex items-center gap-1.5">
-                              <Phone className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
+                              <Phone className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400 shrink-0" />
                               <a
                                 href={`tel:${cust.phone}`}
-                                className="font-mono text-slate-700 hover:text-emerald-700 hover:underline text-xs font-semibold"
+                                className="font-mono text-slate-700 dark:text-slate-200 hover:text-emerald-700 dark:hover:text-emerald-300 hover:underline text-xs font-semibold"
                               >
                                 {toPersianDigits(cust.phone)}
                               </a>
@@ -1478,9 +1478,9 @@ export const CustomersManager: React.FC<CustomersManagerProps> = ({
                               type="button"
                               onClick={() => setStatementCustomer(cust)}
                               title="کلیک برای باز کردن صورتحساب و ثبت واریزی"
-                              className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-bold transition-all cursor-pointer shadow-2xs"
+                              className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-rose-50 dark:bg-rose-950/50 hover:bg-rose-100 dark:hover:bg-rose-900/60 text-rose-700 dark:text-rose-300 border border-rose-200 dark:border-rose-800/70 text-xs font-bold transition-all cursor-pointer shadow-2xs"
                             >
-                              <AlertCircle className="w-3.5 h-3.5 text-rose-600 shrink-0" />
+                              <AlertCircle className="w-3.5 h-3.5 text-rose-600 dark:text-rose-400 shrink-0" />
                               <span>بدهکار:</span>
                               <span className="font-mono font-black">{formatPrice(custLedger.netBalance, settings.currency)}</span>
                             </button>
@@ -1489,9 +1489,9 @@ export const CustomersManager: React.FC<CustomersManagerProps> = ({
                               type="button"
                               onClick={() => setStatementCustomer(cust)}
                               title="کلیک برای باز کردن صورتحساب"
-                              className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-blue-50 hover:bg-blue-100 text-blue-700 border border-blue-200 text-xs font-bold transition-all cursor-pointer shadow-2xs"
+                              className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-blue-50 dark:bg-blue-950/50 hover:bg-blue-100 dark:hover:bg-blue-900/60 text-blue-700 dark:text-blue-300 border border-blue-200 dark:border-blue-800/70 text-xs font-bold transition-all cursor-pointer shadow-2xs"
                             >
-                              <CheckCircle2 className="w-3.5 h-3.5 text-blue-600 shrink-0" />
+                              <CheckCircle2 className="w-3.5 h-3.5 text-blue-600 dark:text-blue-400 shrink-0" />
                               <span>بستانکار:</span>
                               <span className="font-mono font-black">{formatPrice(Math.abs(custLedger.netBalance), settings.currency)}</span>
                             </button>
@@ -1500,13 +1500,13 @@ export const CustomersManager: React.FC<CustomersManagerProps> = ({
                               type="button"
                               onClick={() => setStatementCustomer(cust)}
                               title="کلیک برای باز کردن صورتحساب"
-                              className="inline-flex items-center gap-1 px-2.5 py-1 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 text-[11px] font-bold transition-all cursor-pointer"
+                              className="inline-flex items-center gap-1 px-2.5 py-1 rounded-xl bg-emerald-50 dark:bg-emerald-950/50 hover:bg-emerald-100 dark:hover:bg-emerald-900/60 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800/70 text-[11px] font-bold transition-all cursor-pointer"
                             >
-                              <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
+                              <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400 shrink-0" />
                               <span>تسویه کامل</span>
                             </button>
                           ) : (
-                            <span className="text-[11px] text-slate-400 bg-slate-100 px-2 py-0.5 rounded-md">
+                            <span className="text-[11px] text-slate-400 bg-slate-100 dark:bg-slate-800 px-2 py-0.5 rounded-md">
                               بدون گردش
                             </span>
                           )}
@@ -1521,9 +1521,9 @@ export const CustomersManager: React.FC<CustomersManagerProps> = ({
                               id={`customer-statement-btn-${cust.id}`}
                               onClick={() => setStatementCustomer(cust)}
                               title="مشاهده گردش حساب، ثبت واریزی و چاپ صورتحساب"
-                              className="flex items-center gap-1 text-[11px] font-bold px-2.5 py-1.5 rounded-xl bg-slate-100 hover:bg-purple-50 text-slate-700 hover:text-purple-800 border border-slate-200/90 hover:border-purple-200 transition-all cursor-pointer"
+                              className="flex items-center gap-1 text-[11px] font-bold px-2.5 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-purple-50 dark:hover:bg-purple-950/60 text-slate-700 dark:text-slate-200 hover:text-purple-800 dark:hover:text-purple-200 border border-slate-200/90 dark:border-slate-700/80 hover:border-purple-200 transition-all cursor-pointer"
                             >
-                              <ReceiptText className="w-3.5 h-3.5 text-purple-600" />
+                              <ReceiptText className="w-3.5 h-3.5 text-purple-600 dark:text-purple-400" />
                               <span>صورتحساب</span>
                             </button>
 
@@ -1548,21 +1548,21 @@ export const CustomersManager: React.FC<CustomersManagerProps> = ({
             </div>
 
             {/* Mobile Single-Line Items View: فقط نام و موبایل در یک خط با کلیک جهت باز شدن جزئیات */}
-            <div className="block sm:hidden divide-y divide-slate-100 bg-white">
+            <div className="block sm:hidden divide-y divide-slate-100 dark:divide-slate-800 bg-white dark:bg-slate-900">
               {paginateArray(filteredCustomers, customersPage, customersPageSize).map((cust, index) => {
                 const globalIndex = customersPageSize > 0 ? (customersPage - 1) * customersPageSize + index : index;
                 return (
                 <div
                   key={cust.id}
                   onClick={() => setDetailCustomer(cust)}
-                  className="flex items-center justify-between gap-3 px-3.5 py-3 hover:bg-purple-50/40 active:bg-slate-100 transition-colors cursor-pointer"
+                  className="flex items-center justify-between gap-3 px-3.5 py-3 hover:bg-purple-50/40 dark:hover:bg-purple-950/30 active:bg-slate-100 dark:active:bg-slate-800 transition-colors cursor-pointer"
                 >
                   {/* نام مشتری (با کلیک، جزئیات کامل مشتری باز می‌شود) */}
                   <div className="flex items-center gap-2 min-w-0 flex-1 group">
-                    <span className="w-5 h-5 rounded-full bg-slate-100 text-slate-500 group-hover:bg-purple-100 group-hover:text-purple-700 font-mono text-[10px] font-bold flex items-center justify-center shrink-0 transition-colors">
+                    <span className="w-5 h-5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 group-hover:bg-purple-100 group-hover:text-purple-700 dark:group-hover:text-purple-300 font-mono text-[10px] font-bold flex items-center justify-center shrink-0 transition-colors">
                       {toPersianDigits(globalIndex + 1)}
                     </span>
-                    <span className="font-bold text-slate-800 text-xs group-hover:text-purple-700 transition-colors truncate">
+                    <span className="font-bold text-slate-800 dark:text-slate-100 text-xs group-hover:text-purple-700 dark:group-hover:text-purple-300 transition-colors truncate">
                       {cust.name}
                     </span>
                   </div>
@@ -1572,7 +1572,7 @@ export const CustomersManager: React.FC<CustomersManagerProps> = ({
                     {cust.phone ? (
                       <a
                         href={`tel:${cust.phone}`}
-                        className="font-mono text-xs font-semibold text-slate-600 hover:text-emerald-700 dir-ltr py-1 px-2 rounded-lg hover:bg-slate-100 active:bg-slate-200 transition-colors inline-block"
+                        className="font-mono text-xs font-semibold text-slate-600 dark:text-slate-300 hover:text-emerald-700 dark:hover:text-emerald-300 dir-ltr py-1 px-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 active:bg-slate-200 transition-colors inline-block"
                         title="تماس با مشتری"
                       >
                         {toPersianDigits(cust.phone)}
@@ -1607,16 +1607,16 @@ export const CustomersManager: React.FC<CustomersManagerProps> = ({
                   key={cust.id}
                   onClick={() => setDetailCustomer(cust)}
                   className={`${
-                    index % 2 === 1 ? 'bg-slate-50/80' : 'bg-white'
-                  } border border-slate-200/90 rounded-2xl p-3.5 hover:border-purple-300 hover:shadow-xs transition-all flex flex-col justify-between space-y-3 cursor-pointer`}
+                    index % 2 === 1 ? 'bg-slate-50/80 dark:bg-slate-800/70' : 'bg-white dark:bg-slate-900'
+                  } border border-slate-200/90 dark:border-slate-700/80 rounded-2xl p-3.5 hover:border-purple-300 dark:hover:border-purple-700 hover:shadow-xs transition-all flex flex-col justify-between space-y-3 cursor-pointer`}
                 >
                   <div>
                     <div className="flex items-start justify-between gap-2">
                       <div className="min-w-0">
                         <div className="flex items-center gap-1.5 flex-wrap">
-                          <h3 className="font-bold text-slate-900 text-sm truncate">{cust.name}</h3>
+                          <h3 className="font-bold text-slate-900 dark:text-slate-100 text-sm truncate">{cust.name}</h3>
                           {cust.customerType === 'colleague' && (
-                            <span className="px-1.5 py-0.5 rounded-md bg-indigo-50 text-indigo-700 border border-indigo-200 text-[10px] font-bold">
+                            <span className="px-1.5 py-0.5 rounded-md bg-indigo-50 dark:bg-indigo-950/50 text-indigo-700 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800/70 text-[10px] font-bold">
                               همکار
                             </span>
                           )}
@@ -1631,7 +1631,7 @@ export const CustomersManager: React.FC<CustomersManagerProps> = ({
                         <a
                           href={`tel:${cust.phone}`}
                           onClick={(e) => e.stopPropagation()}
-                          className="inline-flex items-center gap-1 font-mono text-[11px] font-semibold text-emerald-700 bg-emerald-50 hover:bg-emerald-100 border border-emerald-200/80 px-2 py-0.5 rounded-lg shrink-0"
+                          className="inline-flex items-center gap-1 font-mono text-[11px] font-semibold text-emerald-700 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-950/50 hover:bg-emerald-100 dark:hover:bg-emerald-900/60 border border-emerald-200/80 dark:border-emerald-800/70 px-2 py-0.5 rounded-lg shrink-0"
                           title="تماس تلفنی"
                         >
                           <Phone className="w-3 h-3" />
@@ -1640,9 +1640,9 @@ export const CustomersManager: React.FC<CustomersManagerProps> = ({
                       )}
                     </div>
 
-                    <div className="mt-2.5 space-y-1.5 text-xs text-slate-600">
+                    <div className="mt-2.5 space-y-1.5 text-xs text-slate-600 dark:text-slate-300">
                       {cust.address && (
-                        <div className="flex items-start gap-1.5 text-[11px] text-slate-500">
+                        <div className="flex items-start gap-1.5 text-[11px] text-slate-500 dark:text-slate-400">
                           <MapPin className="w-3.5 h-3.5 text-slate-400 shrink-0 mt-0.5" />
                           <span className="line-clamp-1">{cust.address}</span>
                         </div>
@@ -1656,13 +1656,13 @@ export const CustomersManager: React.FC<CustomersManagerProps> = ({
                             setStatementCustomer(cust);
                           }}
                           title="کلیک برای باز کردن صورتحساب مالی و ثبت واریزی"
-                          className="mt-2 px-2.5 py-1.5 bg-rose-50 hover:bg-rose-100/80 border border-rose-200 rounded-xl flex items-center justify-between gap-1 text-[11px] cursor-pointer transition-all"
+                          className="mt-2 px-2.5 py-1.5 bg-rose-50 dark:bg-rose-950/50 hover:bg-rose-100/80 border border-rose-200 dark:border-rose-800/70 rounded-xl flex items-center justify-between gap-1 text-[11px] cursor-pointer transition-all"
                         >
-                          <div className="flex items-center gap-1 text-rose-700 font-bold">
+                          <div className="flex items-center gap-1 text-rose-700 dark:text-rose-300 font-bold">
                             <AlertCircle className="w-3.5 h-3.5 shrink-0" />
                             <span>بدهکار:</span>
                           </div>
-                          <span className="font-mono font-black text-rose-800">
+                          <span className="font-mono font-black text-rose-800 dark:text-rose-300">
                             {formatPrice(custLedger.netBalance, settings.currency)}
                           </span>
                         </div>
@@ -1673,13 +1673,13 @@ export const CustomersManager: React.FC<CustomersManagerProps> = ({
                             setStatementCustomer(cust);
                           }}
                           title="کلیک برای باز کردن صورتحساب"
-                          className="mt-2 px-2.5 py-1.5 bg-blue-50 hover:bg-blue-100/80 border border-blue-200 rounded-xl flex items-center justify-between gap-1 text-[11px] cursor-pointer transition-all"
+                          className="mt-2 px-2.5 py-1.5 bg-blue-50 dark:bg-blue-950/50 hover:bg-blue-100/80 border border-blue-200 dark:border-blue-800/70 rounded-xl flex items-center justify-between gap-1 text-[11px] cursor-pointer transition-all"
                         >
-                          <div className="flex items-center gap-1 text-blue-700 font-bold">
+                          <div className="flex items-center gap-1 text-blue-700 dark:text-blue-300 font-bold">
                             <CheckCircle2 className="w-3.5 h-3.5" />
                             <span>بستانکار:</span>
                           </div>
-                          <span className="font-mono font-black text-blue-800">
+                          <span className="font-mono font-black text-blue-800 dark:text-blue-300">
                             {formatPrice(Math.abs(custLedger.netBalance), settings.currency)}
                           </span>
                         </div>
@@ -1690,7 +1690,7 @@ export const CustomersManager: React.FC<CustomersManagerProps> = ({
                             setStatementCustomer(cust);
                           }}
                           title="کلیک برای باز کردن صورتحساب"
-                          className="mt-2 px-2.5 py-1.5 bg-emerald-50 hover:bg-emerald-100/80 border border-emerald-200 rounded-xl flex items-center justify-center gap-1 text-[11px] text-emerald-700 font-bold cursor-pointer transition-all"
+                          className="mt-2 px-2.5 py-1.5 bg-emerald-50 dark:bg-emerald-950/50 hover:bg-emerald-100/80 border border-emerald-200 dark:border-emerald-800/70 rounded-xl flex items-center justify-center gap-1 text-[11px] text-emerald-700 dark:text-emerald-300 font-bold cursor-pointer transition-all"
                         >
                           <CheckCircle2 className="w-3.5 h-3.5" />
                           <span>تسویه حساب کامل</span>
@@ -1701,11 +1701,11 @@ export const CustomersManager: React.FC<CustomersManagerProps> = ({
 
                   {/* Decluttered Card Footer: فقط خلاصه سفارش و ۲ دکمه اصلی */}
                   <div
-                    className="pt-2.5 border-t border-slate-200/80 flex items-center justify-between gap-2"
+                    className="pt-2.5 border-t border-slate-200/80 dark:border-slate-700/80 flex items-center justify-between gap-2"
                     onClick={(e) => e.stopPropagation()}
                   >
-                    <div className="text-[11px] text-slate-500 truncate">
-                      <span className="font-bold text-slate-700 font-mono">{toPersianDigits(customerInvoices.length)}</span> فاکتور
+                    <div className="text-[11px] text-slate-500 dark:text-slate-400 truncate">
+                      <span className="font-bold text-slate-700 dark:text-slate-200 font-mono">{toPersianDigits(customerInvoices.length)}</span> فاکتور
                       {totalSpent > 0 && (
                         <span className="text-slate-400 mr-1">({formatPrice(totalSpent, settings.currency)})</span>
                       )}
@@ -1718,9 +1718,9 @@ export const CustomersManager: React.FC<CustomersManagerProps> = ({
                         id={`customer-statement-btn-${cust.id}`}
                         onClick={() => setStatementCustomer(cust)}
                         title="مشاهده گردش حساب، ثبت واریزی و چاپ صورتحساب"
-                        className="flex items-center gap-1 text-[11px] font-bold px-2.5 py-1.5 rounded-xl bg-slate-100 hover:bg-purple-50 text-slate-700 hover:text-purple-800 border border-slate-200/90 transition-all cursor-pointer"
+                        className="flex items-center gap-1 text-[11px] font-bold px-2.5 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-purple-50 dark:hover:bg-purple-950/60 text-slate-700 dark:text-slate-200 hover:text-purple-800 dark:hover:text-purple-200 border border-slate-200/90 dark:border-slate-700/80 transition-all cursor-pointer"
                       >
-                        <ReceiptText className="w-3.5 h-3.5 text-purple-600" />
+                        <ReceiptText className="w-3.5 h-3.5 text-purple-600 dark:text-purple-400" />
                         <span>صورتحساب</span>
                       </button>
 
@@ -1743,21 +1743,21 @@ export const CustomersManager: React.FC<CustomersManagerProps> = ({
             </div>
 
             {/* Mobile Single-Line Items View */}
-            <div className="block sm:hidden divide-y divide-slate-100 bg-white">
+            <div className="block sm:hidden divide-y divide-slate-100 dark:divide-slate-800 bg-white dark:bg-slate-900">
               {paginateArray(filteredCustomers, customersPage, customersPageSize).map((cust, index) => {
                 const globalIndex = customersPageSize > 0 ? (customersPage - 1) * customersPageSize + index : index;
                 return (
                 <div
                   key={cust.id}
                   onClick={() => setDetailCustomer(cust)}
-                  className="flex items-center justify-between gap-3 px-3.5 py-3 hover:bg-purple-50/40 active:bg-slate-100 transition-colors cursor-pointer"
+                  className="flex items-center justify-between gap-3 px-3.5 py-3 hover:bg-purple-50/40 dark:hover:bg-purple-950/30 active:bg-slate-100 dark:active:bg-slate-800 transition-colors cursor-pointer"
                 >
                   {/* نام مشتری (با کلیک، جزئیات کامل مشتری باز می‌شود) */}
                   <div className="flex items-center gap-2 min-w-0 flex-1 group">
-                    <span className="w-5 h-5 rounded-full bg-slate-100 text-slate-500 group-hover:bg-purple-100 group-hover:text-purple-700 font-mono text-[10px] font-bold flex items-center justify-center shrink-0 transition-colors">
+                    <span className="w-5 h-5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 group-hover:bg-purple-100 group-hover:text-purple-700 dark:group-hover:text-purple-300 font-mono text-[10px] font-bold flex items-center justify-center shrink-0 transition-colors">
                       {toPersianDigits(globalIndex + 1)}
                     </span>
-                    <span className="font-bold text-slate-800 text-xs group-hover:text-purple-700 transition-colors truncate">
+                    <span className="font-bold text-slate-800 dark:text-slate-100 text-xs group-hover:text-purple-700 dark:group-hover:text-purple-300 transition-colors truncate">
                       {cust.name}
                     </span>
                   </div>
@@ -1767,7 +1767,7 @@ export const CustomersManager: React.FC<CustomersManagerProps> = ({
                     {cust.phone ? (
                       <a
                         href={`tel:${cust.phone}`}
-                        className="font-mono text-xs font-semibold text-slate-600 hover:text-emerald-700 dir-ltr py-1 px-2 rounded-lg hover:bg-slate-100 active:bg-slate-200 transition-colors inline-block"
+                        className="font-mono text-xs font-semibold text-slate-600 dark:text-slate-300 hover:text-emerald-700 dark:hover:text-emerald-300 dir-ltr py-1 px-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 active:bg-slate-200 transition-colors inline-block"
                         title="تماس با مشتری"
                       >
                         {toPersianDigits(cust.phone)}
@@ -1784,7 +1784,7 @@ export const CustomersManager: React.FC<CustomersManagerProps> = ({
         )}
 
         {filteredCustomers.length > 0 && (
-          <div className="p-3 border-t border-slate-200/80 bg-slate-50/40">
+          <div className="p-3 border-t border-slate-200/80 dark:border-slate-700/80 bg-slate-50/40 dark:bg-slate-800/40">
             <SmartPagination
               currentPage={customersPage}
               totalItems={filteredCustomers.length}
@@ -1809,7 +1809,7 @@ export const CustomersManager: React.FC<CustomersManagerProps> = ({
 
         return (
           <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-slate-900/60 backdrop-blur-xs animate-in fade-in duration-200">
-            <div className="bg-white rounded-3xl max-w-2xl w-full max-h-[92vh] flex flex-col shadow-2xl border border-slate-200 overflow-hidden text-right">
+            <div className="bg-white dark:bg-slate-900 rounded-3xl max-w-2xl w-full max-h-[92vh] flex flex-col shadow-2xl border border-slate-200 dark:border-slate-700/80 overflow-hidden text-right">
               {/* Header */}
               <div className="p-4 sm:p-5 bg-gradient-to-r from-purple-900 via-slate-900 to-purple-950 text-white flex items-center justify-between gap-3 shrink-0">
                 <div className="flex items-center gap-3">
@@ -1837,27 +1837,27 @@ export const CustomersManager: React.FC<CustomersManagerProps> = ({
               </div>
 
               {/* Modal Body */}
-              <div className="p-4 sm:p-6 overflow-y-auto space-y-4 text-xs text-slate-700">
+              <div className="p-4 sm:p-6 overflow-y-auto space-y-4 text-xs text-slate-700 dark:text-slate-200">
                 {/* Profile Card */}
-                <div className="bg-gradient-to-br from-slate-50 to-purple-50/40 p-4 rounded-2xl border border-purple-100 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div className="bg-gradient-to-br from-slate-50 dark:from-slate-900 to-purple-50/40 p-4 rounded-2xl border border-purple-100 dark:border-purple-900/50 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                   <div className="flex items-center gap-3.5">
                     <div className="w-14 h-14 rounded-2xl bg-gradient-to-tr from-purple-600 to-indigo-600 text-white font-black text-xl flex items-center justify-center shadow-md shadow-purple-200 shrink-0">
                       {detailCustomer.name.trim().charAt(0) || 'م'}
                     </div>
                     <div>
-                      <h4 className="font-extrabold text-slate-900 text-base sm:text-lg">
+                      <h4 className="font-extrabold text-slate-900 dark:text-slate-100 text-base sm:text-lg">
                         {detailCustomer.name}
                       </h4>
                       <div className="flex items-center gap-2 mt-1 flex-wrap">
                         {detailCustomer.nationalId ? (
-                          <span className="font-mono text-[11px] bg-white px-2 py-0.5 rounded-md border border-slate-200 text-slate-600 font-semibold">
+                          <span className="font-mono text-[11px] bg-white dark:bg-slate-900 px-2 py-0.5 rounded-md border border-slate-200 dark:border-slate-700/80 text-slate-600 dark:text-slate-300 font-semibold">
                             کد ملی / شناسه: {toPersianDigits(detailCustomer.nationalId)}
                           </span>
                         ) : (
                           <span className="text-[11px] text-slate-400">بدون کد ملی</span>
                         )}
                         {detailCustomer.createdAt && (
-                          <span className="font-mono text-[10px] text-slate-400 bg-white/60 px-2 py-0.5 rounded-md">
+                          <span className="font-mono text-[10px] text-slate-400 bg-white/60 dark:bg-slate-900/60 px-2 py-0.5 rounded-md">
                             عضویت: {toPersianDigits(detailCustomer.createdAt)}
                           </span>
                         )}
@@ -1894,23 +1894,23 @@ export const CustomersManager: React.FC<CustomersManagerProps> = ({
                 {/* 3 Metric Summary Boxes */}
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                   {/* Total Invoices */}
-                  <div className="bg-slate-50 p-3.5 rounded-2xl border border-slate-200">
-                    <div className="flex items-center gap-1.5 text-slate-500 font-bold text-[11px] mb-1">
-                      <FileText className="w-3.5 h-3.5 text-blue-600" />
+                  <div className="bg-slate-50 dark:bg-slate-800/70 p-3.5 rounded-2xl border border-slate-200 dark:border-slate-700/80">
+                    <div className="flex items-center gap-1.5 text-slate-500 dark:text-slate-400 font-bold text-[11px] mb-1">
+                      <FileText className="w-3.5 h-3.5 text-blue-600 dark:text-blue-400" />
                       <span>تعداد فاکتورها:</span>
                     </div>
-                    <div className="font-black text-slate-900 text-base font-mono">
+                    <div className="font-black text-slate-900 dark:text-slate-100 text-base font-mono">
                       {toPersianDigits(customerInvoices.length)} فاکتور
                     </div>
                   </div>
 
                   {/* Total Purchases */}
-                  <div className="bg-slate-50 p-3.5 rounded-2xl border border-slate-200">
-                    <div className="flex items-center gap-1.5 text-slate-500 font-bold text-[11px] mb-1">
-                      <CreditCard className="w-3.5 h-3.5 text-emerald-600" />
+                  <div className="bg-slate-50 dark:bg-slate-800/70 p-3.5 rounded-2xl border border-slate-200 dark:border-slate-700/80">
+                    <div className="flex items-center gap-1.5 text-slate-500 dark:text-slate-400 font-bold text-[11px] mb-1">
+                      <CreditCard className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
                       <span>مجموع خرید:</span>
                     </div>
-                    <div className="font-black text-emerald-700 text-sm font-mono">
+                    <div className="font-black text-emerald-700 dark:text-emerald-300 text-sm font-mono">
                       {formatPrice(totalSpent, settings.currency)}
                     </div>
                   </div>
@@ -1918,16 +1918,16 @@ export const CustomersManager: React.FC<CustomersManagerProps> = ({
                   {/* Net Balance */}
                   <div className={`p-3.5 rounded-2xl border ${
                     hasDebt
-                      ? 'bg-rose-50/80 border-rose-200 text-rose-800'
+                      ? 'bg-rose-50/80 dark:bg-rose-950/50 border-rose-200 dark:border-rose-800/70 text-rose-800 dark:text-rose-300'
                       : hasCredit
-                      ? 'bg-blue-50/80 border-blue-200 text-blue-800'
-                      : 'bg-emerald-50/80 border-emerald-200 text-emerald-800'
+                      ? 'bg-blue-50/80 dark:bg-blue-950/50 border-blue-200 dark:border-blue-800/70 text-blue-800 dark:text-blue-300'
+                      : 'bg-emerald-50/80 dark:bg-emerald-950/50 border-emerald-200 dark:border-emerald-800/70 text-emerald-800 dark:text-emerald-300'
                   }`}>
                     <div className="flex items-center gap-1.5 font-bold text-[11px] mb-1">
                       {hasDebt ? (
-                        <AlertCircle className="w-3.5 h-3.5 text-rose-600" />
+                        <AlertCircle className="w-3.5 h-3.5 text-rose-600 dark:text-rose-400" />
                       ) : (
-                        <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />
+                        <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
                       )}
                       <span>
                         {hasDebt ? 'مانده بدهی مشتری:' : hasCredit ? 'مانده طلب (بستانکار):' : 'وضعیت حساب:'}
@@ -1944,21 +1944,21 @@ export const CustomersManager: React.FC<CustomersManagerProps> = ({
                 </div>
 
                 {/* Address Section */}
-                <div className="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-1.5">
-                  <div className="flex items-center gap-1.5 font-bold text-slate-700 text-xs">
-                    <MapPin className="w-4 h-4 text-purple-600" />
+                <div className="bg-slate-50 dark:bg-slate-800/70 p-4 rounded-2xl border border-slate-200 dark:border-slate-700/80 space-y-1.5">
+                  <div className="flex items-center gap-1.5 font-bold text-slate-700 dark:text-slate-200 text-xs">
+                    <MapPin className="w-4 h-4 text-purple-600 dark:text-purple-400" />
                     <span>آدرس و نشانی تحویل / شرکت:</span>
                   </div>
-                  <p className="text-slate-800 text-xs leading-relaxed pr-5">
+                  <p className="text-slate-800 dark:text-slate-100 text-xs leading-relaxed pr-5">
                     {detailCustomer.address ? detailCustomer.address : 'هنوز آدرسی برای این مشتری ثبت نشده است.'}
                   </p>
                 </div>
 
                 {/* Negotiation Notes & Call Reminder Section inside Customer Details Modal */}
-                <div className="bg-amber-50/50 p-4 rounded-2xl border border-amber-200/80 space-y-2.5">
+                <div className="bg-amber-50/50 dark:bg-amber-950/35 p-4 rounded-2xl border border-amber-200/80 dark:border-amber-800/70 space-y-2.5">
                   <div className="flex items-center justify-between gap-2">
-                    <div className="flex items-center gap-1.5 font-bold text-amber-900 text-xs">
-                      <Bell className="w-4 h-4 text-amber-600" />
+                    <div className="flex items-center gap-1.5 font-bold text-amber-900 dark:text-amber-200 text-xs">
+                      <Bell className="w-4 h-4 text-amber-600 dark:text-amber-400" />
                       <span>یادداشت‌های مذاکره و یادآور تماس بعدی:</span>
                     </div>
                     {!isReadOnly && (
@@ -1974,21 +1974,21 @@ export const CustomersManager: React.FC<CustomersManagerProps> = ({
                   </div>
 
                   {detailCustomer.nextFollowUpDate && (
-                    <div className="text-xs font-bold text-amber-800 bg-white px-3 py-1.5 rounded-xl border border-amber-200 flex items-center justify-between">
+                    <div className="text-xs font-bold text-amber-800 dark:text-amber-300 bg-white dark:bg-slate-900 px-3 py-1.5 rounded-xl border border-amber-200 dark:border-amber-800/70 flex items-center justify-between">
                       <span>تاریخ یادآوری تماس بعدی:</span>
-                      <span className="font-mono font-black text-rose-700">{toPersianDigits(detailCustomer.nextFollowUpDate)}</span>
+                      <span className="font-mono font-black text-rose-700 dark:text-rose-300">{toPersianDigits(detailCustomer.nextFollowUpDate)}</span>
                     </div>
                   )}
 
                   {detailCustomer.followUps && detailCustomer.followUps.length > 0 ? (
                     <div className="space-y-1.5 max-h-36 overflow-y-auto">
                       {detailCustomer.followUps.slice(0, 3).map((fn) => (
-                        <div key={fn.id} className="bg-white p-2.5 rounded-xl border border-amber-100 text-xs space-y-1">
+                        <div key={fn.id} className="bg-white dark:bg-slate-900 p-2.5 rounded-xl border border-amber-100 dark:border-amber-900/50 text-xs space-y-1">
                           <div className="flex items-center justify-between text-[10px] text-slate-400">
                             <span>تاریخ مذاکره: {toPersianDigits(fn.date)}</span>
                             {fn.nextFollowUpDate && <span>یادآور: {toPersianDigits(fn.nextFollowUpDate)}</span>}
                           </div>
-                          <p className="text-slate-800 font-medium">{fn.note}</p>
+                          <p className="text-slate-800 dark:text-slate-100 font-medium">{fn.note}</p>
                         </div>
                       ))}
                     </div>
@@ -1999,16 +1999,16 @@ export const CustomersManager: React.FC<CustomersManagerProps> = ({
 
                 {/* Notes Section */}
                 {detailCustomer.notes && (
-                  <div className="bg-amber-50/60 p-3.5 rounded-2xl border border-amber-200/80 space-y-1 text-xs">
-                    <div className="font-bold text-amber-900">توضیحات و یادداشت مشتری:</div>
-                    <p className="text-amber-800 leading-relaxed">{detailCustomer.notes}</p>
+                  <div className="bg-amber-50/60 dark:bg-amber-950/40 p-3.5 rounded-2xl border border-amber-200/80 dark:border-amber-800/70 space-y-1 text-xs">
+                    <div className="font-bold text-amber-900 dark:text-amber-200">توضیحات و یادداشت مشتری:</div>
+                    <p className="text-amber-800 dark:text-amber-300 leading-relaxed">{detailCustomer.notes}</p>
                   </div>
                 )}
 
                 {/* Recent Invoices List */}
                 <div className="space-y-2">
                   <div className="flex items-center justify-between">
-                    <span className="font-bold text-slate-800 text-xs">
+                    <span className="font-bold text-slate-800 dark:text-slate-100 text-xs">
                       آخرین فاکتورهای ثبت‌شده برای این شخص ({toPersianDigits(customerInvoices.length)} فاکتور):
                     </span>
                     <button
@@ -2018,21 +2018,21 @@ export const CustomersManager: React.FC<CustomersManagerProps> = ({
                         setDetailCustomer(null);
                         setStatementCustomer(target);
                       }}
-                      className="text-purple-700 hover:text-purple-900 font-bold text-[11px] cursor-pointer"
+                      className="text-purple-700 dark:text-purple-300 hover:text-purple-900 dark:hover:text-purple-200 font-bold text-[11px] cursor-pointer"
                     >
                       مشاهده صورتحساب کامل ←
                     </button>
                   </div>
 
                   {customerInvoices.length === 0 ? (
-                    <div className="p-4 bg-slate-50 text-slate-400 text-center rounded-xl border border-slate-200 text-xs">
+                    <div className="p-4 bg-slate-50 dark:bg-slate-800/70 text-slate-400 text-center rounded-xl border border-slate-200 dark:border-slate-700/80 text-xs">
                       تاکنون فاکتوری برای این خریدار صادر نشده است.
                     </div>
                   ) : (
-                    <div className="border border-slate-200 rounded-2xl overflow-hidden bg-white">
+                    <div className="border border-slate-200 dark:border-slate-700/80 rounded-2xl overflow-hidden bg-white dark:bg-slate-900">
                       <table className="w-full text-right border-collapse text-xs">
                         <thead>
-                          <tr className="bg-slate-100/70 text-slate-700 border-b border-slate-200">
+                          <tr className="bg-slate-100/70 dark:bg-slate-800/70 text-slate-700 dark:text-slate-200 border-b border-slate-200 dark:border-slate-700/80">
                             <th className="p-2.5 font-bold">شماره فاکتور</th>
                             <th className="p-2.5 font-bold text-center">تاریخ</th>
                             <th className="p-2.5 font-bold text-left">مبلغ کل</th>
@@ -2040,25 +2040,25 @@ export const CustomersManager: React.FC<CustomersManagerProps> = ({
                             <th className="p-2.5 font-bold text-center w-24">عملیات</th>
                           </tr>
                         </thead>
-                        <tbody className="divide-y divide-slate-100">
+                        <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
                           {customerInvoices.slice(0, 4).map((inv) => (
-                            <tr key={inv.id} className="hover:bg-slate-50">
-                              <td className="p-2.5 font-mono font-bold text-slate-900">
+                            <tr key={inv.id} className="hover:bg-slate-50 dark:hover:bg-slate-800/70">
+                              <td className="p-2.5 font-mono font-bold text-slate-900 dark:text-slate-100">
                                 {toPersianDigits(inv.invoiceNumber)}
                               </td>
-                              <td className="p-2.5 text-center font-mono text-slate-600">
+                              <td className="p-2.5 text-center font-mono text-slate-600 dark:text-slate-300">
                                 {toPersianDigits(inv.date)}
                               </td>
-                              <td className="p-2.5 text-left font-mono font-bold text-slate-900">
+                              <td className="p-2.5 text-left font-mono font-bold text-slate-900 dark:text-slate-100">
                                 {formatPrice(inv.finalTotal, settings.currency)}
                               </td>
                               <td className="p-2.5 text-center">
                                 <span className={`px-2 py-0.5 rounded-full text-[10px] font-bold ${
                                   inv.paymentStatus === 'paid'
-                                    ? 'bg-emerald-100 text-emerald-800'
+                                    ? 'bg-emerald-100 dark:bg-emerald-950/70 text-emerald-800 dark:text-emerald-300'
                                     : inv.paymentStatus === 'partial'
-                                    ? 'bg-amber-100 text-amber-800'
-                                    : 'bg-rose-100 text-rose-800'
+                                    ? 'bg-amber-100 dark:bg-amber-950/70 text-amber-800 dark:text-amber-300'
+                                    : 'bg-rose-100 dark:bg-rose-950/70 text-rose-800 dark:text-rose-300'
                                 }`}>
                                   {inv.paymentStatus === 'paid' ? 'تسویه' : inv.paymentStatus === 'partial' ? 'بیعانه' : 'نسیه'}
                                 </span>
@@ -2069,7 +2069,7 @@ export const CustomersManager: React.FC<CustomersManagerProps> = ({
                                     <button
                                       type="button"
                                       onClick={() => handleOpenCustomerWebLink(detailCustomer, inv)}
-                                      className="p-1.5 text-sky-600 hover:bg-sky-50 rounded-lg cursor-pointer transition-colors"
+                                      className="p-1.5 text-sky-600 dark:text-sky-400 hover:bg-sky-50 dark:hover:bg-sky-950/60 rounded-lg cursor-pointer transition-colors"
                                       title="پیوند عمومی نسخه تحت وب این فاکتور"
                                     >
                                       <Globe className="w-3.5 h-3.5" />
@@ -2082,7 +2082,7 @@ export const CustomersManager: React.FC<CustomersManagerProps> = ({
                                         setDetailCustomer(null);
                                         onViewInvoice(inv);
                                       }}
-                                      className="p-1.5 text-slate-400 hover:text-purple-700 hover:bg-purple-50 rounded-lg cursor-pointer transition-colors"
+                                      className="p-1.5 text-slate-400 hover:text-purple-700 dark:hover:text-purple-300 hover:bg-purple-50 dark:hover:bg-purple-950/60 rounded-lg cursor-pointer transition-colors"
                                       title="مشاهده فاکتور"
                                     >
                                       <Eye className="w-3.5 h-3.5" />
@@ -2100,7 +2100,7 @@ export const CustomersManager: React.FC<CustomersManagerProps> = ({
               </div>
 
               {/* Footer Actions - بهینه‌سازی و خلوت‌سازی با منوی دراپ‌دان عملیات */}
-              <div className="p-3 sm:p-4 bg-slate-50 border-t border-slate-200 flex flex-wrap items-center justify-between gap-2.5 shrink-0">
+              <div className="p-3 sm:p-4 bg-slate-50 dark:bg-slate-800/70 border-t border-slate-200 dark:border-slate-700/80 flex flex-wrap items-center justify-between gap-2.5 shrink-0">
                 {/* Primary Action Buttons (سمت راست - صورتحساب مالی + پیوند عمومی نسخه تحت وب) */}
                 <div className="flex items-center gap-2 flex-1 sm:flex-initial flex-wrap">
                   <button
@@ -2140,9 +2140,9 @@ export const CustomersManager: React.FC<CustomersManagerProps> = ({
                         setExportModalCustomer(target);
                         setIsExportModalOpen(true);
                       }}
-                      className="min-h-[40px] px-3.5 py-2 bg-white hover:bg-slate-100 text-slate-700 border border-slate-300/80 rounded-xl font-bold text-xs flex items-center gap-1.5 transition-all shadow-2xs cursor-pointer"
+                      className="min-h-[40px] px-3.5 py-2 bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-300/80 rounded-xl font-bold text-xs flex items-center gap-1.5 transition-all shadow-2xs cursor-pointer"
                     >
-                      <FileSpreadsheet className="w-3.5 h-3.5 text-purple-600 shrink-0" />
+                      <FileSpreadsheet className="w-3.5 h-3.5 text-purple-600 dark:text-purple-400 shrink-0" />
                       <span>خروجی اکسل</span>
                     </button>
                   ) : (
@@ -2154,24 +2154,24 @@ export const CustomersManager: React.FC<CustomersManagerProps> = ({
                         onClick={() => setIsDetailActionsOpen((prev) => !prev)}
                         className={`min-h-[40px] px-3 sm:px-3.5 py-2 border rounded-xl font-bold text-xs flex items-center gap-1.5 transition-all shadow-2xs cursor-pointer ${
                           isDetailActionsOpen
-                            ? 'bg-slate-200 text-slate-900 border-slate-300'
-                            : 'bg-white hover:bg-slate-100 text-slate-700 border-slate-300/80'
+                            ? 'bg-slate-200 dark:bg-slate-700 text-slate-900 dark:text-slate-100 border-slate-300 dark:border-slate-600'
+                            : 'bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 border-slate-300/80'
                         }`}
                         title="سایر عملیات مشتری"
                         aria-expanded={isDetailActionsOpen}
                       >
-                        <SlidersHorizontal className="w-3.5 h-3.5 text-slate-600 shrink-0" />
+                        <SlidersHorizontal className="w-3.5 h-3.5 text-slate-600 dark:text-slate-300 shrink-0" />
                         <span>عملیات</span>
                         {hasDebt && (
                           <span className="w-1.5 h-1.5 rounded-full bg-rose-500 shrink-0" title="دارای بدهی" />
                         )}
-                        <ChevronUp className={`w-3.5 h-3.5 text-slate-500 transition-transform duration-200 ${isDetailActionsOpen ? 'rotate-180' : ''}`} />
+                        <ChevronUp className={`w-3.5 h-3.5 text-slate-500 dark:text-slate-400 transition-transform duration-200 ${isDetailActionsOpen ? 'rotate-180' : ''}`} />
                       </button>
 
                       {/* Dropup Menu (باز شدن به سمت بالا داخل مدال) */}
                       {isDetailActionsOpen && (
                         <div 
-                          className="absolute bottom-full left-0 mb-2 w-56 sm:w-60 bg-white rounded-2xl border border-slate-200/90 shadow-2xl z-50 p-1.5 space-y-1 animate-in fade-in zoom-in-95 duration-100 text-right"
+                          className="absolute bottom-full left-0 mb-2 w-56 sm:w-60 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/90 dark:border-slate-700/80 shadow-2xl z-50 p-1.5 space-y-1 animate-in fade-in zoom-in-95 duration-100 text-right"
                           role="menu"
                         >
                           {/* Public Web Link */}
@@ -2182,10 +2182,10 @@ export const CustomersManager: React.FC<CustomersManagerProps> = ({
                               setIsDetailActionsOpen(false);
                               handleOpenCustomerWebLink(target);
                             }}
-                            className="w-full flex items-center gap-2.5 px-3 py-2 text-xs font-bold rounded-xl text-sky-800 bg-sky-50 hover:bg-sky-100 transition-colors cursor-pointer"
+                            className="w-full flex items-center gap-2.5 px-3 py-2 text-xs font-bold rounded-xl text-sky-800 dark:text-sky-300 bg-sky-50 dark:bg-sky-950/50 hover:bg-sky-100 dark:hover:bg-sky-900/60 transition-colors cursor-pointer"
                             role="menuitem"
                           >
-                            <Globe className="w-4 h-4 text-sky-600 shrink-0" />
+                            <Globe className="w-4 h-4 text-sky-600 dark:text-sky-400 shrink-0" />
                             <span>پیوند عمومی نسخه تحت وب</span>
                           </button>
 
@@ -2199,10 +2199,10 @@ export const CustomersManager: React.FC<CustomersManagerProps> = ({
                                 setDetailCustomer(null);
                                 onSelectCustomerForInvoice(target);
                               }}
-                              className="w-full flex items-center gap-2.5 px-3 py-2 text-xs font-bold rounded-xl text-emerald-800 bg-emerald-50/70 hover:bg-emerald-100 transition-colors cursor-pointer"
+                              className="w-full flex items-center gap-2.5 px-3 py-2 text-xs font-bold rounded-xl text-emerald-800 dark:text-emerald-300 bg-emerald-50/70 dark:bg-emerald-950/45 hover:bg-emerald-100 dark:hover:bg-emerald-900/60 transition-colors cursor-pointer"
                               role="menuitem"
                             >
-                              <Plus className="w-4 h-4 text-emerald-600 shrink-0" />
+                              <Plus className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0" />
                               <span>صدور فاکتور جدید</span>
                             </button>
                           )}
@@ -2218,15 +2218,15 @@ export const CustomersManager: React.FC<CustomersManagerProps> = ({
                             }}
                             className={`w-full flex items-center gap-2.5 px-3 py-2 text-xs font-bold rounded-xl transition-colors cursor-pointer ${
                               hasDebt 
-                                ? 'text-emerald-800 bg-emerald-50/50 hover:bg-emerald-100' 
-                                : 'text-slate-700 hover:bg-slate-100'
+                                ? 'text-emerald-800 dark:text-emerald-300 bg-emerald-50/50 dark:bg-emerald-950/35 hover:bg-emerald-100 dark:hover:bg-emerald-900/60' 
+                                : 'text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800'
                             }`}
                             role="menuitem"
                           >
-                            <CreditCard className="w-4 h-4 text-emerald-600 shrink-0" />
+                            <CreditCard className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0" />
                             <span>ثبت واریزی به حساب</span>
                             {hasDebt && (
-                              <span className="mr-auto text-[10px] font-semibold text-rose-600 bg-rose-50 px-1.5 py-0.5 rounded-md">بدهکار</span>
+                              <span className="mr-auto text-[10px] font-semibold text-rose-600 dark:text-rose-400 bg-rose-50 dark:bg-rose-950/50 px-1.5 py-0.5 rounded-md">بدهکار</span>
                             )}
                           </button>
 
@@ -2239,10 +2239,10 @@ export const CustomersManager: React.FC<CustomersManagerProps> = ({
                               setDetailCustomer(null);
                               handleOpenEdit(target);
                             }}
-                            className="w-full flex items-center gap-2.5 px-3 py-2 text-xs font-bold rounded-xl text-slate-700 hover:bg-slate-100 transition-colors cursor-pointer"
+                            className="w-full flex items-center gap-2.5 px-3 py-2 text-xs font-bold rounded-xl text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer"
                             role="menuitem"
                           >
-                            <Edit3 className="w-4 h-4 text-blue-600 shrink-0" />
+                            <Edit3 className="w-4 h-4 text-blue-600 dark:text-blue-400 shrink-0" />
                             <span>ویرایش مشخصات مشتری</span>
                           </button>
 
@@ -2256,17 +2256,17 @@ export const CustomersManager: React.FC<CustomersManagerProps> = ({
                               setExportModalCustomer(target);
                               setIsExportModalOpen(true);
                             }}
-                            className="w-full flex items-center gap-2.5 px-3 py-2 text-xs font-bold rounded-xl text-slate-700 hover:bg-slate-100 transition-colors cursor-pointer"
+                            className="w-full flex items-center gap-2.5 px-3 py-2 text-xs font-bold rounded-xl text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer"
                             role="menuitem"
                           >
-                            <FileSpreadsheet className="w-4 h-4 text-purple-600 shrink-0" />
+                            <FileSpreadsheet className="w-4 h-4 text-purple-600 dark:text-purple-400 shrink-0" />
                             <span>خروجی اکسل و سوابق</span>
                           </button>
 
                           {/* Delete Customer */}
                           {(!currentUser || currentUser.role === 'admin' || currentUser.permissions.canManageCustomers) && (
                             <>
-                              <div className="my-1 border-t border-slate-100" />
+                              <div className="my-1 border-t border-slate-100 dark:border-slate-800" />
                               <button
                                 type="button"
                                 onClick={() => {
@@ -2275,10 +2275,10 @@ export const CustomersManager: React.FC<CustomersManagerProps> = ({
                                   setDetailCustomer(null);
                                   setCustomerToDelete(target);
                                 }}
-                                className="w-full flex items-center gap-2.5 px-3 py-2 text-xs font-bold rounded-xl text-rose-700 hover:bg-rose-50 transition-colors cursor-pointer"
+                                className="w-full flex items-center gap-2.5 px-3 py-2 text-xs font-bold rounded-xl text-rose-700 dark:text-rose-300 hover:bg-rose-50 dark:hover:bg-rose-950/60 transition-colors cursor-pointer"
                                 role="menuitem"
                               >
-                                <Trash2 className="w-4 h-4 text-rose-600 shrink-0" />
+                                <Trash2 className="w-4 h-4 text-rose-600 dark:text-rose-400 shrink-0" />
                                 <span>حذف مشتری</span>
                               </button>
                             </>
@@ -2295,7 +2295,7 @@ export const CustomersManager: React.FC<CustomersManagerProps> = ({
                       setIsDetailActionsOpen(false);
                       setDetailCustomer(null);
                     }}
-                    className="min-h-[40px] px-3.5 sm:px-4 py-2 bg-slate-200/90 hover:bg-slate-300 active:scale-98 text-slate-700 rounded-xl font-bold text-xs transition-colors cursor-pointer"
+                    className="min-h-[40px] px-3.5 sm:px-4 py-2 bg-slate-200/90 hover:bg-slate-300 active:scale-98 text-slate-700 dark:text-slate-200 rounded-xl font-bold text-xs transition-colors cursor-pointer"
                   >
                     بستن
                   </button>
@@ -2309,8 +2309,8 @@ export const CustomersManager: React.FC<CustomersManagerProps> = ({
       {/* MODAL: ADD / EDIT CUSTOMER */}
       {isModalOpen && editingCustomer && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs">
-          <div className="bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-md overflow-hidden">
-            <div className="bg-slate-900 text-white px-5 py-3.5 flex items-center justify-between">
+          <div className="bg-white dark:bg-slate-900 rounded-2xl shadow-2xl border border-slate-200 dark:border-slate-700/80 w-full max-w-md overflow-hidden">
+            <div className="bg-slate-900 dark:bg-slate-800 text-white px-5 py-3.5 flex items-center justify-between">
               <h3 className="font-bold text-sm">
                 {editingCustomer.id ? 'ویرایش مشخصات مشتری' : 'ثبت مشتری جدید'}
               </h3>
@@ -2325,7 +2325,7 @@ export const CustomersManager: React.FC<CustomersManagerProps> = ({
 
             <form onSubmit={handleSave} className="p-5 space-y-4">
               <div>
-                <label className="block text-xs font-medium text-slate-700 mb-1.5">
+                <label className="block text-xs font-medium text-slate-700 dark:text-slate-200 mb-1.5">
                   عنوان و جنسیت مشتری (جهت صدور فاکتور و نام‌گذاری استاندارد PDF)
                 </label>
                 <div className="grid grid-cols-4 gap-1.5">
@@ -2357,7 +2357,7 @@ export const CustomersManager: React.FC<CustomersManagerProps> = ({
                         className={`py-1.5 px-2 rounded-xl text-[11px] font-bold border transition-all cursor-pointer ${
                           isSelected
                             ? 'bg-emerald-700 text-white border-emerald-700 shadow-2xs'
-                            : 'bg-slate-50 text-slate-700 hover:bg-slate-100 border-slate-200'
+                            : 'bg-slate-50 dark:bg-slate-800/70 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 border-slate-200 dark:border-slate-700/80'
                         }`}
                       >
                         {p.label}
@@ -2368,7 +2368,7 @@ export const CustomersManager: React.FC<CustomersManagerProps> = ({
               </div>
 
               <div>
-                <label className="block text-xs font-medium text-slate-700 mb-1">نام کامل مشتری یا شرکت *</label>
+                <label className="block text-xs font-medium text-slate-700 dark:text-slate-200 mb-1">نام کامل مشتری یا شرکت *</label>
                 <input
                   type="text"
                   required
@@ -2376,12 +2376,12 @@ export const CustomersManager: React.FC<CustomersManagerProps> = ({
                   value={editingCustomer.name}
                   onChange={(e) => setEditingCustomer({ ...editingCustomer, name: e.target.value })}
                   placeholder="مثال: علی رضایی یا شرکت امید"
-                  className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs outline-none focus:bg-white focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500"
+                  className="w-full bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700/80 rounded-xl px-3 py-2 text-xs outline-none focus:bg-white dark:focus:bg-slate-900 focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-slate-700 mb-1.5">
+                <label className="block text-xs font-bold text-slate-700 dark:text-slate-200 mb-1.5">
                   نوع مشتری و سطح قیمت‌گذاری پیش‌فرض در فاکتور
                 </label>
                 <div className="grid grid-cols-2 gap-2">
@@ -2391,7 +2391,7 @@ export const CustomersManager: React.FC<CustomersManagerProps> = ({
                     className={`py-2 px-3 rounded-xl text-xs font-bold border transition-all cursor-pointer ${
                       (editingCustomer.customerType || 'regular') === 'regular'
                         ? 'bg-emerald-600 text-white border-emerald-600 shadow-2xs'
-                        : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100'
+                        : 'bg-slate-50 dark:bg-slate-800/70 text-slate-700 dark:text-slate-200 border-slate-200 dark:border-slate-700/80 hover:bg-slate-100 dark:hover:bg-slate-800'
                     }`}
                   >
                     مشتری عادی (نرخ پایه)
@@ -2402,7 +2402,7 @@ export const CustomersManager: React.FC<CustomersManagerProps> = ({
                     className={`py-2 px-3 rounded-xl text-xs font-bold border transition-all cursor-pointer ${
                       editingCustomer.customerType === 'colleague'
                         ? 'bg-indigo-600 text-white border-indigo-600 shadow-2xs'
-                        : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100'
+                        : 'bg-slate-50 dark:bg-slate-800/70 text-slate-700 dark:text-slate-200 border-slate-200 dark:border-slate-700/80 hover:bg-slate-100 dark:hover:bg-slate-800'
                     }`}
                   >
                     همکار / عمده (نرخ همکار)
@@ -2411,43 +2411,43 @@ export const CustomersManager: React.FC<CustomersManagerProps> = ({
               </div>
 
               <div>
-                <label className="block text-xs font-medium text-slate-700 mb-1">شماره تماس / همراه</label>
+                <label className="block text-xs font-medium text-slate-700 dark:text-slate-200 mb-1">شماره تماس / همراه</label>
                 <input
                   type="text"
                   id="customer-modal-phone"
                   value={editingCustomer.phone}
                   onChange={(e) => setEditingCustomer({ ...editingCustomer, phone: e.target.value })}
                   placeholder="۰۹۱۲۳۴۵۶۷۸۹"
-                  className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs outline-none focus:bg-white focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500"
+                  className="w-full bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700/80 rounded-xl px-3 py-2 text-xs outline-none focus:bg-white dark:focus:bg-slate-900 focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-medium text-slate-700 mb-1">کد ملی یا شناسه اقتصادی (برای فاکتور رسمی)</label>
+                <label className="block text-xs font-medium text-slate-700 dark:text-slate-200 mb-1">کد ملی یا شناسه اقتصادی (برای فاکتور رسمی)</label>
                 <input
                   type="text"
                   id="customer-modal-nid"
                   value={editingCustomer.nationalId || ''}
                   onChange={(e) => setEditingCustomer({ ...editingCustomer, nationalId: e.target.value })}
                   placeholder="شناسه ملی"
-                  className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs outline-none focus:bg-white focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500"
+                  className="w-full bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700/80 rounded-xl px-3 py-2 text-xs outline-none focus:bg-white dark:focus:bg-slate-900 focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-medium text-slate-700 mb-1">نشانی و آدرس خریدار</label>
+                <label className="block text-xs font-medium text-slate-700 dark:text-slate-200 mb-1">نشانی و آدرس خریدار</label>
                 <input
                   type="text"
                   id="customer-modal-address"
                   value={editingCustomer.address || ''}
                   onChange={(e) => setEditingCustomer({ ...editingCustomer, address: e.target.value })}
                   placeholder="شهر، خیابان، پلاک، طبقه..."
-                  className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs outline-none focus:bg-white focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500"
+                  className="w-full bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700/80 rounded-xl px-3 py-2 text-xs outline-none focus:bg-white dark:focus:bg-slate-900 focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-medium text-slate-700 mb-1">تاریخ یادآوری تماس بعدی (اختیاری)</label>
+                <label className="block text-xs font-medium text-slate-700 dark:text-slate-200 mb-1">تاریخ یادآوری تماس بعدی (اختیاری)</label>
                 <JalaliDatePicker
                   value={editingCustomer.nextFollowUpDate || ''}
                   onChange={(d) => setEditingCustomer({ ...editingCustomer, nextFollowUpDate: d })}
@@ -2456,22 +2456,22 @@ export const CustomersManager: React.FC<CustomersManagerProps> = ({
               </div>
 
               <div>
-                <label className="block text-xs font-medium text-slate-700 mb-1">یادداشت‌های داخلی</label>
+                <label className="block text-xs font-medium text-slate-700 dark:text-slate-200 mb-1">یادداشت‌های داخلی</label>
                 <textarea
                   rows={2}
                   id="customer-modal-notes"
                   value={editingCustomer.notes || ''}
                   onChange={(e) => setEditingCustomer({ ...editingCustomer, notes: e.target.value })}
                   placeholder="توضیحات مربوط به اعتبار یا شرایط پرداخت..."
-                  className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs outline-none focus:bg-white focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500"
+                  className="w-full bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700/80 rounded-xl px-3 py-2 text-xs outline-none focus:bg-white dark:focus:bg-slate-900 focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500"
                 />
               </div>
 
-              <div className="flex justify-end gap-2 pt-3 border-t border-slate-100">
+              <div className="flex justify-end gap-2 pt-3 border-t border-slate-100 dark:border-slate-800">
                 <button
                   type="button"
                   onClick={() => setIsModalOpen(false)}
-                  className="px-4 py-2 text-xs text-slate-600 bg-white border border-slate-300 rounded-xl hover:bg-slate-50 cursor-pointer"
+                  className="px-4 py-2 text-xs text-slate-600 dark:text-slate-300 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-600 rounded-xl hover:bg-slate-50 dark:hover:bg-slate-800/70 cursor-pointer"
                 >
                   انصراف
                 </button>
@@ -2497,22 +2497,22 @@ export const CustomersManager: React.FC<CustomersManagerProps> = ({
           role="dialog"
           aria-modal="true"
         >
-          <div className="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-200 text-right">
-            <div className="w-12 h-12 rounded-2xl bg-rose-100 text-rose-600 flex items-center justify-center mb-4 mx-auto">
+          <div className="bg-white dark:bg-slate-900 rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-200 dark:border-slate-700/80 text-right">
+            <div className="w-12 h-12 rounded-2xl bg-rose-100 dark:bg-rose-950/70 text-rose-600 dark:text-rose-400 flex items-center justify-center mb-4 mx-auto">
               <Trash2 className="w-6 h-6" />
             </div>
-            <h3 className="text-base font-bold text-slate-900 text-center mb-2">
+            <h3 className="text-base font-bold text-slate-900 dark:text-slate-100 text-center mb-2">
               حذف مشتری
             </h3>
-            <p className="text-sm text-slate-600 text-center mb-6 leading-relaxed">
-              آیا از حذف پرونده مشتری <span className="font-bold text-slate-800">«{customerToDelete.name}»</span> اطمینان دارید؟
+            <p className="text-sm text-slate-600 dark:text-slate-300 text-center mb-6 leading-relaxed">
+              آیا از حذف پرونده مشتری <span className="font-bold text-slate-800 dark:text-slate-100">«{customerToDelete.name}»</span> اطمینان دارید؟
             </p>
             <div className="flex items-center gap-3">
               <button
                 type="button"
                 id="cancel-delete-customer-btn"
                 onClick={() => setCustomerToDelete(null)}
-                className="flex-1 py-2.5 px-4 rounded-xl text-sm font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 transition-colors cursor-pointer"
+                className="flex-1 py-2.5 px-4 rounded-xl text-sm font-semibold text-slate-700 dark:text-slate-200 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors cursor-pointer"
               >
                 انصراف
               </button>
@@ -2523,7 +2523,7 @@ export const CustomersManager: React.FC<CustomersManagerProps> = ({
                   onDeleteCustomer(customerToDelete.id);
                   setCustomerToDelete(null);
                 }}
-                className="flex-1 py-2.5 px-4 rounded-xl text-sm font-semibold text-white bg-rose-600 hover:bg-rose-700 shadow-sm shadow-rose-200 transition-all cursor-pointer flex items-center justify-center gap-1.5"
+                className="flex-1 py-2.5 px-4 rounded-xl text-sm font-semibold text-white bg-rose-600 hover:bg-rose-700 shadow-sm shadow-rose-200 dark:shadow-rose-950/50 transition-all cursor-pointer flex items-center justify-center gap-1.5"
               >
                 <Trash2 className="w-4 h-4" />
                 <span>بله، حذف شود</span>
@@ -2678,8 +2678,8 @@ export const CustomersManager: React.FC<CustomersManagerProps> = ({
       {/* MODAL: CUSTOMER NEGOTIATION NOTES & NEXT CALL REMINDER (ثبت یادداشت مذاکره و یادآور تماس بعدی) */}
       {followUpModalCustomer && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-slate-900/60 backdrop-blur-xs animate-in fade-in duration-150">
-          <div className="bg-white rounded-3xl max-w-lg w-full max-h-[90vh] flex flex-col shadow-2xl border border-slate-200 overflow-hidden text-right">
-            <div className="bg-slate-900 text-white px-5 py-4 flex items-center justify-between shrink-0">
+          <div className="bg-white dark:bg-slate-900 rounded-3xl max-w-lg w-full max-h-[90vh] flex flex-col shadow-2xl border border-slate-200 dark:border-slate-700/80 overflow-hidden text-right">
+            <div className="bg-slate-900 dark:bg-slate-800 text-white px-5 py-4 flex items-center justify-between shrink-0">
               <div className="flex items-center gap-2.5">
                 <div className="w-9 h-9 rounded-xl bg-amber-500/20 text-amber-400 border border-amber-400/30 flex items-center justify-center">
                   <MessageSquarePlus className="w-5 h-5" />
@@ -2700,9 +2700,9 @@ export const CustomersManager: React.FC<CustomersManagerProps> = ({
 
             <div className="p-4 sm:p-5 overflow-y-auto space-y-4 text-xs flex-1">
               {!isReadOnly && (
-              <form onSubmit={handleAddFollowUpNote} className="bg-amber-50/50 border border-amber-200/80 rounded-2xl p-3.5 space-y-3">
+              <form onSubmit={handleAddFollowUpNote} className="bg-amber-50/50 dark:bg-amber-950/35 border border-amber-200/80 dark:border-amber-800/70 rounded-2xl p-3.5 space-y-3">
                 <div>
-                  <label className="block font-bold text-slate-800 mb-1">
+                  <label className="block font-bold text-slate-800 dark:text-slate-100 mb-1">
                     متن یادداشت مذاکره / توافقات انجام‌شده با مشتری *
                   </label>
                   <textarea
@@ -2711,12 +2711,12 @@ export const CustomersManager: React.FC<CustomersManagerProps> = ({
                     value={newFollowUpNote}
                     onChange={(e) => setNewFollowUpNote(e.target.value)}
                     placeholder="خلاصه صحبت‌ها، استعلام قیمت، شرایط تسویه یا سفارش بعدی مشتری..."
-                    className="w-full bg-white border border-slate-300 rounded-xl px-3 py-2 text-xs text-slate-800 outline-none focus:border-amber-600 focus:ring-2 focus:ring-amber-500/20"
+                    className="w-full bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-600 rounded-xl px-3 py-2 text-xs text-slate-800 dark:text-slate-100 outline-none focus:border-amber-600 focus:ring-2 focus:ring-amber-500/20"
                   />
                 </div>
 
                 <div className="space-y-2">
-                  <label className="block font-bold text-slate-800">
+                  <label className="block font-bold text-slate-800 dark:text-slate-100">
                     تاریخ یادآوری تماس بعدی (ارسال خودکار یادآور در تلگرام در تاریخ انتخابی)
                   </label>
                   <JalaliDatePicker
@@ -2726,7 +2726,7 @@ export const CustomersManager: React.FC<CustomersManagerProps> = ({
                   />
                   {/* Quick Date Presets */}
                   <div className="flex items-center gap-1.5 flex-wrap pt-0.5">
-                    <span className="text-[10px] text-slate-500 font-bold">انتخاب سریع:</span>
+                    <span className="text-[10px] text-slate-500 dark:text-slate-400 font-bold">انتخاب سریع:</span>
                     {[
                       { label: 'فردا', days: 1 },
                       { label: '۳ روز دیگر', days: 3 },
@@ -2744,7 +2744,7 @@ export const CustomersManager: React.FC<CustomersManagerProps> = ({
                           className={`px-2 py-1 rounded-lg text-[10px] font-bold border transition-colors cursor-pointer ${
                             isSelected
                               ? 'bg-amber-600 text-white border-amber-600'
-                              : 'bg-white text-slate-700 border-slate-200 hover:bg-amber-50 hover:border-amber-300'
+                              : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 border-slate-200 dark:border-slate-700/80 hover:bg-amber-50 dark:hover:bg-amber-950/60 hover:border-amber-300 dark:hover:border-amber-700'
                           }`}
                         >
                           {preset.label}
@@ -2755,14 +2755,14 @@ export const CustomersManager: React.FC<CustomersManagerProps> = ({
                       <button
                         type="button"
                         onClick={() => setNewFollowUpDate('')}
-                        className="px-2 py-1 rounded-lg text-[10px] font-bold text-rose-600 hover:bg-rose-50 cursor-pointer"
+                        className="px-2 py-1 rounded-lg text-[10px] font-bold text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/60 cursor-pointer"
                       >
                         بدون یادآور
                       </button>
                     )}
                   </div>
-                  <div className="flex items-center gap-1.5 text-[11px] text-sky-800 bg-sky-50/90 border border-sky-200/80 rounded-xl px-2.5 py-1.5">
-                    <Send className="w-3.5 h-3.5 text-sky-600 shrink-0" />
+                  <div className="flex items-center gap-1.5 text-[11px] text-sky-800 dark:text-sky-300 bg-sky-50/90 dark:bg-sky-950/50 border border-sky-200/80 dark:border-sky-800/70 rounded-xl px-2.5 py-1.5">
+                    <Send className="w-3.5 h-3.5 text-sky-600 dark:text-sky-400 shrink-0" />
                     <span>
                       در زمان فرارسیدن تاریخ یادآوری (مثلاً هفته آینده)، پیام یادآوری جهت تماس با مشتری به صورت خودکار در تلگرام ارسال می‌شود.
                     </span>
@@ -2773,17 +2773,17 @@ export const CustomersManager: React.FC<CustomersManagerProps> = ({
                   <div
                     className={`p-2.5 rounded-xl border text-[11px] font-bold flex items-center justify-between gap-2 ${
                       followUpTelegramStatus.type === 'success'
-                        ? 'bg-emerald-50 border-emerald-200 text-emerald-800'
+                        ? 'bg-emerald-50 dark:bg-emerald-950/50 border-emerald-200 dark:border-emerald-800/70 text-emerald-800 dark:text-emerald-300'
                         : followUpTelegramStatus.type === 'error'
-                        ? 'bg-rose-50 border-rose-200 text-rose-800'
-                        : 'bg-sky-50 border-sky-200 text-sky-800'
+                        ? 'bg-rose-50 dark:bg-rose-950/50 border-rose-200 dark:border-rose-800/70 text-rose-800 dark:text-rose-300'
+                        : 'bg-sky-50 dark:bg-sky-950/50 border-sky-200 dark:border-sky-800/70 text-sky-800 dark:text-sky-300'
                     }`}
                   >
                     <span>{followUpTelegramStatus.message}</span>
                     <button
                       type="button"
                       onClick={() => setFollowUpTelegramStatus(null)}
-                      className="text-slate-400 hover:text-slate-700"
+                      className="text-slate-400 hover:text-slate-700 dark:hover:text-slate-200"
                     >
                       <X className="w-3.5 h-3.5" />
                     </button>
@@ -2804,17 +2804,17 @@ export const CustomersManager: React.FC<CustomersManagerProps> = ({
 
               {/* History of Follow-Up Notes */}
               <div className="space-y-2">
-                <div className="font-bold text-slate-800 flex items-center justify-between">
+                <div className="font-bold text-slate-800 dark:text-slate-100 flex items-center justify-between">
                   <span>سوابق مذاکرات قبلی ({toPersianDigits((followUpModalCustomer.followUps || []).length)} مورد)</span>
                   {followUpModalCustomer.nextFollowUpDate && (
-                    <span className="text-[11px] font-mono text-amber-800 bg-amber-100 px-2 py-0.5 rounded-lg">
+                    <span className="text-[11px] font-mono text-amber-800 dark:text-amber-300 bg-amber-100 dark:bg-amber-950/70 px-2 py-0.5 rounded-lg">
                       یادآور فعال: {toPersianDigits(followUpModalCustomer.nextFollowUpDate)}
                     </span>
                   )}
                 </div>
 
                 {(!followUpModalCustomer.followUps || followUpModalCustomer.followUps.length === 0) ? (
-                  <div className="text-center py-6 bg-slate-50 rounded-2xl border border-slate-200 text-slate-400">
+                  <div className="text-center py-6 bg-slate-50 dark:bg-slate-800/70 rounded-2xl border border-slate-200 dark:border-slate-700/80 text-slate-400">
                     هنوز یادداشت مذاکره‌ای برای این مشتری ثبت نشده است.
                   </div>
                 ) : (
@@ -2824,22 +2824,22 @@ export const CustomersManager: React.FC<CustomersManagerProps> = ({
                         key={fn.id}
                         className={`p-3 rounded-2xl border space-y-1.5 ${
                           fn.isCompleted
-                            ? 'bg-slate-50 border-slate-200 opacity-75'
-                            : 'bg-white border-slate-200 shadow-2xs'
+                            ? 'bg-slate-50 dark:bg-slate-800/70 border-slate-200 dark:border-slate-700/80 opacity-75'
+                            : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-700/80 shadow-2xs'
                         }`}
                       >
-                        <div className="flex items-center justify-between gap-2 text-[11px] text-slate-500 flex-wrap">
+                        <div className="flex items-center justify-between gap-2 text-[11px] text-slate-500 dark:text-slate-400 flex-wrap">
                           <div className="flex items-center gap-1.5 flex-wrap">
-                            <span className="font-mono font-bold text-slate-700 bg-slate-100 px-2 py-0.5 rounded">
+                            <span className="font-mono font-bold text-slate-700 dark:text-slate-200 bg-slate-100 dark:bg-slate-800 px-2 py-0.5 rounded">
                               {toPersianDigits(fn.date)}
                             </span>
                             {fn.nextFollowUpDate && (
-                              <span className="font-mono text-amber-800 bg-amber-50 border border-amber-200 px-2 py-0.5 rounded font-bold">
+                              <span className="font-mono text-amber-800 dark:text-amber-300 bg-amber-50 dark:bg-amber-950/50 border border-amber-200 dark:border-amber-800/70 px-2 py-0.5 rounded font-bold">
                                 تماس بعدی: {toPersianDigits(fn.nextFollowUpDate)}
                               </span>
                             )}
                             {fn.telegramReminderSentAt && (
-                              <span className="text-[10px] font-bold text-sky-700 bg-sky-50 border border-sky-200 px-1.5 py-0.5 rounded flex items-center gap-1">
+                              <span className="text-[10px] font-bold text-sky-700 dark:text-sky-300 bg-sky-50 dark:bg-sky-950/50 border border-sky-200 dark:border-sky-800/70 px-1.5 py-0.5 rounded flex items-center gap-1">
                                 <Send className="w-2.5 h-2.5" />
                                 <span>ارسال‌شده به تلگرام ✓</span>
                               </span>
@@ -2851,7 +2851,7 @@ export const CustomersManager: React.FC<CustomersManagerProps> = ({
                                 type="button"
                                 disabled={sendingFollowUpTelegramId === fn.id}
                                 onClick={() => handleManualSendFollowUpTelegram(followUpModalCustomer, fn)}
-                                className="px-2 py-0.5 rounded-md text-[10px] font-bold border bg-sky-50 text-sky-700 border-sky-200 hover:bg-sky-100 flex items-center gap-1 cursor-pointer disabled:opacity-50"
+                                className="px-2 py-0.5 rounded-md text-[10px] font-bold border bg-sky-50 dark:bg-sky-950/50 text-sky-700 dark:text-sky-300 border-sky-200 dark:border-sky-800/70 hover:bg-sky-100 dark:hover:bg-sky-900/60 flex items-center gap-1 cursor-pointer disabled:opacity-50"
                                 title="ارسال این یادآور به تلگرام"
                               >
                                 <Send className="w-2.5 h-2.5" />
@@ -2862,8 +2862,8 @@ export const CustomersManager: React.FC<CustomersManagerProps> = ({
                                 onClick={() => handleToggleCompleteFollowUp(followUpModalCustomer, fn.id)}
                                 className={`px-2 py-0.5 rounded-md text-[10px] font-bold border cursor-pointer ${
                                   fn.isCompleted
-                                    ? 'bg-emerald-100 text-emerald-800 border-emerald-300'
-                                    : 'bg-slate-100 text-slate-600 border-slate-200 hover:bg-emerald-50'
+                                    ? 'bg-emerald-100 dark:bg-emerald-950/70 text-emerald-800 dark:text-emerald-300 border-emerald-300 dark:border-emerald-700/80'
+                                    : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700/80 hover:bg-emerald-50 dark:hover:bg-emerald-950/60'
                                 }`}
                               >
                                 {fn.isCompleted ? 'انجام شد ✓' : 'علامت انجام'}
@@ -2879,7 +2879,7 @@ export const CustomersManager: React.FC<CustomersManagerProps> = ({
                             </div>
                           )}
                         </div>
-                        <p className="text-slate-800 font-medium leading-relaxed whitespace-pre-line">{fn.note}</p>
+                        <p className="text-slate-800 dark:text-slate-100 font-medium leading-relaxed whitespace-pre-line">{fn.note}</p>
                       </div>
                     ))}
                   </div>
@@ -2893,8 +2893,8 @@ export const CustomersManager: React.FC<CustomersManagerProps> = ({
       {/* MODAL: SUPPLIER LEDGER & PAYMENT SETTLEMENT (ریز گردش حساب و تسویه بدهی تامین‌کننده) */}
       {selectedSupplier && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-slate-900/60 backdrop-blur-xs animate-in fade-in duration-150">
-          <div className="bg-white rounded-3xl max-w-3xl w-full max-h-[90vh] flex flex-col shadow-2xl border border-slate-200 overflow-hidden text-right">
-            <div className="bg-slate-900 text-white px-5 py-4 flex items-center justify-between shrink-0">
+          <div className="bg-white dark:bg-slate-900 rounded-3xl max-w-3xl w-full max-h-[90vh] flex flex-col shadow-2xl border border-slate-200 dark:border-slate-700/80 overflow-hidden text-right">
+            <div className="bg-slate-900 dark:bg-slate-800 text-white px-5 py-4 flex items-center justify-between shrink-0">
               <div className="flex items-center gap-3">
                 <div className="w-10 h-10 rounded-2xl bg-indigo-500/20 text-indigo-300 border border-indigo-400/30 flex items-center justify-center">
                   <Building2 className="w-5 h-5" />
@@ -2925,21 +2925,21 @@ export const CustomersManager: React.FC<CustomersManagerProps> = ({
             <div className="p-4 sm:p-5 overflow-y-auto space-y-4 text-xs flex-1">
               {/* Supplier Summary Cards */}
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                <div className="bg-slate-50 border border-slate-200 rounded-2xl p-3">
-                  <span className="text-[11px] text-slate-500 block mb-1">کل خرید ما از این تامین‌کننده:</span>
-                  <span className="font-mono font-black text-sm text-slate-900">
+                <div className="bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700/80 rounded-2xl p-3">
+                  <span className="text-[11px] text-slate-500 dark:text-slate-400 block mb-1">کل خرید ما از این تامین‌کننده:</span>
+                  <span className="font-mono font-black text-sm text-slate-900 dark:text-slate-100">
                     {canViewBuyPrices ? formatPrice(selectedSupplier.totalPurchased, settings.currency) : 'محرمانه'}
                   </span>
                 </div>
-                <div className="bg-emerald-50/60 border border-emerald-200 rounded-2xl p-3">
-                  <span className="text-[11px] text-emerald-700 block mb-1">کل پرداختی ما:</span>
-                  <span className="font-mono font-black text-sm text-emerald-800">
+                <div className="bg-emerald-50/60 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800/70 rounded-2xl p-3">
+                  <span className="text-[11px] text-emerald-700 dark:text-emerald-300 block mb-1">کل پرداختی ما:</span>
+                  <span className="font-mono font-black text-sm text-emerald-800 dark:text-emerald-300">
                     {canViewBuyPrices ? formatPrice(selectedSupplier.totalPaid, settings.currency) : 'محرمانه'}
                   </span>
                 </div>
-                <div className="bg-rose-50/70 border border-rose-200 rounded-2xl p-3">
-                  <span className="text-[11px] text-rose-700 block mb-1">مانده بدهی ما به تامین‌کننده:</span>
-                  <span className="font-mono font-black text-sm text-rose-800">
+                <div className="bg-rose-50/70 dark:bg-rose-950/45 border border-rose-200 dark:border-rose-800/70 rounded-2xl p-3">
+                  <span className="text-[11px] text-rose-700 dark:text-rose-300 block mb-1">مانده بدهی ما به تامین‌کننده:</span>
+                  <span className="font-mono font-black text-sm text-rose-800 dark:text-rose-300">
                     {!canViewBuyPrices
                       ? 'محرمانه'
                       : selectedSupplier.remainingDebt > 0
@@ -2953,23 +2953,23 @@ export const CustomersManager: React.FC<CustomersManagerProps> = ({
               {!isReadOnly && canViewBuyPrices && payingPurchaseInvoice && (
                 <form
                   onSubmit={handleSaveSupplierPayment}
-                  className="bg-indigo-50/70 border border-indigo-200 rounded-2xl p-3.5 space-y-3 animate-in fade-in"
+                  className="bg-indigo-50/70 dark:bg-indigo-950/45 border border-indigo-200 dark:border-indigo-800/70 rounded-2xl p-3.5 space-y-3 animate-in fade-in"
                 >
                   <div className="flex items-center justify-between">
-                    <span className="font-black text-indigo-950">
+                    <span className="font-black text-indigo-950 dark:text-indigo-200">
                       ثبت / اصلاح مبلغ پرداختی برای فاکتور خرید شماره {toPersianDigits(payingPurchaseInvoice.invoiceNumber)}
                     </span>
                     <button
                       type="button"
                       onClick={() => setPayingPurchaseInvoice(null)}
-                      className="text-slate-400 hover:text-slate-700"
+                      className="text-slate-400 hover:text-slate-700 dark:hover:text-slate-200"
                     >
                       <X className="w-4 h-4" />
                     </button>
                   </div>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 items-end">
                     <div>
-                      <label className="block text-[11px] font-bold text-slate-700 mb-1">
+                      <label className="block text-[11px] font-bold text-slate-700 dark:text-slate-200 mb-1">
                         مجموع مبلغ پرداخت‌شده بابت این فاکتور ({settings.currency}) — کل فاکتور:{' '}
                         {formatPrice(payingPurchaseInvoice.finalTotal, settings.currency)}
                       </label>
@@ -2979,14 +2979,14 @@ export const CustomersManager: React.FC<CustomersManagerProps> = ({
                         value={supplierPaymentInput}
                         onChange={(num) => setSupplierPaymentInput(num)}
                         currency={settings.currency}
-                        className="w-full bg-white border border-indigo-300 rounded-xl px-3 py-2 text-xs font-mono font-black text-slate-900"
+                        className="w-full bg-white dark:bg-slate-900 border border-indigo-300 dark:border-indigo-700/80 rounded-xl px-3 py-2 text-xs font-mono font-black text-slate-900 dark:text-slate-100"
                       />
                     </div>
                     <div className="flex items-center gap-2">
                       <button
                         type="button"
                         onClick={() => setSupplierPaymentInput(payingPurchaseInvoice.finalTotal)}
-                        className="px-3 py-2 rounded-xl bg-white border border-indigo-200 text-indigo-700 font-bold text-xs hover:bg-indigo-100 cursor-pointer"
+                        className="px-3 py-2 rounded-xl bg-white dark:bg-slate-900 border border-indigo-200 dark:border-indigo-800/70 text-indigo-700 dark:text-indigo-300 font-bold text-xs hover:bg-indigo-100 dark:hover:bg-indigo-900/60 cursor-pointer"
                       >
                         تسویه کامل فاکتور
                       </button>
@@ -3002,10 +3002,10 @@ export const CustomersManager: React.FC<CustomersManagerProps> = ({
               )}
 
               {/* Purchase Invoices List for this Supplier */}
-              <div className="border border-slate-200 rounded-2xl overflow-hidden">
+              <div className="border border-slate-200 dark:border-slate-700/80 rounded-2xl overflow-hidden">
                 <table className="w-full text-right border-collapse text-xs">
                   <thead>
-                    <tr className="bg-slate-100 text-slate-700 border-b border-slate-200">
+                    <tr className="bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 border-b border-slate-200 dark:border-slate-700/80">
                       <th className="p-2.5 font-bold">شماره فاکتور خرید</th>
                       <th className="p-2.5 font-bold text-center">تاریخ</th>
                       <th className="p-2.5 font-bold">اقلام خریداری‌شده</th>
@@ -3015,7 +3015,7 @@ export const CustomersManager: React.FC<CustomersManagerProps> = ({
                       {!isReadOnly && canViewBuyPrices && <th className="p-2.5 font-bold text-center">تسویه / پرداخت</th>}
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-slate-100">
+                  <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
                     {selectedSupplier.invoices.map((pi) => {
                       const paid =
                         pi.paymentStatus === 'paid'
@@ -3023,23 +3023,23 @@ export const CustomersManager: React.FC<CustomersManagerProps> = ({
                           : Math.min(pi.finalTotal, Math.max(0, Number(pi.paidAmount) || 0));
                       const rem = Math.max(0, pi.finalTotal - paid);
                       return (
-                        <tr key={pi.id} className="hover:bg-slate-50">
-                          <td className="p-2.5 font-mono font-bold text-slate-900">
+                        <tr key={pi.id} className="hover:bg-slate-50 dark:hover:bg-slate-800/70">
+                          <td className="p-2.5 font-mono font-bold text-slate-900 dark:text-slate-100">
                             {toPersianDigits(pi.invoiceNumber)}
                           </td>
-                          <td className="p-2.5 text-center font-mono text-slate-600">
+                          <td className="p-2.5 text-center font-mono text-slate-600 dark:text-slate-300">
                             {toPersianDigits(pi.date)}
                           </td>
-                          <td className="p-2.5 text-slate-600 max-w-xs truncate">
+                          <td className="p-2.5 text-slate-600 dark:text-slate-300 max-w-xs truncate">
                             {(pi.items || []).map((it) => `${it.productName} (${toPersianDigits(it.quantity)})`).join('، ')}
                           </td>
-                          <td className="p-2.5 text-left font-mono font-bold text-slate-900">
+                          <td className="p-2.5 text-left font-mono font-bold text-slate-900 dark:text-slate-100">
                             {canViewBuyPrices ? formatPrice(pi.finalTotal, settings.currency) : <span className="text-slate-400">محرمانه</span>}
                           </td>
-                          <td className="p-2.5 text-left font-mono font-bold text-emerald-700">
+                          <td className="p-2.5 text-left font-mono font-bold text-emerald-700 dark:text-emerald-300">
                             {canViewBuyPrices ? formatPrice(paid, settings.currency) : <span className="text-slate-400">محرمانه</span>}
                           </td>
-                          <td className="p-2.5 text-left font-mono font-black text-rose-700">
+                          <td className="p-2.5 text-left font-mono font-black text-rose-700 dark:text-rose-300">
                             {!canViewBuyPrices ? (
                               <span className="text-slate-400 font-normal">محرمانه</span>
                             ) : rem > 0 ? (
@@ -3056,7 +3056,7 @@ export const CustomersManager: React.FC<CustomersManagerProps> = ({
                                   setPayingPurchaseInvoice(pi);
                                   setSupplierPaymentInput(paid);
                                 }}
-                                className="px-2.5 py-1 rounded-lg bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 font-bold text-[11px] cursor-pointer"
+                                className="px-2.5 py-1 rounded-lg bg-indigo-50 dark:bg-indigo-950/50 hover:bg-indigo-100 dark:hover:bg-indigo-900/60 text-indigo-700 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800/70 font-bold text-[11px] cursor-pointer"
                               >
                                 ثبت پرداخت
                               </button>

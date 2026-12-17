@@ -581,21 +581,21 @@ export const WarehouseSettingsManager: React.FC<WarehouseSettingsManagerProps> =
       )}
 
       {/* Top Banner / Metrics Card */}
-      <div className="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200 shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <div className="bg-white dark:bg-slate-900 rounded-2xl p-5 sm:p-6 border border-slate-200 dark:border-slate-700/80 shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div className="flex items-center gap-3.5">
           <div className="w-12 h-12 rounded-2xl bg-amber-600 text-white flex items-center justify-center shadow-md shadow-amber-600/20 shrink-0">
             <Warehouse className="w-6 h-6" />
           </div>
           <div>
             <div className="flex items-center gap-2">
-              <h3 className="text-base sm:text-lg font-black text-slate-900">
+              <h3 className="text-base sm:text-lg font-black text-slate-900 dark:text-slate-100">
                 تنظیمات و تعریف انبارهای سامانه
               </h3>
-              <span className="bg-amber-100 text-amber-800 text-[11px] font-bold px-2.5 py-0.5 rounded-full">
+              <span className="bg-amber-100 dark:bg-amber-950/70 text-amber-800 dark:text-amber-300 text-[11px] font-bold px-2.5 py-0.5 rounded-full">
                 {toPersianDigits(warehouseList.length)} انبار فعال
               </span>
             </div>
-            <p className="text-xs text-slate-500 mt-1">
+            <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
               پیکربندی هویت انبارها، انبار مبدأ بارگیری حواله‌های خروج کالا و قوانین گردش موجودی
             </p>
           </div>
@@ -608,9 +608,9 @@ export const WarehouseSettingsManager: React.FC<WarehouseSettingsManagerProps> =
               type="button"
               id="goto-inventory-tab-btn"
               onClick={() => onNavigateToTab('inventory')}
-              className="flex items-center gap-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 px-3.5 py-2.5 rounded-xl text-xs font-bold transition-colors cursor-pointer"
+              className="flex items-center gap-1.5 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 px-3.5 py-2.5 rounded-xl text-xs font-bold transition-colors cursor-pointer"
             >
-              <Boxes className="w-4 h-4 text-blue-600" />
+              <Boxes className="w-4 h-4 text-blue-600 dark:text-blue-400" />
               <span>ورود به کاردکس کالا</span>
               <ExternalLink className="w-3.5 h-3.5 opacity-60" />
             </button>
@@ -621,7 +621,7 @@ export const WarehouseSettingsManager: React.FC<WarehouseSettingsManagerProps> =
               type="button"
               id="warehouse-discard-btn"
               onClick={handleDiscardChanges}
-              className="flex items-center gap-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 px-3.5 py-2.5 rounded-xl text-xs font-bold transition-colors cursor-pointer"
+              className="flex items-center gap-1.5 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 px-3.5 py-2.5 rounded-xl text-xs font-bold transition-colors cursor-pointer"
             >
               <RotateCcw className="w-3.5 h-3.5" />
               <span>بازگردانی</span>
@@ -635,8 +635,8 @@ export const WarehouseSettingsManager: React.FC<WarehouseSettingsManagerProps> =
             disabled={isSaving}
             className={`flex items-center justify-center gap-2 active:scale-95 disabled:opacity-50 text-white px-5 py-2.5 rounded-xl text-xs font-bold transition-all shadow-sm cursor-pointer ${
               hasPendingChanges
-                ? 'bg-amber-600 hover:bg-amber-700 shadow-amber-200 ring-2 ring-amber-300/60'
-                : 'bg-emerald-600 hover:bg-emerald-700 shadow-emerald-200'
+                ? 'bg-amber-600 hover:bg-amber-700 shadow-amber-200 dark:shadow-amber-950/50 ring-2 ring-amber-300/60'
+                : 'bg-emerald-600 hover:bg-emerald-700 shadow-emerald-200 dark:shadow-emerald-950/50'
             }`}
           >
             <Save className={`w-4 h-4 ${isSaving ? 'animate-spin' : ''}`} />
@@ -655,17 +655,17 @@ export const WarehouseSettingsManager: React.FC<WarehouseSettingsManagerProps> =
       {hasPendingChanges && (
         <div
           id="warehouse-unsaved-banner"
-          className="bg-amber-50 border border-amber-300 rounded-xl px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs text-amber-950"
+          className="bg-amber-50 dark:bg-amber-950/50 border border-amber-300 dark:border-amber-700/80 rounded-xl px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs text-amber-950 dark:text-amber-200"
         >
           <div className="flex items-center gap-2">
-            <AlertTriangle className="w-4 h-4 text-amber-600 shrink-0" />
+            <AlertTriangle className="w-4 h-4 text-amber-600 dark:text-amber-400 shrink-0" />
             <span className="font-bold">تغییراتی در مشخصات انبار مبدأ یا قوانین انبارداری ایجاد شده و هنوز ذخیره نشده است.</span>
           </div>
           <div className="flex items-center gap-2">
             <button
               type="button"
               onClick={handleDiscardChanges}
-              className="px-2.5 py-1 rounded-lg bg-white border border-amber-300 hover:bg-amber-100 font-bold text-[11px] cursor-pointer"
+              className="px-2.5 py-1 rounded-lg bg-white dark:bg-slate-900 border border-amber-300 dark:border-amber-700/80 hover:bg-amber-100 dark:hover:bg-amber-900/60 font-bold text-[11px] cursor-pointer"
             >
               انصراف
             </button>
@@ -682,68 +682,68 @@ export const WarehouseSettingsManager: React.FC<WarehouseSettingsManagerProps> =
 
       {/* Mini Stats Bar */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
-        <div className="bg-white p-4 rounded-xl border border-slate-200 shadow-xs flex items-center justify-between">
+        <div className="bg-white dark:bg-slate-900 p-4 rounded-xl border border-slate-200 dark:border-slate-700/80 shadow-xs flex items-center justify-between">
           <div>
             <span className="text-slate-400 text-[11px] block">انبار پیش‌فرض فعال:</span>
-            <span className="text-sm font-black text-slate-800 mt-0.5 block truncate max-w-[170px]">
+            <span className="text-sm font-black text-slate-800 dark:text-slate-100 mt-0.5 block truncate max-w-[170px]">
               {defaultWh?.name || 'تعریف نشده'}
             </span>
-            <span className="text-[10px] text-slate-500 font-mono">
+            <span className="text-[10px] text-slate-500 dark:text-slate-400 font-mono">
               کد: {defaultWh?.code ? toPersianDigits(defaultWh.code) : 'WH-01'}
             </span>
           </div>
-          <div className="p-2.5 bg-amber-50 text-amber-600 rounded-xl">
+          <div className="p-2.5 bg-amber-50 dark:bg-amber-950/50 text-amber-600 dark:text-amber-400 rounded-xl">
             <Warehouse className="w-5 h-5" />
           </div>
         </div>
 
-        <div className="bg-white p-4 rounded-xl border border-slate-200 shadow-xs flex items-center justify-between">
+        <div className="bg-white dark:bg-slate-900 p-4 rounded-xl border border-slate-200 dark:border-slate-700/80 shadow-xs flex items-center justify-between">
           <div>
             <span className="text-slate-400 text-[11px] block">تنوع اقلام در سیستم:</span>
-            <span className="text-sm font-black text-slate-800 mt-0.5 block">
+            <span className="text-sm font-black text-slate-800 dark:text-slate-100 mt-0.5 block">
               {toPersianDigits(products.length)} کالا
             </span>
-            <span className="text-[10px] text-slate-500">
+            <span className="text-[10px] text-slate-500 dark:text-slate-400">
               موجودی فیزیکی: {toPersianDigits(totalStockUnits)} واحد
             </span>
           </div>
-          <div className="p-2.5 bg-blue-50 text-blue-600 rounded-xl">
+          <div className="p-2.5 bg-blue-50 dark:bg-blue-950/50 text-blue-600 dark:text-blue-400 rounded-xl">
             <Boxes className="w-5 h-5" />
           </div>
         </div>
 
-        <div className="bg-white p-4 rounded-xl border border-slate-200 shadow-xs flex items-center justify-between">
+        <div className="bg-white dark:bg-slate-900 p-4 rounded-xl border border-slate-200 dark:border-slate-700/80 shadow-xs flex items-center justify-between">
           <div>
             <span className="text-slate-400 text-[11px] block">کالاهای نیازمند شارژ:</span>
             <span
               className={`text-sm font-black mt-0.5 block ${
-                lowStockCount > 0 ? 'text-amber-600' : 'text-emerald-600'
+                lowStockCount > 0 ? 'text-amber-600 dark:text-amber-400' : 'text-emerald-600 dark:text-emerald-400'
               }`}
             >
               {lowStockCount > 0 ? `${toPersianDigits(lowStockCount)} کالا کمبود` : 'موجودی ایده‌آل'}
             </span>
-            <span className="text-[10px] text-slate-500">بر اساس حداقل نقطه سفارش</span>
+            <span className="text-[10px] text-slate-500 dark:text-slate-400">بر اساس حداقل نقطه سفارش</span>
           </div>
           <div
             className={`p-2.5 rounded-xl ${
-              lowStockCount > 0 ? 'bg-amber-50 text-amber-600' : 'bg-emerald-50 text-emerald-600'
+              lowStockCount > 0 ? 'bg-amber-50 dark:bg-amber-950/50 text-amber-600 dark:text-amber-400' : 'bg-emerald-50 dark:bg-emerald-950/50 text-emerald-600 dark:text-emerald-400'
             }`}
           >
             <AlertTriangle className="w-5 h-5" />
           </div>
         </div>
 
-        <div className="bg-white p-4 rounded-xl border border-slate-200 shadow-xs flex items-center justify-between">
+        <div className="bg-white dark:bg-slate-900 p-4 rounded-xl border border-slate-200 dark:border-slate-700/80 shadow-xs flex items-center justify-between">
           <div>
             <span className="text-slate-400 text-[11px] block">وضعیت کسر موجودی و کاردکس:</span>
             <span
               className={`text-sm font-black mt-0.5 block ${
-                inventoryRules.autoDeductStock ? 'text-emerald-600' : 'text-rose-600'
+                inventoryRules.autoDeductStock ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400'
               }`}
             >
               {inventoryRules.autoDeductStock ? 'کسر خودکار فعال' : 'کسر دستی'}
             </span>
-            <span className="text-[10px] text-slate-500">
+            <span className="text-[10px] text-slate-500 dark:text-slate-400">
               {movements.length > 0
                 ? `${toPersianDigits(movements.length)} گردش ثبت‌شده${latestMovementDate ? ` (آخرین: ${toPersianDigits(latestMovementDate)})` : ''}`
                 : 'بدون گردش ثبت‌شده'}
@@ -752,8 +752,8 @@ export const WarehouseSettingsManager: React.FC<WarehouseSettingsManagerProps> =
           <div
             className={`p-2.5 rounded-xl ${
               inventoryRules.autoDeductStock
-                ? 'bg-emerald-50 text-emerald-600'
-                : 'bg-rose-50 text-rose-600'
+                ? 'bg-emerald-50 dark:bg-emerald-950/50 text-emerald-600 dark:text-emerald-400'
+                : 'bg-rose-50 dark:bg-rose-950/50 text-rose-600 dark:text-rose-400'
             }`}
           >
             <SlidersHorizontal className="w-5 h-5" />
@@ -762,14 +762,14 @@ export const WarehouseSettingsManager: React.FC<WarehouseSettingsManagerProps> =
       </div>
 
       {/* SECTION 1: WAREHOUSE DEFINITIONS (تعریف و مدیریت انبارها) */}
-      <div className="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200 shadow-xs space-y-4">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-slate-100">
+      <div className="bg-white dark:bg-slate-900 rounded-2xl p-5 sm:p-6 border border-slate-200 dark:border-slate-700/80 shadow-xs space-y-4">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-slate-100 dark:border-slate-800">
           <div>
-            <h4 className="text-base font-black text-slate-900 flex items-center gap-2">
-              <Building2 className="w-5 h-5 text-amber-600" />
+            <h4 className="text-base font-black text-slate-900 dark:text-slate-100 flex items-center gap-2">
+              <Building2 className="w-5 h-5 text-amber-600 dark:text-amber-400" />
               <span>لیست و تعریف انبارهای سازمانی</span>
             </h4>
-            <p className="text-xs text-slate-500 mt-0.5">
+            <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
               در این بخش می‌توانید انبارهای اصلی، شعب، سوله‌ها و انبارهای پشتیبان را تعریف و مدیریت نمایید.
             </p>
           </div>
@@ -794,8 +794,8 @@ export const WarehouseSettingsManager: React.FC<WarehouseSettingsManagerProps> =
                 key={wh.id}
                 className={`rounded-2xl p-4 border-2 transition-all flex flex-col justify-between ${
                   isDef
-                    ? 'border-amber-500 bg-amber-50/20 shadow-xs'
-                    : 'border-slate-200 bg-slate-50/40 hover:border-slate-300'
+                    ? 'border-amber-500 bg-amber-50/20 dark:bg-amber-950/20 shadow-xs'
+                    : 'border-slate-200 dark:border-slate-700/80 bg-slate-50/40 dark:bg-slate-800/40 hover:border-slate-300'
                 }`}
               >
                 <div>
@@ -804,15 +804,15 @@ export const WarehouseSettingsManager: React.FC<WarehouseSettingsManagerProps> =
                     <div className="flex items-center gap-2">
                       <div
                         className={`w-8 h-8 rounded-xl flex items-center justify-center font-bold text-xs ${
-                          isDef ? 'bg-amber-600 text-white' : 'bg-slate-200 text-slate-700'
+                          isDef ? 'bg-amber-600 text-white' : 'bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-200'
                         }`}
                       >
                         <Warehouse className="w-4 h-4" />
                       </div>
                       <div>
-                        <h5 className="font-bold text-sm text-slate-900">{wh.name}</h5>
+                        <h5 className="font-bold text-sm text-slate-900 dark:text-slate-100">{wh.name}</h5>
                         {wh.code && (
-                          <span className="text-[10px] text-slate-500 font-mono">
+                          <span className="text-[10px] text-slate-500 dark:text-slate-400 font-mono">
                             کد: {toPersianDigits(wh.code)}
                           </span>
                         )}
@@ -820,15 +820,15 @@ export const WarehouseSettingsManager: React.FC<WarehouseSettingsManagerProps> =
                     </div>
 
                     {isDef ? (
-                      <span className="bg-amber-100 text-amber-800 border border-amber-300 text-[10px] font-bold px-2 py-0.5 rounded-full flex items-center gap-1">
-                        <Check className="w-3 h-3 text-amber-600" />
+                      <span className="bg-amber-100 dark:bg-amber-950/70 text-amber-800 dark:text-amber-300 border border-amber-300 dark:border-amber-700/80 text-[10px] font-bold px-2 py-0.5 rounded-full flex items-center gap-1">
+                        <Check className="w-3 h-3 text-amber-600 dark:text-amber-400" />
                         <span>انبار پیش‌فرض</span>
                       </span>
                     ) : (
                       <button
                         type="button"
                         onClick={() => handleSetDefault(wh.id)}
-                        className="text-[10px] font-bold text-slate-500 hover:text-amber-700 hover:bg-amber-50 px-2 py-0.5 rounded-lg border border-slate-200 transition-colors cursor-pointer"
+                        className="text-[10px] font-bold text-slate-500 dark:text-slate-400 hover:text-amber-700 dark:hover:text-amber-300 hover:bg-amber-50 dark:hover:bg-amber-950/60 px-2 py-0.5 rounded-lg border border-slate-200 dark:border-slate-700/80 transition-colors cursor-pointer"
                         title="تنظیم به عنوان انبار پیش‌فرض سیستم"
                       >
                         انتخاب پیش‌فرض
@@ -837,12 +837,12 @@ export const WarehouseSettingsManager: React.FC<WarehouseSettingsManagerProps> =
                   </div>
 
                   {/* Warehouse Meta Details */}
-                  <div className="space-y-1.5 text-xs text-slate-600 my-3">
+                  <div className="space-y-1.5 text-xs text-slate-600 dark:text-slate-300 my-3">
                     {wh.managerName ? (
                       <div className="flex items-center gap-1.5">
                         <User className="w-3.5 h-3.5 text-slate-400 shrink-0" />
                         <span className="text-slate-400 text-[11px]">مسئول انبار:</span>
-                        <span className="font-semibold text-slate-800">{wh.managerName}</span>
+                        <span className="font-semibold text-slate-800 dark:text-slate-100">{wh.managerName}</span>
                       </div>
                     ) : (
                       <div className="flex items-center gap-1.5 text-slate-400 text-[11px]">
@@ -855,7 +855,7 @@ export const WarehouseSettingsManager: React.FC<WarehouseSettingsManagerProps> =
                       <div className="flex items-center gap-1.5">
                         <Phone className="w-3.5 h-3.5 text-slate-400 shrink-0" />
                         <span className="text-slate-400 text-[11px]">شماره تماس:</span>
-                        <span className="font-mono font-medium text-slate-800">
+                        <span className="font-mono font-medium text-slate-800 dark:text-slate-100">
                           {toPersianDigits(wh.phone)}
                         </span>
                       </div>
@@ -869,7 +869,7 @@ export const WarehouseSettingsManager: React.FC<WarehouseSettingsManagerProps> =
                     {wh.address && (
                       <div className="flex items-start gap-1.5 pt-1 text-[11px]">
                         <MapPin className="w-3.5 h-3.5 text-slate-400 shrink-0 mt-0.5" />
-                        <span className="text-slate-700 line-clamp-2 leading-relaxed">
+                        <span className="text-slate-700 dark:text-slate-200 line-clamp-2 leading-relaxed">
                           {wh.address}
                         </span>
                       </div>
@@ -878,11 +878,11 @@ export const WarehouseSettingsManager: React.FC<WarehouseSettingsManagerProps> =
                 </div>
 
                 {/* Card Actions Footer */}
-                <div className="pt-3 border-t border-slate-200/70 flex items-center justify-between gap-1 text-xs">
+                <div className="pt-3 border-t border-slate-200/70 dark:border-slate-700/70 flex items-center justify-between gap-1 text-xs">
                   <button
                     type="button"
                     onClick={() => handleCopyWarehouseToOrigin(wh)}
-                    className="text-[11px] text-amber-700 hover:text-amber-900 hover:bg-amber-50 font-bold px-2 py-1 rounded-lg flex items-center gap-1 transition-colors cursor-pointer"
+                    className="text-[11px] text-amber-700 dark:text-amber-300 hover:text-amber-900 dark:hover:text-amber-200 hover:bg-amber-50 dark:hover:bg-amber-950/60 font-bold px-2 py-1 rounded-lg flex items-center gap-1 transition-colors cursor-pointer"
                     title="کپی کردن مشخصات این انبار در فیلدهای حواله خروج کالا"
                   >
                     <Sparkles className="w-3 h-3 text-amber-500" />
@@ -893,7 +893,7 @@ export const WarehouseSettingsManager: React.FC<WarehouseSettingsManagerProps> =
                     <button
                       type="button"
                       onClick={() => handleOpenEditModal(wh)}
-                      className="p-1.5 text-slate-600 hover:text-blue-600 hover:bg-blue-50 rounded-lg transition-colors cursor-pointer"
+                      className="p-1.5 text-slate-600 dark:text-slate-300 hover:text-blue-600 hover:bg-blue-50 dark:hover:bg-blue-950/60 rounded-lg transition-colors cursor-pointer"
                       title="ویرایش مشخصات انبار"
                     >
                       <Edit2 className="w-3.5 h-3.5" />
@@ -906,7 +906,7 @@ export const WarehouseSettingsManager: React.FC<WarehouseSettingsManagerProps> =
                       className={`p-1.5 rounded-lg transition-colors ${
                         warehouseList.length <= 1
                           ? 'text-slate-300 cursor-not-allowed'
-                          : 'text-slate-400 hover:text-rose-600 hover:bg-rose-50 cursor-pointer'
+                          : 'text-slate-400 hover:text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/60 cursor-pointer'
                       }`}
                       title={
                         warehouseList.length <= 1
@@ -925,21 +925,21 @@ export const WarehouseSettingsManager: React.FC<WarehouseSettingsManagerProps> =
       </div>
 
       {/* SECTION 2: ORIGIN WAREHOUSE SETTINGS (مشخصات انبار مبدأ جهت حواله خروج و بارگیری) */}
-      <div className="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200 shadow-xs space-y-5">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-slate-100">
+      <div className="bg-white dark:bg-slate-900 rounded-2xl p-5 sm:p-6 border border-slate-200 dark:border-slate-700/80 shadow-xs space-y-5">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-slate-100 dark:border-slate-800">
           <div>
-            <h4 className="text-base font-black text-slate-900 flex items-center gap-2">
-              <Warehouse className="w-5 h-5 text-emerald-600" />
+            <h4 className="text-base font-black text-slate-900 dark:text-slate-100 flex items-center gap-2">
+              <Warehouse className="w-5 h-5 text-emerald-600 dark:text-emerald-400" />
               <span>مشخصات انبار مبدأ بارگیری (مندرج در حواله خروج و تحویل کالا)</span>
             </h4>
-            <p className="text-xs text-slate-500 mt-0.5">
+            <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
               اطلاعاتی که در برگه خروج رسمی، حواله تحویل فیزیکی، رسید انباردار و متن اشتراک‌گذاری رانندگان درج می‌گردد.
             </p>
           </div>
 
           {/* Quick Sync Selector */}
           <div className="flex items-center gap-2">
-            <span className="text-xs font-bold text-slate-600 whitespace-nowrap hidden sm:inline">
+            <span className="text-xs font-bold text-slate-600 dark:text-slate-300 whitespace-nowrap hidden sm:inline">
               جایگذاری سریع از:
             </span>
             <select
@@ -952,7 +952,7 @@ export const WarehouseSettingsManager: React.FC<WarehouseSettingsManagerProps> =
                   handleCopyWarehouseToOrigin(wh);
                 }
               }}
-              className="bg-slate-50 hover:bg-slate-100 border border-slate-300 rounded-xl px-2.5 py-1.5 text-xs font-bold text-slate-800 outline-none focus:border-amber-500 cursor-pointer"
+              className="bg-slate-50 dark:bg-slate-800/70 hover:bg-slate-100 dark:hover:bg-slate-800 border border-slate-300 dark:border-slate-600 rounded-xl px-2.5 py-1.5 text-xs font-bold text-slate-800 dark:text-slate-100 outline-none focus:border-amber-500 cursor-pointer"
             >
               <option value="">-- انتخاب انبار تعریف‌شده --</option>
               {warehouseList.map((w) => (
@@ -967,7 +967,7 @@ export const WarehouseSettingsManager: React.FC<WarehouseSettingsManagerProps> =
         {/* Origin Warehouse Form Fields */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 text-xs">
           <div>
-            <label className="block text-slate-700 font-bold mb-1.5">
+            <label className="block text-slate-700 dark:text-slate-200 font-bold mb-1.5">
               نام انبار مبدأ بارگیری <span className="text-rose-500">*</span>
             </label>
             <input
@@ -976,38 +976,38 @@ export const WarehouseSettingsManager: React.FC<WarehouseSettingsManagerProps> =
               value={originWarehouseFormData.originWarehouseName}
               onChange={(e) => updateOriginField('originWarehouseName', e.target.value)}
               placeholder="مثال: انبار مرکزی سپهر"
-              className="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 text-slate-800 font-bold outline-none focus:bg-white focus:border-emerald-500"
+              className="w-full bg-slate-50 dark:bg-slate-800/70 border border-slate-300 dark:border-slate-600 rounded-xl px-3.5 py-2.5 text-slate-800 dark:text-slate-100 font-bold outline-none focus:bg-white dark:focus:bg-slate-900 focus:border-emerald-500"
             />
             <p className="text-[10px] text-slate-400 mt-1">عنوان چاپ شده در سربرگ حواله خروج کالا</p>
           </div>
 
           <div>
-            <label className="block text-slate-700 font-bold mb-1.5">کد یا شناسه انبار مبدأ</label>
+            <label className="block text-slate-700 dark:text-slate-200 font-bold mb-1.5">کد یا شناسه انبار مبدأ</label>
             <input
               type="text"
               value={originWarehouseFormData.originWarehouseCode}
               onChange={(e) => updateOriginField('originWarehouseCode', e.target.value)}
               placeholder="مثال: WH-01"
-              className="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 text-slate-800 font-mono outline-none focus:bg-white focus:border-emerald-500 text-left"
+              className="w-full bg-slate-50 dark:bg-slate-800/70 border border-slate-300 dark:border-slate-600 rounded-xl px-3.5 py-2.5 text-slate-800 dark:text-slate-100 font-mono outline-none focus:bg-white dark:focus:bg-slate-900 focus:border-emerald-500 text-left"
               dir="ltr"
             />
             <p className="text-[10px] text-slate-400 mt-1">شناسه یکتای سوله یا انبار</p>
           </div>
 
           <div>
-            <label className="block text-slate-700 font-bold mb-1.5">نام متصدی / سرپرست انبار</label>
+            <label className="block text-slate-700 dark:text-slate-200 font-bold mb-1.5">نام متصدی / سرپرست انبار</label>
             <input
               type="text"
               value={originWarehouseFormData.originWarehouseManager}
               onChange={(e) => updateOriginField('originWarehouseManager', e.target.value)}
               placeholder="مثال: مرتضی اکبری"
-              className="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 text-slate-800 font-semibold outline-none focus:bg-white focus:border-emerald-500"
+              className="w-full bg-slate-50 dark:bg-slate-800/70 border border-slate-300 dark:border-slate-600 rounded-xl px-3.5 py-2.5 text-slate-800 dark:text-slate-100 font-semibold outline-none focus:bg-white dark:focus:bg-slate-900 focus:border-emerald-500"
             />
             <p className="text-[10px] text-slate-400 mt-1">در بخش امضا و تایید خروج بار درج می‌شود</p>
           </div>
 
           <div>
-            <label className="block text-slate-700 font-bold mb-1.5">
+            <label className="block text-slate-700 dark:text-slate-200 font-bold mb-1.5">
               شماره تلفن مستقیم / داخلی انبار
             </label>
             <input
@@ -1015,14 +1015,14 @@ export const WarehouseSettingsManager: React.FC<WarehouseSettingsManagerProps> =
               value={originWarehouseFormData.originWarehousePhone}
               onChange={(e) => updateOriginField('originWarehousePhone', e.target.value)}
               placeholder="مثال: ۰۲۱-۵۵۴۴۳۳۲۲"
-              className="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 text-slate-800 font-mono outline-none focus:bg-white focus:border-emerald-500 text-left"
+              className="w-full bg-slate-50 dark:bg-slate-800/70 border border-slate-300 dark:border-slate-600 rounded-xl px-3.5 py-2.5 text-slate-800 dark:text-slate-100 font-mono outline-none focus:bg-white dark:focus:bg-slate-900 focus:border-emerald-500 text-left"
               dir="ltr"
             />
             <p className="text-[10px] text-slate-400 mt-1">جهت تماس راننده و هماهنگی بارگیری</p>
           </div>
 
           <div className="sm:col-span-2">
-            <label className="block text-slate-700 font-bold mb-1.5">
+            <label className="block text-slate-700 dark:text-slate-200 font-bold mb-1.5">
               نشانی دقیق محل بارگیری کالا و راهنمای راننده
             </label>
             <input
@@ -1030,38 +1030,38 @@ export const WarehouseSettingsManager: React.FC<WarehouseSettingsManagerProps> =
               value={originWarehouseFormData.originWarehouseAddress}
               onChange={(e) => updateOriginField('originWarehouseAddress', e.target.value)}
               placeholder="تهران، جاده مخصوص، کیلومتر ۱۲، خیابان بهار، سوله شماره ۴"
-              className="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 text-slate-800 font-medium outline-none focus:bg-white focus:border-emerald-500"
+              className="w-full bg-slate-50 dark:bg-slate-800/70 border border-slate-300 dark:border-slate-600 rounded-xl px-3.5 py-2.5 text-slate-800 dark:text-slate-100 font-medium outline-none focus:bg-white dark:focus:bg-slate-900 focus:border-emerald-500"
             />
             <p className="text-[10px] text-slate-400 mt-1">آدرس فیزیکی چاپ شده در پایین مشخصات حواله</p>
           </div>
         </div>
 
         {/* Live Preview Box of Origin Warehouse on Exit Slip */}
-        <div className="bg-slate-50 rounded-xl p-4 border border-slate-200 mt-2 text-xs">
-          <div className="flex items-center gap-1.5 text-slate-600 font-bold mb-2">
-            <Info className="w-4 h-4 text-blue-600" />
+        <div className="bg-slate-50 dark:bg-slate-800/70 rounded-xl p-4 border border-slate-200 dark:border-slate-700/80 mt-2 text-xs">
+          <div className="flex items-center gap-1.5 text-slate-600 dark:text-slate-300 font-bold mb-2">
+            <Info className="w-4 h-4 text-blue-600 dark:text-blue-400" />
             <span>پیش‌نمایش کادر مشخصات انبار مبدأ در برگه چاپی حواله خروج کالا:</span>
           </div>
 
-          <div className="bg-white p-3.5 rounded-lg border border-slate-300 text-slate-800">
-            <div className="flex items-center justify-between pb-2 mb-2 border-b border-slate-100">
+          <div className="bg-white dark:bg-slate-900 p-3.5 rounded-lg border border-slate-300 dark:border-slate-600 text-slate-800 dark:text-slate-100">
+            <div className="flex items-center justify-between pb-2 mb-2 border-b border-slate-100 dark:border-slate-800">
               <div className="flex items-center gap-2">
-                <span className="font-black text-slate-900">
+                <span className="font-black text-slate-900 dark:text-slate-100">
                   {originWarehouseFormData.originWarehouseName.trim() || 'نام انبار مبدأ وارد نشده'}
                 </span>
                 {originWarehouseFormData.originWarehouseCode.trim() && (
-                  <span className="bg-slate-100 text-slate-700 text-[10px] font-mono px-1.5 py-0.5 rounded">
+                  <span className="bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 text-[10px] font-mono px-1.5 py-0.5 rounded">
                     کد: {toPersianDigits(originWarehouseFormData.originWarehouseCode.trim())}
                   </span>
                 )}
               </div>
-              <span className="text-[11px] text-slate-500">
+              <span className="text-[11px] text-slate-500 dark:text-slate-400">
                 مسئول انبار:{' '}
                 <strong>{originWarehouseFormData.originWarehouseManager.trim() || 'متصدی انبار / کاربر ثبت‌کننده'}</strong>
               </span>
             </div>
 
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-[11px] text-slate-600">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-[11px] text-slate-600 dark:text-slate-300">
               <div className="flex items-center gap-1">
                 <MapPin className="w-3.5 h-3.5 text-slate-400 shrink-0" />
                 <span>
@@ -1088,14 +1088,14 @@ export const WarehouseSettingsManager: React.FC<WarehouseSettingsManagerProps> =
       </div>
 
       {/* SECTION: FLEET AND CARRIER VEHICLES (مدیریت ناوگان و خودروهای حمل بار) */}
-      <div className="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200 shadow-xs space-y-4">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-slate-100">
+      <div className="bg-white dark:bg-slate-900 rounded-2xl p-5 sm:p-6 border border-slate-200 dark:border-slate-700/80 shadow-xs space-y-4">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-slate-100 dark:border-slate-800">
           <div>
-            <h4 className="text-base font-black text-slate-900 flex items-center gap-2">
-              <Truck className="w-5 h-5 text-amber-600" />
+            <h4 className="text-base font-black text-slate-900 dark:text-slate-100 flex items-center gap-2">
+              <Truck className="w-5 h-5 text-amber-600 dark:text-amber-400" />
               <span>مدیریت ناوگان و خودروهای حمل بار (حواله‌های خروج و امانی)</span>
             </h4>
-            <p className="text-xs text-slate-500 mt-0.5">
+            <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
               خودروهای ثبت‌شده در حواله‌های خروج فاکتور و امانی در این بخش ذخیره شده و با یک کلیک در فرم‌ها پر می‌شوند. شما می‌توانید هر خودرو را ویرایش یا به کلی حذف نمایید.
             </p>
           </div>
@@ -1104,7 +1104,7 @@ export const WarehouseSettingsManager: React.FC<WarehouseSettingsManagerProps> =
             type="button"
             id="manage-fleet-global-btn"
             onClick={() => setIsFleetModalOpen(true)}
-            className="flex items-center justify-center gap-1.5 bg-slate-900 hover:bg-slate-800 active:scale-95 text-white px-4 py-2 rounded-xl text-xs font-bold transition-all shadow-xs cursor-pointer shrink-0"
+            className="flex items-center justify-center gap-1.5 bg-slate-900 dark:bg-slate-800 hover:bg-slate-800 active:scale-95 text-white px-4 py-2 rounded-xl text-xs font-bold transition-all shadow-xs cursor-pointer shrink-0"
           >
             <Truck className="w-4 h-4 text-amber-400" />
             <span>مدیریت و حذف خودروها ({toPersianDigits(savedVehicles.length)})</span>
@@ -1112,9 +1112,9 @@ export const WarehouseSettingsManager: React.FC<WarehouseSettingsManagerProps> =
         </div>
 
         {savedVehicles.length === 0 ? (
-          <div className="text-center py-8 text-xs text-slate-400 bg-slate-50/50 rounded-xl border border-dashed border-slate-200 p-6 space-y-2">
+          <div className="text-center py-8 text-xs text-slate-400 bg-slate-50/50 dark:bg-slate-800/40 rounded-xl border border-dashed border-slate-200 dark:border-slate-700/80 p-6 space-y-2">
             <Car className="w-8 h-8 text-slate-300 mx-auto" />
-            <p className="font-bold text-slate-700">هیچ خودرویی تاکنون در ناوگان ثبت نشده است.</p>
+            <p className="font-bold text-slate-700 dark:text-slate-200">هیچ خودرویی تاکنون در ناوگان ثبت نشده است.</p>
             <p className="text-slate-400">با زدن دکمه «مدیریت و حذف خودروها» می‌توانید ناوگان باربری خود را تعریف کنید.</p>
           </div>
         ) : (
@@ -1123,11 +1123,11 @@ export const WarehouseSettingsManager: React.FC<WarehouseSettingsManagerProps> =
             {savedVehicles.slice(0, 6).map((veh) => (
               <div
                 key={veh.id}
-                className="bg-slate-50/60 p-3 rounded-xl border border-slate-200 hover:border-amber-400 transition-all flex flex-col justify-between gap-2"
+                className="bg-slate-50/60 dark:bg-slate-800/50 p-3 rounded-xl border border-slate-200 dark:border-slate-700/80 hover:border-amber-400 dark:hover:border-amber-600 transition-all flex flex-col justify-between gap-2"
               >
                 <div>
                   <div className="flex items-center justify-between gap-1">
-                    <span className="font-bold text-slate-800 text-xs truncate">
+                    <span className="font-bold text-slate-800 dark:text-slate-100 text-xs truncate">
                       {veh.vehicleType}
                     </span>
                     <button
@@ -1159,7 +1159,7 @@ export const WarehouseSettingsManager: React.FC<WarehouseSettingsManagerProps> =
                   </div>
 
                   {(veh.driverName || veh.driverPhone) && (
-                    <div className="mt-2 text-[11px] text-slate-600 space-y-0.5">
+                    <div className="mt-2 text-[11px] text-slate-600 dark:text-slate-300 space-y-0.5">
                       {veh.driverName && (
                         <div className="flex items-center gap-1">
                           <User className="w-3 h-3 text-slate-400" />
@@ -1176,7 +1176,7 @@ export const WarehouseSettingsManager: React.FC<WarehouseSettingsManagerProps> =
                   )}
                 </div>
 
-                <div className="pt-2 border-t border-slate-200/60 flex items-center justify-between text-[10px] text-slate-400">
+                <div className="pt-2 border-t border-slate-200/60 dark:border-slate-700/60 flex items-center justify-between text-[10px] text-slate-400">
                   <span>{veh.sourceLabel || 'ناوگان ثبت‌شده'}</span>
                   <button
                     type="button"
@@ -1195,7 +1195,7 @@ export const WarehouseSettingsManager: React.FC<WarehouseSettingsManagerProps> =
                         showNotification('خودروی مورد نظر با موفقیت از ناوگان حذف گردید.');
                       }
                     }}
-                    className="text-rose-600 hover:text-rose-700 font-bold cursor-pointer"
+                    className="text-rose-600 dark:text-rose-400 hover:text-rose-700 dark:hover:text-rose-300 font-bold cursor-pointer"
                   >
                     حذف ماشین
                   </button>
@@ -1208,7 +1208,7 @@ export const WarehouseSettingsManager: React.FC<WarehouseSettingsManagerProps> =
               <button
                 type="button"
                 onClick={() => setIsFleetModalOpen(true)}
-                className="text-xs font-bold text-amber-700 bg-amber-50 hover:bg-amber-100 border border-amber-200 px-4 py-1.5 rounded-xl transition-colors cursor-pointer"
+                className="text-xs font-bold text-amber-700 dark:text-amber-300 bg-amber-50 dark:bg-amber-950/50 hover:bg-amber-100 dark:hover:bg-amber-900/60 border border-amber-200 dark:border-amber-800/70 px-4 py-1.5 rounded-xl transition-colors cursor-pointer"
               >
                 مشاهده و مدیریت همه خودروها ({toPersianDigits(savedVehicles.length)} مورد) ←
               </button>
@@ -1219,25 +1219,25 @@ export const WarehouseSettingsManager: React.FC<WarehouseSettingsManagerProps> =
       </div>
 
       {/* SECTION 3: INVENTORY OPERATIONAL RULES (قوانین و رفتار انبارداری در فاکتورساز) */}
-      <div className="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200 shadow-xs space-y-5">
+      <div className="bg-white dark:bg-slate-900 rounded-2xl p-5 sm:p-6 border border-slate-200 dark:border-slate-700/80 shadow-xs space-y-5">
         <div>
-          <h4 className="text-base font-black text-slate-900 flex items-center gap-2">
-            <SlidersHorizontal className="w-5 h-5 text-emerald-600" />
+          <h4 className="text-base font-black text-slate-900 dark:text-slate-100 flex items-center gap-2">
+            <SlidersHorizontal className="w-5 h-5 text-emerald-600 dark:text-emerald-400" />
             <span>قوانین و رفتارهای عملیاتی انبارداری در سیستم</span>
           </h4>
-          <p className="text-xs text-slate-500 mt-0.5">
+          <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
             تعیین سازوکار کسر موجودی، اجازه فروش منفی و هشدارهای کمبود انبار در زمان صدور فاکتور
           </p>
         </div>
 
-        <div className="divide-y divide-slate-100 space-y-4 pt-1">
+        <div className="divide-y divide-slate-100 dark:divide-slate-800 space-y-4 pt-1">
           {/* Rule 1: Enable Inventory Module */}
           <div className="pt-3 flex items-center justify-between gap-4">
             <div className="space-y-1">
-              <span className="font-bold text-xs sm:text-sm text-slate-800">
+              <span className="font-bold text-xs sm:text-sm text-slate-800 dark:text-slate-100">
                 فعال‌سازی ماژول مدیریت انبارداری و کاردکس کالا
               </span>
-              <p className="text-[11px] text-slate-500">
+              <p className="text-[11px] text-slate-500 dark:text-slate-400">
                 در صورت خاموش بودن، تب انبارداری در منوی اصلی مخفی شده و محاسبه موجودی متوقف می‌شود.
               </p>
             </div>
@@ -1245,11 +1245,11 @@ export const WarehouseSettingsManager: React.FC<WarehouseSettingsManagerProps> =
               type="button"
               onClick={() => toggleRule('enableInventory')}
               className={`w-12 h-6.5 flex items-center rounded-full p-1 transition-colors cursor-pointer shrink-0 ${
-                inventoryRules.enableInventory ? 'bg-emerald-600' : 'bg-slate-300'
+                inventoryRules.enableInventory ? 'bg-emerald-600' : 'bg-slate-300 dark:bg-slate-700'
               }`}
             >
               <div
-                className={`bg-white w-4.5 h-4.5 rounded-full shadow-md transform transition-transform ${
+                className={`bg-white dark:bg-slate-900 w-4.5 h-4.5 rounded-full shadow-md transform transition-transform ${
                   inventoryRules.enableInventory ? '-translate-x-5.5' : 'translate-x-0'
                 }`}
               />
@@ -1259,10 +1259,10 @@ export const WarehouseSettingsManager: React.FC<WarehouseSettingsManagerProps> =
           {/* Rule 2: Auto Deduct Stock */}
           <div className="pt-4 flex items-center justify-between gap-4">
             <div className="space-y-1">
-              <span className="font-bold text-xs sm:text-sm text-slate-800">
+              <span className="font-bold text-xs sm:text-sm text-slate-800 dark:text-slate-100">
                 کسر خودکار موجودی از انبار همزمان با ثبت فاکتور فروش
               </span>
-              <p className="text-[11px] text-slate-500">
+              <p className="text-[11px] text-slate-500 dark:text-slate-400">
                 با صدور و ذخیره فاکتور، به تعداد اقلام از موجودی کالا در انبار کسر و گردش در کاردکس ثبت می‌گردد.
               </p>
             </div>
@@ -1270,11 +1270,11 @@ export const WarehouseSettingsManager: React.FC<WarehouseSettingsManagerProps> =
               type="button"
               onClick={() => toggleRule('autoDeductStock')}
               className={`w-12 h-6.5 flex items-center rounded-full p-1 transition-colors cursor-pointer shrink-0 ${
-                inventoryRules.autoDeductStock ? 'bg-emerald-600' : 'bg-slate-300'
+                inventoryRules.autoDeductStock ? 'bg-emerald-600' : 'bg-slate-300 dark:bg-slate-700'
               }`}
             >
               <div
-                className={`bg-white w-4.5 h-4.5 rounded-full shadow-md transform transition-transform ${
+                className={`bg-white dark:bg-slate-900 w-4.5 h-4.5 rounded-full shadow-md transform transition-transform ${
                   inventoryRules.autoDeductStock ? '-translate-x-5.5' : 'translate-x-0'
                 }`}
               />
@@ -1284,10 +1284,10 @@ export const WarehouseSettingsManager: React.FC<WarehouseSettingsManagerProps> =
           {/* Rule 3: Allow Negative Stock */}
           <div className="pt-4 flex items-center justify-between gap-4">
             <div className="space-y-1">
-              <span className="font-bold text-xs sm:text-sm text-slate-800">
+              <span className="font-bold text-xs sm:text-sm text-slate-800 dark:text-slate-100">
                 مجوز فروش کالا در صورت عدم موجودی کافی (موجودی منفی)
               </span>
-              <p className="text-[11px] text-slate-500">
+              <p className="text-[11px] text-slate-500 dark:text-slate-400">
                 در صورت فعال بودن، حتی اگر موجودی کالا در انبار صفر یا منفی باشد، صدور فاکتور متوقف نخواهد شد.
               </p>
             </div>
@@ -1295,11 +1295,11 @@ export const WarehouseSettingsManager: React.FC<WarehouseSettingsManagerProps> =
               type="button"
               onClick={() => toggleRule('allowNegativeStock')}
               className={`w-12 h-6.5 flex items-center rounded-full p-1 transition-colors cursor-pointer shrink-0 ${
-                inventoryRules.allowNegativeStock ? 'bg-amber-500' : 'bg-slate-300'
+                inventoryRules.allowNegativeStock ? 'bg-amber-500' : 'bg-slate-300 dark:bg-slate-700'
               }`}
             >
               <div
-                className={`bg-white w-4.5 h-4.5 rounded-full shadow-md transform transition-transform ${
+                className={`bg-white dark:bg-slate-900 w-4.5 h-4.5 rounded-full shadow-md transform transition-transform ${
                   inventoryRules.allowNegativeStock ? '-translate-x-5.5' : 'translate-x-0'
                 }`}
               />
@@ -1309,10 +1309,10 @@ export const WarehouseSettingsManager: React.FC<WarehouseSettingsManagerProps> =
           {/* Rule 4: Show Low Stock Alerts */}
           <div className="pt-4 flex items-center justify-between gap-4">
             <div className="space-y-1">
-              <span className="font-bold text-xs sm:text-sm text-slate-800">
+              <span className="font-bold text-xs sm:text-sm text-slate-800 dark:text-slate-100">
                 نمایش نشانگر هشدار کمبود موجودی در نوار بالای سامانه
               </span>
-              <p className="text-[11px] text-slate-500">
+              <p className="text-[11px] text-slate-500 dark:text-slate-400">
                 به محض رسیدن موجودی هر کالا به حد هشدار، علامت هشدار کمبود کالا در هدر سیستم نمایان خواهد شد.
               </p>
             </div>
@@ -1320,11 +1320,11 @@ export const WarehouseSettingsManager: React.FC<WarehouseSettingsManagerProps> =
               type="button"
               onClick={() => toggleRule('showLowStockAlerts')}
               className={`w-12 h-6.5 flex items-center rounded-full p-1 transition-colors cursor-pointer shrink-0 ${
-                inventoryRules.showLowStockAlerts ? 'bg-emerald-600' : 'bg-slate-300'
+                inventoryRules.showLowStockAlerts ? 'bg-emerald-600' : 'bg-slate-300 dark:bg-slate-700'
               }`}
             >
               <div
-                className={`bg-white w-4.5 h-4.5 rounded-full shadow-md transform transition-transform ${
+                className={`bg-white dark:bg-slate-900 w-4.5 h-4.5 rounded-full shadow-md transform transition-transform ${
                   inventoryRules.showLowStockAlerts ? '-translate-x-5.5' : 'translate-x-0'
                 }`}
               />
@@ -1334,7 +1334,7 @@ export const WarehouseSettingsManager: React.FC<WarehouseSettingsManagerProps> =
       </div>
 
       {/* Bottom Save Action Bar */}
-      <div className="bg-slate-900 text-white rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-lg">
+      <div className="bg-slate-900 dark:bg-slate-800 text-white rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-lg">
         <div className="flex items-center gap-3">
           <div className="w-10 h-10 rounded-xl bg-amber-500/20 text-amber-400 flex items-center justify-center shrink-0">
             <Warehouse className="w-5 h-5" />
@@ -1351,7 +1351,7 @@ export const WarehouseSettingsManager: React.FC<WarehouseSettingsManagerProps> =
           type="button"
           onClick={handleMasterSave}
           disabled={isSaving}
-          className="flex items-center justify-center gap-2 bg-emerald-500 hover:bg-emerald-600 active:scale-95 disabled:opacity-50 text-slate-950 px-6 py-2.5 rounded-xl text-xs font-black transition-all cursor-pointer shadow-md"
+          className="flex items-center justify-center gap-2 bg-emerald-500 hover:bg-emerald-600 active:scale-95 disabled:opacity-50 text-slate-950 dark:text-slate-50 px-6 py-2.5 rounded-xl text-xs font-black transition-all cursor-pointer shadow-md"
         >
           <Check className={`w-4 h-4 ${isSaving ? 'animate-spin' : ''}`} />
           <span>{isSaving ? 'در حال ذخیره‌سازی...' : 'ذخیره نهایی تنظیمات انبار'}</span>
@@ -1366,8 +1366,8 @@ export const WarehouseSettingsManager: React.FC<WarehouseSettingsManagerProps> =
           }}
           className="fixed inset-0 z-60 flex items-center justify-center p-3 sm:p-4 bg-slate-950/70 backdrop-blur-xs font-['Vazirmatn']"
         >
-          <div className="bg-white w-full max-w-md rounded-2xl shadow-2xl overflow-hidden border border-slate-200 animate-scaleUp">
-            <div className="bg-slate-900 text-white px-5 py-3.5 flex items-center justify-between border-b border-slate-800">
+          <div className="bg-white dark:bg-slate-900 w-full max-w-md rounded-2xl shadow-2xl overflow-hidden border border-slate-200 dark:border-slate-700/80 animate-scaleUp">
+            <div className="bg-slate-900 dark:bg-slate-800 text-white px-5 py-3.5 flex items-center justify-between border-b border-slate-800">
               <div className="flex items-center gap-2">
                 <Warehouse className="w-5 h-5 text-amber-400" />
                 <h4 className="font-bold text-sm text-white">
@@ -1385,13 +1385,13 @@ export const WarehouseSettingsManager: React.FC<WarehouseSettingsManagerProps> =
 
             <form onSubmit={handleSaveModal} className="p-4 sm:p-5 space-y-3.5 text-xs">
               {modalError && (
-                <div className="bg-rose-50 border border-rose-200 text-rose-800 px-3 py-2 rounded-xl font-bold flex items-center gap-2">
-                  <AlertTriangle className="w-4 h-4 text-rose-600 shrink-0" />
+                <div className="bg-rose-50 dark:bg-rose-950/50 border border-rose-200 dark:border-rose-800/70 text-rose-800 dark:text-rose-300 px-3 py-2 rounded-xl font-bold flex items-center gap-2">
+                  <AlertTriangle className="w-4 h-4 text-rose-600 dark:text-rose-400 shrink-0" />
                   <span>{modalError}</span>
                 </div>
               )}
               <div>
-                <label className="block font-bold text-slate-700 mb-1">
+                <label className="block font-bold text-slate-700 dark:text-slate-200 mb-1">
                   نام انبار <span className="text-rose-500">*</span>
                 </label>
                 <input
@@ -1400,38 +1400,38 @@ export const WarehouseSettingsManager: React.FC<WarehouseSettingsManagerProps> =
                   value={modalFormData.name}
                   onChange={(e) => setModalFormData({ ...modalFormData, name: e.target.value })}
                   placeholder="مثال: انبار مرکزی، سوله شماره ۳، انبار فروشگاه"
-                  className="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-xs font-bold text-slate-800 outline-none focus:bg-white focus:border-amber-500"
+                  className="w-full bg-slate-50 dark:bg-slate-800/70 border border-slate-300 dark:border-slate-600 rounded-xl px-3 py-2 text-xs font-bold text-slate-800 dark:text-slate-100 outline-none focus:bg-white dark:focus:bg-slate-900 focus:border-amber-500"
                 />
               </div>
 
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="block font-bold text-slate-700 mb-1">کد یا شناسه انبار</label>
+                  <label className="block font-bold text-slate-700 dark:text-slate-200 mb-1">کد یا شناسه انبار</label>
                   <input
                     type="text"
                     value={modalFormData.code}
                     onChange={(e) => setModalFormData({ ...modalFormData, code: e.target.value })}
                     placeholder="WH-01"
-                    className="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-xs font-mono text-left outline-none focus:bg-white focus:border-amber-500"
+                    className="w-full bg-slate-50 dark:bg-slate-800/70 border border-slate-300 dark:border-slate-600 rounded-xl px-3 py-2 text-xs font-mono text-left outline-none focus:bg-white dark:focus:bg-slate-900 focus:border-amber-500"
                     dir="ltr"
                   />
                 </div>
 
                 <div>
-                  <label className="block font-bold text-slate-700 mb-1">شماره تماس انبار</label>
+                  <label className="block font-bold text-slate-700 dark:text-slate-200 mb-1">شماره تماس انبار</label>
                   <input
                     type="text"
                     value={modalFormData.phone}
                     onChange={(e) => setModalFormData({ ...modalFormData, phone: e.target.value })}
                     placeholder="۰۲۱-۵۵۴۴۳۳۲۲"
-                    className="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-xs font-mono text-left outline-none focus:bg-white focus:border-amber-500"
+                    className="w-full bg-slate-50 dark:bg-slate-800/70 border border-slate-300 dark:border-slate-600 rounded-xl px-3 py-2 text-xs font-mono text-left outline-none focus:bg-white dark:focus:bg-slate-900 focus:border-amber-500"
                     dir="ltr"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block font-bold text-slate-700 mb-1">نام مسئول / انباردار</label>
+                <label className="block font-bold text-slate-700 dark:text-slate-200 mb-1">نام مسئول / انباردار</label>
                 <input
                   type="text"
                   value={modalFormData.managerName}
@@ -1439,18 +1439,18 @@ export const WarehouseSettingsManager: React.FC<WarehouseSettingsManagerProps> =
                     setModalFormData({ ...modalFormData, managerName: e.target.value })
                   }
                   placeholder="مثال: مرتضی اکبری"
-                  className="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-xs outline-none focus:bg-white focus:border-amber-500"
+                  className="w-full bg-slate-50 dark:bg-slate-800/70 border border-slate-300 dark:border-slate-600 rounded-xl px-3 py-2 text-xs outline-none focus:bg-white dark:focus:bg-slate-900 focus:border-amber-500"
                 />
               </div>
 
               <div>
-                <label className="block font-bold text-slate-700 mb-1">نشانی دقیق فیزیکی</label>
+                <label className="block font-bold text-slate-700 dark:text-slate-200 mb-1">نشانی دقیق فیزیکی</label>
                 <textarea
                   rows={2}
                   value={modalFormData.address}
                   onChange={(e) => setModalFormData({ ...modalFormData, address: e.target.value })}
                   placeholder="نشانی، سوله، کوچه و پلاک انبار..."
-                  className="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-xs outline-none focus:bg-white focus:border-amber-500 resize-none"
+                  className="w-full bg-slate-50 dark:bg-slate-800/70 border border-slate-300 dark:border-slate-600 rounded-xl px-3 py-2 text-xs outline-none focus:bg-white dark:focus:bg-slate-900 focus:border-amber-500 resize-none"
                 />
               </div>
 
@@ -1462,19 +1462,19 @@ export const WarehouseSettingsManager: React.FC<WarehouseSettingsManagerProps> =
                     onChange={(e) =>
                       setModalFormData({ ...modalFormData, isDefault: e.target.checked })
                     }
-                    className="w-4 h-4 text-amber-600 rounded"
+                    className="w-4 h-4 text-amber-600 dark:text-amber-400 rounded"
                   />
-                  <span className="font-bold text-slate-700">
+                  <span className="font-bold text-slate-700 dark:text-slate-200">
                     تعیین به عنوان انبار پیش‌فرض سامانه
                   </span>
                 </label>
               </div>
 
-              <div className="flex items-center justify-end gap-2 pt-4 border-t border-slate-100">
+              <div className="flex items-center justify-end gap-2 pt-4 border-t border-slate-100 dark:border-slate-800">
                 <button
                   type="button"
                   onClick={() => setIsModalOpen(false)}
-                  className="px-4 py-2 text-xs font-bold text-slate-600 hover:bg-slate-100 rounded-xl cursor-pointer"
+                  className="px-4 py-2 text-xs font-bold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-xl cursor-pointer"
                 >
                   انصراف
                 </button>
@@ -1499,7 +1499,7 @@ export const WarehouseSettingsManager: React.FC<WarehouseSettingsManagerProps> =
           }}
           className="fixed inset-0 z-70 flex items-center justify-center p-3 sm:p-4 bg-slate-950/70 backdrop-blur-xs font-['Vazirmatn']"
         >
-          <div className="bg-white w-full max-w-md rounded-2xl shadow-2xl overflow-hidden border border-slate-200">
+          <div className="bg-white dark:bg-slate-900 w-full max-w-md rounded-2xl shadow-2xl overflow-hidden border border-slate-200 dark:border-slate-700/80">
             <div className="bg-rose-600 text-white px-5 py-4 flex items-center justify-between">
               <div className="flex items-center gap-2.5">
                 <div className="w-8 h-8 rounded-xl bg-white/20 flex items-center justify-center shrink-0">
@@ -1520,41 +1520,41 @@ export const WarehouseSettingsManager: React.FC<WarehouseSettingsManagerProps> =
             </div>
 
             <div className="p-5 space-y-4 text-xs">
-              <div className="bg-rose-50 border border-rose-200 rounded-xl p-3.5 text-rose-900 leading-relaxed">
-                <p className="font-bold text-sm text-rose-950 mb-1">
+              <div className="bg-rose-50 dark:bg-rose-950/50 border border-rose-200 dark:border-rose-800/70 rounded-xl p-3.5 text-rose-900 dark:text-rose-200 leading-relaxed">
+                <p className="font-bold text-sm text-rose-950 dark:text-rose-200 mb-1">
                   آیا از حذف انبار «{warehouseToDelete.name}» اطمینان دارید؟
                 </p>
                 {warehouseToDelete.code && (
-                  <p className="text-slate-600 font-mono text-[11px] mt-1">
+                  <p className="text-slate-600 dark:text-slate-300 font-mono text-[11px] mt-1">
                     کد انبار: {toPersianDigits(warehouseToDelete.code)}
                   </p>
                 )}
                 {warehouseToDelete.managerName && (
-                  <p className="text-slate-600 text-[11px] mt-0.5">
+                  <p className="text-slate-600 dark:text-slate-300 text-[11px] mt-0.5">
                     مسئول: {warehouseToDelete.managerName}
                   </p>
                 )}
               </div>
 
               {warehouseToDelete.id === defaultWarehouseId && (
-                <div className="bg-amber-50 border border-amber-200 rounded-xl p-3 text-amber-900 flex items-start gap-2">
-                  <AlertTriangle className="w-4 h-4 text-amber-600 shrink-0 mt-0.5" />
+                <div className="bg-amber-50 dark:bg-amber-950/50 border border-amber-200 dark:border-amber-800/70 rounded-xl p-3 text-amber-900 dark:text-amber-200 flex items-start gap-2">
+                  <AlertTriangle className="w-4 h-4 text-amber-600 dark:text-amber-400 shrink-0 mt-0.5" />
                   <p className="text-[11px] leading-relaxed">
                     <strong>هشدار:</strong> این انبار، انبار پیش‌فرض سامانه است. پس از حذف، انبار فعال دیگری به عنوان انبار پیش‌فرض جدید جایگزین خواهد شد.
                   </p>
                 </div>
               )}
 
-              <p className="text-slate-500 text-[11px]">
+              <p className="text-slate-500 dark:text-slate-400 text-[11px]">
                 توجه: اطلاعات فاکتورها و کاردکس‌های قبلی حفظ خواهد شد، اما این انبار از لیست انبارهای انتخابی حذف خواهد شد.
               </p>
 
-              <div className="flex items-center justify-end gap-2.5 pt-3 border-t border-slate-100">
+              <div className="flex items-center justify-end gap-2.5 pt-3 border-t border-slate-100 dark:border-slate-800">
                 <button
                   type="button"
                   id="cancel-delete-warehouse-btn"
                   onClick={() => setWarehouseToDelete(null)}
-                  className="px-4 py-2 text-xs font-bold text-slate-600 hover:bg-slate-100 rounded-xl cursor-pointer transition-colors"
+                  className="px-4 py-2 text-xs font-bold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-xl cursor-pointer transition-colors"
                 >
                   انصراف
                 </button>
@@ -1562,7 +1562,7 @@ export const WarehouseSettingsManager: React.FC<WarehouseSettingsManagerProps> =
                   type="button"
                   id="confirm-delete-warehouse-btn"
                   onClick={handleConfirmDelete}
-                  className="flex items-center gap-1.5 px-5 py-2 text-xs font-bold bg-rose-600 hover:bg-rose-700 active:scale-95 text-white rounded-xl shadow-md shadow-rose-200 cursor-pointer transition-all"
+                  className="flex items-center gap-1.5 px-5 py-2 text-xs font-bold bg-rose-600 hover:bg-rose-700 active:scale-95 text-white rounded-xl shadow-md shadow-rose-200 dark:shadow-rose-950/50 cursor-pointer transition-all"
                 >
                   <Trash2 className="w-3.5 h-3.5" />
                   <span>بله، حذف قطعی انبار</span>

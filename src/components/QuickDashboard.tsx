@@ -367,13 +367,13 @@ export const QuickDashboard: React.FC<QuickDashboardProps> = ({
         id: 'inbound',
         label: 'ورود کالا',
         icon: ArrowDown,
-        borderClass: 'border-teal-200',
-        bgClass: 'bg-teal-50',
-        textClass: 'text-teal-600',
+        borderClass: 'border-teal-200 dark:border-teal-800/70',
+        bgClass: 'bg-teal-50 dark:bg-teal-950/50',
+        textClass: 'text-teal-600 dark:text-teal-400',
         hoverBgClass: 'group-hover:bg-teal-600',
         hoverTextClass: 'group-hover:text-white',
         hoverBorderClass: 'group-hover:border-teal-600',
-        hoverLabelClass: 'group-hover:text-teal-700',
+        hoverLabelClass: 'group-hover:text-teal-700 dark:group-hover:text-teal-300',
         onClick: () => onNavigate('purchases'),
       });
     }
@@ -383,13 +383,13 @@ export const QuickDashboard: React.FC<QuickDashboardProps> = ({
         id: 'outbound',
         label: 'خروج کالا (فروش)',
         icon: ArrowUp,
-        borderClass: 'border-rose-200',
-        bgClass: 'bg-rose-50',
+        borderClass: 'border-rose-200 dark:border-rose-800/70',
+        bgClass: 'bg-rose-50 dark:bg-rose-950/50',
         textClass: 'text-rose-500',
         hoverBgClass: 'group-hover:bg-rose-500',
         hoverTextClass: 'group-hover:text-white',
         hoverBorderClass: 'group-hover:border-rose-500',
-        hoverLabelClass: 'group-hover:text-rose-600',
+        hoverLabelClass: 'group-hover:text-rose-600 dark:group-hover:text-rose-400',
         onClick: () => onNewInvoice(),
       });
     }
@@ -399,13 +399,13 @@ export const QuickDashboard: React.FC<QuickDashboardProps> = ({
         id: 'audit',
         label: 'انبار گردانی',
         icon: RotateCw,
-        borderClass: 'border-emerald-200',
-        bgClass: 'bg-emerald-50',
-        textClass: 'text-emerald-600',
+        borderClass: 'border-emerald-200 dark:border-emerald-800/70',
+        bgClass: 'bg-emerald-50 dark:bg-emerald-950/50',
+        textClass: 'text-emerald-600 dark:text-emerald-400',
         hoverBgClass: 'group-hover:bg-emerald-600',
         hoverTextClass: 'group-hover:text-white',
         hoverBorderClass: 'group-hover:border-emerald-600',
-        hoverLabelClass: 'group-hover:text-emerald-700',
+        hoverLabelClass: 'group-hover:text-emerald-700 dark:group-hover:text-emerald-300',
         onClick: () => setIsAuditModalOpen(true),
       });
 
@@ -414,13 +414,13 @@ export const QuickDashboard: React.FC<QuickDashboardProps> = ({
           id: 'direct-transfers',
           label: 'خروج/ورود بدون فاکتور (تعمیرات)',
           icon: ArrowLeftRight,
-          borderClass: 'border-amber-200',
-          bgClass: 'bg-amber-50',
-          textClass: 'text-amber-600',
+          borderClass: 'border-amber-200 dark:border-amber-800/70',
+          bgClass: 'bg-amber-50 dark:bg-amber-950/50',
+          textClass: 'text-amber-600 dark:text-amber-400',
           hoverBgClass: 'group-hover:bg-amber-600',
           hoverTextClass: 'group-hover:text-white',
           hoverBorderClass: 'group-hover:border-amber-600',
-          hoverLabelClass: 'group-hover:text-amber-700',
+          hoverLabelClass: 'group-hover:text-amber-700 dark:group-hover:text-amber-300',
           onClick: () => onNavigate('direct-transfers'),
         });
       }
@@ -432,13 +432,13 @@ export const QuickDashboard: React.FC<QuickDashboardProps> = ({
         id: 'customers',
         label: 'مشتریان',
         icon: Users,
-        borderClass: 'border-indigo-200',
-        bgClass: 'bg-indigo-50',
-        textClass: 'text-indigo-600',
+        borderClass: 'border-indigo-200 dark:border-indigo-800/70',
+        bgClass: 'bg-indigo-50 dark:bg-indigo-950/50',
+        textClass: 'text-indigo-600 dark:text-indigo-400',
         hoverBgClass: 'group-hover:bg-indigo-600',
         hoverTextClass: 'group-hover:text-white',
         hoverBorderClass: 'group-hover:border-indigo-600',
-        hoverLabelClass: 'group-hover:text-indigo-700',
+        hoverLabelClass: 'group-hover:text-indigo-700 dark:group-hover:text-indigo-300',
         onClick: () => onNavigate('customers'),
       });
     }
@@ -449,13 +449,13 @@ export const QuickDashboard: React.FC<QuickDashboardProps> = ({
         id: 'invoices',
         label: 'لیست سفارشات',
         icon: ReceiptText,
-        borderClass: 'border-sky-200',
-        bgClass: 'bg-sky-50',
-        textClass: 'text-sky-600',
+        borderClass: 'border-sky-200 dark:border-sky-800/70',
+        bgClass: 'bg-sky-50 dark:bg-sky-950/50',
+        textClass: 'text-sky-600 dark:text-sky-400',
         hoverBgClass: 'group-hover:bg-sky-600',
         hoverTextClass: 'group-hover:text-white',
         hoverBorderClass: 'group-hover:border-sky-600',
-        hoverLabelClass: 'group-hover:text-sky-700',
+        hoverLabelClass: 'group-hover:text-sky-700 dark:group-hover:text-sky-300',
         onClick: () => onNavigate('invoices'),
       });
     }
@@ -465,13 +465,13 @@ export const QuickDashboard: React.FC<QuickDashboardProps> = ({
       id: 'more-features',
       label: 'بیشتر امکانات',
       icon: MoreHorizontal,
-      borderClass: 'border-purple-200',
-      bgClass: 'bg-purple-50',
-      textClass: 'text-purple-600',
+      borderClass: 'border-purple-200 dark:border-purple-800/70',
+      bgClass: 'bg-purple-50 dark:bg-purple-950/50',
+      textClass: 'text-purple-600 dark:text-purple-400',
       hoverBgClass: 'group-hover:bg-purple-600',
       hoverTextClass: 'group-hover:text-white',
       hoverBorderClass: 'group-hover:border-purple-600',
-      hoverLabelClass: 'group-hover:text-purple-700',
+      hoverLabelClass: 'group-hover:text-purple-700 dark:group-hover:text-purple-300',
       onClick: () => setIsMoreFeaturesModalOpen(true),
     });
 
@@ -497,8 +497,8 @@ export const QuickDashboard: React.FC<QuickDashboardProps> = ({
         title: 'صدور فاکتور فروش',
         subtitle: 'صدور سریع فاکتور با بارکدخوان، تخفیف، تسویه نقد و چک',
         icon: PlusCircle,
-        colorClass: 'text-emerald-600',
-        bgClass: 'bg-emerald-50/80 border-emerald-200 hover:bg-emerald-100/90',
+        colorClass: 'text-emerald-600 dark:text-emerald-400',
+        bgClass: 'bg-emerald-50/80 dark:bg-emerald-950/50 border-emerald-200 dark:border-emerald-800/70 hover:bg-emerald-100/90 dark:hover:bg-emerald-900/60',
         badgeText: 'عملیات مالی',
         onClick: () => {
           setIsMoreFeaturesModalOpen(false);
@@ -513,8 +513,8 @@ export const QuickDashboard: React.FC<QuickDashboardProps> = ({
         title: 'ثبت واریزی و دریافت وجه از مشتری',
         subtitle: 'دریافت نقدی، پوز، کارت به کارت یا چک مشتری و تسویه حساب',
         icon: Coins,
-        colorClass: 'text-emerald-600',
-        bgClass: 'bg-emerald-50/80 border-emerald-200 hover:bg-emerald-100/90',
+        colorClass: 'text-emerald-600 dark:text-emerald-400',
+        bgClass: 'bg-emerald-50/80 dark:bg-emerald-950/50 border-emerald-200 dark:border-emerald-800/70 hover:bg-emerald-100/90 dark:hover:bg-emerald-900/60',
         badgeText: 'عملیات مالی',
         onClick: () => {
           setIsMoreFeaturesModalOpen(false);
@@ -529,8 +529,8 @@ export const QuickDashboard: React.FC<QuickDashboardProps> = ({
         title: isReadOnly ? 'مشاهده لیست فاکتورها' : 'مدیریت و لیست فاکتورها',
         subtitle: isReadOnly ? 'مشاهده سفارشات، جستجو، چاپ و خروجی اکسل' : 'مشاهده سفارشات، جستجو، تسویه، چاپ و فاکتور رسمی',
         icon: ReceiptText,
-        colorClass: 'text-teal-600',
-        bgClass: 'bg-teal-50/80 border-teal-200 hover:bg-teal-100/90',
+        colorClass: 'text-teal-600 dark:text-teal-400',
+        bgClass: 'bg-teal-50/80 dark:bg-teal-950/50 border-teal-200 dark:border-teal-800/70 hover:bg-teal-100/90 dark:hover:bg-teal-900/60',
         badgeText: 'فروش',
         onClick: () => {
           setIsMoreFeaturesModalOpen(false);
@@ -549,8 +549,8 @@ export const QuickDashboard: React.FC<QuickDashboardProps> = ({
             ? 'مشاهده اسناد خرید کالا و خدمات و آمار خرید (فقط مشاهده)'
             : 'مشاهده اسناد خرید کالا و خدمات، آمار خرید و ثبت پرداخت‌ها',
         icon: ShoppingCart,
-        colorClass: 'text-orange-600',
-        bgClass: 'bg-orange-50/80 border-orange-200 hover:bg-orange-100/90',
+        colorClass: 'text-orange-600 dark:text-orange-400',
+        bgClass: 'bg-orange-50/80 dark:bg-orange-950/50 border-orange-200 dark:border-orange-800/70 hover:bg-orange-100/90 dark:hover:bg-orange-900/60',
         badgeText: canCreatePurchase ? 'تامین و انبار' : 'مالی و حسابداری',
         onClick: () => {
           setIsMoreFeaturesModalOpen(false);
@@ -565,8 +565,8 @@ export const QuickDashboard: React.FC<QuickDashboardProps> = ({
         title: 'انبار و موجودی کالاها',
         subtitle: 'کنترل نقطه سفارش، موجودی ریالی و کاردکس کالا',
         icon: Boxes,
-        colorClass: 'text-amber-600',
-        bgClass: 'bg-amber-50/80 border-amber-200 hover:bg-amber-100/90',
+        colorClass: 'text-amber-600 dark:text-amber-400',
+        bgClass: 'bg-amber-50/80 dark:bg-amber-950/50 border-amber-200 dark:border-amber-800/70 hover:bg-amber-100/90 dark:hover:bg-amber-900/60',
         badgeText: 'انبارداری',
         onClick: () => {
           setIsMoreFeaturesModalOpen(false);
@@ -580,8 +580,8 @@ export const QuickDashboard: React.FC<QuickDashboardProps> = ({
           title: 'خروج/ورود بدون فاکتور (تعمیرات و امانی)',
           subtitle: 'حواله انتقال کالا بین انبارها یا ارسال برای تعمیرات',
           icon: ArrowLeftRight,
-          colorClass: 'text-cyan-600',
-          bgClass: 'bg-cyan-50/80 border-cyan-200 hover:bg-cyan-100/90',
+          colorClass: 'text-cyan-600 dark:text-cyan-400',
+          bgClass: 'bg-cyan-50/80 dark:bg-cyan-950/50 border-cyan-200 dark:border-cyan-800/70 hover:bg-cyan-100/90 dark:hover:bg-cyan-900/60',
           badgeText: 'حواله داخلی',
           onClick: () => {
             setIsMoreFeaturesModalOpen(false);
@@ -595,8 +595,8 @@ export const QuickDashboard: React.FC<QuickDashboardProps> = ({
         title: 'انبارگردانی و تطبیق موجودی',
         subtitle: 'شمارش موجودی فیزیکی و ثبت کسری یا مازاد',
         icon: RotateCw,
-        colorClass: 'text-emerald-700',
-        bgClass: 'bg-emerald-50/80 border-emerald-200 hover:bg-emerald-100/90',
+        colorClass: 'text-emerald-700 dark:text-emerald-300',
+        bgClass: 'bg-emerald-50/80 dark:bg-emerald-950/50 border-emerald-200 dark:border-emerald-800/70 hover:bg-emerald-100/90 dark:hover:bg-emerald-900/60',
         badgeText: 'انبارداری',
         onClick: () => {
           setIsMoreFeaturesModalOpen(false);
@@ -611,8 +611,8 @@ export const QuickDashboard: React.FC<QuickDashboardProps> = ({
         title: 'تنظیمات انبارها و تفکیک موجودی',
         subtitle: 'مدیریت انبار مرکزی، انبار ضایعات و انبار پیش‌فرض',
         icon: Warehouse,
-        colorClass: 'text-amber-700',
-        bgClass: 'bg-amber-50/80 border-amber-200 hover:bg-amber-100/90',
+        colorClass: 'text-amber-700 dark:text-amber-300',
+        bgClass: 'bg-amber-50/80 dark:bg-amber-950/50 border-amber-200 dark:border-amber-800/70 hover:bg-amber-100/90 dark:hover:bg-amber-900/60',
         badgeText: 'پیکربندی',
         onClick: () => {
           setIsMoreFeaturesModalOpen(false);
@@ -627,8 +627,8 @@ export const QuickDashboard: React.FC<QuickDashboardProps> = ({
         title: 'مدیریت مشتریان و حساب‌ها',
         subtitle: 'فهرست خریداران، مانده بدهی، کارت حساب و اطلاعات تماس',
         icon: Users,
-        colorClass: 'text-blue-600',
-        bgClass: 'bg-blue-50/80 border-blue-200 hover:bg-blue-100/90',
+        colorClass: 'text-blue-600 dark:text-blue-400',
+        bgClass: 'bg-blue-50/80 dark:bg-blue-950/50 border-blue-200 dark:border-blue-800/70 hover:bg-blue-100/90 dark:hover:bg-blue-900/60',
         badgeText: 'مشتریان',
         onClick: () => {
           setIsMoreFeaturesModalOpen(false);
@@ -643,8 +643,8 @@ export const QuickDashboard: React.FC<QuickDashboardProps> = ({
         title: 'گزارشات مالی، فروش و سود',
         subtitle: 'نمودار فروش روزانه، اقلام پرفروش، سود ناخالص و تراز',
         icon: BarChart3,
-        colorClass: 'text-purple-600',
-        bgClass: 'bg-purple-50/80 border-purple-200 hover:bg-purple-100/90',
+        colorClass: 'text-purple-600 dark:text-purple-400',
+        bgClass: 'bg-purple-50/80 dark:bg-purple-950/50 border-purple-200 dark:border-purple-800/70 hover:bg-purple-100/90 dark:hover:bg-purple-900/60',
         badgeText: 'تحلیل مالی',
         onClick: () => {
           setIsMoreFeaturesModalOpen(false);
@@ -659,8 +659,8 @@ export const QuickDashboard: React.FC<QuickDashboardProps> = ({
         title: 'مدیریت کاربران و دسترسی‌ها',
         subtitle: 'تعریف پرسنل، نقش‌های صندوق‌دار، انباردار و حسابدار',
         icon: ShieldCheck,
-        colorClass: 'text-indigo-600',
-        bgClass: 'bg-indigo-50/80 border-indigo-200 hover:bg-indigo-100/90',
+        colorClass: 'text-indigo-600 dark:text-indigo-400',
+        bgClass: 'bg-indigo-50/80 dark:bg-indigo-950/50 border-indigo-200 dark:border-indigo-800/70 hover:bg-indigo-100/90 dark:hover:bg-indigo-900/60',
         badgeText: 'امنیت و پرسنل',
         onClick: () => {
           setIsMoreFeaturesModalOpen(false);
@@ -673,8 +673,8 @@ export const QuickDashboard: React.FC<QuickDashboardProps> = ({
         title: 'تنظیمات کلی فروشگاه و چاپ',
         subtitle: 'نام کسب‌وکار، لوگو، مالیات، الگوی فاکتور و قالب خروج',
         icon: Store,
-        colorClass: 'text-slate-700',
-        bgClass: 'bg-slate-100 border-slate-300 hover:bg-slate-200',
+        colorClass: 'text-slate-700 dark:text-slate-200',
+        bgClass: 'bg-slate-100 dark:bg-slate-800 border-slate-300 dark:border-slate-600 hover:bg-slate-200 dark:hover:bg-slate-700',
         badgeText: 'تنظیمات سیستم',
         onClick: () => {
           setIsMoreFeaturesModalOpen(false);
@@ -690,8 +690,8 @@ export const QuickDashboard: React.FC<QuickDashboardProps> = ({
       title: 'بروزرسانی برنامه و پاکسازی کش مرورگر',
       subtitle: 'حذف فایل‌های قدیمی ذخیره شده در مرورگر و بارگذاری نسخه جدید',
       icon: RefreshCw,
-      colorClass: 'text-sky-600',
-      bgClass: 'bg-sky-50/80 border-sky-200 hover:bg-sky-100/90',
+      colorClass: 'text-sky-600 dark:text-sky-400',
+      bgClass: 'bg-sky-50/80 dark:bg-sky-950/50 border-sky-200 dark:border-sky-800/70 hover:bg-sky-100/90 dark:hover:bg-sky-900/60',
       badgeText: 'نگهداری سیستم',
       onClick: () => {
         setIsMoreFeaturesModalOpen(false);
@@ -767,14 +767,14 @@ export const QuickDashboard: React.FC<QuickDashboardProps> = ({
       {activeSubTab === 'dashboard' ? (
         <>
           {/* ===================== WORKSTATION COMMAND HUB (AT VERY TOP ON MOBILE VIA order-1) ===================== */}
-          <div className="order-1 lg:order-2 bg-white rounded-2xl sm:rounded-3xl border border-slate-200/90 shadow-xs p-4 sm:p-5 space-y-4">
-            <div className="flex items-center justify-between pb-3 border-b border-slate-100 flex-wrap gap-2">
+          <div className="order-1 lg:order-2 bg-white dark:bg-slate-900 rounded-2xl sm:rounded-3xl border border-slate-200/90 dark:border-slate-700/80 shadow-xs p-4 sm:p-5 space-y-4">
+            <div className="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-slate-800 flex-wrap gap-2">
               <div className="flex items-center gap-2">
-                <div className="w-8 h-8 rounded-xl bg-slate-900 text-white flex items-center justify-center shrink-0">
+                <div className="w-8 h-8 rounded-xl bg-slate-900 dark:bg-slate-800 text-white flex items-center justify-center shrink-0">
                   <LayoutGrid className="w-4 h-4 stroke-[2.2]" />
                 </div>
                 <div>
-                  <h2 className="text-sm sm:text-base font-black text-slate-900">
+                  <h2 className="text-sm sm:text-base font-black text-slate-900 dark:text-slate-100">
                     مرکز فرماندهی و عملیات سامانه
                   </h2>
                   <span className="text-[11px] text-slate-400 font-medium hidden sm:inline">
@@ -790,10 +790,10 @@ export const QuickDashboard: React.FC<QuickDashboardProps> = ({
                     type="button"
                     id="btn-hub-switch-charts"
                     onClick={() => setActiveSubTab('charts')}
-                    className="px-2.5 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl text-xs font-bold transition-colors flex items-center gap-1 cursor-pointer"
+                    className="px-2.5 py-1.5 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 rounded-xl text-xs font-bold transition-colors flex items-center gap-1 cursor-pointer"
                     title="مشاهده آمار و تحلیل مالی"
                   >
-                    <BarChart3 className="w-3.5 h-3.5 text-slate-500" />
+                    <BarChart3 className="w-3.5 h-3.5 text-slate-500 dark:text-slate-400" />
                     <span>آمار و تحلیل</span>
                   </button>
                 )}
@@ -802,10 +802,10 @@ export const QuickDashboard: React.FC<QuickDashboardProps> = ({
                   type="button"
                   id="btn-hub-more-features"
                   onClick={() => setIsMoreFeaturesModalOpen(true)}
-                  className="px-2.5 py-1.5 bg-purple-50 hover:bg-purple-100 text-purple-700 border border-purple-200 rounded-xl text-xs font-bold transition-colors flex items-center gap-1 cursor-pointer"
+                  className="px-2.5 py-1.5 bg-purple-50 dark:bg-purple-950/50 hover:bg-purple-100 dark:hover:bg-purple-900/60 text-purple-700 dark:text-purple-300 border border-purple-200 dark:border-purple-800/70 rounded-xl text-xs font-bold transition-colors flex items-center gap-1 cursor-pointer"
                   title="فهرست تمامی امکانات سامانه"
                 >
-                  <MoreHorizontal className="w-3.5 h-3.5 text-purple-600" />
+                  <MoreHorizontal className="w-3.5 h-3.5 text-purple-600 dark:text-purple-400" />
                   <span>بیشتر امکانات</span>
                 </button>
 
@@ -813,10 +813,10 @@ export const QuickDashboard: React.FC<QuickDashboardProps> = ({
                   type="button"
                   id="btn-hub-update-cache"
                   onClick={() => setIsUpdateModalOpen(true)}
-                  className="p-1.5 sm:px-2.5 sm:py-1.5 bg-slate-50 hover:bg-slate-100 text-slate-600 border border-slate-200 rounded-xl text-xs font-bold transition-colors flex items-center gap-1 cursor-pointer"
+                  className="p-1.5 sm:px-2.5 sm:py-1.5 bg-slate-50 dark:bg-slate-800/70 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700/80 rounded-xl text-xs font-bold transition-colors flex items-center gap-1 cursor-pointer"
                   title="بروزرسانی برنامه و پاکسازی حافظه موقت"
                 >
-                  <RefreshCw className={`w-3.5 h-3.5 text-slate-500 ${isUpdatingApp ? 'animate-spin' : ''}`} />
+                  <RefreshCw className={`w-3.5 h-3.5 text-slate-500 dark:text-slate-400 ${isUpdatingApp ? 'animate-spin' : ''}`} />
                   <span className="hidden md:inline">بروزرسانی کش</span>
                 </button>
               </div>
@@ -825,22 +825,22 @@ export const QuickDashboard: React.FC<QuickDashboardProps> = ({
             {/* THREE OPERATION CLUSTERS */}
             <div className="grid grid-cols-1 md:grid-cols-3 gap-3.5 sm:gap-4">
               {/* CLUSTER 1: فروش و صندوقداری */}
-              <div className="p-3.5 sm:p-4 rounded-2xl border border-emerald-200/70 bg-gradient-to-b from-emerald-50/40 to-white space-y-3 flex flex-col justify-between">
+              <div className="p-3.5 sm:p-4 rounded-2xl border border-emerald-200/70 dark:border-emerald-800/60 bg-gradient-to-b from-emerald-50/40 to-white dark:to-slate-900 space-y-3 flex flex-col justify-between">
                 <div className="space-y-2">
                   <div className="flex items-center justify-between">
                     <div className="flex items-center gap-2">
                       <div className="w-7 h-7 rounded-lg bg-emerald-600 text-white flex items-center justify-center">
                         <ReceiptText className="w-4 h-4" />
                       </div>
-                      <span className="font-black text-xs sm:text-sm text-slate-800">
+                      <span className="font-black text-xs sm:text-sm text-slate-800 dark:text-slate-100">
                         فروش و صندوقداری
                       </span>
                     </div>
-                    <span className="text-[10px] font-bold text-emerald-700 bg-emerald-100 px-2 py-0.5 rounded-md">
+                    <span className="text-[10px] font-bold text-emerald-700 dark:text-emerald-300 bg-emerald-100 dark:bg-emerald-950/70 px-2 py-0.5 rounded-md">
                       POS
                     </span>
                   </div>
-                  <p className="text-[11px] text-slate-500 leading-relaxed">
+                  <p className="text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed">
                     صدور فاکتور جدید، بارکدخوان، تسویه واریزی مشتری و پیگیری سفارشات
                   </p>
                 </div>
@@ -868,7 +868,7 @@ export const QuickDashboard: React.FC<QuickDashboardProps> = ({
                       type="button"
                       id="hub-btn-customer-deposit"
                       onClick={() => setIsDepositPickerOpen(true)}
-                      className="w-full py-2 px-3 bg-white hover:bg-emerald-50 text-emerald-800 border border-emerald-200 rounded-xl text-xs font-bold transition-all flex items-center justify-between cursor-pointer"
+                      className="w-full py-2 px-3 bg-white dark:bg-slate-900 hover:bg-emerald-50 dark:hover:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800/70 rounded-xl text-xs font-bold transition-all flex items-center justify-between cursor-pointer"
                     >
                       <span className="flex items-center gap-1.5">
                         <Coins className="w-3.5 h-3.5 text-amber-500" />
@@ -883,10 +883,10 @@ export const QuickDashboard: React.FC<QuickDashboardProps> = ({
                       type="button"
                       id="hub-btn-invoices-list"
                       onClick={() => onNavigate('invoices')}
-                      className="w-full py-2 px-3 bg-white hover:bg-slate-50 text-slate-700 border border-slate-200 rounded-xl text-xs font-bold transition-all flex items-center justify-between cursor-pointer"
+                      className="w-full py-2 px-3 bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800/70 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700/80 rounded-xl text-xs font-bold transition-all flex items-center justify-between cursor-pointer"
                     >
                       <span className="flex items-center gap-1.5">
-                        <FileText className="w-3.5 h-3.5 text-slate-500" />
+                        <FileText className="w-3.5 h-3.5 text-slate-500 dark:text-slate-400" />
                         <span>لیست و مدیریت فاکتورها</span>
                       </span>
                       <span className="text-[10px] font-mono text-slate-400">
@@ -898,22 +898,22 @@ export const QuickDashboard: React.FC<QuickDashboardProps> = ({
               </div>
 
               {/* CLUSTER 2: مدیریت انبار و زنجیره اقلام */}
-              <div className="p-3.5 sm:p-4 rounded-2xl border border-amber-200/70 bg-gradient-to-b from-amber-50/40 to-white space-y-3 flex flex-col justify-between">
+              <div className="p-3.5 sm:p-4 rounded-2xl border border-amber-200/70 dark:border-amber-800/60 bg-gradient-to-b from-amber-50/40 to-white dark:to-slate-900 space-y-3 flex flex-col justify-between">
                 <div className="space-y-2">
                   <div className="flex items-center justify-between">
                     <div className="flex items-center gap-2">
                       <div className="w-7 h-7 rounded-lg bg-amber-600 text-white flex items-center justify-center">
                         <Boxes className="w-4 h-4" />
                       </div>
-                      <span className="font-black text-xs sm:text-sm text-slate-800">
+                      <span className="font-black text-xs sm:text-sm text-slate-800 dark:text-slate-100">
                         انبارداری و زنجیره کالا
                       </span>
                     </div>
-                    <span className="text-[10px] font-bold text-amber-800 bg-amber-100 px-2 py-0.5 rounded-md">
+                    <span className="text-[10px] font-bold text-amber-800 dark:text-amber-300 bg-amber-100 dark:bg-amber-950/70 px-2 py-0.5 rounded-md">
                       {defaultWarehouse?.name || 'انبار'}
                     </span>
                   </div>
-                  <p className="text-[11px] text-slate-500 leading-relaxed">
+                  <p className="text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed">
                     موجودی، حواله خرید، خروج امانی/تعمیرات، انبارگردانی و تفکیک شعب
                   </p>
                 </div>
@@ -924,10 +924,10 @@ export const QuickDashboard: React.FC<QuickDashboardProps> = ({
                       type="button"
                       id="hub-btn-inventory-items"
                       onClick={() => onNavigate('inventory')}
-                      className="w-full py-2 px-3 bg-white hover:bg-amber-50 text-amber-900 border border-amber-200 rounded-xl text-xs font-bold transition-all flex items-center justify-between cursor-pointer"
+                      className="w-full py-2 px-3 bg-white dark:bg-slate-900 hover:bg-amber-50 dark:hover:bg-amber-950/60 text-amber-900 dark:text-amber-200 border border-amber-200 dark:border-amber-800/70 rounded-xl text-xs font-bold transition-all flex items-center justify-between cursor-pointer"
                     >
                       <span className="flex items-center gap-1.5">
-                        <Boxes className="w-3.5 h-3.5 text-amber-600" />
+                        <Boxes className="w-3.5 h-3.5 text-amber-600 dark:text-amber-400" />
                         <span>کالاها و گردش موجودی</span>
                       </span>
                       <span className="text-[10px] font-mono text-slate-400">
@@ -941,10 +941,10 @@ export const QuickDashboard: React.FC<QuickDashboardProps> = ({
                       type="button"
                       id="hub-btn-purchases"
                       onClick={() => onNavigate('purchases')}
-                      className="w-full py-2 px-3 bg-white hover:bg-orange-50 text-orange-900 border border-orange-200 rounded-xl text-xs font-bold transition-all flex items-center justify-between cursor-pointer"
+                      className="w-full py-2 px-3 bg-white dark:bg-slate-900 hover:bg-orange-50 dark:hover:bg-orange-950/60 text-orange-900 dark:text-orange-200 border border-orange-200 dark:border-orange-800/70 rounded-xl text-xs font-bold transition-all flex items-center justify-between cursor-pointer"
                     >
                       <span className="flex items-center gap-1.5">
-                        <ShoppingCart className="w-3.5 h-3.5 text-orange-600" />
+                        <ShoppingCart className="w-3.5 h-3.5 text-orange-600 dark:text-orange-400" />
                         <span>فاکتور خرید (ورود به انبار)</span>
                       </span>
                       <ChevronLeft className="w-3.5 h-3.5 text-slate-400" />
@@ -958,10 +958,10 @@ export const QuickDashboard: React.FC<QuickDashboardProps> = ({
                           type="button"
                           id="hub-btn-direct-transfers"
                           onClick={() => onNavigate('direct-transfers')}
-                          className="py-1.5 px-2 bg-white hover:bg-slate-50 text-slate-700 border border-slate-200 rounded-xl text-[11px] font-bold transition-all flex items-center justify-center gap-1 cursor-pointer truncate"
+                          className="py-1.5 px-2 bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800/70 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700/80 rounded-xl text-[11px] font-bold transition-all flex items-center justify-center gap-1 cursor-pointer truncate"
                           title="خروج و ورود بدون فاکتور (امانی/تعمیرات)"
                         >
-                          <ArrowLeftRight className="w-3 h-3 text-cyan-600 shrink-0" />
+                          <ArrowLeftRight className="w-3 h-3 text-cyan-600 dark:text-cyan-400 shrink-0" />
                           <span className="truncate">امانی/تعمیرات</span>
                         </button>
                       )}
@@ -970,10 +970,10 @@ export const QuickDashboard: React.FC<QuickDashboardProps> = ({
                         type="button"
                         id="hub-btn-stock-audit"
                         onClick={() => setIsAuditModalOpen(true)}
-                        className="py-1.5 px-2 bg-white hover:bg-slate-50 text-slate-700 border border-slate-200 rounded-xl text-[11px] font-bold transition-all flex items-center justify-center gap-1 cursor-pointer truncate"
+                        className="py-1.5 px-2 bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800/70 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700/80 rounded-xl text-[11px] font-bold transition-all flex items-center justify-center gap-1 cursor-pointer truncate"
                         title="انبارگردانی و تطبیق موجودی فیزیکی"
                       >
-                        <RotateCw className="w-3 h-3 text-emerald-600 shrink-0" />
+                        <RotateCw className="w-3 h-3 text-emerald-600 dark:text-emerald-400 shrink-0" />
                         <span className="truncate">انبارگردانی</span>
                       </button>
                     </div>
@@ -984,9 +984,9 @@ export const QuickDashboard: React.FC<QuickDashboardProps> = ({
                       type="button"
                       id="hub-btn-warehouse-settings"
                       onClick={() => setIsWarehouseModalOpen(true)}
-                      className="w-full py-1.5 px-2 bg-slate-50 hover:bg-slate-100 text-slate-600 border border-slate-200 rounded-xl text-[11px] font-bold transition-all flex items-center justify-center gap-1.5 cursor-pointer"
+                      className="w-full py-1.5 px-2 bg-slate-50 dark:bg-slate-800/70 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700/80 rounded-xl text-[11px] font-bold transition-all flex items-center justify-center gap-1.5 cursor-pointer"
                     >
-                      <Warehouse className="w-3 h-3 text-slate-500" />
+                      <Warehouse className="w-3 h-3 text-slate-500 dark:text-slate-400" />
                       <span>پیکربندی ۳ انبار و پیش‌فرض</span>
                     </button>
                   )}
@@ -994,22 +994,22 @@ export const QuickDashboard: React.FC<QuickDashboardProps> = ({
               </div>
 
               {/* CLUSTER 3: طرف‌حساب‌ها، حسابداری و سامانه */}
-              <div className="p-3.5 sm:p-4 rounded-2xl border border-indigo-200/70 bg-gradient-to-b from-indigo-50/40 to-white space-y-3 flex flex-col justify-between">
+              <div className="p-3.5 sm:p-4 rounded-2xl border border-indigo-200/70 dark:border-indigo-800/60 bg-gradient-to-b from-indigo-50/40 to-white dark:to-slate-900 space-y-3 flex flex-col justify-between">
                 <div className="space-y-2">
                   <div className="flex items-center justify-between">
                     <div className="flex items-center gap-2">
                       <div className="w-7 h-7 rounded-lg bg-indigo-600 text-white flex items-center justify-center">
                         <Users className="w-4 h-4" />
                       </div>
-                      <span className="font-black text-xs sm:text-sm text-slate-800">
+                      <span className="font-black text-xs sm:text-sm text-slate-800 dark:text-slate-100">
                         طرف‌حساب‌ها و مدیریت
                       </span>
                     </div>
-                    <span className="text-[10px] font-bold text-indigo-700 bg-indigo-100 px-2 py-0.5 rounded-md">
+                    <span className="text-[10px] font-bold text-indigo-700 dark:text-indigo-300 bg-indigo-100 dark:bg-indigo-950/70 px-2 py-0.5 rounded-md">
                       سیستم
                     </span>
                   </div>
-                  <p className="text-[11px] text-slate-500 leading-relaxed">
+                  <p className="text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed">
                     مدیریت مشتریان، گزارشات سود و تراز مالی، کاربران و تنظیمات چاپ
                   </p>
                 </div>
@@ -1020,10 +1020,10 @@ export const QuickDashboard: React.FC<QuickDashboardProps> = ({
                       type="button"
                       id="hub-btn-customers"
                       onClick={() => onNavigate('customers')}
-                      className="w-full py-2 px-3 bg-white hover:bg-indigo-50 text-indigo-900 border border-indigo-200 rounded-xl text-xs font-bold transition-all flex items-center justify-between cursor-pointer"
+                      className="w-full py-2 px-3 bg-white dark:bg-slate-900 hover:bg-indigo-50 dark:hover:bg-indigo-950/60 text-indigo-900 dark:text-indigo-200 border border-indigo-200 dark:border-indigo-800/70 rounded-xl text-xs font-bold transition-all flex items-center justify-between cursor-pointer"
                     >
                       <span className="flex items-center gap-1.5">
-                        <Users className="w-3.5 h-3.5 text-indigo-600" />
+                        <Users className="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400" />
                         <span>مشتریان و حساب‌ها</span>
                       </span>
                       <span className="text-[10px] font-mono text-slate-400">
@@ -1037,10 +1037,10 @@ export const QuickDashboard: React.FC<QuickDashboardProps> = ({
                       type="button"
                       id="hub-btn-reports-analytics"
                       onClick={() => setActiveSubTab('charts')}
-                      className="w-full py-2 px-3 bg-white hover:bg-purple-50 text-purple-900 border border-purple-200 rounded-xl text-xs font-bold transition-all flex items-center justify-between cursor-pointer"
+                      className="w-full py-2 px-3 bg-white dark:bg-slate-900 hover:bg-purple-50 dark:hover:bg-purple-950/60 text-purple-900 dark:text-purple-200 border border-purple-200 dark:border-purple-800/70 rounded-xl text-xs font-bold transition-all flex items-center justify-between cursor-pointer"
                     >
                       <span className="flex items-center gap-1.5">
-                        <BarChart3 className="w-3.5 h-3.5 text-purple-600" />
+                        <BarChart3 className="w-3.5 h-3.5 text-purple-600 dark:text-purple-400" />
                         <span>{canUserViewBuyPrices(currentUser) ? 'گزارشات و تحلیل سود' : 'گزارشات و تحلیل فروش'}</span>
                       </span>
                       <ChevronLeft className="w-3.5 h-3.5 text-slate-400" />
@@ -1052,10 +1052,10 @@ export const QuickDashboard: React.FC<QuickDashboardProps> = ({
                       type="button"
                       id="hub-btn-admin-panel"
                       onClick={() => onNavigate('admin')}
-                      className="w-full py-2 px-3 bg-white hover:bg-slate-50 text-slate-700 border border-slate-200 rounded-xl text-xs font-bold transition-all flex items-center justify-between cursor-pointer"
+                      className="w-full py-2 px-3 bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800/70 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700/80 rounded-xl text-xs font-bold transition-all flex items-center justify-between cursor-pointer"
                     >
                       <span className="flex items-center gap-1.5">
-                        <ShieldCheck className="w-3.5 h-3.5 text-slate-600" />
+                        <ShieldCheck className="w-3.5 h-3.5 text-slate-600 dark:text-slate-300" />
                         <span>کاربران، نقش‌ها و پرسنل</span>
                       </span>
                       <ChevronLeft className="w-3.5 h-3.5 text-slate-400" />
@@ -1070,9 +1070,9 @@ export const QuickDashboard: React.FC<QuickDashboardProps> = ({
                         if (onOpenSettings) onOpenSettings();
                         else onNavigate('admin');
                       }}
-                      className="w-full py-1.5 px-2 bg-slate-50 hover:bg-slate-100 text-slate-600 border border-slate-200 rounded-xl text-[11px] font-bold transition-all flex items-center justify-center gap-1.5 cursor-pointer"
+                      className="w-full py-1.5 px-2 bg-slate-50 dark:bg-slate-800/70 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700/80 rounded-xl text-[11px] font-bold transition-all flex items-center justify-center gap-1.5 cursor-pointer"
                     >
-                      <Store className="w-3 h-3 text-slate-500" />
+                      <Store className="w-3 h-3 text-slate-500 dark:text-slate-400" />
                       <span>تنظیمات فروشگاه و قالب چاپ</span>
                     </button>
                   )}
@@ -1086,24 +1086,24 @@ export const QuickDashboard: React.FC<QuickDashboardProps> = ({
             {/* KPI 1: فروش امروز */}
             <div
               onClick={() => canInvoicesList && onNavigate('invoices')}
-              className={`bg-white rounded-2xl border border-slate-200/90 shadow-xs p-4 flex flex-col justify-between transition-all ${
-                canInvoicesList ? 'cursor-pointer hover:border-emerald-300 hover:shadow-sm active:scale-99' : ''
+              className={`bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/90 dark:border-slate-700/80 shadow-xs p-4 flex flex-col justify-between transition-all ${
+                canInvoicesList ? 'cursor-pointer hover:border-emerald-300 dark:hover:border-emerald-700 hover:shadow-sm active:scale-99' : ''
               }`}
             >
               <div className="flex items-center justify-between">
                 <span className="text-xs font-bold text-slate-400">فروش امروز</span>
-                <div className="w-9 h-9 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center border border-emerald-100">
+                <div className="w-9 h-9 rounded-xl bg-emerald-50 dark:bg-emerald-950/50 text-emerald-600 dark:text-emerald-400 flex items-center justify-center border border-emerald-100 dark:border-emerald-900/50">
                   <TrendingUp className="w-4 h-4 stroke-[2.4]" />
                 </div>
               </div>
               <div className="mt-2.5">
-                <span className="text-lg lg:text-xl font-black text-slate-900 block font-mono tabular-nums">
+                <span className="text-lg lg:text-xl font-black text-slate-900 dark:text-slate-100 block font-mono tabular-nums">
                   {formatPrice(todayRevenue)}
                 </span>
-                <div className="flex items-center justify-between text-[11px] font-semibold text-emerald-700 mt-1">
+                <div className="flex items-center justify-between text-[11px] font-semibold text-emerald-700 dark:text-emerald-300 mt-1">
                   <span>{toPersianDigits(todayInvoices.length)} فاکتور ثبت شده</span>
                   {canInvoice && (
-                    <span className="text-emerald-600 hover:underline font-bold">+ صدور جدید</span>
+                    <span className="text-emerald-600 dark:text-emerald-400 hover:underline font-bold">+ صدور جدید</span>
                   )}
                 </div>
               </div>
@@ -1112,23 +1112,23 @@ export const QuickDashboard: React.FC<QuickDashboardProps> = ({
             {/* KPI 2: کل فروش سامانه */}
             <div
               onClick={() => canReports ? setActiveSubTab('charts') : (canInvoicesList && onNavigate('invoices'))}
-              className={`bg-white rounded-2xl border border-slate-200/90 shadow-xs p-4 flex flex-col justify-between transition-all ${
-                (canReports || canInvoicesList) ? 'cursor-pointer hover:border-teal-300 hover:shadow-sm active:scale-99' : ''
+              className={`bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/90 dark:border-slate-700/80 shadow-xs p-4 flex flex-col justify-between transition-all ${
+                (canReports || canInvoicesList) ? 'cursor-pointer hover:border-teal-300 dark:hover:border-teal-700 hover:shadow-sm active:scale-99' : ''
               }`}
             >
               <div className="flex items-center justify-between">
                 <span className="text-xs font-bold text-slate-400">مجموع فروش کل</span>
-                <div className="w-9 h-9 rounded-xl bg-teal-50 text-teal-600 flex items-center justify-center border border-teal-100">
+                <div className="w-9 h-9 rounded-xl bg-teal-50 dark:bg-teal-950/50 text-teal-600 dark:text-teal-400 flex items-center justify-center border border-teal-100 dark:border-teal-900/50">
                   <DollarSign className="w-4 h-4 stroke-[2.4]" />
                 </div>
               </div>
               <div className="mt-2.5">
-                <span className="text-lg lg:text-xl font-black text-teal-800 block font-mono tabular-nums">
+                <span className="text-lg lg:text-xl font-black text-teal-800 dark:text-teal-300 block font-mono tabular-nums">
                   {formatPrice(totalRevenue)}
                 </span>
-                <div className="flex items-center justify-between text-[11px] font-semibold text-slate-500 mt-1">
+                <div className="flex items-center justify-between text-[11px] font-semibold text-slate-500 dark:text-slate-400 mt-1">
                   <span>{toPersianDigits(confirmedInvoices.length)} فاکتور تایید شده</span>
-                  <span className="text-teal-600 font-bold">رسمی</span>
+                  <span className="text-teal-600 dark:text-teal-400 font-bold">رسمی</span>
                 </div>
               </div>
             </div>
@@ -1143,23 +1143,23 @@ export const QuickDashboard: React.FC<QuickDashboardProps> = ({
                   onNavigate('customers');
                 }
               }}
-              className={`bg-white rounded-2xl border border-slate-200/90 shadow-xs p-4 flex flex-col justify-between transition-all ${
-                (canRecordCustomerDeposit || canCustomers) ? 'cursor-pointer hover:border-rose-300 hover:shadow-sm active:scale-99' : ''
+              className={`bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/90 dark:border-slate-700/80 shadow-xs p-4 flex flex-col justify-between transition-all ${
+                (canRecordCustomerDeposit || canCustomers) ? 'cursor-pointer hover:border-rose-300 dark:hover:border-rose-700 hover:shadow-sm active:scale-99' : ''
               }`}
             >
               <div className="flex items-center justify-between">
                 <span className="text-xs font-bold text-slate-400">مطالبات و طلب از مشتریان</span>
-                <div className="w-9 h-9 rounded-xl bg-rose-50 text-rose-600 flex items-center justify-center border border-rose-100">
+                <div className="w-9 h-9 rounded-xl bg-rose-50 dark:bg-rose-950/50 text-rose-600 dark:text-rose-400 flex items-center justify-center border border-rose-100 dark:border-rose-900/50">
                   <Wallet className="w-4 h-4 stroke-[2.4]" />
                 </div>
               </div>
               <div className="mt-2.5">
-                <span className="text-lg lg:text-xl font-black text-rose-700 block font-mono tabular-nums">
+                <span className="text-lg lg:text-xl font-black text-rose-700 dark:text-rose-300 block font-mono tabular-nums">
                   {formatPrice(totalCustomerReceivables)}
                 </span>
-                <div className="flex items-center justify-between text-[11px] font-semibold text-slate-500 mt-1">
+                <div className="flex items-center justify-between text-[11px] font-semibold text-slate-500 dark:text-slate-400 mt-1">
                   <span>{toPersianDigits(debtorCustomersCount)} طرف‌حساب بدهکار</span>
-                  <span className="text-rose-600 font-bold">{isReadOnly ? 'مشاهده دفتر ←' : 'تسویه سریع ←'}</span>
+                  <span className="text-rose-600 dark:text-rose-400 font-bold">{isReadOnly ? 'مشاهده دفتر ←' : 'تسویه سریع ←'}</span>
                 </div>
               </div>
             </div>
@@ -1167,38 +1167,38 @@ export const QuickDashboard: React.FC<QuickDashboardProps> = ({
             {/* KPI 4: سرمایه و موجودی اقلام انبار */}
             <div
               onClick={() => canInventory && onNavigate('inventory')}
-              className={`bg-white rounded-2xl border border-slate-200/90 shadow-xs p-4 flex flex-col justify-between transition-all ${
-                canInventory ? 'cursor-pointer hover:border-amber-300 hover:shadow-sm active:scale-99' : ''
+              className={`bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/90 dark:border-slate-700/80 shadow-xs p-4 flex flex-col justify-between transition-all ${
+                canInventory ? 'cursor-pointer hover:border-amber-300 dark:hover:border-amber-700 hover:shadow-sm active:scale-99' : ''
               }`}
             >
               <div className="flex items-center justify-between">
                 <span className="text-xs font-bold text-slate-400">اقلام و سرمایه انبار</span>
-                <div className="w-9 h-9 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center border border-amber-100">
+                <div className="w-9 h-9 rounded-xl bg-amber-50 dark:bg-amber-950/50 text-amber-600 dark:text-amber-400 flex items-center justify-center border border-amber-100 dark:border-amber-900/50">
                   <Boxes className="w-4 h-4 stroke-[2.4]" />
                 </div>
               </div>
               <div className="mt-2.5">
                 <div className="flex items-baseline justify-between">
-                  <span className="text-lg lg:text-xl font-black text-slate-900 block font-mono tabular-nums">
-                    {toPersianDigits(products.length)} <span className="text-xs font-normal text-slate-500">قلم</span>
+                  <span className="text-lg lg:text-xl font-black text-slate-900 dark:text-slate-100 block font-mono tabular-nums">
+                    {toPersianDigits(products.length)} <span className="text-xs font-normal text-slate-500 dark:text-slate-400">قلم</span>
                   </span>
                   {canUserViewBuyPrices(currentUser) && (
-                    <span className="text-xs font-bold text-slate-500 font-mono">
+                    <span className="text-xs font-bold text-slate-500 dark:text-slate-400 font-mono">
                       {formatPrice(totalInventoryValuation)}
                     </span>
                   )}
                 </div>
                 <div className="mt-1">
                   {lowStockProducts.length > 0 ? (
-                    <div className="flex items-center justify-between text-[11px] font-bold text-rose-600">
+                    <div className="flex items-center justify-between text-[11px] font-bold text-rose-600 dark:text-rose-400">
                       <span className="flex items-center gap-1">
                         <AlertTriangle className="w-3.5 h-3.5 text-rose-500 shrink-0" />
                         <span>{toPersianDigits(lowStockProducts.length)} قلم به حداقل رسیده</span>
                       </span>
-                      <span className="text-rose-700 underline">بررسی</span>
+                      <span className="text-rose-700 dark:text-rose-300 underline">بررسی</span>
                     </div>
                   ) : (
-                    <div className="flex items-center justify-between text-[11px] font-semibold text-emerald-600">
+                    <div className="flex items-center justify-between text-[11px] font-semibold text-emerald-600 dark:text-emerald-400">
                       <span>موجودی اقلام در وضعیت امن</span>
                       <span>کاردکس فعال</span>
                     </div>
@@ -1214,17 +1214,17 @@ export const QuickDashboard: React.FC<QuickDashboardProps> = ({
             <div className="lg:col-span-7 xl:col-span-8 space-y-4">
               {/* 1. CRITICAL STOCK REPLENISHMENT ALERTS (IF ANY LOW STOCK) */}
               {lowStockProducts.length > 0 ? (
-                <div className="bg-rose-50/70 border border-rose-200/90 rounded-2xl sm:rounded-3xl p-4 sm:p-5 space-y-3">
+                <div className="bg-rose-50/70 dark:bg-rose-950/45 border border-rose-200/90 rounded-2xl sm:rounded-3xl p-4 sm:p-5 space-y-3">
                   <div className="flex items-center justify-between">
                     <div className="flex items-center gap-2">
                       <div className="w-8 h-8 rounded-xl bg-rose-600 text-white flex items-center justify-center">
                         <AlertTriangle className="w-4 h-4 stroke-[2.4]" />
                       </div>
                       <div>
-                        <h3 className="font-extrabold text-rose-950 text-sm sm:text-base">
+                        <h3 className="font-extrabold text-rose-950 dark:text-rose-200 text-sm sm:text-base">
                           هشدارهای فوری کسری موجودی انبار ({toPersianDigits(lowStockProducts.length)} قلم)
                         </h3>
-                        <span className="text-[11px] text-rose-700 font-medium">
+                        <span className="text-[11px] text-rose-700 dark:text-rose-300 font-medium">
                           اقلامی که موجودی آن‌ها به حداقل نقطه سفارش رسیده یا تمام شده است
                         </span>
                       </div>
@@ -1245,13 +1245,13 @@ export const QuickDashboard: React.FC<QuickDashboardProps> = ({
                     {lowStockProducts.slice(0, 4).map((p) => (
                       <div
                         key={`alert-${p.id}`}
-                        className="p-2.5 rounded-xl bg-white border border-rose-200/80 flex items-center justify-between text-xs shadow-2xs"
+                        className="p-2.5 rounded-xl bg-white dark:bg-slate-900 border border-rose-200/80 dark:border-rose-800/70 flex items-center justify-between text-xs shadow-2xs"
                       >
                         <div className="min-w-0 pr-1">
-                          <span className="font-black text-slate-800 block truncate">
+                          <span className="font-black text-slate-800 dark:text-slate-100 block truncate">
                             {p.name}
                           </span>
-                          <span className="text-[11px] text-rose-600 font-bold block mt-0.5">
+                          <span className="text-[11px] text-rose-600 dark:text-rose-400 font-bold block mt-0.5">
                             موجودی فعلی: {toPersianDigits(getProductEffectiveStock(p))} {p.unit} (حداقل: {toPersianDigits(p.minStockAlert)})
                           </span>
                         </div>
@@ -1259,7 +1259,7 @@ export const QuickDashboard: React.FC<QuickDashboardProps> = ({
                           <button
                             type="button"
                             onClick={() => onNavigate('inventory')}
-                            className="px-2 py-1 bg-rose-50 hover:bg-rose-100 text-rose-700 font-bold text-[11px] rounded-lg border border-rose-200 transition-colors cursor-pointer shrink-0"
+                            className="px-2 py-1 bg-rose-50 dark:bg-rose-950/50 hover:bg-rose-100 dark:hover:bg-rose-900/60 text-rose-700 dark:text-rose-300 font-bold text-[11px] rounded-lg border border-rose-200 dark:border-rose-800/70 transition-colors cursor-pointer shrink-0"
                           >
                             تامین
                           </button>
@@ -1273,7 +1273,7 @@ export const QuickDashboard: React.FC<QuickDashboardProps> = ({
                       <button
                         type="button"
                         onClick={() => onNavigate('inventory')}
-                        className="text-xs font-bold text-rose-700 hover:underline cursor-pointer"
+                        className="text-xs font-bold text-rose-700 dark:text-rose-300 hover:underline cursor-pointer"
                       >
                         مشاهده همه {toPersianDigits(lowStockProducts.length)} قلم کالای کسری ←
                       </button>
@@ -1281,16 +1281,16 @@ export const QuickDashboard: React.FC<QuickDashboardProps> = ({
                   )}
                 </div>
               ) : (
-                <div className="bg-emerald-50/50 border border-emerald-200/80 rounded-2xl p-3.5 flex items-center justify-between text-xs text-emerald-900">
+                <div className="bg-emerald-50/50 dark:bg-emerald-950/35 border border-emerald-200/80 dark:border-emerald-800/70 rounded-2xl p-3.5 flex items-center justify-between text-xs text-emerald-900 dark:text-emerald-200">
                   <div className="flex items-center gap-2 font-bold">
-                    <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
+                    <CheckCircle2 className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0" />
                     <span>وضعیت موجودی انبارها مطلوب است؛ هیچ کالایی در نقطه بحرانی قرار ندارد.</span>
                   </div>
                   {canInventory && (
                     <button
                       type="button"
                       onClick={() => onNavigate('inventory')}
-                      className="text-[11px] font-extrabold text-emerald-700 hover:underline cursor-pointer"
+                      className="text-[11px] font-extrabold text-emerald-700 dark:text-emerald-300 hover:underline cursor-pointer"
                     >
                       مشاهده کاردکس
                     </button>
@@ -1299,15 +1299,15 @@ export const QuickDashboard: React.FC<QuickDashboardProps> = ({
               )}
 
               {/* 2. RECENT INVOICES STREAM WITH QUICK FILTER */}
-              <div className="bg-white rounded-2xl sm:rounded-3xl border border-slate-200/90 shadow-xs p-4 sm:p-5 space-y-3.5">
+              <div className="bg-white dark:bg-slate-900 rounded-2xl sm:rounded-3xl border border-slate-200/90 dark:border-slate-700/80 shadow-xs p-4 sm:p-5 space-y-3.5">
                 {/* Header with Quick Status Filter Tabs */}
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 pb-3 border-b border-slate-100">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 pb-3 border-b border-slate-100 dark:border-slate-800">
                   <div className="flex items-center gap-2">
-                    <div className="w-8 h-8 rounded-xl bg-slate-100 text-slate-700 flex items-center justify-center">
+                    <div className="w-8 h-8 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 flex items-center justify-center">
                       <FileText className="w-4 h-4" />
                     </div>
                     <div>
-                      <h3 className="font-black text-slate-900 text-sm sm:text-base">
+                      <h3 className="font-black text-slate-900 dark:text-slate-100 text-sm sm:text-base">
                         آخرین فاکتورهای ثبت شده
                       </h3>
                       <span className="text-[11px] text-slate-400 font-medium">
@@ -1317,14 +1317,14 @@ export const QuickDashboard: React.FC<QuickDashboardProps> = ({
                   </div>
 
                   {/* Filter tabs */}
-                  <div className="flex items-center gap-1 p-1 bg-slate-100 rounded-xl text-xs overflow-x-auto">
+                  <div className="flex items-center gap-1 p-1 bg-slate-100 dark:bg-slate-800 rounded-xl text-xs overflow-x-auto">
                     <button
                       type="button"
                       onClick={() => setRecentInvoicesFilter('all')}
                       className={`px-2.5 py-1 rounded-lg font-bold transition-colors cursor-pointer ${
                         recentInvoicesFilter === 'all'
-                          ? 'bg-white text-slate-900 shadow-2xs'
-                          : 'text-slate-500 hover:text-slate-800'
+                          ? 'bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 shadow-2xs'
+                          : 'text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-100'
                       }`}
                     >
                       همه ({toPersianDigits(invoices.length)})
@@ -1334,8 +1334,8 @@ export const QuickDashboard: React.FC<QuickDashboardProps> = ({
                       onClick={() => setRecentInvoicesFilter('confirmed')}
                       className={`px-2.5 py-1 rounded-lg font-bold transition-colors cursor-pointer ${
                         recentInvoicesFilter === 'confirmed'
-                          ? 'bg-white text-teal-800 shadow-2xs'
-                          : 'text-slate-500 hover:text-slate-800'
+                          ? 'bg-white dark:bg-slate-900 text-teal-800 dark:text-teal-300 shadow-2xs'
+                          : 'text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-100'
                       }`}
                     >
                       تایید ({toPersianDigits(confirmedInvoices.length)})
@@ -1345,8 +1345,8 @@ export const QuickDashboard: React.FC<QuickDashboardProps> = ({
                       onClick={() => setRecentInvoicesFilter('draft')}
                       className={`px-2.5 py-1 rounded-lg font-bold transition-colors cursor-pointer ${
                         recentInvoicesFilter === 'draft'
-                          ? 'bg-white text-amber-800 shadow-2xs'
-                          : 'text-slate-500 hover:text-slate-800'
+                          ? 'bg-white dark:bg-slate-900 text-amber-800 dark:text-amber-300 shadow-2xs'
+                          : 'text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-100'
                       }`}
                     >
                       پیش‌نویس ({toPersianDigits(draftInvoices.length)})
@@ -1357,8 +1357,8 @@ export const QuickDashboard: React.FC<QuickDashboardProps> = ({
                         onClick={() => setRecentInvoicesFilter('cancelled')}
                         className={`px-2.5 py-1 rounded-lg font-bold transition-colors cursor-pointer ${
                           recentInvoicesFilter === 'cancelled'
-                            ? 'bg-white text-rose-800 shadow-2xs'
-                            : 'text-slate-500 hover:text-slate-800'
+                            ? 'bg-white dark:bg-slate-900 text-rose-800 dark:text-rose-300 shadow-2xs'
+                            : 'text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-100'
                         }`}
                       >
                         لغو ({toPersianDigits(cancelledInvoices.length)})
@@ -1375,7 +1375,7 @@ export const QuickDashboard: React.FC<QuickDashboardProps> = ({
                       <button
                         type="button"
                         onClick={() => onNewInvoice()}
-                        className="text-emerald-700 font-bold hover:underline cursor-pointer"
+                        className="text-emerald-700 dark:text-emerald-300 font-bold hover:underline cursor-pointer"
                       >
                         + صدور اولین فاکتور فروش
                       </button>
@@ -1391,23 +1391,23 @@ export const QuickDashboard: React.FC<QuickDashboardProps> = ({
                         <div
                           key={`rec-${inv.id}`}
                           onClick={() => onViewInvoice(inv)}
-                          className="p-3 rounded-2xl border border-slate-200/80 hover:border-slate-300 hover:bg-slate-50/70 transition-all cursor-pointer flex items-center justify-between text-xs group"
+                          className="p-3 rounded-2xl border border-slate-200/80 dark:border-slate-700/80 hover:border-slate-300 hover:bg-slate-50/70 dark:hover:bg-slate-800/60 transition-all cursor-pointer flex items-center justify-between text-xs group"
                         >
                           <div className="space-y-1 min-w-0 flex-1 pr-1">
                             <div className="flex items-center gap-2 flex-wrap">
-                              <span className="font-extrabold text-slate-900 group-hover:text-emerald-800 transition-colors truncate">
+                              <span className="font-extrabold text-slate-900 dark:text-slate-100 group-hover:text-emerald-800 transition-colors truncate">
                                 {inv.customerName || 'مشتری آزاد / متفرقه'}
                               </span>
                               <span className="text-[10px] text-slate-400 font-mono">
                                 #{inv.invoiceNumber}
                               </span>
                               {inv.isProforma && (
-                                <span className="text-[10px] font-bold text-amber-700 bg-amber-50 border border-amber-200 px-1.5 py-0.2 rounded">
+                                <span className="text-[10px] font-bold text-amber-700 dark:text-amber-300 bg-amber-50 dark:bg-amber-950/50 border border-amber-200 dark:border-amber-800/70 px-1.5 py-0.2 rounded">
                                   پیش‌فاکتور
                                 </span>
                               )}
                             </div>
-                            <div className="flex items-center gap-2 text-[11px] text-slate-500">
+                            <div className="flex items-center gap-2 text-[11px] text-slate-500 dark:text-slate-400">
                               <span>{toPersianDigits(inv.date)}</span>
                               <span aria-hidden="true">·</span>
                               <span>{toPersianDigits(inv.items?.length || 0)} قلم کالا</span>
@@ -1416,16 +1416,16 @@ export const QuickDashboard: React.FC<QuickDashboardProps> = ({
 
                           <div className="flex items-center gap-3 shrink-0">
                             <div className="text-left space-y-0.5">
-                              <span className="text-xs sm:text-sm font-black text-slate-900 block font-mono tabular-nums">
+                              <span className="text-xs sm:text-sm font-black text-slate-900 dark:text-slate-100 block font-mono tabular-nums">
                                 {formatPrice(inv.finalTotal || 0)}
                               </span>
                               <span
                                 className={`text-[10px] font-bold px-2 py-0.5 rounded-full inline-block border ${
                                   isPaid
-                                    ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
+                                    ? 'bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-300 border-emerald-200 dark:border-emerald-800/70'
                                     : isPartial
-                                    ? 'bg-amber-50 text-amber-700 border-amber-200'
-                                    : 'bg-rose-50 text-rose-700 border-rose-200'
+                                    ? 'bg-amber-50 dark:bg-amber-950/50 text-amber-700 dark:text-amber-300 border-amber-200 dark:border-amber-800/70'
+                                    : 'bg-rose-50 dark:bg-rose-950/50 text-rose-700 dark:text-rose-300 border-rose-200 dark:border-rose-800/70'
                                 }`}
                               >
                                 {isPaid ? 'تسویه کامل' : isPartial ? 'قسطی / بیعانه' : 'نسیه'}
@@ -1438,7 +1438,7 @@ export const QuickDashboard: React.FC<QuickDashboardProps> = ({
                                 e.stopPropagation();
                                 onViewInvoice(inv);
                               }}
-                              className="w-8 h-8 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center transition-colors cursor-pointer"
+                              className="w-8 h-8 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 flex items-center justify-center transition-colors cursor-pointer"
                               title="مشاهده جزئیات فاکتور"
                             >
                               <Eye className="w-4 h-4" />
@@ -1455,7 +1455,7 @@ export const QuickDashboard: React.FC<QuickDashboardProps> = ({
                     <button
                       type="button"
                       onClick={() => onNavigate('invoices')}
-                      className="text-xs font-bold text-slate-600 hover:text-slate-900 hover:underline cursor-pointer"
+                      className="text-xs font-bold text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:underline cursor-pointer"
                     >
                       مشاهده تمامی فاکتورها در بخش مدیریت فاکتورها ←
                     </button>
@@ -1467,14 +1467,14 @@ export const QuickDashboard: React.FC<QuickDashboardProps> = ({
             {/* LEFT COLUMN (5 or 4 COLS): DEBTORS, WAREHOUSES & FAST SHORTCUTS */}
             <div className="lg:col-span-5 xl:col-span-4 space-y-4">
               {/* 1. TOP OUTSTANDING DEBTORS (مشتریان بدهکار جهت تسویه سریع) */}
-              <div className="bg-white rounded-2xl sm:rounded-3xl border border-slate-200/90 shadow-xs p-4 sm:p-5 space-y-3.5">
-                <div className="flex items-center justify-between pb-2.5 border-b border-slate-100">
+              <div className="bg-white dark:bg-slate-900 rounded-2xl sm:rounded-3xl border border-slate-200/90 dark:border-slate-700/80 shadow-xs p-4 sm:p-5 space-y-3.5">
+                <div className="flex items-center justify-between pb-2.5 border-b border-slate-100 dark:border-slate-800">
                   <div className="flex items-center gap-2">
-                    <div className="w-8 h-8 rounded-xl bg-rose-50 text-rose-600 flex items-center justify-center">
+                    <div className="w-8 h-8 rounded-xl bg-rose-50 dark:bg-rose-950/50 text-rose-600 dark:text-rose-400 flex items-center justify-center">
                       <Wallet className="w-4 h-4 stroke-[2.2]" />
                     </div>
                     <div>
-                      <h4 className="font-black text-slate-900 text-sm">
+                      <h4 className="font-black text-slate-900 dark:text-slate-100 text-sm">
                         بدهکاران نیازمند تسویه
                       </h4>
                       <span className="text-[11px] text-slate-400 font-medium">
@@ -1490,7 +1490,7 @@ export const QuickDashboard: React.FC<QuickDashboardProps> = ({
                         setDepositFilterOnlyDebtors(true);
                         setIsDepositPickerOpen(true);
                       }}
-                      className="text-xs font-bold text-rose-600 hover:underline cursor-pointer"
+                      className="text-xs font-bold text-rose-600 dark:text-rose-400 hover:underline cursor-pointer"
                     >
                       تسویه
                     </button>
@@ -1506,10 +1506,10 @@ export const QuickDashboard: React.FC<QuickDashboardProps> = ({
                     {topDebtors.map(({ customer: cust, balance }) => (
                       <div
                         key={`debtor-${cust.id}`}
-                        className="p-2.5 rounded-xl border border-slate-200/80 bg-slate-50/50 hover:bg-slate-100/70 transition-all flex items-center justify-between text-xs"
+                        className="p-2.5 rounded-xl border border-slate-200/80 dark:border-slate-700/80 bg-slate-50/50 dark:bg-slate-800/40 hover:bg-slate-100/70 transition-all flex items-center justify-between text-xs"
                       >
                         <div className="min-w-0 pr-1">
-                          <span className="font-extrabold text-slate-800 block truncate">
+                          <span className="font-extrabold text-slate-800 dark:text-slate-100 block truncate">
                             {cust.name}
                           </span>
                           <span className="text-[10px] text-slate-400 font-mono block mt-0.5">
@@ -1518,7 +1518,7 @@ export const QuickDashboard: React.FC<QuickDashboardProps> = ({
                         </div>
 
                         <div className="text-left space-y-1 shrink-0">
-                          <span className="text-xs font-black text-rose-700 block font-mono tabular-nums">
+                          <span className="text-xs font-black text-rose-700 dark:text-rose-300 block font-mono tabular-nums">
                             {formatPrice(balance)}
                           </span>
                           {canRecordCustomerDeposit && (
@@ -1540,7 +1540,7 @@ export const QuickDashboard: React.FC<QuickDashboardProps> = ({
                   <button
                     type="button"
                     onClick={() => onNavigate('customers')}
-                    className="w-full text-center py-2 bg-slate-50 hover:bg-slate-100 text-slate-700 rounded-xl text-xs font-bold transition-colors cursor-pointer"
+                    className="w-full text-center py-2 bg-slate-50 dark:bg-slate-800/70 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 rounded-xl text-xs font-bold transition-colors cursor-pointer"
                   >
                     مشاهده تمامی {toPersianDigits(customers.length)} مخاطب و دفاتر حساب
                   </button>
@@ -1552,18 +1552,18 @@ export const QuickDashboard: React.FC<QuickDashboardProps> = ({
                 <div
                   id="card-active-warehouse-status"
                   onClick={() => setIsWarehouseModalOpen(true)}
-                  className="bg-white rounded-2xl sm:rounded-3xl border border-slate-200/90 shadow-xs p-4 sm:p-5 space-y-3 cursor-pointer hover:border-amber-300 transition-all"
+                  className="bg-white dark:bg-slate-900 rounded-2xl sm:rounded-3xl border border-slate-200/90 dark:border-slate-700/80 shadow-xs p-4 sm:p-5 space-y-3 cursor-pointer hover:border-amber-300 dark:hover:border-amber-700 transition-all"
                 >
                   <div className="flex items-center justify-between">
                     <div className="flex items-center gap-2.5">
-                      <div className="w-9 h-9 rounded-xl bg-slate-900 text-amber-300 flex items-center justify-center shadow-xs">
+                      <div className="w-9 h-9 rounded-xl bg-slate-900 dark:bg-slate-800 dark:border dark:border-slate-700 text-amber-300 flex items-center justify-center shadow-xs">
                         <Warehouse className="w-4 h-4 stroke-[2.2]" />
                       </div>
                       <div>
-                        <h4 className="font-black text-slate-900 text-xs sm:text-sm">
+                        <h4 className="font-black text-slate-900 dark:text-slate-100 text-xs sm:text-sm">
                           انبار پیش‌فرض سامانه
                         </h4>
-                        <span className="text-[11px] font-bold text-amber-800">
+                        <span className="text-[11px] font-bold text-amber-800 dark:text-amber-300">
                           {defaultWarehouse?.name || 'انبار مرکزی'}
                         </span>
                       </div>
@@ -1575,20 +1575,20 @@ export const QuickDashboard: React.FC<QuickDashboardProps> = ({
                         e.stopPropagation();
                         setIsWarehouseModalOpen(true);
                       }}
-                      className="text-xs font-bold text-slate-600 bg-slate-100 hover:bg-slate-200 px-2.5 py-1 rounded-lg transition-colors cursor-pointer"
+                      className="text-xs font-bold text-slate-600 dark:text-slate-300 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 px-2.5 py-1 rounded-lg transition-colors cursor-pointer"
                     >
                       تغییر
                     </button>
                   </div>
 
-                  <p className="text-[11px] text-slate-500 leading-relaxed">
+                  <p className="text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed">
                     سامانه از ۳ انبار تفکیک‌شده پشتیبانی می‌کند. برای تعیین انبار پیش‌فرض در صدور فاکتور و ورود کالا، روی این بخش کلیک کنید.
                   </p>
                 </div>
               )}
 
               {/* 3. FAST SHORTCUTS & APP HEALTH */}
-              <div className="bg-slate-900 text-white rounded-2xl sm:rounded-3xl p-4 sm:p-5 space-y-3 shadow-md">
+              <div className="bg-slate-900 dark:bg-slate-800 text-white rounded-2xl sm:rounded-3xl p-4 sm:p-5 space-y-3 shadow-md">
                 <div className="flex items-center justify-between">
                   <span className="text-xs font-black text-slate-200">
                     نگهداری و ابزارهای سریع
@@ -1662,13 +1662,13 @@ export const QuickDashboard: React.FC<QuickDashboardProps> = ({
       ) : (
         /* ===================== CHARTS & FINANCIAL ANALYTICS TAB ===================== */
         <div className="space-y-5">
-          <div className="bg-white rounded-2xl sm:rounded-3xl border border-slate-200/90 p-4 sm:p-5 shadow-xs flex items-center justify-between">
+          <div className="bg-white dark:bg-slate-900 rounded-2xl sm:rounded-3xl border border-slate-200/90 dark:border-slate-700/80 p-4 sm:p-5 shadow-xs flex items-center justify-between">
             <div className="flex items-center gap-2.5">
-              <div className="w-9 h-9 rounded-xl bg-slate-900 text-white flex items-center justify-center">
+              <div className="w-9 h-9 rounded-xl bg-slate-900 dark:bg-slate-800 text-white flex items-center justify-center">
                 <BarChart3 className="w-5 h-5 stroke-[2.2] text-amber-400" />
               </div>
               <div>
-                <h3 className="font-black text-slate-900 text-sm sm:text-base">
+                <h3 className="font-black text-slate-900 dark:text-slate-100 text-sm sm:text-base">
                   گزارشات و تحلیل مالی
                 </h3>
                 <span className="text-[11px] text-slate-400 font-medium">
@@ -1681,7 +1681,7 @@ export const QuickDashboard: React.FC<QuickDashboardProps> = ({
               type="button"
               id="btn-charts-back-to-dashboard"
               onClick={() => setActiveSubTab('dashboard')}
-              className="px-3.5 py-2 bg-slate-900 hover:bg-slate-800 active:scale-98 text-white rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer shadow-xs"
+              className="px-3.5 py-2 bg-slate-900 dark:bg-slate-800 hover:bg-slate-800 active:scale-98 text-white rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer shadow-xs"
             >
               <LayoutGrid className="w-3.5 h-3.5" />
               <span>پیشخوان عملیات</span>
@@ -1690,19 +1690,19 @@ export const QuickDashboard: React.FC<QuickDashboardProps> = ({
 
           {/* Revenue & Sales Summary Cards */}
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-3.5">
-            <div className="bg-white rounded-2xl border border-slate-200 p-4 shadow-xs">
+            <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-700/80 p-4 shadow-xs">
               <span className="text-xs text-slate-400 font-bold block">فروش کل سامانه</span>
-              <span className="text-base sm:text-lg font-black text-slate-900 mt-1 block font-mono tabular-nums">
+              <span className="text-base sm:text-lg font-black text-slate-900 dark:text-slate-100 mt-1 block font-mono tabular-nums">
                 {formatPrice(totalRevenue)}
               </span>
-              <span className="text-[10px] text-emerald-600 font-semibold mt-0.5 block">
+              <span className="text-[10px] text-emerald-600 dark:text-emerald-400 font-semibold mt-0.5 block">
                 {toPersianDigits(confirmedInvoices.length)} فاکتور تایید شده
               </span>
             </div>
 
-            <div className="bg-white rounded-2xl border border-slate-200 p-4 shadow-xs">
+            <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-700/80 p-4 shadow-xs">
               <span className="text-xs text-slate-400 font-bold block">فروش امروز</span>
-              <span className="text-base sm:text-lg font-black text-teal-600 mt-1 block font-mono tabular-nums">
+              <span className="text-base sm:text-lg font-black text-teal-600 dark:text-teal-400 mt-1 block font-mono tabular-nums">
                 {formatPrice(todayRevenue)}
               </span>
               <span className="text-[10px] text-slate-400 font-semibold mt-0.5 block">
@@ -1710,9 +1710,9 @@ export const QuickDashboard: React.FC<QuickDashboardProps> = ({
               </span>
             </div>
 
-            <div className="bg-white rounded-2xl border border-slate-200 p-4 shadow-xs">
+            <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-700/80 p-4 shadow-xs">
               <span className="text-xs text-slate-400 font-bold block">میانگین هر فاکتور</span>
-              <span className="text-base sm:text-lg font-black text-blue-600 mt-1 block font-mono tabular-nums">
+              <span className="text-base sm:text-lg font-black text-blue-600 dark:text-blue-400 mt-1 block font-mono tabular-nums">
                 {formatPrice(confirmedInvoices.length ? Math.round(totalRevenue / confirmedInvoices.length) : 0)}
               </span>
               <span className="text-[10px] text-slate-400 font-semibold mt-0.5 block">
@@ -1720,9 +1720,9 @@ export const QuickDashboard: React.FC<QuickDashboardProps> = ({
               </span>
             </div>
 
-            <div className="bg-white rounded-2xl border border-slate-200 p-4 shadow-xs">
+            <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-700/80 p-4 shadow-xs">
               <span className="text-xs text-slate-400 font-bold block">مشتریان فعال</span>
-              <span className="text-base sm:text-lg font-black text-purple-600 mt-1 block font-mono tabular-nums">
+              <span className="text-base sm:text-lg font-black text-purple-600 dark:text-purple-400 mt-1 block font-mono tabular-nums">
                 {toPersianDigits(customers.length)} مخاطب
               </span>
               <span className="text-[10px] text-slate-400 font-semibold mt-0.5 block">
@@ -1734,10 +1734,10 @@ export const QuickDashboard: React.FC<QuickDashboardProps> = ({
           {/* 2 Columns on Desktop */}
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
             {/* Column 1: Inventory stock list */}
-            <div className="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs space-y-4">
-              <div className="flex items-center justify-between pb-2 border-b border-slate-100">
-                <span className="font-extrabold text-slate-800 text-sm sm:text-base">وضعیت کالاهای انبار</span>
-                <span className="text-xs font-bold text-slate-500">
+            <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-700/80 p-5 shadow-xs space-y-4">
+              <div className="flex items-center justify-between pb-2 border-b border-slate-100 dark:border-slate-800">
+                <span className="font-extrabold text-slate-800 dark:text-slate-100 text-sm sm:text-base">وضعیت کالاهای انبار</span>
+                <span className="text-xs font-bold text-slate-500 dark:text-slate-400">
                   مجموع: {toPersianDigits(products.length)} قلم کالا
                 </span>
               </div>
@@ -1751,17 +1751,17 @@ export const QuickDashboard: React.FC<QuickDashboardProps> = ({
                     <div
                       key={`chart-p-${p.id}`}
                       className={`flex items-center justify-between text-xs py-2 px-2.5 rounded-xl transition-colors ${
-                        idx % 2 === 1 ? 'bg-slate-100/70' : 'bg-white'
+                        idx % 2 === 1 ? 'bg-slate-100/70 dark:bg-slate-800/70' : 'bg-white dark:bg-slate-900'
                       }`}
                     >
                       <div className="flex items-center gap-2 min-w-0">
                         <span className={`w-2.5 h-2.5 rounded-full shrink-0 ${isLow ? 'bg-rose-500' : 'bg-emerald-500'}`} />
-                        <span className="font-bold text-slate-800 truncate max-w-[200px] sm:max-w-xs">{p.name}</span>
+                        <span className="font-bold text-slate-800 dark:text-slate-100 truncate max-w-[200px] sm:max-w-xs">{p.name}</span>
                       </div>
                       <div className="flex items-center gap-2 shrink-0">
-                        <span className="text-slate-500 font-mono">{formatPrice(displaySellPrice)}</span>
+                        <span className="text-slate-500 dark:text-slate-400 font-mono">{formatPrice(displaySellPrice)}</span>
                         <span className={`px-2.5 py-0.5 rounded-lg font-bold text-[11px] font-mono ${
-                          isLow ? 'bg-rose-50 text-rose-600 border border-rose-200' : 'bg-slate-100 text-slate-700'
+                          isLow ? 'bg-rose-50 dark:bg-rose-950/50 text-rose-600 dark:text-rose-400 border border-rose-200 dark:border-rose-800/70' : 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200'
                         }`}>
                           {toPersianDigits(effectiveStock)} {p.unit}
                         </span>
@@ -1774,18 +1774,18 @@ export const QuickDashboard: React.FC<QuickDashboardProps> = ({
               <button
                 type="button"
                 onClick={() => onNavigate('inventory')}
-                className="w-full text-center py-2.5 bg-slate-50 hover:bg-slate-100 text-slate-700 rounded-xl text-xs font-bold transition-colors cursor-pointer"
+                className="w-full text-center py-2.5 bg-slate-50 dark:bg-slate-800/70 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 rounded-xl text-xs font-bold transition-colors cursor-pointer"
               >
                 مشاهده کاردکس و موجودی کلیه اقلام
               </button>
             </div>
 
             {/* Column 2: Payment Status Breakdown */}
-            <div className="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs space-y-4 flex flex-col justify-between">
+            <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-700/80 p-5 shadow-xs space-y-4 flex flex-col justify-between">
               <div className="space-y-3">
-                <div className="flex items-center justify-between pb-2 border-b border-slate-100">
-                  <span className="font-extrabold text-slate-800 text-sm sm:text-base">توزیع وضعیت پرداخت فاکتورها</span>
-                  <span className="text-xs font-bold text-slate-500">
+                <div className="flex items-center justify-between pb-2 border-b border-slate-100 dark:border-slate-800">
+                  <span className="font-extrabold text-slate-800 dark:text-slate-100 text-sm sm:text-base">توزیع وضعیت پرداخت فاکتورها</span>
+                  <span className="text-xs font-bold text-slate-500 dark:text-slate-400">
                     {toPersianDigits(invoices.length)} فاکتور ثبت شده
                   </span>
                 </div>
@@ -1793,10 +1793,10 @@ export const QuickDashboard: React.FC<QuickDashboardProps> = ({
                 <div className="space-y-3 pt-2">
                   <div>
                     <div className="flex justify-between text-xs font-bold mb-1">
-                      <span className="text-emerald-700">تسویه کامل نقدی/کارتخوان</span>
+                      <span className="text-emerald-700 dark:text-emerald-300">تسویه کامل نقدی/کارتخوان</span>
                       <span className="font-mono">{toPersianDigits(invoices.filter(i => i.paymentStatus === 'paid').length)} فاکتور</span>
                     </div>
-                    <div className="w-full bg-slate-100 rounded-full h-2.5 overflow-hidden">
+                    <div className="w-full bg-slate-100 dark:bg-slate-800 rounded-full h-2.5 overflow-hidden">
                       <div
                         className="bg-emerald-500 h-full rounded-full transition-all"
                         style={{ width: `${invoices.length ? (invoices.filter(i => i.paymentStatus === 'paid').length / invoices.length) * 100 : 0}%` }}
@@ -1806,10 +1806,10 @@ export const QuickDashboard: React.FC<QuickDashboardProps> = ({
 
                   <div>
                     <div className="flex justify-between text-xs font-bold mb-1">
-                      <span className="text-amber-700">پرداخت قسطی / بیعانه</span>
+                      <span className="text-amber-700 dark:text-amber-300">پرداخت قسطی / بیعانه</span>
                       <span className="font-mono">{toPersianDigits(invoices.filter(i => i.paymentStatus === 'partial').length)} فاکتور</span>
                     </div>
-                    <div className="w-full bg-slate-100 rounded-full h-2.5 overflow-hidden">
+                    <div className="w-full bg-slate-100 dark:bg-slate-800 rounded-full h-2.5 overflow-hidden">
                       <div
                         className="bg-amber-500 h-full rounded-full transition-all"
                         style={{ width: `${invoices.length ? (invoices.filter(i => i.paymentStatus === 'partial').length / invoices.length) * 100 : 0}%` }}
@@ -1819,10 +1819,10 @@ export const QuickDashboard: React.FC<QuickDashboardProps> = ({
 
                   <div>
                     <div className="flex justify-between text-xs font-bold mb-1">
-                      <span className="text-rose-700">نسیه / پرداخت‌نشده</span>
+                      <span className="text-rose-700 dark:text-rose-300">نسیه / پرداخت‌نشده</span>
                       <span className="font-mono">{toPersianDigits(invoices.filter(i => i.paymentStatus === 'unpaid').length)} فاکتور</span>
                     </div>
-                    <div className="w-full bg-slate-100 rounded-full h-2.5 overflow-hidden">
+                    <div className="w-full bg-slate-100 dark:bg-slate-800 rounded-full h-2.5 overflow-hidden">
                       <div
                         className="bg-rose-500 h-full rounded-full transition-all"
                         style={{ width: `${invoices.length ? (invoices.filter(i => i.paymentStatus === 'unpaid').length / invoices.length) * 100 : 0}%` }}
@@ -1835,7 +1835,7 @@ export const QuickDashboard: React.FC<QuickDashboardProps> = ({
               <button
                 type="button"
                 onClick={() => onNavigate('reports')}
-                className="w-full text-center py-2.5 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 rounded-xl text-xs font-bold transition-colors cursor-pointer mt-4"
+                className="w-full text-center py-2.5 bg-emerald-50 dark:bg-emerald-950/50 hover:bg-emerald-100 dark:hover:bg-emerald-900/60 text-emerald-800 dark:text-emerald-300 rounded-xl text-xs font-bold transition-colors cursor-pointer mt-4"
               >
                 مشاهده گزارشات تفصیلی مالی و نمودارهای تحلیلی
               </button>
@@ -1849,27 +1849,27 @@ export const QuickDashboard: React.FC<QuickDashboardProps> = ({
       {/* 1. WAREHOUSE SETTINGS MODAL ("ویرایش مشخصات انبار") */}
       {isWarehouseModalOpen && (
         <div className="fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-3">
-          <div className="bg-white rounded-3xl w-full max-w-md p-5 shadow-2xl space-y-4 animate-in zoom-in-95">
-            <div className="flex items-center justify-between pb-3 border-b border-slate-100">
+          <div className="bg-white dark:bg-slate-900 rounded-3xl w-full max-w-md p-5 shadow-2xl space-y-4 animate-in zoom-in-95">
+            <div className="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-slate-800">
               <div className="flex items-center gap-2">
                 <div className="w-9 h-9 rounded-xl bg-slate-900 text-amber-300 flex items-center justify-center">
                   <Warehouse className="w-5 h-5 stroke-[2.2]" />
                 </div>
                 <div>
-                  <h3 className="font-extrabold text-slate-900 text-base">ویرایش مشخصات انبارها</h3>
+                  <h3 className="font-extrabold text-slate-900 dark:text-slate-100 text-base">ویرایش مشخصات انبارها</h3>
                   <span className="text-[11px] text-slate-400 font-medium">تعریف نام ۳ انبار و انتخاب انبار پیش‌فرض</span>
                 </div>
               </div>
               <button
                 type="button"
                 onClick={() => setIsWarehouseModalOpen(false)}
-                className="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-500 flex items-center justify-center"
+                className="w-8 h-8 rounded-full bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-500 dark:text-slate-400 flex items-center justify-center"
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
 
-            <p className="text-xs text-slate-500 leading-relaxed">
+            <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
               شما می‌توانید برای هر یک از ۳ انبار خود یک نام دلخواه تعریف کرده و یکی را به عنوان انبار پیش‌فرض سامانه تعیین نمایید:
             </p>
 
@@ -1882,15 +1882,15 @@ export const QuickDashboard: React.FC<QuickDashboardProps> = ({
                     key={wh.id}
                     className={`p-3.5 rounded-2xl border transition-all ${
                       isSelected
-                        ? 'border-amber-400 bg-amber-50/40'
-                        : 'border-slate-200 bg-slate-50/50'
+                        ? 'border-amber-400 bg-amber-50/40 dark:bg-amber-950/30'
+                        : 'border-slate-200 dark:border-slate-700/80 bg-slate-50/50 dark:bg-slate-800/40'
                     }`}
                   >
                     <div className="flex items-center justify-between mb-1.5">
-                      <span className="text-xs font-black text-slate-800">
+                      <span className="text-xs font-black text-slate-800 dark:text-slate-100">
                         انبار شماره {toPersianDigits(idx + 1)}
                       </span>
-                      <label className="flex items-center gap-1.5 text-xs font-bold text-slate-700 cursor-pointer">
+                      <label className="flex items-center gap-1.5 text-xs font-bold text-slate-700 dark:text-slate-200 cursor-pointer">
                         <input
                           type="radio"
                           name="default-warehouse"
@@ -1912,7 +1912,7 @@ export const QuickDashboard: React.FC<QuickDashboardProps> = ({
                         );
                       }}
                       placeholder={`نام انبار ${idx + 1}`}
-                      className="w-full bg-white border border-slate-200 rounded-xl px-3 py-2 text-xs font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-amber-500"
+                      className="w-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700/80 rounded-xl px-3 py-2 text-xs font-bold text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-amber-500"
                     />
                   </div>
                 );
@@ -1920,11 +1920,11 @@ export const QuickDashboard: React.FC<QuickDashboardProps> = ({
             </div>
 
             {/* Action Buttons */}
-            <div className="flex items-center gap-2 pt-2 border-t border-slate-100">
+            <div className="flex items-center gap-2 pt-2 border-t border-slate-100 dark:border-slate-800">
               <button
                 type="button"
                 onClick={handleSaveWarehouses}
-                className="flex-1 bg-slate-900 hover:bg-slate-800 text-white font-extrabold text-xs py-2.5 rounded-xl shadow-md transition-colors flex items-center justify-center gap-1.5"
+                className="flex-1 bg-slate-900 dark:bg-slate-800 hover:bg-slate-800 text-white font-extrabold text-xs py-2.5 rounded-xl shadow-md transition-colors flex items-center justify-center gap-1.5"
               >
                 <Check className="w-4 h-4 text-emerald-400" />
                 <span>ذخیره مشخصات انبارها</span>
@@ -1932,7 +1932,7 @@ export const QuickDashboard: React.FC<QuickDashboardProps> = ({
               <button
                 type="button"
                 onClick={() => setIsWarehouseModalOpen(false)}
-                className="px-4 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs rounded-xl transition-colors"
+                className="px-4 py-2.5 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 font-bold text-xs rounded-xl transition-colors"
               >
                 انصراف
               </button>
@@ -1944,29 +1944,29 @@ export const QuickDashboard: React.FC<QuickDashboardProps> = ({
       {/* 4. STOCKTAKING AUDIT MODAL ("انبار گردانی") */}
       {isAuditModalOpen && (
         <div className="fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-3">
-          <div className="bg-white rounded-3xl w-full max-w-lg p-5 shadow-2xl space-y-4 max-h-[90vh] overflow-y-auto animate-in zoom-in-95">
-            <div className="flex items-center justify-between pb-3 border-b border-slate-100">
+          <div className="bg-white dark:bg-slate-900 rounded-3xl w-full max-w-lg p-5 shadow-2xl space-y-4 max-h-[90vh] overflow-y-auto animate-in zoom-in-95">
+            <div className="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-slate-800">
               <div className="flex items-center gap-2">
-                <div className="w-9 h-9 rounded-xl bg-emerald-100 text-emerald-600 flex items-center justify-center">
+                <div className="w-9 h-9 rounded-xl bg-emerald-100 dark:bg-emerald-950/70 text-emerald-600 dark:text-emerald-400 flex items-center justify-center">
                   <RotateCw className="w-5 h-5 stroke-[2.2]" />
                 </div>
                 <div>
-                  <h3 className="font-extrabold text-slate-900 text-base">انبارگردانی و تطبیق موجودی</h3>
+                  <h3 className="font-extrabold text-slate-900 dark:text-slate-100 text-base">انبارگردانی و تطبیق موجودی</h3>
                   <span className="text-[11px] text-slate-400 font-medium">شمارش فیزیکی اقلام و اصلاح کسری/مازاد</span>
                 </div>
               </div>
               <button
                 type="button"
                 onClick={() => setIsAuditModalOpen(false)}
-                className="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-500 flex items-center justify-center"
+                className="w-8 h-8 rounded-full bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-500 dark:text-slate-400 flex items-center justify-center"
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
 
             {auditSuccessMsg && (
-              <div className="bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-bold p-3 rounded-xl flex items-center gap-2">
-                <CheckCircle2 className="w-4 h-4 text-emerald-600" />
+              <div className="bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200 dark:border-emerald-800/70 text-emerald-800 dark:text-emerald-300 text-xs font-bold p-3 rounded-xl flex items-center gap-2">
+                <CheckCircle2 className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
                 <span>{auditSuccessMsg}</span>
               </div>
             )}
@@ -2005,29 +2005,29 @@ export const QuickDashboard: React.FC<QuickDashboardProps> = ({
                   return (
                     <div
                       key={row.key}
-                      className={`p-3 rounded-2xl border border-slate-200/80 space-y-2 ${
-                        idx % 2 === 1 ? 'bg-slate-100/80' : 'bg-slate-50/50'
+                      className={`p-3 rounded-2xl border border-slate-200/80 dark:border-slate-700/80 space-y-2 ${
+                        idx % 2 === 1 ? 'bg-slate-100/80 dark:bg-slate-800/80' : 'bg-slate-50/50 dark:bg-slate-800/40'
                       }`}
                     >
                       <div className="flex items-center justify-between text-xs gap-2">
                         <div className="flex items-center gap-1.5 min-w-0">
-                          <span className="font-extrabold text-slate-800 truncate">{row.name}</span>
+                          <span className="font-extrabold text-slate-800 dark:text-slate-100 truncate">{row.name}</span>
                           {row.isVariant && (
-                            <span className="text-[10px] bg-purple-100 text-purple-800 font-bold px-1.5 py-0.2 rounded shrink-0">
+                            <span className="text-[10px] bg-purple-100 dark:bg-purple-950/70 text-purple-800 dark:text-purple-300 font-bold px-1.5 py-0.2 rounded shrink-0">
                               تنوع
                             </span>
                           )}
                         </div>
-                        <span className="text-[11px] text-slate-500 shrink-0">کد: {toPersianDigits(row.code)}</span>
+                        <span className="text-[11px] text-slate-500 dark:text-slate-400 shrink-0">کد: {toPersianDigits(row.code)}</span>
                       </div>
 
                       <div className="flex items-center justify-between gap-3 text-xs">
-                        <div className="text-slate-500">
-                          موجودی سیستمی: <strong className="text-slate-800">{formatNumber(row.systemStock)} {row.unit}</strong>
+                        <div className="text-slate-500 dark:text-slate-400">
+                          موجودی سیستمی: <strong className="text-slate-800 dark:text-slate-100">{formatNumber(row.systemStock)} {row.unit}</strong>
                         </div>
 
                         <div className="flex items-center gap-2">
-                          <label className="text-slate-600 font-bold text-[11px]">شمارش جدید:</label>
+                          <label className="text-slate-600 dark:text-slate-300 font-bold text-[11px]">شمارش جدید:</label>
                           <div className="w-20">
                             <NumericInput
                               min={0}
@@ -2039,7 +2039,7 @@ export const QuickDashboard: React.FC<QuickDashboardProps> = ({
                                 }));
                               }}
                               textAlign="center"
-                              className="w-full bg-white border border-slate-300 rounded-lg px-2 py-1 text-center font-bold text-xs focus:ring-1 focus:ring-emerald-500"
+                              className="w-full bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-600 rounded-lg px-2 py-1 text-center font-bold text-xs focus:ring-1 focus:ring-emerald-500"
                             />
                           </div>
                           {diff !== 0 && (
@@ -2056,7 +2056,7 @@ export const QuickDashboard: React.FC<QuickDashboardProps> = ({
 
                       {diff !== 0 && (
                         <div className="text-[11px] flex items-center gap-1 font-bold">
-                          <span className={diff > 0 ? 'text-teal-600' : 'text-rose-600'}>
+                          <span className={diff > 0 ? 'text-teal-600 dark:text-teal-400' : 'text-rose-600 dark:text-rose-400'}>
                             اختلاف: {diff > 0 ? `+${formatNumber(diff)}` : formatNumber(diff)} {row.unit} ({diff > 0 ? 'مازاد' : 'کسری'})
                           </span>
                         </div>
@@ -2072,15 +2072,15 @@ export const QuickDashboard: React.FC<QuickDashboardProps> = ({
       {/* 5. STATUS FILTER VIEW MODAL (پیش نویس / تایید شده / لغو شده) */}
       {activeStatusFilter && (
         <div className="fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-3">
-          <div className="bg-white rounded-3xl w-full max-w-md p-5 shadow-2xl space-y-4 max-h-[85vh] overflow-y-auto animate-in zoom-in-95">
-            <div className="flex items-center justify-between pb-3 border-b border-slate-100">
-              <span className="font-extrabold text-slate-900 text-base">
+          <div className="bg-white dark:bg-slate-900 rounded-3xl w-full max-w-md p-5 shadow-2xl space-y-4 max-h-[85vh] overflow-y-auto animate-in zoom-in-95">
+            <div className="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-slate-800">
+              <span className="font-extrabold text-slate-900 dark:text-slate-100 text-base">
                 فاکتورهای {activeStatusFilter === 'draft' ? 'پیش نویس' : activeStatusFilter === 'confirmed' ? 'تایید شده' : 'لغو شده'}
               </span>
               <button
                 type="button"
                 onClick={() => setActiveStatusFilter(null)}
-                className="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-500 flex items-center justify-center"
+                className="w-8 h-8 rounded-full bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-500 dark:text-slate-400 flex items-center justify-center"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -2099,16 +2099,16 @@ export const QuickDashboard: React.FC<QuickDashboardProps> = ({
                     setActiveStatusFilter(null);
                     onViewInvoice(inv);
                   }}
-                  className={`p-3 rounded-2xl border border-slate-200 cursor-pointer transition-colors flex items-center justify-between text-xs ${
-                    idx % 2 === 1 ? 'bg-slate-100/80' : 'bg-white'
-                  } hover:bg-slate-100`}
+                  className={`p-3 rounded-2xl border border-slate-200 dark:border-slate-700/80 cursor-pointer transition-colors flex items-center justify-between text-xs ${
+                    idx % 2 === 1 ? 'bg-slate-100/80 dark:bg-slate-800/80' : 'bg-white dark:bg-slate-900'
+                  } hover:bg-slate-100 dark:hover:bg-slate-800`}
                 >
                   <div>
-                    <span className="font-bold text-slate-800 block">فاکتور شماره {toPersianDigits(inv.invoiceNumber)}</span>
-                    <span className="text-[11px] text-slate-500 mt-0.5 block">{inv.customerName} • {toPersianDigits(inv.date)}</span>
+                    <span className="font-bold text-slate-800 dark:text-slate-100 block">فاکتور شماره {toPersianDigits(inv.invoiceNumber)}</span>
+                    <span className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5 block">{inv.customerName} • {toPersianDigits(inv.date)}</span>
                   </div>
                   <div className="text-left">
-                    <span className="font-extrabold text-emerald-700 block">{formatPrice(inv.finalTotal)}</span>
+                    <span className="font-extrabold text-emerald-700 dark:text-emerald-300 block">{formatPrice(inv.finalTotal)}</span>
                     <span className="text-[10px] text-slate-400 font-bold block">مشاهده فاکتور</span>
                   </div>
                 </div>
@@ -2125,21 +2125,21 @@ export const QuickDashboard: React.FC<QuickDashboardProps> = ({
       {/* ROLE-BASED "بیشتر امکانات" MODAL */}
       {isMoreFeaturesModalOpen && (
         <div className="fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-3 animate-in fade-in duration-200">
-          <div className="bg-white rounded-3xl w-full max-w-2xl p-5 sm:p-6 shadow-2xl space-y-4 max-h-[88vh] overflow-y-auto border border-slate-200 animate-in zoom-in-95">
+          <div className="bg-white dark:bg-slate-900 rounded-3xl w-full max-w-2xl p-5 sm:p-6 shadow-2xl space-y-4 max-h-[88vh] overflow-y-auto border border-slate-200 dark:border-slate-700/80 animate-in zoom-in-95">
             {/* Modal Header */}
-            <div className="flex items-center justify-between pb-3.5 border-b border-slate-100">
+            <div className="flex items-center justify-between pb-3.5 border-b border-slate-100 dark:border-slate-800">
               <div className="flex items-center gap-2.5">
-                <div className="w-10 h-10 rounded-2xl bg-purple-100 text-purple-700 flex items-center justify-center font-bold shadow-xs">
+                <div className="w-10 h-10 rounded-2xl bg-purple-100 dark:bg-purple-950/70 text-purple-700 dark:text-purple-300 flex items-center justify-center font-bold shadow-xs">
                   <MoreHorizontal className="w-5 h-5 stroke-[2.5]" />
                 </div>
                 <div>
                   <div className="flex items-center gap-2">
-                    <h3 className="font-extrabold text-slate-900 text-base sm:text-lg">امکانات و بخش‌های سامانه</h3>
-                    <span className="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-purple-100 text-purple-700 border border-purple-200">
+                    <h3 className="font-extrabold text-slate-900 dark:text-slate-100 text-base sm:text-lg">امکانات و بخش‌های سامانه</h3>
+                    <span className="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-purple-100 dark:bg-purple-950/70 text-purple-700 dark:text-purple-300 border border-purple-200 dark:border-purple-800/70">
                       {currentUser?.roleTitle || roleConfig?.label || 'دسترسی مجاز'}
                     </span>
                   </div>
-                  <p className="text-xs text-slate-500 mt-0.5">
+                  <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
                     فهرست ابزارها بر اساس سطح دسترسی و نقش شما فیلتر شده است
                   </p>
                 </div>
@@ -2148,7 +2148,7 @@ export const QuickDashboard: React.FC<QuickDashboardProps> = ({
                 type="button"
                 id="btn-close-more-features-modal"
                 onClick={() => setIsMoreFeaturesModalOpen(false)}
-                className="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-500 flex items-center justify-center transition-colors cursor-pointer"
+                className="w-8 h-8 rounded-full bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-500 dark:text-slate-400 flex items-center justify-center transition-colors cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -2167,14 +2167,14 @@ export const QuickDashboard: React.FC<QuickDashboardProps> = ({
                   >
                     <div className="flex items-start justify-between gap-2">
                       <div className="flex items-center gap-3">
-                        <div className={`w-10 h-10 rounded-xl bg-white flex items-center justify-center shadow-xs border border-slate-100 shrink-0 group-hover:scale-105 transition-transform ${feat.colorClass}`}>
+                        <div className={`w-10 h-10 rounded-xl bg-white dark:bg-slate-900 flex items-center justify-center shadow-xs border border-slate-100 dark:border-slate-800 shrink-0 group-hover:scale-105 transition-transform ${feat.colorClass}`}>
                           <Icon className="w-5 h-5 stroke-[2.2]" />
                         </div>
                         <div>
-                          <span className="font-extrabold text-slate-900 text-sm block">
+                          <span className="font-extrabold text-slate-900 dark:text-slate-100 text-sm block">
                             {feat.title}
                           </span>
-                          <span className="text-[11px] text-slate-600 font-medium block mt-0.5 line-clamp-2">
+                          <span className="text-[11px] text-slate-600 dark:text-slate-300 font-medium block mt-0.5 line-clamp-2">
                             {feat.subtitle}
                           </span>
                         </div>
@@ -2182,9 +2182,9 @@ export const QuickDashboard: React.FC<QuickDashboardProps> = ({
                     </div>
 
                     {feat.badgeText && (
-                      <div className="mt-3 pt-2 border-t border-slate-200/60 flex items-center justify-between text-[11px]">
-                        <span className="font-bold text-slate-500">{feat.badgeText}</span>
-                        <span className="font-extrabold text-slate-700 flex items-center gap-1 group-hover:translate-x-[-2px] transition-transform">
+                      <div className="mt-3 pt-2 border-t border-slate-200/60 dark:border-slate-700/60 flex items-center justify-between text-[11px]">
+                        <span className="font-bold text-slate-500 dark:text-slate-400">{feat.badgeText}</span>
+                        <span className="font-extrabold text-slate-700 dark:text-slate-200 flex items-center gap-1 group-hover:translate-x-[-2px] transition-transform">
                           <span>ورود به بخش</span>
                           <ChevronLeft className="w-3.5 h-3.5" />
                         </span>
@@ -2196,12 +2196,12 @@ export const QuickDashboard: React.FC<QuickDashboardProps> = ({
             </div>
 
             {/* Modal Footer Note */}
-            <div className="pt-3 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-400">
+            <div className="pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-[11px] text-slate-400">
               <span>تعداد امکانات مجاز برای شما: {toPersianDigits(allPermittedFeatures.length)} مورد</span>
               <button
                 type="button"
                 onClick={() => setIsMoreFeaturesModalOpen(false)}
-                className="text-slate-600 hover:text-slate-900 font-bold cursor-pointer"
+                className="text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white font-bold cursor-pointer"
               >
                 بستن پنجره
               </button>
@@ -2213,15 +2213,15 @@ export const QuickDashboard: React.FC<QuickDashboardProps> = ({
       {/* APP UPDATE & CLEAR BROWSER CACHE MODAL */}
       {isUpdateModalOpen && (
         <div className="fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-3 animate-in fade-in duration-200">
-          <div className="bg-white rounded-3xl w-full max-w-md p-5 sm:p-6 shadow-2xl space-y-4 border border-slate-200 animate-in zoom-in-95">
+          <div className="bg-white dark:bg-slate-900 rounded-3xl w-full max-w-md p-5 sm:p-6 shadow-2xl space-y-4 border border-slate-200 dark:border-slate-700/80 animate-in zoom-in-95">
             {/* Header */}
-            <div className="flex items-center justify-between pb-3 border-b border-slate-100">
+            <div className="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-slate-800">
               <div className="flex items-center gap-2.5">
-                <div className="w-10 h-10 rounded-2xl bg-sky-100 text-sky-700 flex items-center justify-center font-bold shadow-xs">
+                <div className="w-10 h-10 rounded-2xl bg-sky-100 dark:bg-sky-950/70 text-sky-700 dark:text-sky-300 flex items-center justify-center font-bold shadow-xs">
                   <RefreshCw className={`w-5 h-5 ${isUpdatingApp ? 'animate-spin' : ''}`} />
                 </div>
                 <div>
-                  <h3 className="font-extrabold text-slate-900 text-base">بروزرسانی برنامه و پاکسازی کش</h3>
+                  <h3 className="font-extrabold text-slate-900 dark:text-slate-100 text-base">بروزرسانی برنامه و پاکسازی کش</h3>
                   <span className="text-[11px] text-slate-400 font-medium block">بارگذاری سریع آخرین فایل‌ها و امکانات</span>
                 </div>
               </div>
@@ -2229,29 +2229,29 @@ export const QuickDashboard: React.FC<QuickDashboardProps> = ({
                 type="button"
                 disabled={isUpdatingApp}
                 onClick={() => setIsUpdateModalOpen(false)}
-                className="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-500 flex items-center justify-center transition-colors cursor-pointer"
+                className="w-8 h-8 rounded-full bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-500 dark:text-slate-400 flex items-center justify-center transition-colors cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
 
             {/* Explanation card */}
-            <div className="p-3.5 rounded-2xl bg-sky-50/70 border border-sky-200/80 text-xs text-sky-950 space-y-2">
-              <div className="flex items-center gap-1.5 font-bold text-sky-900">
-                <Sparkles className="w-4 h-4 text-sky-600 shrink-0" />
+            <div className="p-3.5 rounded-2xl bg-sky-50/70 dark:bg-sky-950/45 border border-sky-200/80 dark:border-sky-800/70 text-xs text-sky-950 dark:text-sky-200 space-y-2">
+              <div className="flex items-center gap-1.5 font-bold text-sky-900 dark:text-sky-200">
+                <Sparkles className="w-4 h-4 text-sky-600 dark:text-sky-400 shrink-0" />
                 <span>چرا کش مرورگر باید پاکسازی شود؟</span>
               </div>
-              <p className="text-[12px] leading-relaxed text-slate-600">
+              <p className="text-[12px] leading-relaxed text-slate-600 dark:text-slate-300">
                 مرورگر برای افزایش سرعت، کدهای سامانه را ذخیره (کش) می‌کند. زمانی که برنامه به روز می‌شود، ممکن است فایل‌های قدیمی همچنان از حافظه موقت خوانده شوند. با زدن دکمه زیر، فایل‌های قدیمی پاکسازی شده و آخرین نسخه برنامه بارگذاری می‌شود.
               </p>
             </div>
 
             {/* Safety badge */}
-            <div className="p-3 rounded-2xl bg-emerald-50 border border-emerald-200 flex items-start gap-2.5 text-xs text-emerald-900">
-              <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
+            <div className="p-3 rounded-2xl bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200 dark:border-emerald-800/70 flex items-start gap-2.5 text-xs text-emerald-900 dark:text-emerald-200">
+              <CheckCircle2 className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0 mt-0.5" />
               <div className="space-y-0.5">
                 <span className="font-bold block">اطلاعات شما کاملاً امن است</span>
-                <span className="text-[11px] text-emerald-700 block">
+                <span className="text-[11px] text-emerald-700 dark:text-emerald-300 block">
                   این عملیات فقط کدهای رابط کاربری را نوسازی می‌کند و هیچ‌یک از فاکتورها، اقلام انبار یا مشتریان شما حذف نخواهند شد.
                 </span>
               </div>
@@ -2264,7 +2264,7 @@ export const QuickDashboard: React.FC<QuickDashboardProps> = ({
             )}
 
             {updateProgressMsg && (
-              <div className="p-2.5 rounded-xl bg-slate-100 text-center text-xs font-bold text-slate-700 animate-pulse">
+              <div className="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-center text-xs font-bold text-slate-700 dark:text-slate-200 animate-pulse">
                 {updateProgressMsg}
               </div>
             )}
@@ -2286,7 +2286,7 @@ export const QuickDashboard: React.FC<QuickDashboardProps> = ({
                 type="button"
                 disabled={isUpdatingApp}
                 onClick={() => setIsUpdateModalOpen(false)}
-                className="py-3 px-4 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs transition-colors cursor-pointer"
+                className="py-3 px-4 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 font-bold text-xs transition-colors cursor-pointer"
               >
                 انصراف
               </button>
@@ -2298,18 +2298,18 @@ export const QuickDashboard: React.FC<QuickDashboardProps> = ({
       {/* 6. CUSTOMER DEPOSIT PICKER MODAL (ثبت واریزی از مشتری) */}
       {isDepositPickerOpen && (
         <div className="fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-3 animate-in fade-in duration-200">
-          <div className="bg-white rounded-3xl w-full max-w-lg p-5 sm:p-6 shadow-2xl space-y-4 max-h-[88vh] flex flex-col border border-slate-200 animate-in zoom-in-95">
+          <div className="bg-white dark:bg-slate-900 rounded-3xl w-full max-w-lg p-5 sm:p-6 shadow-2xl space-y-4 max-h-[88vh] flex flex-col border border-slate-200 dark:border-slate-700/80 animate-in zoom-in-95">
             {/* Header */}
-            <div className="flex items-center justify-between pb-3.5 border-b border-slate-100 shrink-0">
+            <div className="flex items-center justify-between pb-3.5 border-b border-slate-100 dark:border-slate-800 shrink-0">
               <div className="flex items-center gap-2.5">
-                <div className="w-10 h-10 rounded-2xl bg-emerald-100 text-emerald-700 flex items-center justify-center font-bold shadow-xs">
+                <div className="w-10 h-10 rounded-2xl bg-emerald-100 dark:bg-emerald-950/70 text-emerald-700 dark:text-emerald-300 flex items-center justify-center font-bold shadow-xs">
                   <Coins className="w-5 h-5 stroke-[2.4]" />
                 </div>
                 <div>
-                  <h3 className="font-extrabold text-slate-900 text-base sm:text-lg">
+                  <h3 className="font-extrabold text-slate-900 dark:text-slate-100 text-base sm:text-lg">
                     ثبت واریزی و دریافت وجه از مشتری
                   </h3>
-                  <p className="text-xs text-slate-500 mt-0.5">
+                  <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
                     طرف‌حساب مورد نظر را جهت ثبت پرداخت نقد، پوز یا چک انتخاب کنید
                   </p>
                 </div>
@@ -2321,7 +2321,7 @@ export const QuickDashboard: React.FC<QuickDashboardProps> = ({
                   setDepositSearchQuery('');
                   setDepositFilterOnlyDebtors(false);
                 }}
-                className="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-500 flex items-center justify-center transition-colors cursor-pointer"
+                className="w-8 h-8 rounded-full bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-500 dark:text-slate-400 flex items-center justify-center transition-colors cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -2336,7 +2336,7 @@ export const QuickDashboard: React.FC<QuickDashboardProps> = ({
                   value={depositSearchQuery}
                   onChange={(e) => setDepositSearchQuery(e.target.value)}
                   placeholder="جستجوی مشتری (نام، شماره تماس یا کد ملی)..."
-                  className="w-full bg-slate-50 border border-slate-200 rounded-xl pr-10 pl-3 py-2.5 text-xs font-medium text-slate-800 placeholder:text-slate-400 focus:bg-white focus:ring-2 focus:ring-emerald-500 focus:outline-hidden transition-all"
+                  className="w-full bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700/80 rounded-xl pr-10 pl-3 py-2.5 text-xs font-medium text-slate-800 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:bg-white dark:focus:bg-slate-900 focus:ring-2 focus:ring-emerald-500 focus:outline-hidden transition-all"
                   autoFocus
                 />
               </div>
@@ -2347,9 +2347,9 @@ export const QuickDashboard: React.FC<QuickDashboardProps> = ({
                     type="checkbox"
                     checked={depositFilterOnlyDebtors}
                     onChange={(e) => setDepositFilterOnlyDebtors(e.target.checked)}
-                    className="w-4 h-4 rounded text-emerald-600 focus:ring-emerald-500 border-slate-300"
+                    className="w-4 h-4 rounded text-emerald-600 dark:text-emerald-400 focus:ring-emerald-500 border-slate-300 dark:border-slate-600"
                   />
-                  <span className="font-bold text-slate-700 text-xs">
+                  <span className="font-bold text-slate-700 dark:text-slate-200 text-xs">
                     فقط مشتریان دارای بدهی
                   </span>
                 </label>
@@ -2370,7 +2370,7 @@ export const QuickDashboard: React.FC<QuickDashboardProps> = ({
                       setIsDepositPickerOpen(false);
                       onNavigate('customers');
                     }}
-                    className="text-emerald-700 font-bold hover:underline cursor-pointer"
+                    className="text-emerald-700 dark:text-emerald-300 font-bold hover:underline cursor-pointer"
                   >
                     رفتن به مدیریت مشتریان
                   </button>
@@ -2389,14 +2389,14 @@ export const QuickDashboard: React.FC<QuickDashboardProps> = ({
                         setDepositSelectedCustomer(cust);
                         setIsDepositPickerOpen(false);
                       }}
-                      className="p-3 rounded-2xl border border-slate-200/80 hover:border-emerald-300 hover:bg-emerald-50/40 transition-all cursor-pointer flex items-center justify-between group active:scale-99"
+                      className="p-3 rounded-2xl border border-slate-200/80 dark:border-slate-700/80 hover:border-emerald-300 dark:hover:border-emerald-700 hover:bg-emerald-50/40 transition-all cursor-pointer flex items-center justify-between group active:scale-99"
                     >
                       <div className="flex items-center gap-3 min-w-0">
-                        <div className="w-10 h-10 rounded-xl bg-slate-100 group-hover:bg-emerald-100 group-hover:text-emerald-700 text-slate-600 flex items-center justify-center font-bold text-xs shrink-0 transition-colors">
+                        <div className="w-10 h-10 rounded-xl bg-slate-100 dark:bg-slate-800 group-hover:bg-emerald-100 group-hover:text-emerald-700 dark:group-hover:text-emerald-300 text-slate-600 dark:text-slate-300 flex items-center justify-center font-bold text-xs shrink-0 transition-colors">
                           <Users className="w-4 h-4" />
                         </div>
                         <div className="min-w-0">
-                          <span className="font-extrabold text-slate-900 text-xs sm:text-sm block truncate group-hover:text-emerald-800 transition-colors">
+                          <span className="font-extrabold text-slate-900 dark:text-slate-100 text-xs sm:text-sm block truncate group-hover:text-emerald-800 transition-colors">
                             {cust.name}
                           </span>
                           <span className="text-[11px] text-slate-400 font-mono block mt-0.5">
@@ -2408,17 +2408,17 @@ export const QuickDashboard: React.FC<QuickDashboardProps> = ({
                       <div className="text-left shrink-0 space-y-1">
                         <div className="flex items-center justify-end gap-1.5">
                           <span className={`text-xs sm:text-sm font-black font-mono ${
-                            isDebtor ? 'text-rose-700' : isCreditor ? 'text-blue-700' : 'text-slate-500'
+                            isDebtor ? 'text-rose-700 dark:text-rose-300' : isCreditor ? 'text-blue-700 dark:text-blue-300' : 'text-slate-500 dark:text-slate-400'
                           }`}>
                             {toPersianDigits(Math.abs(ledger.netBalance).toLocaleString('en-US'))} {settings.currency}
                           </span>
                           <span className={`text-[9px] font-bold px-1.5 py-0.5 rounded ${
-                            isDebtor ? 'bg-rose-100 text-rose-700' : isCreditor ? 'bg-blue-100 text-blue-700' : 'bg-slate-100 text-slate-600'
+                            isDebtor ? 'bg-rose-100 dark:bg-rose-950/70 text-rose-700 dark:text-rose-300' : isCreditor ? 'bg-blue-100 dark:bg-blue-950/70 text-blue-700 dark:text-blue-300' : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300'
                           }`}>
                             {isDebtor ? 'بدهکار' : isCreditor ? 'طلبکار' : 'بی‌حساب'}
                           </span>
                         </div>
-                        <span className="text-[10px] text-emerald-600 font-bold block group-hover:underline">
+                        <span className="text-[10px] text-emerald-600 dark:text-emerald-400 font-bold block group-hover:underline">
                           ثبت واریزی ←
                         </span>
                       </div>

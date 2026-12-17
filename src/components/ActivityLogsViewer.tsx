@@ -62,49 +62,49 @@ const CATEGORY_CONFIG: Record<
 > = {
   auth: {
     label: 'ورود و امنیت',
-    colorClass: 'bg-indigo-50 text-indigo-800 border-indigo-200',
+    colorClass: 'bg-indigo-50 dark:bg-indigo-950/50 text-indigo-800 dark:text-indigo-300 border-indigo-200 dark:border-indigo-800/70',
     barClass: 'bg-indigo-600',
     icon: <ShieldCheck className="w-3.5 h-3.5" />,
   },
   sales: {
     label: 'فروش و فاکتور',
-    colorClass: 'bg-emerald-50 text-emerald-800 border-emerald-200',
+    colorClass: 'bg-emerald-50 dark:bg-emerald-950/50 text-emerald-800 dark:text-emerald-300 border-emerald-200 dark:border-emerald-800/70',
     barClass: 'bg-emerald-600',
     icon: <ShoppingBag className="w-3.5 h-3.5" />,
   },
   purchase: {
     label: 'خرید و تامین',
-    colorClass: 'bg-amber-50 text-amber-800 border-amber-200',
+    colorClass: 'bg-amber-50 dark:bg-amber-950/50 text-amber-800 dark:text-amber-300 border-amber-200 dark:border-amber-800/70',
     barClass: 'bg-amber-500',
     icon: <FileText className="w-3.5 h-3.5" />,
   },
   warehouse: {
     label: 'انبار و موجودی',
-    colorClass: 'bg-sky-50 text-sky-800 border-sky-200',
+    colorClass: 'bg-sky-50 dark:bg-sky-950/50 text-sky-800 dark:text-sky-300 border-sky-200 dark:border-sky-800/70',
     barClass: 'bg-sky-600',
     icon: <PackageCheck className="w-3.5 h-3.5" />,
   },
   customer: {
     label: 'مشتریان و مالی',
-    colorClass: 'bg-purple-50 text-purple-800 border-purple-200',
+    colorClass: 'bg-purple-50 dark:bg-purple-950/50 text-purple-800 dark:text-purple-300 border-purple-200 dark:border-purple-800/70',
     barClass: 'bg-purple-600',
     icon: <Users className="w-3.5 h-3.5" />,
   },
   users: {
     label: 'کاربران و دسترسی',
-    colorClass: 'bg-rose-50 text-rose-800 border-rose-200',
+    colorClass: 'bg-rose-50 dark:bg-rose-950/50 text-rose-800 dark:text-rose-300 border-rose-200 dark:border-rose-800/70',
     barClass: 'bg-rose-600',
     icon: <UserIcon className="w-3.5 h-3.5" />,
   },
   settings: {
     label: 'تنظیمات سیستم',
-    colorClass: 'bg-slate-100 text-slate-700 border-slate-300',
+    colorClass: 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 border-slate-300 dark:border-slate-600',
     barClass: 'bg-slate-600',
     icon: <Settings className="w-3.5 h-3.5" />,
   },
   system: {
     label: 'سیستم و پشتیبان',
-    colorClass: 'bg-teal-50 text-teal-800 border-teal-200',
+    colorClass: 'bg-teal-50 dark:bg-teal-950/50 text-teal-800 dark:text-teal-300 border-teal-200 dark:border-teal-800/70',
     barClass: 'bg-teal-600',
     icon: <Cpu className="w-3.5 h-3.5" />,
   },
@@ -116,21 +116,21 @@ const SEVERITY_CONFIG: Record<
 > = {
   info: {
     label: 'عادی',
-    textClass: 'text-slate-600',
-    badgeClass: 'bg-slate-100 text-slate-700 border-slate-200',
-    rowAccent: 'hover:bg-slate-50/90',
+    textClass: 'text-slate-600 dark:text-slate-300',
+    badgeClass: 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 border-slate-200 dark:border-slate-700/80',
+    rowAccent: 'hover:bg-slate-50/90 dark:hover:bg-slate-800/70',
   },
   warning: {
     label: 'هشدار / تغییر',
-    textClass: 'text-amber-800',
-    badgeClass: 'bg-amber-50 text-amber-800 border-amber-200',
+    textClass: 'text-amber-800 dark:text-amber-300',
+    badgeClass: 'bg-amber-50 dark:bg-amber-950/50 text-amber-800 dark:text-amber-300 border-amber-200 dark:border-amber-800/70',
     rowAccent: 'border-r-2 border-r-amber-400 hover:bg-amber-50/40',
   },
   critical: {
     label: 'بحرانی',
-    textClass: 'text-rose-700',
-    badgeClass: 'bg-rose-50 text-rose-700 border-rose-200',
-    rowAccent: 'border-r-2 border-r-rose-500 bg-rose-50/25 hover:bg-rose-50/55',
+    textClass: 'text-rose-700 dark:text-rose-300',
+    badgeClass: 'bg-rose-50 dark:bg-rose-950/50 text-rose-700 dark:text-rose-300 border-rose-200 dark:border-rose-800/70',
+    rowAccent: 'border-r-2 border-r-rose-500 bg-rose-50/25 dark:bg-rose-950/25 hover:bg-rose-50/55',
   },
 };
 
@@ -812,7 +812,7 @@ export const ActivityLogsViewer: React.FC<ActivityLogsViewerProps> = ({ currentU
   return (
     <div className="space-y-4 animate-fade-in">
       {/* Header Toolbar */}
-      <div className="bg-slate-900 rounded-2xl p-5 text-white border border-slate-800 shadow-xs">
+      <div className="bg-slate-900 dark:bg-slate-800 rounded-2xl p-5 text-white border border-slate-800 shadow-xs">
         <div className="flex flex-col gap-4">
           <div className="flex items-start gap-3.5">
             <div className="p-2.5 bg-indigo-500/20 border border-indigo-400/30 rounded-xl shrink-0">
@@ -896,10 +896,10 @@ export const ActivityLogsViewer: React.FC<ActivityLogsViewerProps> = ({ currentU
           role="status"
           className={`flex items-center justify-between gap-3 px-4 py-3 rounded-xl border text-xs font-bold animate-fade-in ${
             banner.type === 'success'
-              ? 'bg-emerald-50 text-emerald-800 border-emerald-200'
+              ? 'bg-emerald-50 dark:bg-emerald-950/50 text-emerald-800 dark:text-emerald-300 border-emerald-200 dark:border-emerald-800/70'
               : banner.type === 'error'
-              ? 'bg-rose-50 text-rose-800 border-rose-200'
-              : 'bg-sky-50 text-sky-800 border-sky-200'
+              ? 'bg-rose-50 dark:bg-rose-950/50 text-rose-800 dark:text-rose-300 border-rose-200 dark:border-rose-800/70'
+              : 'bg-sky-50 dark:bg-sky-950/50 text-sky-800 dark:text-sky-300 border-sky-200 dark:border-sky-800/70'
           }`}
         >
           <div className="flex items-center gap-2">
@@ -927,18 +927,18 @@ export const ActivityLogsViewer: React.FC<ActivityLogsViewerProps> = ({ currentU
         <button
           type="button"
           onClick={resetFilters}
-          className={`text-right bg-white p-4 rounded-xl border flex items-center gap-3.5 transition-colors cursor-pointer hover:border-indigo-300 ${
-            !hasActiveFilters ? 'border-indigo-400 bg-indigo-50/20' : 'border-slate-200'
+          className={`text-right bg-white dark:bg-slate-900 p-4 rounded-xl border flex items-center gap-3.5 transition-colors cursor-pointer hover:border-indigo-300 dark:hover:border-indigo-700 ${
+            !hasActiveFilters ? 'border-indigo-400 bg-indigo-50/20 dark:bg-indigo-950/20' : 'border-slate-200 dark:border-slate-700/80'
           }`}
         >
-          <div className="p-2.5 bg-indigo-50 text-indigo-600 rounded-xl shrink-0">
+          <div className="p-2.5 bg-indigo-50 dark:bg-indigo-950/50 text-indigo-600 dark:text-indigo-400 rounded-xl shrink-0">
             <History className="w-5 h-5" />
           </div>
           <div className="min-w-0">
-            <div className="text-[11px] font-semibold text-slate-500">کل رویدادهای ثبت‌شده</div>
-            <div className="text-xl font-black text-slate-900 mt-0.5 tabular-nums">
+            <div className="text-[11px] font-semibold text-slate-500 dark:text-slate-400">کل رویدادهای ثبت‌شده</div>
+            <div className="text-xl font-black text-slate-900 dark:text-slate-100 mt-0.5 tabular-nums">
               {toPersianDigits(stats.total)}{' '}
-              <span className="text-xs font-medium text-slate-500">رکورد</span>
+              <span className="text-xs font-medium text-slate-500 dark:text-slate-400">رکورد</span>
             </div>
           </div>
         </button>
@@ -949,16 +949,16 @@ export const ActivityLogsViewer: React.FC<ActivityLogsViewerProps> = ({ currentU
             setSelectedDateRange((prev) => (prev === 'today' ? 'all' : 'today'));
             setCurrentPage(1);
           }}
-          className={`text-right bg-white p-4 rounded-xl border flex items-center gap-3.5 transition-colors cursor-pointer hover:border-emerald-300 ${
-            selectedDateRange === 'today' ? 'border-emerald-500 bg-emerald-50/25' : 'border-slate-200'
+          className={`text-right bg-white dark:bg-slate-900 p-4 rounded-xl border flex items-center gap-3.5 transition-colors cursor-pointer hover:border-emerald-300 dark:hover:border-emerald-700 ${
+            selectedDateRange === 'today' ? 'border-emerald-500 bg-emerald-50/25 dark:bg-emerald-950/25' : 'border-slate-200 dark:border-slate-700/80'
           }`}
         >
-          <div className="p-2.5 bg-emerald-50 text-emerald-600 rounded-xl shrink-0">
+          <div className="p-2.5 bg-emerald-50 dark:bg-emerald-950/50 text-emerald-600 dark:text-emerald-400 rounded-xl shrink-0">
             <Calendar className="w-5 h-5" />
           </div>
           <div className="min-w-0">
-            <div className="text-[11px] font-semibold text-slate-500">فعالیت‌های امروز</div>
-            <div className="text-xl font-black text-emerald-700 mt-0.5 tabular-nums">
+            <div className="text-[11px] font-semibold text-slate-500 dark:text-slate-400">فعالیت‌های امروز</div>
+            <div className="text-xl font-black text-emerald-700 dark:text-emerald-300 mt-0.5 tabular-nums">
               {toPersianDigits(stats.todayCount)}{' '}
               <span className="text-xs font-medium text-emerald-700/75">رویداد</span>
             </div>
@@ -974,21 +974,21 @@ export const ActivityLogsViewer: React.FC<ActivityLogsViewerProps> = ({ currentU
             );
             setCurrentPage(1);
           }}
-          className={`text-right bg-white p-4 rounded-xl border flex items-center gap-3.5 transition-colors cursor-pointer hover:border-amber-300 ${
+          className={`text-right bg-white dark:bg-slate-900 p-4 rounded-xl border flex items-center gap-3.5 transition-colors cursor-pointer hover:border-amber-300 dark:hover:border-amber-700 ${
             stats.mostActiveUser.id && selectedUser === stats.mostActiveUser.id
-              ? 'border-amber-500 bg-amber-50/25'
-              : 'border-slate-200'
+              ? 'border-amber-500 bg-amber-50/25 dark:bg-amber-950/25'
+              : 'border-slate-200 dark:border-slate-700/80'
           }`}
         >
-          <div className="p-2.5 bg-amber-50 text-amber-600 rounded-xl shrink-0">
+          <div className="p-2.5 bg-amber-50 dark:bg-amber-950/50 text-amber-600 dark:text-amber-400 rounded-xl shrink-0">
             <UserIcon className="w-5 h-5" />
           </div>
           <div className="min-w-0">
-            <div className="text-[11px] font-semibold text-slate-500">فعال‌ترین کاربر</div>
-            <div className="text-sm font-black text-slate-900 mt-0.5 truncate">
+            <div className="text-[11px] font-semibold text-slate-500 dark:text-slate-400">فعال‌ترین کاربر</div>
+            <div className="text-sm font-black text-slate-900 dark:text-slate-100 mt-0.5 truncate">
               {stats.mostActiveUser.name}
             </div>
-            <div className="text-[11px] text-amber-700 font-bold tabular-nums">
+            <div className="text-[11px] text-amber-700 dark:text-amber-300 font-bold tabular-nums">
               {toPersianDigits(stats.mostActiveUser.count)} عملیات
             </div>
           </div>
@@ -1000,18 +1000,18 @@ export const ActivityLogsViewer: React.FC<ActivityLogsViewerProps> = ({ currentU
             setSelectedSeverity((prev) => (prev === 'sensitive' ? 'all' : 'sensitive'));
             setCurrentPage(1);
           }}
-          className={`text-right bg-white p-4 rounded-xl border flex items-center gap-3.5 transition-colors cursor-pointer hover:border-rose-300 ${
+          className={`text-right bg-white dark:bg-slate-900 p-4 rounded-xl border flex items-center gap-3.5 transition-colors cursor-pointer hover:border-rose-300 dark:hover:border-rose-700 ${
             selectedSeverity === 'sensitive' || selectedSeverity === 'critical'
-              ? 'border-rose-500 bg-rose-50/25'
-              : 'border-slate-200'
+              ? 'border-rose-500 bg-rose-50/25 dark:bg-rose-950/25'
+              : 'border-slate-200 dark:border-slate-700/80'
           }`}
         >
-          <div className="p-2.5 bg-rose-50 text-rose-600 rounded-xl shrink-0">
+          <div className="p-2.5 bg-rose-50 dark:bg-rose-950/50 text-rose-600 dark:text-rose-400 rounded-xl shrink-0">
             <ShieldAlert className="w-5 h-5" />
           </div>
           <div className="min-w-0">
-            <div className="text-[11px] font-semibold text-slate-500">رویدادهای حساس و هشدار</div>
-            <div className="text-xl font-black text-rose-700 mt-0.5 tabular-nums">
+            <div className="text-[11px] font-semibold text-slate-500 dark:text-slate-400">رویدادهای حساس و هشدار</div>
+            <div className="text-xl font-black text-rose-700 dark:text-rose-300 mt-0.5 tabular-nums">
               {toPersianDigits(stats.sensitiveCount)}{' '}
               <span className="text-xs font-medium text-rose-600/80">
                 ({toPersianDigits(stats.criticalCount)} بحرانی)
@@ -1028,18 +1028,18 @@ export const ActivityLogsViewer: React.FC<ActivityLogsViewerProps> = ({ currentU
           className="grid grid-cols-1 xl:grid-cols-12 gap-4 animate-fade-in"
         >
           {/* Chart 1: Daily Activity Timeline (Last 14 Active Days) */}
-          <div className="xl:col-span-5 bg-white rounded-2xl border border-slate-200 p-4 flex flex-col justify-between">
+          <div className="xl:col-span-5 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-700/80 p-4 flex flex-col justify-between">
             <div className="flex items-start justify-between gap-2 mb-3">
               <div>
-                <h3 className="text-xs sm:text-sm font-black text-slate-900 flex items-center gap-1.5">
-                  <BarChart3 className="w-4 h-4 text-indigo-600" />
+                <h3 className="text-xs sm:text-sm font-black text-slate-900 dark:text-slate-100 flex items-center gap-1.5">
+                  <BarChart3 className="w-4 h-4 text-indigo-600 dark:text-indigo-400" />
                   <span>روند فعالیت روزانه (۱۴ روز فعال اخیر)</span>
                 </h3>
-                <p className="text-[11px] text-slate-500 mt-0.5">
+                <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">
                   برای فیلتر جدول روی ستون هر روز کلیک کنید
                 </p>
               </div>
-              <div className="text-[11px] text-slate-500 flex items-center gap-2.5 shrink-0">
+              <div className="text-[11px] text-slate-500 dark:text-slate-400 flex items-center gap-2.5 shrink-0">
                 <span className="inline-flex items-center gap-1">
                   <span className="w-2 h-2 rounded-xs bg-indigo-600" />
                   <span>عادی</span>
@@ -1061,7 +1061,7 @@ export const ActivityLogsViewer: React.FC<ActivityLogsViewerProps> = ({ currentU
               </div>
             ) : (
               <>
-                <div className="h-44 flex items-end gap-1.5 pt-5 pb-1 px-1 border-b border-slate-200">
+                <div className="h-44 flex items-end gap-1.5 pt-5 pb-1 px-1 border-b border-slate-200 dark:border-slate-700/80">
                   {timelineChartData.days.map((day) => {
                     const isSelected = timelineChartData.activeSingleDate === day.dateKey;
                     const heightPct = Math.max(8, Math.round((day.total / timelineChartData.maxCount) * 100));
@@ -1078,13 +1078,13 @@ export const ActivityLogsViewer: React.FC<ActivityLogsViewerProps> = ({ currentU
                         onMouseLeave={() => setHoveredDayKey(null)}
                         onClick={() => handleToggleDayBar(day.dateKey)}
                         className={`flex-1 min-w-0 h-full flex flex-col items-center justify-end group cursor-pointer rounded-t-md transition-colors ${
-                          isSelected ? 'bg-indigo-50/80' : 'hover:bg-slate-50'
+                          isSelected ? 'bg-indigo-50/80 dark:bg-indigo-950/50' : 'hover:bg-slate-50 dark:hover:bg-slate-800/70'
                         }`}
                         title={`${toPersianDigits(day.dateKey)}: ${toPersianDigits(day.total)} رویداد`}
                       >
                         <span
                           className={`text-[10px] font-bold mb-1 tabular-nums ${
-                            isSelected ? 'text-indigo-700' : 'text-slate-500 group-hover:text-slate-800'
+                            isSelected ? 'text-indigo-700 dark:text-indigo-300' : 'text-slate-500 dark:text-slate-400 group-hover:text-slate-800'
                           }`}
                         >
                           {toPersianDigits(day.total)}
@@ -1107,7 +1107,7 @@ export const ActivityLogsViewer: React.FC<ActivityLogsViewerProps> = ({ currentU
                         </div>
                         <span
                           className={`text-[9px] mt-1.5 tabular-nums truncate w-full text-center ${
-                            isSelected ? 'text-indigo-700 font-black' : 'text-slate-500'
+                            isSelected ? 'text-indigo-700 dark:text-indigo-300 font-black' : 'text-slate-500 dark:text-slate-400'
                           }`}
                         >
                           {toPersianDigits(shortLabel)}
@@ -1117,10 +1117,10 @@ export const ActivityLogsViewer: React.FC<ActivityLogsViewerProps> = ({ currentU
                   })}
                 </div>
 
-                <div className="mt-2.5 min-h-[20px] flex items-center justify-between text-[11px] text-slate-600 tabular-nums">
+                <div className="mt-2.5 min-h-[20px] flex items-center justify-between text-[11px] text-slate-600 dark:text-slate-300 tabular-nums">
                   {hoveredDayInfo ? (
                     <>
-                      <span className="font-bold text-slate-800">
+                      <span className="font-bold text-slate-800 dark:text-slate-100">
                         تاریخ {toPersianDigits(hoveredDayInfo.dateKey)}
                       </span>
                       <span>
@@ -1132,7 +1132,7 @@ export const ActivityLogsViewer: React.FC<ActivityLogsViewerProps> = ({ currentU
                     </>
                   ) : timelineChartData.activeSingleDate ? (
                     <>
-                      <span className="font-bold text-indigo-700">
+                      <span className="font-bold text-indigo-700 dark:text-indigo-300">
                         فیلتر فعال روی تاریخ {toPersianDigits(timelineChartData.activeSingleDate)}
                       </span>
                       <button
@@ -1141,7 +1141,7 @@ export const ActivityLogsViewer: React.FC<ActivityLogsViewerProps> = ({ currentU
                           setSelectedDateRange('all');
                           setCurrentPage(1);
                         }}
-                        className="text-rose-600 hover:underline font-bold cursor-pointer"
+                        className="text-rose-600 dark:text-rose-400 hover:underline font-bold cursor-pointer"
                       >
                         لغو فیلتر تاریخ
                       </button>
@@ -1158,14 +1158,14 @@ export const ActivityLogsViewer: React.FC<ActivityLogsViewerProps> = ({ currentU
           </div>
 
           {/* Chart 2: Category Distribution */}
-          <div className="xl:col-span-3 bg-white rounded-2xl border border-slate-200 p-4 flex flex-col justify-between">
+          <div className="xl:col-span-3 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-700/80 p-4 flex flex-col justify-between">
             <div className="flex items-start justify-between gap-2 mb-3">
               <div>
-                <h3 className="text-xs sm:text-sm font-black text-slate-900 flex items-center gap-1.5">
-                  <Layers className="w-4 h-4 text-emerald-600" />
+                <h3 className="text-xs sm:text-sm font-black text-slate-900 dark:text-slate-100 flex items-center gap-1.5">
+                  <Layers className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
                   <span>توزیع بر اساس دسته‌بندی</span>
                 </h3>
-                <p className="text-[11px] text-slate-500 mt-0.5">کلیک برای فیلتر دسته‌بندی</p>
+                <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">کلیک برای فیلتر دسته‌بندی</p>
               </div>
               {selectedCategory !== 'all' && (
                 <button
@@ -1174,7 +1174,7 @@ export const ActivityLogsViewer: React.FC<ActivityLogsViewerProps> = ({ currentU
                     setSelectedCategory('all');
                     setCurrentPage(1);
                   }}
-                  className="text-[11px] text-indigo-600 hover:underline font-bold cursor-pointer"
+                  className="text-[11px] text-indigo-600 dark:text-indigo-400 hover:underline font-bold cursor-pointer"
                 >
                   همه
                 </button>
@@ -1199,20 +1199,20 @@ export const ActivityLogsViewer: React.FC<ActivityLogsViewerProps> = ({ currentU
                         setCurrentPage(1);
                       }}
                       className={`w-full text-right p-1.5 rounded-lg transition-colors cursor-pointer ${
-                        isActive ? 'bg-indigo-50 ring-1 ring-indigo-300' : 'hover:bg-slate-50'
+                        isActive ? 'bg-indigo-50 dark:bg-indigo-950/50 ring-1 ring-indigo-300' : 'hover:bg-slate-50 dark:hover:bg-slate-800/70'
                       }`}
                     >
                       <div className="flex items-center justify-between gap-2 text-[11px] mb-1">
-                        <span className="font-bold text-slate-800 flex items-center gap-1.5 truncate">
+                        <span className="font-bold text-slate-800 dark:text-slate-100 flex items-center gap-1.5 truncate">
                           {config.icon}
                           <span className="truncate">{config.label}</span>
                         </span>
-                        <span className="text-slate-600 font-bold tabular-nums shrink-0">
+                        <span className="text-slate-600 dark:text-slate-300 font-bold tabular-nums shrink-0">
                           {toPersianDigits(count)}{' '}
                           <span className="text-slate-400 font-normal">({toPersianDigits(pct)}٪)</span>
                         </span>
                       </div>
-                      <div className="w-full h-1.5 bg-slate-100 rounded-full overflow-hidden">
+                      <div className="w-full h-1.5 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
                         <div
                           style={{ width: `${widthPct}%` }}
                           className={`h-full rounded-full transition-all ${config.barClass}`}
@@ -1226,14 +1226,14 @@ export const ActivityLogsViewer: React.FC<ActivityLogsViewerProps> = ({ currentU
           </div>
 
           {/* Chart 3: User Activity Breakdown */}
-          <div className="xl:col-span-4 bg-white rounded-2xl border border-slate-200 p-4 flex flex-col justify-between">
+          <div className="xl:col-span-4 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-700/80 p-4 flex flex-col justify-between">
             <div className="flex items-start justify-between gap-2 mb-3">
               <div>
-                <h3 className="text-xs sm:text-sm font-black text-slate-900 flex items-center gap-1.5">
-                  <Users className="w-4 h-4 text-purple-600" />
+                <h3 className="text-xs sm:text-sm font-black text-slate-900 dark:text-slate-100 flex items-center gap-1.5">
+                  <Users className="w-4 h-4 text-purple-600 dark:text-purple-400" />
                   <span>عملکرد کاربران</span>
                 </h3>
-                <p className="text-[11px] text-slate-500 mt-0.5">کلیک روی هر کاربر برای نمایش لاگ‌های او</p>
+                <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">کلیک روی هر کاربر برای نمایش لاگ‌های او</p>
               </div>
               {selectedUser !== 'all' && (
                 <button
@@ -1242,7 +1242,7 @@ export const ActivityLogsViewer: React.FC<ActivityLogsViewerProps> = ({ currentU
                     setSelectedUser('all');
                     setCurrentPage(1);
                   }}
-                  className="text-[11px] text-indigo-600 hover:underline font-bold cursor-pointer"
+                  className="text-[11px] text-indigo-600 dark:text-indigo-400 hover:underline font-bold cursor-pointer"
                 >
                   همه کاربران
                 </button>
@@ -1275,22 +1275,22 @@ export const ActivityLogsViewer: React.FC<ActivityLogsViewerProps> = ({ currentU
                         setCurrentPage(1);
                       }}
                       className={`w-full text-right p-1.5 rounded-lg transition-colors cursor-pointer ${
-                        isActive ? 'bg-indigo-50 ring-1 ring-indigo-300' : 'hover:bg-slate-50'
+                        isActive ? 'bg-indigo-50 dark:bg-indigo-950/50 ring-1 ring-indigo-300' : 'hover:bg-slate-50 dark:hover:bg-slate-800/70'
                       }`}
                     >
                       <div className="flex items-center justify-between gap-2 text-[11px] mb-1">
                         <div className="min-w-0 truncate">
-                          <span className="font-bold text-slate-900">{u.userName}</span>
+                          <span className="font-bold text-slate-900 dark:text-slate-100">{u.userName}</span>
                           {u.roleTitle && (
                             <span className="text-slate-400 font-normal"> · {u.roleTitle}</span>
                           )}
                         </div>
-                        <div className="font-bold text-slate-700 tabular-nums shrink-0">
+                        <div className="font-bold text-slate-700 dark:text-slate-200 tabular-nums shrink-0">
                           {toPersianDigits(u.total)}{' '}
                           <span className="text-slate-400 font-normal">({toPersianDigits(pctTotal)}٪)</span>
                         </div>
                       </div>
-                      <div className="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
+                      <div className="w-full h-2 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
                         <div style={{ width: `${barWidth}%` }} className="h-full flex rounded-full overflow-hidden">
                           {infoShare > 0 && (
                             <div style={{ width: `${infoShare}%` }} className="h-full bg-indigo-600" />
@@ -1313,7 +1313,7 @@ export const ActivityLogsViewer: React.FC<ActivityLogsViewerProps> = ({ currentU
       )}
 
       {/* Filter Toolbar */}
-      <div className="bg-white p-3.5 sm:p-4 rounded-2xl border border-slate-200 space-y-3">
+      <div className="bg-white dark:bg-slate-900 p-3.5 sm:p-4 rounded-2xl border border-slate-200 dark:border-slate-700/80 space-y-3">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-2.5 items-center">
           {/* Search Input */}
           <div className="relative lg:col-span-5">
@@ -1327,7 +1327,7 @@ export const ActivityLogsViewer: React.FC<ActivityLogsViewerProps> = ({ currentU
                 setSearchQuery(e.target.value);
                 setCurrentPage(1);
               }}
-              className="w-full h-9 pr-9 pl-8 bg-slate-50 border border-slate-200 rounded-xl text-xs focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-400 transition-all font-medium"
+              className="w-full h-9 pr-9 pl-8 bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700/80 rounded-xl text-xs focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-400 transition-all font-medium"
             />
             {searchQuery && (
               <button
@@ -1336,7 +1336,7 @@ export const ActivityLogsViewer: React.FC<ActivityLogsViewerProps> = ({ currentU
                   setSearchQuery('');
                   setCurrentPage(1);
                 }}
-                className="absolute left-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 cursor-pointer"
+                className="absolute left-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 cursor-pointer"
                 title="پاک کردن متن جستجو"
               >
                 <X className="w-3.5 h-3.5" />
@@ -1347,7 +1347,7 @@ export const ActivityLogsViewer: React.FC<ActivityLogsViewerProps> = ({ currentU
           {/* Balanced 4-Column Filter Grid */}
           <div className="lg:col-span-7 grid grid-cols-2 sm:grid-cols-4 gap-2">
             {/* User Filter */}
-            <div className="h-9 flex items-center gap-1.5 bg-slate-50 border border-slate-200 rounded-xl px-2.5">
+            <div className="h-9 flex items-center gap-1.5 bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700/80 rounded-xl px-2.5">
               <UserIcon className="w-3.5 h-3.5 text-slate-400 shrink-0" />
               <select
                 aria-label="فیلتر کاربر"
@@ -1356,7 +1356,7 @@ export const ActivityLogsViewer: React.FC<ActivityLogsViewerProps> = ({ currentU
                   setSelectedUser(e.target.value);
                   setCurrentPage(1);
                 }}
-                className="w-full min-w-0 bg-transparent text-xs font-bold text-slate-700 outline-none cursor-pointer truncate"
+                className="w-full min-w-0 bg-transparent text-xs font-bold text-slate-700 dark:text-slate-200 outline-none cursor-pointer truncate"
               >
                 <option value="all">همه کاربران</option>
                 {userFilterOptions.map((u) => (
@@ -1368,7 +1368,7 @@ export const ActivityLogsViewer: React.FC<ActivityLogsViewerProps> = ({ currentU
             </div>
 
             {/* Category Filter */}
-            <div className="h-9 flex items-center gap-1.5 bg-slate-50 border border-slate-200 rounded-xl px-2.5">
+            <div className="h-9 flex items-center gap-1.5 bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700/80 rounded-xl px-2.5">
               <Filter className="w-3.5 h-3.5 text-slate-400 shrink-0" />
               <select
                 aria-label="فیلتر دسته‌بندی"
@@ -1377,7 +1377,7 @@ export const ActivityLogsViewer: React.FC<ActivityLogsViewerProps> = ({ currentU
                   setSelectedCategory(e.target.value);
                   setCurrentPage(1);
                 }}
-                className="w-full min-w-0 bg-transparent text-xs font-bold text-slate-700 outline-none cursor-pointer truncate"
+                className="w-full min-w-0 bg-transparent text-xs font-bold text-slate-700 dark:text-slate-200 outline-none cursor-pointer truncate"
               >
                 <option value="all">همه دسته‌ها</option>
                 {(Object.keys(CATEGORY_CONFIG) as ActivityActionCategory[]).map((cat) => (
@@ -1389,7 +1389,7 @@ export const ActivityLogsViewer: React.FC<ActivityLogsViewerProps> = ({ currentU
             </div>
 
             {/* Severity Filter */}
-            <div className="h-9 flex items-center gap-1.5 bg-slate-50 border border-slate-200 rounded-xl px-2.5">
+            <div className="h-9 flex items-center gap-1.5 bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700/80 rounded-xl px-2.5">
               <ShieldAlert className="w-3.5 h-3.5 text-slate-400 shrink-0" />
               <select
                 aria-label="فیلتر سطح حساسیت"
@@ -1398,7 +1398,7 @@ export const ActivityLogsViewer: React.FC<ActivityLogsViewerProps> = ({ currentU
                   setSelectedSeverity(e.target.value as SeverityFilter);
                   setCurrentPage(1);
                 }}
-                className="w-full min-w-0 bg-transparent text-xs font-bold text-slate-700 outline-none cursor-pointer truncate"
+                className="w-full min-w-0 bg-transparent text-xs font-bold text-slate-700 dark:text-slate-200 outline-none cursor-pointer truncate"
               >
                 <option value="all">همه سطوح</option>
                 <option value="sensitive">حساس و هشدار</option>
@@ -1409,7 +1409,7 @@ export const ActivityLogsViewer: React.FC<ActivityLogsViewerProps> = ({ currentU
             </div>
 
             {/* Date Range Filter */}
-            <div className="h-9 flex items-center gap-1.5 bg-slate-50 border border-slate-200 rounded-xl px-2.5">
+            <div className="h-9 flex items-center gap-1.5 bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700/80 rounded-xl px-2.5">
               <Calendar className="w-3.5 h-3.5 text-slate-400 shrink-0" />
               <select
                 aria-label="فیلتر بازه زمانی"
@@ -1418,7 +1418,7 @@ export const ActivityLogsViewer: React.FC<ActivityLogsViewerProps> = ({ currentU
                   setSelectedDateRange(e.target.value as DateRangeFilter);
                   setCurrentPage(1);
                 }}
-                className="w-full min-w-0 bg-transparent text-xs font-bold text-slate-700 outline-none cursor-pointer truncate"
+                className="w-full min-w-0 bg-transparent text-xs font-bold text-slate-700 dark:text-slate-200 outline-none cursor-pointer truncate"
               >
                 <option value="all">همه زمان‌ها</option>
                 <option value="today">امروز</option>
@@ -1433,7 +1433,7 @@ export const ActivityLogsViewer: React.FC<ActivityLogsViewerProps> = ({ currentU
 
         {/* Custom Jalali Date Range Pickers */}
         {selectedDateRange === 'custom' && (
-          <div className="pt-2.5 border-t border-slate-100 flex flex-wrap items-end gap-3">
+          <div className="pt-2.5 border-t border-slate-100 dark:border-slate-800 flex flex-wrap items-end gap-3">
             <div className="w-48">
               <JalaliDatePicker
                 label="از تاریخ (شمسی)"
@@ -1458,15 +1458,15 @@ export const ActivityLogsViewer: React.FC<ActivityLogsViewerProps> = ({ currentU
         )}
 
         {/* Compact Status & Sort Bar */}
-        <div className="pt-2.5 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2 text-[11px] tabular-nums">
-          <div className="text-slate-500 min-w-0 truncate">
+        <div className="pt-2.5 border-t border-slate-100 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2 text-[11px] tabular-nums">
+          <div className="text-slate-500 dark:text-slate-400 min-w-0 truncate">
             <span>نتیجه: </span>
-            <strong className="text-slate-900">{toPersianDigits(filteredLogs.length)}</strong>
+            <strong className="text-slate-900 dark:text-slate-100">{toPersianDigits(filteredLogs.length)}</strong>
             <span> از </span>
             <strong>{toPersianDigits(logs.length)}</strong>
             <span> رویداد</span>
             {activeFilterSummary.length > 0 && (
-              <span className="text-indigo-700 font-semibold">
+              <span className="text-indigo-700 dark:text-indigo-300 font-semibold">
                 {' '}
                 · {activeFilterSummary.join(' · ')}
               </span>
@@ -1477,10 +1477,10 @@ export const ActivityLogsViewer: React.FC<ActivityLogsViewerProps> = ({ currentU
             <button
               type="button"
               onClick={() => setSortOrder((prev) => (prev === 'newest' ? 'oldest' : 'newest'))}
-              className="px-2.5 py-1 bg-slate-50 hover:bg-slate-100 border border-slate-200 rounded-lg font-bold text-slate-700 flex items-center gap-1 transition-colors cursor-pointer"
+              className="px-2.5 py-1 bg-slate-50 dark:bg-slate-800/70 hover:bg-slate-100 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-700/80 rounded-lg font-bold text-slate-700 dark:text-slate-200 flex items-center gap-1 transition-colors cursor-pointer"
               title="تغییر ترتیب نمایش"
             >
-              <ArrowUpDown className="w-3 h-3 text-slate-500" />
+              <ArrowUpDown className="w-3 h-3 text-slate-500 dark:text-slate-400" />
               <span>{sortOrder === 'newest' ? 'جدیدترین' : 'قدیمی‌ترین'}</span>
             </button>
 
@@ -1488,7 +1488,7 @@ export const ActivityLogsViewer: React.FC<ActivityLogsViewerProps> = ({ currentU
               <button
                 type="button"
                 onClick={resetFilters}
-                className="px-2.5 py-1 font-bold text-rose-700 bg-rose-50 hover:bg-rose-100 border border-rose-200 rounded-lg flex items-center gap-1 transition-colors cursor-pointer"
+                className="px-2.5 py-1 font-bold text-rose-700 dark:text-rose-300 bg-rose-50 dark:bg-rose-950/50 hover:bg-rose-100 dark:hover:bg-rose-900/60 border border-rose-200 dark:border-rose-800/70 rounded-lg flex items-center gap-1 transition-colors cursor-pointer"
               >
                 <RotateCcw className="w-3 h-3" />
                 <span>حذف فیلترها</span>
@@ -1499,17 +1499,17 @@ export const ActivityLogsViewer: React.FC<ActivityLogsViewerProps> = ({ currentU
       </div>
 
       {/* Filterable Audit Log Table + Mobile Cards */}
-      <div className="bg-white rounded-2xl border border-slate-200 overflow-hidden">
+      <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-700/80 overflow-hidden">
         {paginatedLogs.length === 0 ? (
           <div className="px-6 py-16 text-center">
             <div className="flex flex-col items-center justify-center gap-3 text-slate-400">
-              <div className="p-4 bg-slate-100 rounded-2xl">
+              <div className="p-4 bg-slate-100 dark:bg-slate-800 rounded-2xl">
                 <History className="w-8 h-8 text-slate-400" />
               </div>
-              <div className="text-sm font-bold text-slate-700">
+              <div className="text-sm font-bold text-slate-700 dark:text-slate-200">
                 هیچ رویدادی مطابق با فیلترهای انتخاب‌شده یافت نشد
               </div>
-              <p className="text-xs text-slate-500 max-w-md">
+              <p className="text-xs text-slate-500 dark:text-slate-400 max-w-md">
                 {hasActiveFilters
                   ? 'برای مشاهده مجدد تمام رویدادهای ثبت‌شده، فیلترهای جستجو، کاربر، دسته‌بندی یا بازه زمانی را بازنشانی کنید.'
                   : 'با اولین ورود، صدور فاکتور، تغییر موجودی یا ویرایش تنظیمات، وقایع به‌صورت خودکار در این جدول ثبت می‌شوند.'}
@@ -1518,7 +1518,7 @@ export const ActivityLogsViewer: React.FC<ActivityLogsViewerProps> = ({ currentU
                 <button
                   type="button"
                   onClick={resetFilters}
-                  className="mt-1 px-4 py-2 bg-indigo-50 text-indigo-700 hover:bg-indigo-100 rounded-xl text-xs font-bold cursor-pointer"
+                  className="mt-1 px-4 py-2 bg-indigo-50 dark:bg-indigo-950/50 text-indigo-700 dark:text-indigo-300 hover:bg-indigo-100 dark:hover:bg-indigo-900/60 rounded-xl text-xs font-bold cursor-pointer"
                 >
                   نمایش همه رویدادها
                 </button>
@@ -1528,7 +1528,7 @@ export const ActivityLogsViewer: React.FC<ActivityLogsViewerProps> = ({ currentU
         ) : (
           <>
             {/* Mobile Card Layout (Streamlined) */}
-            <div className="md:hidden divide-y divide-slate-100">
+            <div className="md:hidden divide-y divide-slate-100 dark:divide-slate-800">
               {paginatedLogs.map((log) => {
                 const catInfo = CATEGORY_CONFIG[log.category] || CATEGORY_CONFIG.system;
                 const sev = getLogSeverity(log);
@@ -1541,7 +1541,7 @@ export const ActivityLogsViewer: React.FC<ActivityLogsViewerProps> = ({ currentU
                     className={`w-full text-right p-3.5 transition-colors space-y-1.5 cursor-pointer ${sevInfo.rowAccent}`}
                   >
                     <div className="flex items-center justify-between gap-2">
-                      <span className="font-bold text-slate-900 text-xs truncate">
+                      <span className="font-bold text-slate-900 dark:text-slate-100 text-xs truncate">
                         {log.actionTitle}
                       </span>
                       {sev !== 'info' && (
@@ -1551,10 +1551,10 @@ export const ActivityLogsViewer: React.FC<ActivityLogsViewerProps> = ({ currentU
                       )}
                     </div>
 
-                    <p className="text-[11px] text-slate-500 line-clamp-1">{log.details}</p>
+                    <p className="text-[11px] text-slate-500 dark:text-slate-400 line-clamp-1">{log.details}</p>
 
-                    <div className="flex items-center justify-between gap-2 text-[11px] text-slate-500 tabular-nums">
-                      <span className="truncate font-medium text-slate-700">
+                    <div className="flex items-center justify-between gap-2 text-[11px] text-slate-500 dark:text-slate-400 tabular-nums">
+                      <span className="truncate font-medium text-slate-700 dark:text-slate-200">
                         {log.userName} · {catInfo.label}
                       </span>
                       <span className="dir-ltr shrink-0 text-slate-400">
@@ -1570,7 +1570,7 @@ export const ActivityLogsViewer: React.FC<ActivityLogsViewerProps> = ({ currentU
             <div className="hidden md:block overflow-x-auto">
               <table className="w-full text-right border-collapse">
                 <thead>
-                  <tr className="bg-slate-50/80 border-b border-slate-200 text-slate-500 text-[11px] font-bold">
+                  <tr className="bg-slate-50/80 dark:bg-slate-800/70 border-b border-slate-200 dark:border-slate-700/80 text-slate-500 dark:text-slate-400 text-[11px] font-bold">
                     <th className="py-2.5 px-4 whitespace-nowrap w-36">زمان</th>
                     <th className="py-2.5 px-4 whitespace-nowrap w-40">کاربر</th>
                     <th className="py-2.5 px-4 whitespace-nowrap w-44">دسته‌بندی</th>
@@ -1578,7 +1578,7 @@ export const ActivityLogsViewer: React.FC<ActivityLogsViewerProps> = ({ currentU
                     <th className="py-2.5 px-3 text-center whitespace-nowrap w-16">جزئیات</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-100 text-xs">
+                <tbody className="divide-y divide-slate-100 dark:divide-slate-800 text-xs">
                   {paginatedLogs.map((log) => {
                     const catInfo = CATEGORY_CONFIG[log.category] || CATEGORY_CONFIG.system;
                     const sev = getLogSeverity(log);
@@ -1596,7 +1596,7 @@ export const ActivityLogsViewer: React.FC<ActivityLogsViewerProps> = ({ currentU
                           className="py-2.5 px-4 whitespace-nowrap align-middle tabular-nums"
                           title={relTime || toPersianDigits(log.timestamp)}
                         >
-                          <div className="font-medium text-slate-700 dir-ltr text-right text-[11px]">
+                          <div className="font-medium text-slate-700 dark:text-slate-200 dir-ltr text-right text-[11px]">
                             {toPersianDigits(log.timestamp)}
                           </div>
                         </td>
@@ -1605,14 +1605,14 @@ export const ActivityLogsViewer: React.FC<ActivityLogsViewerProps> = ({ currentU
                           className="py-2.5 px-4 whitespace-nowrap align-middle"
                           title={`${log.userRoleTitle || log.userRole}${username ? ` (@${username})` : ''}`}
                         >
-                          <div className="font-bold text-slate-800 truncate max-w-[150px]">
+                          <div className="font-bold text-slate-800 dark:text-slate-100 truncate max-w-[150px]">
                             {log.userName}
                           </div>
                         </td>
 
                         <td className="py-2.5 px-4 whitespace-nowrap align-middle">
                           <div className="flex items-center gap-2">
-                            <span className="inline-flex items-center gap-1.5 text-slate-600 font-medium text-[11px]">
+                            <span className="inline-flex items-center gap-1.5 text-slate-600 dark:text-slate-300 font-medium text-[11px]">
                               {catInfo.icon}
                               <span>{catInfo.label}</span>
                             </span>
@@ -1625,8 +1625,8 @@ export const ActivityLogsViewer: React.FC<ActivityLogsViewerProps> = ({ currentU
                         </td>
 
                         <td className="py-2.5 px-4 align-middle max-w-xl">
-                          <div className="font-bold text-slate-900 truncate">{log.actionTitle}</div>
-                          <div className="text-slate-500 text-[11px] truncate mt-0.5">
+                          <div className="font-bold text-slate-900 dark:text-slate-100 truncate">{log.actionTitle}</div>
+                          <div className="text-slate-500 dark:text-slate-400 text-[11px] truncate mt-0.5">
                             {log.details}
                           </div>
                         </td>
@@ -1638,7 +1638,7 @@ export const ActivityLogsViewer: React.FC<ActivityLogsViewerProps> = ({ currentU
                               e.stopPropagation();
                               setSelectedLog(log);
                             }}
-                            className="p-1.5 text-slate-400 group-hover:text-indigo-600 group-hover:bg-indigo-50 rounded-lg transition-colors cursor-pointer"
+                            className="p-1.5 text-slate-400 group-hover:text-indigo-600 dark:group-hover:text-indigo-400 group-hover:bg-indigo-50 rounded-lg transition-colors cursor-pointer"
                             title="مشاهده جزئیات کامل رویداد"
                           >
                             <Eye className="w-4 h-4" />
@@ -1655,18 +1655,18 @@ export const ActivityLogsViewer: React.FC<ActivityLogsViewerProps> = ({ currentU
 
         {/* Pagination Footer */}
         {filteredLogs.length > 0 && (
-          <div className="px-4 py-3 bg-slate-50 border-t border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs tabular-nums">
-            <div className="flex items-center gap-3 text-slate-600">
+          <div className="px-4 py-3 bg-slate-50 dark:bg-slate-800/70 border-t border-slate-200 dark:border-slate-700/80 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs tabular-nums">
+            <div className="flex items-center gap-3 text-slate-600 dark:text-slate-300">
               <span>
                 نمایش{' '}
-                <strong className="text-slate-900">
+                <strong className="text-slate-900 dark:text-slate-100">
                   {toPersianDigits((currentPage - 1) * itemsPerPage + 1)}
                 </strong>{' '}
                 تا{' '}
-                <strong className="text-slate-900">
+                <strong className="text-slate-900 dark:text-slate-100">
                   {toPersianDigits(Math.min(currentPage * itemsPerPage, filteredLogs.length))}
                 </strong>{' '}
-                از <strong className="text-slate-900">{toPersianDigits(filteredLogs.length)}</strong>{' '}
+                از <strong className="text-slate-900 dark:text-slate-100">{toPersianDigits(filteredLogs.length)}</strong>{' '}
                 رویداد
               </span>
               <select
@@ -1676,7 +1676,7 @@ export const ActivityLogsViewer: React.FC<ActivityLogsViewerProps> = ({ currentU
                   setItemsPerPage(Number(e.target.value));
                   setCurrentPage(1);
                 }}
-                className="bg-white border border-slate-200 rounded-lg px-2 py-1 text-xs font-bold text-slate-700 outline-none cursor-pointer"
+                className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700/80 rounded-lg px-2 py-1 text-xs font-bold text-slate-700 dark:text-slate-200 outline-none cursor-pointer"
               >
                 <option value={15}>۱۵ ردیف</option>
                 <option value={20}>۲۰ ردیف</option>
@@ -1690,18 +1690,18 @@ export const ActivityLogsViewer: React.FC<ActivityLogsViewerProps> = ({ currentU
                   type="button"
                   disabled={currentPage === 1}
                   onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}
-                  className="p-1.5 rounded-lg border border-slate-200 bg-white text-slate-600 hover:bg-slate-100 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
+                  className="p-1.5 rounded-lg border border-slate-200 dark:border-slate-700/80 bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
                 >
                   <ChevronRight className="w-4 h-4" />
                 </button>
-                <span className="px-3 py-1 bg-white border border-slate-200 rounded-lg font-bold text-slate-800">
+                <span className="px-3 py-1 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700/80 rounded-lg font-bold text-slate-800 dark:text-slate-100">
                   صفحه {toPersianDigits(currentPage)} از {toPersianDigits(totalPages)}
                 </span>
                 <button
                   type="button"
                   disabled={currentPage === totalPages}
                   onClick={() => setCurrentPage((p) => Math.min(totalPages, p + 1))}
-                  className="p-1.5 rounded-lg border border-slate-200 bg-white text-slate-600 hover:bg-slate-100 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
+                  className="p-1.5 rounded-lg border border-slate-200 dark:border-slate-700/80 bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
                 >
                   <ChevronLeft className="w-4 h-4" />
                 </button>
@@ -1718,10 +1718,10 @@ export const ActivityLogsViewer: React.FC<ActivityLogsViewerProps> = ({ currentU
           onClick={() => setSelectedLog(null)}
         >
           <div
-            className="bg-white rounded-3xl w-full max-w-xl shadow-2xl border border-slate-200 overflow-hidden max-h-[90vh] flex flex-col"
+            className="bg-white dark:bg-slate-900 rounded-3xl w-full max-w-xl shadow-2xl border border-slate-200 dark:border-slate-700/80 overflow-hidden max-h-[90vh] flex flex-col"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="bg-slate-900 px-6 py-4 text-white flex items-center justify-between shrink-0">
+            <div className="bg-slate-900 dark:bg-slate-800 px-6 py-4 text-white flex items-center justify-between shrink-0">
               <div className="flex items-center gap-2.5">
                 <History className="w-5 h-5 text-indigo-400" />
                 <h3 className="font-bold text-base">جزئیات ممیزی و ردگیری رویداد</h3>
@@ -1736,7 +1736,7 @@ export const ActivityLogsViewer: React.FC<ActivityLogsViewerProps> = ({ currentU
             </div>
 
             <div className="p-6 space-y-4 overflow-y-auto">
-              <div className="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-slate-100">
+              <div className="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-slate-100 dark:border-slate-800">
                 <div className="flex flex-wrap items-center gap-2">
                   <span
                     className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-bold border ${
@@ -1753,7 +1753,7 @@ export const ActivityLogsViewer: React.FC<ActivityLogsViewerProps> = ({ currentU
                   >
                     <span>{SEVERITY_CONFIG[getLogSeverity(selectedLog)].label}</span>
                   </span>
-                  <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-bold bg-slate-100 text-slate-700 border border-slate-200">
+                  <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-bold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700/80">
                     <Server className="w-3 h-3" />
                     <span>{selectedLog.source === 'server' ? 'ثبت مستقیم در سرور' : 'ارسال از کلاینت'}</span>
                   </span>
@@ -1762,10 +1762,10 @@ export const ActivityLogsViewer: React.FC<ActivityLogsViewerProps> = ({ currentU
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
-                <div className="bg-slate-50 p-3.5 rounded-2xl border border-slate-100 space-y-1">
+                <div className="bg-slate-50 dark:bg-slate-800/70 p-3.5 rounded-2xl border border-slate-100 dark:border-slate-800 space-y-1">
                   <span className="text-[11px] text-slate-400 font-medium">کاربر انجام‌دهنده:</span>
-                  <div className="font-bold text-slate-900">{selectedLog.userName}</div>
-                  <div className="text-[11px] text-indigo-700 font-bold">
+                  <div className="font-bold text-slate-900 dark:text-slate-100">{selectedLog.userName}</div>
+                  <div className="text-[11px] text-indigo-700 dark:text-indigo-300 font-bold">
                     {selectedLog.userRoleTitle || selectedLog.userRole}
                     {userLookupMap.get(selectedLog.userId)?.username
                       ? ` (@${userLookupMap.get(selectedLog.userId)?.username})`
@@ -1773,51 +1773,51 @@ export const ActivityLogsViewer: React.FC<ActivityLogsViewerProps> = ({ currentU
                   </div>
                 </div>
 
-                <div className="bg-slate-50 p-3.5 rounded-2xl border border-slate-100 space-y-1 tabular-nums">
+                <div className="bg-slate-50 dark:bg-slate-800/70 p-3.5 rounded-2xl border border-slate-100 dark:border-slate-800 space-y-1 tabular-nums">
                   <span className="text-[11px] text-slate-400 font-medium">تاریخ و زمان دقیق:</span>
-                  <div className="font-bold text-slate-900 dir-ltr text-right">
+                  <div className="font-bold text-slate-900 dark:text-slate-100 dir-ltr text-right">
                     {toPersianDigits(selectedLog.timestamp)}
                   </div>
                   {formatRelativeTime(selectedLog.createdAtMs) && (
-                    <div className="text-[11px] text-indigo-600 font-bold">
+                    <div className="text-[11px] text-indigo-600 dark:text-indigo-400 font-bold">
                       {formatRelativeTime(selectedLog.createdAtMs)}
                     </div>
                   )}
                 </div>
 
-                <div className="bg-slate-50 p-3.5 rounded-2xl border border-slate-100 space-y-1">
+                <div className="bg-slate-50 dark:bg-slate-800/70 p-3.5 rounded-2xl border border-slate-100 dark:border-slate-800 space-y-1">
                   <span className="text-[11px] text-slate-400 font-medium">دستگاه و مرورگر:</span>
-                  <div className="font-bold text-slate-800 flex items-center gap-1.5">
+                  <div className="font-bold text-slate-800 dark:text-slate-100 flex items-center gap-1.5">
                     {renderDeviceIcon(selectedLog.deviceInfo)}
                     <span>{selectedLog.deviceInfo || 'مرورگر وب'}</span>
                   </div>
                 </div>
 
-                <div className="bg-slate-50 p-3.5 rounded-2xl border border-slate-100 space-y-1">
+                <div className="bg-slate-50 dark:bg-slate-800/70 p-3.5 rounded-2xl border border-slate-100 dark:border-slate-800 space-y-1">
                   <span className="text-[11px] text-slate-400 font-medium">نشانی شبکه (IP):</span>
-                  <div className="font-bold text-slate-800 font-mono dir-ltr text-right flex items-center justify-end gap-1.5">
+                  <div className="font-bold text-slate-800 dark:text-slate-100 font-mono dir-ltr text-right flex items-center justify-end gap-1.5">
                     <span>{selectedLog.ipAddress || 'ثبت محلی (بدون IP)'}</span>
                     <Globe className="w-3.5 h-3.5 text-slate-400" />
                   </div>
                 </div>
               </div>
 
-              <div className="bg-indigo-50/50 p-4 rounded-2xl border border-indigo-100 space-y-2">
+              <div className="bg-indigo-50/50 dark:bg-indigo-950/35 p-4 rounded-2xl border border-indigo-100 dark:border-indigo-900/50 space-y-2">
                 <div className="flex items-center justify-between gap-2">
-                  <div className="font-black text-indigo-950 text-sm">{selectedLog.actionTitle}</div>
-                  <span className="text-[10px] font-mono text-indigo-700 bg-indigo-100/80 px-2 py-0.5 rounded-md">
+                  <div className="font-black text-indigo-950 dark:text-indigo-200 text-sm">{selectedLog.actionTitle}</div>
+                  <span className="text-[10px] font-mono text-indigo-700 dark:text-indigo-300 bg-indigo-100/80 dark:bg-indigo-950/70 px-2 py-0.5 rounded-md">
                     {selectedLog.actionType}
                   </span>
                 </div>
-                <p className="text-xs text-slate-700 leading-relaxed whitespace-pre-wrap">
+                <p className="text-xs text-slate-700 dark:text-slate-200 leading-relaxed whitespace-pre-wrap">
                   {selectedLog.details}
                 </p>
               </div>
 
               {(selectedLog.entityType || selectedLog.entityId || selectedLog.entityLabel) && (
-                <div className="bg-slate-50 p-3.5 rounded-2xl border border-slate-200/80 text-xs flex flex-wrap items-center justify-between gap-2">
-                  <span className="text-slate-500 font-bold">رکورد / موجودیت هدف:</span>
-                  <span className="font-bold text-slate-900">
+                <div className="bg-slate-50 dark:bg-slate-800/70 p-3.5 rounded-2xl border border-slate-200/80 dark:border-slate-700/80 text-xs flex flex-wrap items-center justify-between gap-2">
+                  <span className="text-slate-500 dark:text-slate-400 font-bold">رکورد / موجودیت هدف:</span>
+                  <span className="font-bold text-slate-900 dark:text-slate-100">
                     {[selectedLog.entityType, selectedLog.entityLabel, selectedLog.entityId]
                       .filter(Boolean)
                       .join(' · ')}
@@ -1826,18 +1826,18 @@ export const ActivityLogsViewer: React.FC<ActivityLogsViewerProps> = ({ currentU
               )}
 
               {selectedLog.metadata && Object.keys(selectedLog.metadata).length > 0 && (
-                <div className="bg-slate-50 p-3.5 rounded-2xl border border-slate-200/80 space-y-2">
-                  <div className="text-[11px] font-bold text-slate-600">جزئیات فنی و مقادیر ثبت‌شده:</div>
+                <div className="bg-slate-50 dark:bg-slate-800/70 p-3.5 rounded-2xl border border-slate-200/80 dark:border-slate-700/80 space-y-2">
+                  <div className="text-[11px] font-bold text-slate-600 dark:text-slate-300">جزئیات فنی و مقادیر ثبت‌شده:</div>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-[11px] tabular-nums">
                     {Object.entries(selectedLog.metadata).map(([k, v]) => (
                       <div
                         key={k}
-                        className="bg-white px-2.5 py-1.5 rounded-lg border border-slate-200/70 flex items-center justify-between gap-2"
+                        className="bg-white dark:bg-slate-900 px-2.5 py-1.5 rounded-lg border border-slate-200/70 dark:border-slate-700/70 flex items-center justify-between gap-2"
                       >
-                        <span className="text-slate-500 font-medium truncate">
+                        <span className="text-slate-500 dark:text-slate-400 font-medium truncate">
                           {METADATA_LABELS[k] || k}
                         </span>
-                        <span className="font-bold text-slate-800 truncate">
+                        <span className="font-bold text-slate-800 dark:text-slate-100 truncate">
                           {formatMetadataValue(v)}
                         </span>
                       </div>
@@ -1847,16 +1847,16 @@ export const ActivityLogsViewer: React.FC<ActivityLogsViewerProps> = ({ currentU
               )}
             </div>
 
-            <div className="bg-slate-50 px-6 py-3.5 flex items-center justify-between border-t border-slate-200 shrink-0">
+            <div className="bg-slate-50 dark:bg-slate-800/70 px-6 py-3.5 flex items-center justify-between border-t border-slate-200 dark:border-slate-700/80 shrink-0">
               <button
                 type="button"
                 onClick={() => handleCopyLogReport(selectedLog)}
-                className="px-4 py-2 bg-white hover:bg-slate-100 text-slate-700 border border-slate-200 rounded-xl text-xs font-bold flex items-center gap-1.5 transition-colors cursor-pointer"
+                className="px-4 py-2 bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700/80 rounded-xl text-xs font-bold flex items-center gap-1.5 transition-colors cursor-pointer"
               >
                 {copiedId === selectedLog.id ? (
                   <>
-                    <Check className="w-3.5 h-3.5 text-emerald-600" />
-                    <span className="text-emerald-700">کپی شد</span>
+                    <Check className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
+                    <span className="text-emerald-700 dark:text-emerald-300">کپی شد</span>
                   </>
                 ) : (
                   <>
@@ -1869,7 +1869,7 @@ export const ActivityLogsViewer: React.FC<ActivityLogsViewerProps> = ({ currentU
               <button
                 type="button"
                 onClick={() => setSelectedLog(null)}
-                className="px-5 py-2 bg-slate-900 hover:bg-slate-800 text-white rounded-xl text-xs font-bold transition-colors cursor-pointer"
+                className="px-5 py-2 bg-slate-900 dark:bg-slate-800 hover:bg-slate-800 text-white rounded-xl text-xs font-bold transition-colors cursor-pointer"
               >
                 بستن پنجره
               </button>
@@ -1881,13 +1881,13 @@ export const ActivityLogsViewer: React.FC<ActivityLogsViewerProps> = ({ currentU
       {/* Clear Confirmation Modal */}
       {isConfirmClearOpen && (
         <div className="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4 animate-fade-in">
-          <div className="bg-white rounded-3xl w-full max-w-md shadow-2xl border border-rose-100 overflow-hidden">
+          <div className="bg-white dark:bg-slate-900 rounded-3xl w-full max-w-md shadow-2xl border border-rose-100 dark:border-rose-900/50 overflow-hidden">
             <div className="p-6 text-center space-y-4">
-              <div className="w-14 h-14 bg-rose-100 text-rose-600 rounded-full flex items-center justify-center mx-auto">
+              <div className="w-14 h-14 bg-rose-100 dark:bg-rose-950/70 text-rose-600 dark:text-rose-400 rounded-full flex items-center justify-center mx-auto">
                 <AlertTriangle className="w-7 h-7" />
               </div>
-              <h3 className="text-base font-black text-slate-900">پاکسازی آرشیو لاگ‌های فعالیت؟</h3>
-              <p className="text-xs text-slate-600 leading-relaxed">
+              <h3 className="text-base font-black text-slate-900 dark:text-slate-100">پاکسازی آرشیو لاگ‌های فعالیت؟</h3>
+              <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
                 با تایید این عملیات، تمام لاگ‌های قبلی روی سرور و کلاینت حذف شده و یک رکورد ممیزی جدید شامل نام شما و IP جهت ثبت عمل پاکسازی باقی می‌ماند.
               </p>
               <div className="flex items-center justify-center gap-2 pt-2">
@@ -1895,7 +1895,7 @@ export const ActivityLogsViewer: React.FC<ActivityLogsViewerProps> = ({ currentU
                   type="button"
                   disabled={isClearing}
                   onClick={() => setIsConfirmClearOpen(false)}
-                  className="flex-1 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl text-xs font-bold transition-colors cursor-pointer"
+                  className="flex-1 py-2.5 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 rounded-xl text-xs font-bold transition-colors cursor-pointer"
                 >
                   انصراف
                 </button>
