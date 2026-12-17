@@ -269,7 +269,11 @@ export const TelegramSendPdfModal: React.FC<TelegramSendPdfModalProps> = ({
                   onClick={() => {
                     const text = encodeURIComponent(defaultCaption);
                     const url = `https://t.me/share/url?url=&text=${text}`;
-                    window.open(url, '_blank');
+                    const a = document.createElement('a');
+                    a.href = url;
+                    a.target = '_blank';
+                    a.rel = 'noopener noreferrer';
+                    a.click();
                     onClose();
                   }}
                   className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-white hover:bg-amber-100 text-amber-900 border border-amber-300 font-bold transition-all cursor-pointer text-xs"

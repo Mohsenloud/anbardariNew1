@@ -289,13 +289,15 @@ export const PublicWebInvoiceView: React.FC<PublicWebInvoiceViewProps> = ({ toke
 
       if (Number(inv.paidAmount) > 0) {
         const payMethodTxt = inv.paymentMethod ? paymentMethodLabels[inv.paymentMethod] || inv.paymentMethod : 'نقدی';
+        const effectivePayDate = inv.paidDate || inv.date || '';
+        const isDeferredPay = Boolean(inv.paidDate && inv.paidDate !== inv.date);
         raw.push({
           id: `inv-pay-${inv.id}`,
-          date: inv.date || '',
+          date: effectivePayDate,
           documentNumber: String(inv.invoiceNumber || ''),
           documentType: 'invoice_payment',
-          documentTypeLabel: 'واریز همزمان با فاکتور',
-          description: `پرداخت وجه همزمان با صدور فاکتور شماره ${inv.invoiceNumber} [${payMethodTxt}]${inv.transferDescription ? ` (${inv.transferDescription})` : ''}`,
+          documentTypeLabel: isDeferredPay ? 'واریز تسویه فاکتور' : 'واریز همزمان با فاکتور',
+          description: `${isDeferredPay ? 'پرداخت و تسویه' : 'پرداخت وجه همزمان با صدور'} فاکتور شماره ${inv.invoiceNumber} [${payMethodTxt}]${inv.transferDescription ? ` (${inv.transferDescription})` : ''}`,
           debit: 0,
           credit: Number(inv.paidAmount) || 0,
           paymentMethod: payMethodTxt,

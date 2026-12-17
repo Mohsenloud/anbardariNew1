@@ -151,7 +151,7 @@ export const UsersManager: React.FC<UsersManagerProps> = ({
     role: 'cashier',
     roleTitle: 'صندوق‌دار و فروشنده',
     phone: '',
-    pin: '1234',
+    pin: '',
     isActive: true,
     avatarColor: 'blue',
     permissions: { ...DEFAULT_ROLE_PERMISSIONS.cashier },
@@ -189,7 +189,7 @@ export const UsersManager: React.FC<UsersManagerProps> = ({
       role: 'cashier',
       roleTitle: 'صندوق‌دار و فروشنده',
       phone: '',
-      pin: '1234',
+      pin: '',
       isActive: true,
       avatarColor: 'blue',
       permissions: { ...DEFAULT_ROLE_PERMISSIONS.cashier },
@@ -318,9 +318,11 @@ export const UsersManager: React.FC<UsersManagerProps> = ({
 
     const enteredPass = formData.pin.trim();
     if (!editingUser && !enteredPass) {
-      errors.pin = 'لطفاً رمز عبور کاربر را وارد کنید (یا از دکمه تنظیم سریع «1234» استفاده نمایید).';
-    } else if (enteredPass && enteredPass.length < 4) {
-      errors.pin = 'رمز عبور باید حداقل ۴ کاراکتر باشد.';
+      errors.pin = 'لطفاً رمز عبور اختصاصی کاربر را وارد کنید.';
+    } else if (enteredPass && enteredPass.length < 6) {
+      errors.pin = 'رمز عبور باید حداقل ۶ کاراکتر باشد.';
+    } else if (enteredPass && ['1234', '12345', '123456', '0000', '1111', '111111', '000000'].includes(enteredPass)) {
+      errors.pin = 'استفاده از رمزهای ساده و پیش‌فرض مجاز نیست. لطفاً رمز قویتری انتخاب کنید.';
     }
 
     if (Object.keys(errors).length > 0) {
@@ -367,7 +369,7 @@ export const UsersManager: React.FC<UsersManagerProps> = ({
           : `اطلاعات و دسترسی‌های کاربر «${updatedUser.fullName}» به‌روزرسانی شد (رمز عبور قبلی حفظ گردید).`
       );
     } else {
-      const initialPass = enteredPass || '1234';
+      const initialPass = enteredPass;
       const res = onAddUser({
         fullName: formData.fullName.trim(),
         username: normalizedUsername,
@@ -950,13 +952,6 @@ export const UsersManager: React.FC<UsersManagerProps> = ({
                       <label className="text-xs font-bold text-slate-700">
                         رمز ورود به سیستم (کلمه عبور) <span className="text-rose-500">*</span>
                       </label>
-                      <button
-                        type="button"
-                        onClick={() => setFormData((p) => ({ ...p, pin: '1234' }))}
-                        className="text-[10px] text-emerald-700 hover:text-emerald-800 font-bold cursor-pointer"
-                      >
-                        تنظیم سریع «1234»
-                      </button>
                     </div>
                     <div className="relative">
                       <input
@@ -966,7 +961,7 @@ export const UsersManager: React.FC<UsersManagerProps> = ({
                         onChange={(e) =>
                           setFormData((p) => ({ ...p, pin: e.target.value }))
                         }
-                        placeholder={editingUser ? 'برای حفظ رمز فعلی خالی بگذارید' : 'رمز عبور کاربر (پیش‌فرض: 1234)'}
+                        placeholder={editingUser ? 'برای حفظ رمز فعلی خالی بگذارید' : 'حداقل ۶ کاراکتر اختصاصی وارد کنید'}
                         dir="ltr"
                         className="w-full pl-10 pr-3 py-2 rounded-xl text-xs bg-slate-50 border border-slate-200 font-mono focus:outline-hidden focus:ring-2 focus:ring-emerald-500 text-slate-800"
                       />

@@ -3,13 +3,24 @@ import { getCurrentJalaliDate } from './jalali';
 
 function escapeCsvField(val: unknown): string {
   if (val === null || val === undefined) return '""';
-  const str = String(val).replace(/"/g, '""');
+  let raw = String(val);
+  const isNegativeNumeric = /^-\d+(\.\d+)?$/.test(raw.trim());
+  if (!isNegativeNumeric && /^[\t\r\n ]*[=+\-@]/.test(raw)) {
+    raw = `'${raw}`;
+  }
+  const str = raw.replace(/"/g, '""');
   return `"${str}"`;
 }
 
 export function exportInvoicesToCsv(invoices: Invoice[], settings: StoreSettings, filenamePrefix = 'گزارش_فاکتورها') {
   if (!invoices || invoices.length === 0) {
-    alert('هیچ فاکتوری برای خروجی یافت نشد.');
+    if (typeof window !== 'undefined') {
+      window.dispatchEvent(
+        new CustomEvent('sepehr-toast', {
+          detail: { message: 'هیچ فاکتوری برای خروجی یافت نشد.' },
+        })
+      );
+    }
     return false;
   }
 

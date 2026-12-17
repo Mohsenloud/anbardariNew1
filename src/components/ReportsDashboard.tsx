@@ -21,6 +21,7 @@ import {
 } from '../utils/jalali';
 import { isServiceItem } from '../utils/serviceHelper';
 import { StorageService, canUserViewBuyPrices } from '../utils/storage';
+import { safeJsonToSheet } from '../utils/excelHelper';
 import { normalizeSearchText } from '../utils/searchHelper';
 import { isTabPermitted, isReadOnlyUser } from '../utils/permissions';
 import { JalaliDatePicker } from './JalaliDatePicker';
@@ -722,7 +723,7 @@ export const ReportsDashboard: React.FC<ReportsDashboardProps> = ({
       .sort((a, b) => {
         if (matrixSortMode === 'quantity') return b.quantity - a.quantity;
         if (matrixSortMode === 'revenue') return b.netRevenue - a.netRevenue;
-        if (matrixSortMode === 'profit') return b.netProfit - a.netProfit;
+        if (matrixSortMode === 'profit' && canViewBuyPrices) return b.netProfit - a.netProfit;
         return b.invoicesCount - a.invoicesCount;
       });
 
@@ -1249,12 +1250,12 @@ export const ReportsDashboard: React.FC<ReportsDashboardProps> = ({
       'کمترین فی': r.minUnitPrice,
       'بیشترین فی': r.maxUnitPrice,
       'مبلغ خالص فروش': Math.round(r.netRevenue),
-      'سود خالص': Math.round(r.netProfit),
+      ...(canViewBuyPrices ? { 'سود خالص': Math.round(r.netProfit) } : {}),
       'اولین خرید در بازه': r.firstDate,
       'آخرین خرید در بازه': r.lastDate,
     }));
 
-    const ws = XLSX.utils.json_to_sheet(rows);
+    const ws = safeJsonToSheet(rows);
     XLSX.utils.book_append_sheet(wb, ws, 'فروش کالا به اشخاص');
 
     const logRows = productCustomerMatrix.filteredRecords.map((rec, idx) => ({
@@ -1268,10 +1269,10 @@ export const ReportsDashboard: React.FC<ReportsDashboardProps> = ({
       'واحد': rec.unit,
       'فی واحد': rec.unitPrice,
       'مبلغ خالص ردیف': Math.round(rec.netRevenue),
-      'سود ردیف': Math.round(rec.netProfit),
+      ...(canViewBuyPrices ? { 'سود ردیف': Math.round(rec.netProfit) } : {}),
     }));
     if (logRows.length > 0) {
-      const wsLog = XLSX.utils.json_to_sheet(logRows);
+      const wsLog = safeJsonToSheet(logRows);
       XLSX.utils.book_append_sheet(wb, wsLog, 'ریز فاکتورهای فروش کالا');
     }
 
@@ -1287,20 +1288,32 @@ export const ReportsDashboard: React.FC<ReportsDashboardProps> = ({
     const summaryRows = [
       { 'شاخص مالی و انبار': 'فروش قطعی کل (با احتساب مالیات)', 'مقدار / مبلغ': financialAnalytics.grossSalesTotal, 'واحد': settings.currency },
       { 'شاخص مالی و انبار': 'فروش خالص (بدون مالیات)', 'مقدار / مبلغ': financialAnalytics.netSalesExclTax, 'واحد': settings.currency },
-      { 'شاخص مالی و انبار': 'بهای تمام‌شده کالای فروش‌رفته (COGS)', 'مقدار / مبلغ': financialAnalytics.totalCostOfGoodsSold, 'واحد': settings.currency },
-      { 'شاخص مالی و انبار': 'سود خالص عملیاتی فروش', 'مقدار / مبلغ': financialAnalytics.netProfit, 'واحد': settings.currency },
-      { 'شاخص مالی و انبار': 'درصد حاشیه سود خالص', 'مقدار / مبلغ': `${financialAnalytics.profitMargin}%`, 'واحد': 'درصد' },
+      ...(canViewBuyPrices
+        ? [
+            { 'شاخص مالی و انبار': 'بهای تمام‌شده کالای فروش‌رفته (COGS)', 'مقدار / مبلغ': financialAnalytics.totalCostOfGoodsSold, 'واحد': settings.currency },
+            { 'شاخص مالی و انبار': 'سود خالص عملیاتی فروش', 'مقدار / مبلغ': financialAnalytics.netProfit, 'واحد': settings.currency },
+            { 'شاخص مالی و انبار': 'درصد حاشیه سود خالص', 'مقدار / مبلغ': `${financialAnalytics.profitMargin}%`, 'واحد': 'درصد' },
+          ]
+        : []),
       { 'شاخص مالی و انبار': 'مجموع تخفیفات اعطایی در فاکتورها', 'مقدار / مبلغ': financialAnalytics.totalDiscountsGiven, 'واحد': settings.currency },
       { 'شاخص مالی و انبار': 'مجموع مالیات بر ارزش افزوده', 'مقدار / مبلغ': financialAnalytics.totalTaxCollected, 'واحد': settings.currency },
       { 'شاخص مالی و انبار': 'مبالغ وصول‌شده (نقدی / تسویه‌شده)', 'مقدار / مبلغ': financialAnalytics.totalCollected, 'واحد': settings.currency },
       { 'شاخص مالی و انبار': 'مطالبات و مانده حساب‌های دریافتنی (نسیه)', 'مقدار / مبلغ': financialAnalytics.totalReceivables, 'واحد': settings.currency },
       { 'شاخص مالی و انبار': 'ارزش پیش‌فاکتورهای باز (تبدیل‌نشده)', 'مقدار / مبلغ': financialAnalytics.proformaTotalValue, 'واحد': settings.currency },
-      { 'شاخص مالی و انبار': 'سرمایه موجود در انبار (به قیمت خرید)', 'مقدار / مبلغ': warehouseAnalytics.inventoryCostValue, 'واحد': settings.currency },
+      ...(canViewBuyPrices
+        ? [
+            { 'شاخص مالی و انبار': 'سرمایه موجود در انبار (به قیمت خرید)', 'مقدار / مبلغ': warehouseAnalytics.inventoryCostValue, 'واحد': settings.currency },
+          ]
+        : []),
       { 'شاخص مالی و انبار': 'ارزش فروش موجودی انبار', 'مقدار / مبلغ': warehouseAnalytics.inventorySalesValue, 'واحد': settings.currency },
-      { 'شاخص مالی و انبار': 'سود بالقوه موجودی انبار', 'مقدار / مبلغ': warehouseAnalytics.potentialInventoryProfit, 'واحد': settings.currency },
+      ...(canViewBuyPrices
+        ? [
+            { 'شاخص مالی و انبار': 'سود بالقوه موجودی انبار', 'مقدار / مبلغ': warehouseAnalytics.potentialInventoryProfit, 'واحد': settings.currency },
+          ]
+        : []),
     ];
-    const wsSummary = XLSX.utils.json_to_sheet(summaryRows);
-    XLSX.utils.book_append_sheet(wb, wsSummary, 'خلاصه مالی و سود');
+    const wsSummary = safeJsonToSheet(summaryRows);
+    XLSX.utils.book_append_sheet(wb, wsSummary, canViewBuyPrices ? 'خلاصه مالی و سود' : 'خلاصه مالی و انبار');
 
     // 2. Product-to-Customer Matrix Sheet
     if (productCustomerMatrix.pairRows.length > 0) {
@@ -1316,10 +1329,10 @@ export const ReportsDashboard: React.FC<ReportsDashboardProps> = ({
         'تعداد فاکتور': r.invoicesCount,
         'میانگین فی': r.avgUnitPrice,
         'مبلغ خالص فروش': Math.round(r.netRevenue),
-        'سود خالص': Math.round(r.netProfit),
+        ...(canViewBuyPrices ? { 'سود خالص': Math.round(r.netProfit) } : {}),
         'آخرین خرید': r.lastDate,
       }));
-      const wsMatrix = XLSX.utils.json_to_sheet(matrixRows);
+      const wsMatrix = safeJsonToSheet(matrixRows);
       XLSX.utils.book_append_sheet(wb, wsMatrix, 'فروش هر کالا به اشخاص');
     }
 
@@ -1333,14 +1346,18 @@ export const ReportsDashboard: React.FC<ReportsDashboardProps> = ({
       'واحد': it.unit,
       'تعداد خریداران یکتا': it.uniqueBuyersCount,
       'فروش خالص': Math.round(it.netRevenue),
-      'بهای تمام‌شده (خرید)': Math.round(it.totalCost),
-      'سود خالص': Math.round(it.netProfit),
-      'حاشیه سود (%)': `${it.marginPercent}%`,
+      ...(canViewBuyPrices
+        ? {
+            'بهای تمام‌شده (خرید)': Math.round(it.totalCost),
+            'سود خالص': Math.round(it.netProfit),
+            'حاشیه سود (%)': `${it.marginPercent}%`,
+          }
+        : {}),
       'تعداد فاکتور': it.invoiceCount,
     }));
     if (itemRows.length > 0) {
-      const wsItems = XLSX.utils.json_to_sheet(itemRows);
-      XLSX.utils.book_append_sheet(wb, wsItems, 'سودآوری تفکیکی اقلام');
+      const wsItems = safeJsonToSheet(itemRows);
+      XLSX.utils.book_append_sheet(wb, wsItems, canViewBuyPrices ? 'سودآوری تفکیکی اقلام' : 'فروش تفکیکی اقلام');
     }
 
     // 4. Warehouse Categories & Low Stock Sheet
@@ -1348,12 +1365,12 @@ export const ReportsDashboard: React.FC<ReportsDashboardProps> = ({
       'دسته‌بندی انبار': cat.category,
       'تعداد اقلام (SKU)': cat.skuCount,
       'مجموع موجودی': cat.totalStock,
-      'ارزش خرید (سرمایه)': Math.round(cat.costValue),
+      ...(canViewBuyPrices ? { 'ارزش خرید (سرمایه)': Math.round(cat.costValue) } : {}),
       'ارزش فروش': Math.round(cat.salesValue),
-      'سود بالقوه': Math.round(cat.potentialProfit),
+      ...(canViewBuyPrices ? { 'سود بالقوه': Math.round(cat.potentialProfit) } : {}),
     }));
     if (warehouseRows.length > 0) {
-      const wsWarehouse = XLSX.utils.json_to_sheet(warehouseRows);
+      const wsWarehouse = safeJsonToSheet(warehouseRows);
       XLSX.utils.book_append_sheet(wb, wsWarehouse, 'ارزش‌گذاری دسته‌بندی انبار');
     }
 
@@ -1367,7 +1384,7 @@ export const ReportsDashboard: React.FC<ReportsDashboardProps> = ({
         'واحد': p.unit,
         'وضعیت': p.stock === 0 ? 'ناموجود (اتمام)' : 'کمتر از نقطه سفارش',
       }));
-      const wsLow = XLSX.utils.json_to_sheet(lowRows);
+      const wsLow = safeJsonToSheet(lowRows);
       XLSX.utils.book_append_sheet(wb, wsLow, 'کسری موجودی انبار');
     }
 
@@ -1389,7 +1406,7 @@ export const ReportsDashboard: React.FC<ReportsDashboardProps> = ({
             : 'تسویه شده',
         'آخرین فعالیت': p.lastActivityDate,
       }));
-      const wsDc = XLSX.utils.json_to_sheet(dcRows);
+      const wsDc = safeJsonToSheet(dcRows);
       XLSX.utils.book_append_sheet(wb, wsDc, 'لیست بدهکاران و بستانکاران');
     }
 
@@ -1412,7 +1429,7 @@ export const ReportsDashboard: React.FC<ReportsDashboardProps> = ({
       'تعداد فاکتور فروش': p.salesCount,
       'آخرین فعالیت': p.lastActivityDate,
     }));
-    const wsDebtors = XLSX.utils.json_to_sheet(
+    const wsDebtors = safeJsonToSheet(
       debtorRows.length > 0
         ? debtorRows
         : [{ پیام: 'هیچ شخص بدهکاری در این بازه زمانی وجود ندارد.' }]
@@ -1430,7 +1447,7 @@ export const ReportsDashboard: React.FC<ReportsDashboardProps> = ({
       'تعداد فاکتور خرید/خدمات': p.purchasesCount,
       'آخرین فعالیت': p.lastActivityDate,
     }));
-    const wsCreditors = XLSX.utils.json_to_sheet(
+    const wsCreditors = safeJsonToSheet(
       creditorRows.length > 0
         ? creditorRows
         : [{ پیام: 'هیچ شخص یا تامین‌کننده بستانکاری در این بازه زمانی وجود ندارد.' }]
@@ -1454,7 +1471,7 @@ export const ReportsDashboard: React.FC<ReportsDashboardProps> = ({
       'آخرین تراکنش': p.lastActivityDate,
     }));
     if (allRows.length > 0) {
-      const wsAll = XLSX.utils.json_to_sheet(allRows);
+      const wsAll = safeJsonToSheet(allRows);
       XLSX.utils.book_append_sheet(wb, wsAll, 'تراز کل طرف‌حساب‌ها');
     }
 
@@ -3138,13 +3155,13 @@ export const ReportsDashboard: React.FC<ReportsDashboardProps> = ({
                 </label>
                 <div className="flex items-center gap-1.5">
                   <select
-                    value={matrixSortMode}
+                    value={canViewBuyPrices || matrixSortMode !== 'profit' ? matrixSortMode : 'revenue'}
                     onChange={(e) => setMatrixSortMode(e.target.value as MatrixSortMode)}
                     className="flex-1 px-3 py-2 text-xs font-bold rounded-xl border border-slate-200 bg-slate-50 text-slate-800 outline-none cursor-pointer"
                   >
                     <option value="quantity">بیشترین مقدار / تعداد خرید</option>
                     <option value="revenue">بیشترین مبلغ خرید</option>
-                    <option value="profit">بیشترین سود خالص</option>
+                    {canViewBuyPrices && <option value="profit">بیشترین سود خالص</option>}
                     <option value="invoices">بیشترین دفعات خرید (فاکتور)</option>
                   </select>
 
@@ -3202,9 +3219,11 @@ export const ReportsDashboard: React.FC<ReportsDashboardProps> = ({
                 <div className="text-base sm:text-lg font-black text-slate-900 mt-0.5">
                   {formatPrice(productCustomerMatrix.totalNetRevenue, settings.currency)}
                 </div>
-                <div className="text-[10px] text-slate-500 mt-0.5">
-                  سود خالص: {formatPrice(productCustomerMatrix.totalNetProfit, settings.currency)}
-                </div>
+                {canViewBuyPrices && (
+                  <div className="text-[10px] text-slate-500 mt-0.5">
+                    سود خالص: {formatPrice(productCustomerMatrix.totalNetProfit, settings.currency)}
+                  </div>
+                )}
               </div>
 
               <div className="p-3 rounded-xl bg-amber-50/70 border border-amber-100">
@@ -3240,7 +3259,7 @@ export const ReportsDashboard: React.FC<ReportsDashboardProps> = ({
                       <th className="py-3 px-3 font-bold">مقدار</th>
                       <th className="py-3 px-3 font-bold">فی واحد ({settings.currency})</th>
                       <th className="py-3 px-3 font-bold">مبلغ خالص ({settings.currency})</th>
-                      <th className="py-3 px-3 font-bold">سود ({settings.currency})</th>
+                      {canViewBuyPrices && <th className="py-3 px-3 font-bold">سود ({settings.currency})</th>}
                       <th className="py-3 px-3 font-bold text-center">فاکتور</th>
                     </tr>
                   </thead>
@@ -3265,13 +3284,15 @@ export const ReportsDashboard: React.FC<ReportsDashboardProps> = ({
                         <td className="py-2.5 px-3 font-bold text-slate-900">
                           {formatPrice(rec.netRevenue, '')}
                         </td>
-                        <td
-                          className={`py-2.5 px-3 font-bold ${
-                            rec.netProfit >= 0 ? 'text-emerald-700' : 'text-rose-600'
-                          }`}
-                        >
-                          {canViewBuyPrices ? formatPrice(rec.netProfit, '') : '—'}
-                        </td>
+                        {canViewBuyPrices && (
+                          <td
+                            className={`py-2.5 px-3 font-bold ${
+                              rec.netProfit >= 0 ? 'text-emerald-700' : 'text-rose-600'
+                            }`}
+                          >
+                            {formatPrice(rec.netProfit, '')}
+                          </td>
+                        )}
                         <td className="py-2.5 px-3 text-center">
                           {onViewInvoice && (
                             <button
@@ -3607,7 +3628,7 @@ export const ReportsDashboard: React.FC<ReportsDashboardProps> = ({
       {/* ===================================================================
           SUB-TAB 3: ITEM PROFITABILITY (تحلیل سودآوری اقلام و خدمات)
          =================================================================== */}
-      {activeSubTab === 'profitability' && (
+      {activeSubTab === 'profitability' && canViewBuyPrices && (
         <div className="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-xs space-y-4">
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 pb-3 border-b border-slate-100">
             <div>
@@ -3986,7 +4007,9 @@ export const ReportsDashboard: React.FC<ReportsDashboardProps> = ({
                 <h3 className="font-bold text-slate-800 text-sm">
                   ارزش‌گذاری موجودی انبار به تفکیک دسته‌بندی
                 </h3>
-                <span className="text-xs text-slate-400">بر اساس قیمت خرید و فروش</span>
+                <span className="text-xs text-slate-400">
+                  {canViewBuyPrices ? 'بر اساس قیمت خرید و فروش' : 'بر اساس قیمت فروش'}
+                </span>
               </div>
 
               {warehouseAnalytics.categoryBreakdown.length === 0 ? (
@@ -4000,9 +4023,9 @@ export const ReportsDashboard: React.FC<ReportsDashboardProps> = ({
                       <tr className="border-b border-slate-200 text-slate-500 bg-slate-50">
                         <th className="py-2.5 px-2.5 font-bold">دسته‌بندی</th>
                         <th className="py-2.5 px-2.5 font-bold">اقلام</th>
-                        <th className="py-2.5 px-2.5 font-bold">ارزش خرید</th>
+                        {canViewBuyPrices && <th className="py-2.5 px-2.5 font-bold">ارزش خرید</th>}
                         <th className="py-2.5 px-2.5 font-bold">ارزش فروش</th>
-                        <th className="py-2.5 px-2.5 font-bold">سود بالقوه</th>
+                        {canViewBuyPrices && <th className="py-2.5 px-2.5 font-bold">سود بالقوه</th>}
                       </tr>
                     </thead>
                     <tbody className="divide-y divide-slate-100">
@@ -4012,15 +4035,19 @@ export const ReportsDashboard: React.FC<ReportsDashboardProps> = ({
                           <td className="py-2.5 px-2.5 text-slate-600">
                             {toPersianDigits(cat.skuCount)} کالا ({toPersianDigits(cat.totalStock)})
                           </td>
-                          <td className="py-2.5 px-2.5 font-bold text-slate-800">
-                            {formatPrice(cat.costValue, '')}
-                          </td>
+                          {canViewBuyPrices && (
+                            <td className="py-2.5 px-2.5 font-bold text-slate-800">
+                              {formatPrice(cat.costValue, '')}
+                            </td>
+                          )}
                           <td className="py-2.5 px-2.5 text-slate-600">
                             {formatPrice(cat.salesValue, '')}
                           </td>
-                          <td className="py-2.5 px-2.5 font-bold text-emerald-700">
-                            {formatPrice(cat.potentialProfit, '')}
-                          </td>
+                          {canViewBuyPrices && (
+                            <td className="py-2.5 px-2.5 font-bold text-emerald-700">
+                              {formatPrice(cat.potentialProfit, '')}
+                            </td>
+                          )}
                         </tr>
                       ))}
                     </tbody>

@@ -1,30 +1,61 @@
 import { AppUser } from '../types';
 
-const AUTH_TOKEN_KEY = 'factor_app_auth_token_v1';
+const LEGACY_AUTH_TOKEN_KEY = 'factor_app_auth_token_v1';
 export const AUTH_EXPIRED_EVENT = 'factor-auth-expired';
 
-export function getAuthToken(): string | null {
-  try {
-    return localStorage.getItem(AUTH_TOKEN_KEY);
-  } catch {
-    return null;
+// Hold Bearer session token strictly in JS memory; HttpOnly cookie restores sessions across reloads via /api/auth/me
+let inMemoryAuthToken: string | null = null;
+let inFlightSessionVerification: Promise<{ valid: boolean; user?: AppUser; networkError?: boolean }> | null = null;
+let bootstrapSettled = false;
+
+export function markSessionBootstrapSettled() {
+  bootstrapSettled = true;
+}
+
+try {
+  if (typeof window !== 'undefined' && window.localStorage) {
+    window.localStorage.removeItem(LEGACY_AUTH_TOKEN_KEY);
   }
+} catch {
+  // ignore storage access errors
+}
+
+export function getAuthToken(): string | null {
+  return inMemoryAuthToken;
 }
 
 export function setAuthToken(token: string | null) {
+  inMemoryAuthToken = token && token.trim() ? token.trim() : null;
   try {
-    if (token) {
-      localStorage.setItem(AUTH_TOKEN_KEY, token);
-    } else {
-      localStorage.removeItem(AUTH_TOKEN_KEY);
+    if (typeof window !== 'undefined' && window.localStorage) {
+      window.localStorage.removeItem(LEGACY_AUTH_TOKEN_KEY);
     }
   } catch {
-    // ignore storage quota errors
+    // ignore storage access errors
   }
 }
 
 export function hasAuthToken(): boolean {
-  return Boolean(getAuthToken());
+  return Boolean(inMemoryAuthToken);
+}
+
+export async function waitForSessionReady(): Promise<boolean> {
+  if (inMemoryAuthToken) return true;
+  if (inFlightSessionVerification) {
+    const res = await inFlightSessionVerification;
+    return Boolean(res.valid && inMemoryAuthToken);
+  }
+  if (!bootstrapSettled && typeof window !== 'undefined') {
+    try {
+      if (window.localStorage?.getItem('factor_app_current_user_id_v1')) {
+        const res = await verifySessionWithServer();
+        return Boolean(res.valid && inMemoryAuthToken);
+      }
+    } catch {
+      // ignore storage access errors
+    }
+  }
+  return Boolean(inMemoryAuthToken);
 }
 
 /**
@@ -204,6 +235,7 @@ export async function loginWithServer(username: string, password: string): Promi
       if (data.token) {
         setAuthToken(data.token);
       }
+      bootstrapSettled = true;
       return {
         success: true,
         user: data.user,
@@ -242,6 +274,7 @@ export async function switchUserWithServer(payload: {
       if (data.token) {
         setAuthToken(data.token);
       }
+      bootstrapSettled = true;
       return {
         success: true,
         user: data.user,
@@ -264,26 +297,35 @@ export async function switchUserWithServer(payload: {
 }
 
 export async function verifySessionWithServer(): Promise<{ valid: boolean; user?: AppUser; networkError?: boolean }> {
-  try {
-    const res = await apiFetch('/api/auth/me', { cache: 'no-store' });
-    if (res.status === 401) {
-      setAuthToken(null);
-      return { valid: false };
-    }
-    if (!res.ok) {
-      return { valid: false };
-    }
-    const data = await res.json();
-    if (data?.success && data?.user) {
-      if (data.token) {
-        setAuthToken(data.token);
-      }
-      return { valid: true, user: data.user };
-    }
-    return { valid: false };
-  } catch {
-    return { valid: false, networkError: true };
+  if (inFlightSessionVerification) {
+    return inFlightSessionVerification;
   }
+  inFlightSessionVerification = (async () => {
+    try {
+      const res = await apiFetch('/api/auth/me', { cache: 'no-store' });
+      if (res.status === 401) {
+        setAuthToken(null);
+        return { valid: false };
+      }
+      if (!res.ok) {
+        return { valid: false };
+      }
+      const data = await res.json();
+      if (data?.success && data?.user) {
+        if (data.token) {
+          setAuthToken(data.token);
+        }
+        return { valid: true, user: data.user };
+      }
+      return { valid: false };
+    } catch {
+      return { valid: false, networkError: true };
+    } finally {
+      bootstrapSettled = true;
+      inFlightSessionVerification = null;
+    }
+  })();
+  return inFlightSessionVerification;
 }
 
 export async function logoutFromServer(): Promise<void> {
@@ -293,5 +335,6 @@ export async function logoutFromServer(): Promise<void> {
     // ignore network failure on logout
   } finally {
     setAuthToken(null);
+    bootstrapSettled = true;
   }
 }

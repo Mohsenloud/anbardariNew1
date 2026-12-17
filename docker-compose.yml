@@ -19,8 +19,8 @@ services:
       PGTZ: Asia/Tehran
       POSTGRES_DB: ${POSTGRES_DB:-mana_db}
       POSTGRES_USER: ${POSTGRES_USER:-mana_user}
-      # در نصب جدید حتماً مقدار POSTGRES_PASSWORD را در فایل .env تنظیم کنید (اسکریپت deploy.sh به‌صورت خودکار می‌سازد)
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-ManaSecurePass_2026!}
+      # مقدار POSTGRES_PASSWORD باید در فایل .env تنظیم شده باشد (اسکریپت deploy.sh به‌صورت خودکار می‌سازد)
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?لطفاً POSTGRES_PASSWORD را در فایل .env تنظیم کنید}
       PGDATA: /var/lib/postgresql/data/pgdata
     volumes:
       # ذخیره‌سازی همیشگی و دائمی داده‌های PostgreSQL روی سرور شما
@@ -77,10 +77,10 @@ services:
       - SESSION_SECRET=${SESSION_SECRET:-}
       - ALLOWED_ORIGINS=${ALLOWED_ORIGINS:-}
       # اتصال به پایگاه‌داده PostgreSQL
-      - DATABASE_URL=postgresql://${POSTGRES_USER:-mana_user}:${POSTGRES_PASSWORD:-ManaSecurePass_2026!}@postgres:5432/${POSTGRES_DB:-mana_db}
+      - DATABASE_URL=postgresql://${POSTGRES_USER:-mana_user}:${POSTGRES_PASSWORD:?لطفاً POSTGRES_PASSWORD را در فایل .env تنظیم کنید}@postgres:5432/${POSTGRES_DB:-mana_db}
       - PGDATABASE=${POSTGRES_DB:-mana_db}
       - PGUSER=${POSTGRES_USER:-mana_user}
-      - PGPASSWORD=${POSTGRES_PASSWORD:-ManaSecurePass_2026!}
+      - PGPASSWORD=${POSTGRES_PASSWORD:?لطفاً POSTGRES_PASSWORD را در فایل .env تنظیم کنید}
       - PGHOST=postgres
       - PGPORT=5432
       # تنظیمات اختیاری تلگرام، پروکسی ضد فیلتر و هوش مصنوعی (از طریق پنل تنظیمات برنامه نیز قابل تغییر است)

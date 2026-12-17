@@ -511,13 +511,21 @@ export const ExitSlipModal: React.FC<ExitSlipModalProps> = ({
     }
   };
 
+  const openExternalShareUrl = (url: string) => {
+    const a = document.createElement('a');
+    a.href = url;
+    a.target = '_blank';
+    a.rel = 'noopener noreferrer';
+    a.click();
+  };
+
   // Text-only direct messengers sending
   const handleSendWhatsApp = () => {
     const text = encodeURIComponent(getExitSlipShareText());
     const phone = invoice.customerPhone ? invoice.customerPhone.replace(/[^0-9]/g, '') : (settings.whatsappNumber ? settings.whatsappNumber.replace(/[^0-9]/g, '') : '');
     const intlPhone = phone.startsWith('09') ? `98${phone.slice(1)}` : phone;
     const url = intlPhone ? `https://api.whatsapp.com/send?phone=${intlPhone}&text=${text}` : `https://api.whatsapp.com/send?text=${text}`;
-    window.open(url, '_blank');
+    openExternalShareUrl(url);
     showNotification('متن حواله در واتساپ ارسال شد.');
   };
 
@@ -528,14 +536,14 @@ export const ExitSlipModal: React.FC<ExitSlipModalProps> = ({
   const handleSendEitaa = () => {
     const text = encodeURIComponent(getExitSlipShareText());
     const url = `https://eitaa.com/share/url?url=${encodeURIComponent(window.location.origin)}&text=${text}`;
-    window.open(url, '_blank');
+    openExternalShareUrl(url);
     showNotification('متن حواله در ایتا ارسال شد.');
   };
 
   const handleSendBale = () => {
     const text = encodeURIComponent(getExitSlipShareText());
     const url = `https://ble.ir/share/compile?text=${text}`;
-    window.open(url, '_blank');
+    openExternalShareUrl(url);
     showNotification('متن حواله در بله ارسال شد.');
   };
 
@@ -543,9 +551,9 @@ export const ExitSlipModal: React.FC<ExitSlipModalProps> = ({
     const text = getExitSlipShareText();
     navigator.clipboard.writeText(text).then(() => {
       showNotification('متن حواله کپی شد و سامانه روبیکا باز گردید.');
-      window.open('https://web.rubika.ir', '_blank');
+      openExternalShareUrl('https://web.rubika.ir');
     }).catch(() => {
-      window.open('https://web.rubika.ir', '_blank');
+      openExternalShareUrl('https://web.rubika.ir');
     });
   };
 
@@ -553,7 +561,7 @@ export const ExitSlipModal: React.FC<ExitSlipModalProps> = ({
     const text = encodeURIComponent(getExitSlipShareText());
     const phone = invoice.customerPhone ? invoice.customerPhone.replace(/[^0-9]/g, '') : '';
     const url = `sms:${phone}?body=${text}`;
-    window.open(url, '_self');
+    window.location.href = url;
   };
 
   return (

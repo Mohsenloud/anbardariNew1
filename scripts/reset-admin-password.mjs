@@ -64,16 +64,18 @@ function applyAdminResetToState(state, targetUsername, newHash) {
       avatarColor: 'bg-emerald-600',
       permissions: {
         canCreateInvoice: true,
-        canEditInvoice: true,
-        canDeleteInvoice: true,
         canViewInvoices: true,
+        canCreatePurchaseInvoice: true,
+        canViewPurchaseInvoices: true,
+        canSettleInvoices: true,
+        canDeleteInvoice: true,
         canManageInventory: true,
-        canViewBuyPrices: true,
         canManageCustomers: true,
+        canViewPayments: true,
         canViewReports: true,
-        canManageSettings: true,
+        canViewBuyPrices: true,
+        canAccessAdmin: true,
         canManageUsers: true,
-        canSettleDebts: true,
       },
     };
     users.unshift(newAdmin);

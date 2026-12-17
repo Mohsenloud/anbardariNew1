@@ -58,11 +58,50 @@ export function parsePhoneNumber(val: any): string {
   return str;
 }
 
+export function sanitizeExcelCell(val: any): any {
+  if (val === null || val === undefined || typeof val !== 'string' || val.length === 0) {
+    return val;
+  }
+  const trimmedStart = val.replace(/^[\u0000-\u0020\u200B-\u200F\uFEFF]+/, '');
+  if (!trimmedStart) return val;
+  const firstChar = trimmedStart.charAt(0);
+  if (
+    firstChar === '=' ||
+    firstChar === '+' ||
+    firstChar === '-' ||
+    firstChar === '@' ||
+    val.charAt(0) === '\t' ||
+    val.charAt(0) === '\r'
+  ) {
+    if (firstChar === '-' && /^-\d+(\.\d+)?$/.test(trimmedStart)) {
+      return val;
+    }
+    return "'" + val;
+  }
+  return val;
+}
+
+export function sanitizeExcelRow<T extends Record<string, any>>(row: T): T {
+  if (!row || typeof row !== 'object') return row;
+  const out: Record<string, any> = {};
+  for (const [k, v] of Object.entries(row)) {
+    out[k] = sanitizeExcelCell(v);
+  }
+  return out as T;
+}
+
+export function safeJsonToSheet(rows: Record<string, any>[]): XLSX.WorkSheet {
+  return XLSX.utils.json_to_sheet((rows || []).map(sanitizeExcelRow));
+}
+
 /**
  * GENERATE SAMPLE EXCEL TEMPLATE FOR PRODUCTS (with variants example)
  */
-export function generateProductExcelTemplate(): void {
+export function generateProductExcelTemplate(currency = 'تومان'): void {
   const wb = XLSX.utils.book_new();
+  const unitLabel = currency || 'تومان';
+  const buyKey = `قیمت خرید (${unitLabel})`;
+  const sellKey = `قیمت فروش (${unitLabel})`;
 
   // 1. Data Sheet with Realistic Concrete / Hardener Powder Example
   const productData = [
@@ -73,8 +112,8 @@ export function generateProductExcelTemplate(): void {
       'کد اختصاصی تنوع': 'DS-GR',
       'دسته‌بندی': 'مصالح بتن و کفسازی',
       'واحد سنجش': 'کیسه',
-      'قیمت خرید (ریال)': 2800000,
-      'قیمت فروش (ریال)': 3500000,
+      [buyKey]: 280000,
+      [sellKey]: 350000,
       'موجودی انبار': 80,
       'حداقل هشدار موجودی': 15,
       'توضیحات': 'پودر سخت کننده خشک پاش صنعتی پایه سیمانی طوسی',
@@ -86,8 +125,8 @@ export function generateProductExcelTemplate(): void {
       'کد اختصاصی تنوع': 'DS-RD',
       'دسته‌بندی': 'مصالح بتن و کفسازی',
       'واحد سنجش': 'کیسه',
-      'قیمت خرید (ریال)': 2950000,
-      'قیمت فروش (ریال)': 3750000,
+      [buyKey]: 295000,
+      [sellKey]: 375000,
       'موجودی انبار': 45,
       'حداقل هشدار موجودی': 10,
       'توضیحات': 'پودر سخت کننده با پیگمنت قرمز مرغوب',
@@ -99,8 +138,8 @@ export function generateProductExcelTemplate(): void {
       'کد اختصاصی تنوع': 'DS-GN',
       'دسته‌بندی': 'مصالح بتن و کفسازی',
       'واحد سنجش': 'کیسه',
-      'قیمت خرید (ریال)': 3200000,
-      'قیمت فروش (ریال)': 4100000,
+      [buyKey]: 320000,
+      [sellKey]: 410000,
       'موجودی انبار': 30,
       'حداقل هشدار موجودی': 10,
       'توضیحات': 'پودر خشک پاش رنگ سبز بتن پایه اکسید کروم',
@@ -112,8 +151,8 @@ export function generateProductExcelTemplate(): void {
       'کد اختصاصی تنوع': '',
       'دسته‌بندی': 'چسب و ملات',
       'واحد سنجش': 'کیسه ۲۵ کیلویی',
-      'قیمت خرید (ریال)': 1900000,
-      'قیمت فروش (ریال)': 2450000,
+      [buyKey]: 190000,
+      [sellKey]: 245000,
       'موجودی انبار': 60,
       'حداقل هشدار موجودی': 20,
       'توضیحات': 'چسب کاشی و پرسلان ضدآب پایه پلیمری',
@@ -125,15 +164,15 @@ export function generateProductExcelTemplate(): void {
       'کد اختصاصی تنوع': '',
       'دسته‌بندی': 'افزودنی بتن',
       'واحد سنجش': 'گالن ۲۰ لیتری',
-      'قیمت خرید (ریال)': 3400000,
-      'قیمت فروش (ریال)': 4300000,
+      [buyKey]: 340000,
+      [sellKey]: 430000,
       'موجودی انبار': 25,
       'حداقل هشدار موجودی': 5,
       'توضیحات': 'افزودنی زودگیر و کاهنده آب بتن',
     },
   ];
 
-  const ws = XLSX.utils.json_to_sheet(productData);
+  const ws = safeJsonToSheet(productData);
 
   // Set column widths
   ws['!cols'] = [
@@ -186,7 +225,7 @@ export function generateCustomerExcelTemplate(): void {
     },
   ];
 
-  const ws = XLSX.utils.json_to_sheet(customerData);
+  const ws = safeJsonToSheet(customerData);
 
   ws['!cols'] = [
     { wch: 30 }, // نام مشتری
@@ -203,8 +242,11 @@ export function generateCustomerExcelTemplate(): void {
 /**
  * EXPORT CURRENT PRODUCTS TO EXCEL
  */
-export function exportProductsToExcel(products: Product[], includeBuyPrice = true): void {
+export function exportProductsToExcel(products: Product[], includeBuyPrice = true, currency = 'تومان'): void {
   const rows: any[] = [];
+  const unitLabel = currency || 'تومان';
+  const buyKey = `قیمت خرید (${unitLabel})`;
+  const sellKey = `قیمت فروش (${unitLabel})`;
 
   products.forEach((p) => {
     if (p.hasVariants && p.variants && p.variants.length > 0) {
@@ -218,9 +260,9 @@ export function exportProductsToExcel(products: Product[], includeBuyPrice = tru
           'واحد سنجش': p.unit,
         };
         if (includeBuyPrice) {
-          row['قیمت خرید (ریال)'] = v.buyPrice || p.buyPrice;
+          row[buyKey] = v.buyPrice || p.buyPrice;
         }
-        row['قیمت فروش (ریال)'] = v.sellPrice || p.sellPrice;
+        row[sellKey] = v.sellPrice || p.sellPrice;
         row['موجودی این تنوع'] = v.stock;
         row['کل موجودی کالا'] = p.stock;
         row['حداقل هشدار'] = p.minStockAlert;
@@ -237,9 +279,9 @@ export function exportProductsToExcel(products: Product[], includeBuyPrice = tru
         'واحد سنجش': p.unit,
       };
       if (includeBuyPrice) {
-        row['قیمت خرید (ریال)'] = p.buyPrice;
+        row[buyKey] = p.buyPrice;
       }
-      row['قیمت فروش (ریال)'] = p.sellPrice;
+      row[sellKey] = p.sellPrice;
       row['موجودی این تنوع'] = p.stock;
       row['کل موجودی کالا'] = p.stock;
       row['حداقل هشدار'] = p.minStockAlert;
@@ -249,7 +291,7 @@ export function exportProductsToExcel(products: Product[], includeBuyPrice = tru
   });
 
   const wb = XLSX.utils.book_new();
-  const ws = XLSX.utils.json_to_sheet(rows);
+  const ws = safeJsonToSheet(rows);
   ws['!cols'] = [
     { wch: 28 },
     { wch: 12 },
@@ -282,7 +324,7 @@ export function exportCustomersToExcel(customers: Customer[]): void {
   }));
 
   const wb = XLSX.utils.book_new();
-  const ws = XLSX.utils.json_to_sheet(rows);
+  const ws = safeJsonToSheet(rows);
   ws['!cols'] = [
     { wch: 30 },
     { wch: 16 },
@@ -455,7 +497,7 @@ export function exportPersonInvoicesAndExitSlipsToExcel(options: ExportPersonOpt
     { 'عنوان شاخص': 'مجموع کل اقلام فیزیکی کالاهای مندرج در اسناد', 'مقدار / توضیحات': totalPhysicalQty },
   ];
 
-  const wsSummary = XLSX.utils.json_to_sheet(summaryRows);
+  const wsSummary = safeJsonToSheet(summaryRows);
   wsSummary['!cols'] = [{ wch: 38 }, { wch: 45 }];
   wsSummary['!views'] = [{ rightToLeft: true }];
   XLSX.utils.book_append_sheet(wb, wsSummary, 'خلاصه_پرونده_و_حساب');
@@ -544,7 +586,7 @@ export function exportPersonInvoicesAndExitSlipsToExcel(options: ExportPersonOpt
     }
   }
 
-  const wsItems = XLSX.utils.json_to_sheet(itemRows);
+  const wsItems = safeJsonToSheet(itemRows);
   wsItems['!cols'] = [
     { wch: 8 },  // ردیف
     { wch: 13 }, // تاریخ
@@ -651,7 +693,7 @@ export function exportPersonInvoicesAndExitSlipsToExcel(options: ExportPersonOpt
     });
   }
 
-  const wsSlips = XLSX.utils.json_to_sheet(slipRows);
+  const wsSlips = safeJsonToSheet(slipRows);
   wsSlips['!cols'] = [
     { wch: 8 },  // ردیف
     { wch: 13 }, // تاریخ حواله
@@ -715,7 +757,7 @@ export function exportPersonInvoicesAndExitSlipsToExcel(options: ExportPersonOpt
     };
   });
 
-  const wsOverview = XLSX.utils.json_to_sheet(invoiceOverviewRows);
+  const wsOverview = safeJsonToSheet(invoiceOverviewRows);
   wsOverview['!cols'] = [
     { wch: 8 },  // ردیف
     { wch: 13 }, // تاریخ
@@ -867,7 +909,7 @@ export function exportExitSlipsListToExcel(
     }
   }
 
-  const ws = XLSX.utils.json_to_sheet(rows);
+  const ws = safeJsonToSheet(rows);
   ws['!cols'] = [
     { wch: 8 },  // ردیف
     { wch: 13 }, // تاریخ
@@ -970,7 +1012,7 @@ export function exportInvoicesListToExcel(
     }
   }
 
-  const wsItems = XLSX.utils.json_to_sheet(itemRows);
+  const wsItems = safeJsonToSheet(itemRows);
   wsItems['!cols'] = [
     { wch: 8 },  // ردیف
     { wch: 13 }, // تاریخ
@@ -1024,7 +1066,7 @@ export function exportInvoicesListToExcel(
     };
   });
 
-  const wsOverview = XLSX.utils.json_to_sheet(invoiceOverviewRows);
+  const wsOverview = safeJsonToSheet(invoiceOverviewRows);
   wsOverview['!cols'] = [
     { wch: 8 },  // ردیف
     { wch: 13 }, // تاریخ
@@ -1488,7 +1530,7 @@ export function exportCustomerStatementToExcel(
     'توضیحات': '',
   });
 
-  const wsLedger = XLSX.utils.json_to_sheet(ledgerRows);
+  const wsLedger = safeJsonToSheet(ledgerRows);
   wsLedger['!cols'] = [
     { wch: 8 },  // ردیف
     { wch: 14 }, // تاریخ
@@ -1530,7 +1572,7 @@ export function exportCustomerStatementToExcel(
     },
   ];
 
-  const wsOverview = XLSX.utils.json_to_sheet(overviewRows);
+  const wsOverview = safeJsonToSheet(overviewRows);
   wsOverview['!cols'] = [{ wch: 35 }, { wch: 45 }];
   wsOverview['!views'] = [{ rightToLeft: true }];
   XLSX.utils.book_append_sheet(wb, wsOverview, 'خلاصه_مشخصات_و_مانده');
@@ -1613,7 +1655,7 @@ export function exportAllCustomerStatementsToExcel(
     'تاریخ آخرین فعالیت': '',
   });
 
-  const ws = XLSX.utils.json_to_sheet(rows);
+  const ws = safeJsonToSheet(rows);
   ws['!cols'] = [
     { wch: 8 },  // ردیف
     { wch: 28 }, // نام مشتری
@@ -1696,7 +1738,7 @@ export function exportDirectTransfersToExcel(transfers: DirectTransfer[], curren
     };
   });
 
-  const wsSummary = XLSX.utils.json_to_sheet(summaryRows);
+  const wsSummary = safeJsonToSheet(summaryRows);
   wsSummary['!cols'] = [
     { wch: 7 }, { wch: 15 }, { wch: 30 }, { wch: 18 }, { wch: 22 },
     { wch: 20 }, { wch: 14 }, { wch: 24 }, { wch: 15 }, { wch: 28 },
@@ -1735,7 +1777,7 @@ export function exportDirectTransfersToExcel(transfers: DirectTransfer[], curren
     });
   });
 
-  const wsItems = XLSX.utils.json_to_sheet(itemRows);
+  const wsItems = safeJsonToSheet(itemRows);
   wsItems['!cols'] = [
     { wch: 7 }, { wch: 15 }, { wch: 28 }, { wch: 18 }, { wch: 20 },
     { wch: 28 }, { wch: 24 }, { wch: 14 }, { wch: 16 }, { wch: 20 },

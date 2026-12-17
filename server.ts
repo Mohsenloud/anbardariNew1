@@ -31,8 +31,8 @@ try {
 const app = express();
 const PORT = Number(process.env.PORT) || 3000;
 
-// Tell Express to trust the reverse proxy chain (Cloudflare -> Nginx -> Express) for accurate client IP resolution
-app.set('trust proxy', true);
+// Tell Express to trust a bounded reverse-proxy hop count (Nginx -> Express) for accurate client IP resolution
+app.set('trust proxy', Number(process.env.TRUST_PROXY_HOPS) || 1);
 
 // Hardening: Disable Express fingerprinting header
 app.disable('x-powered-by');
@@ -970,19 +970,47 @@ function readDatabase() {
   return DEFAULT_INITIAL_DATA;
 }
 
+let convergedDbCache: {
+  data: any;
+  source: 'postgresql' | 'local-file';
+  loadedAt: number;
+  fileMtimeMs: number;
+} | null = null;
+const CONVERGED_CACHE_TTL_MS = 2000;
+
+function getDbFileMtimeMs(): number {
+  try {
+    if (fs.existsSync(DB_FILE)) {
+      return fs.statSync(DB_FILE).mtimeMs;
+    }
+  } catch {}
+  return 0;
+}
+
+function updateConvergedDbCache(data: any, source: 'postgresql' | 'local-file') {
+  if (!data || typeof data !== 'object') return;
+  convergedDbCache = {
+    data,
+    source,
+    loadedAt: Date.now(),
+    fileMtimeMs: getDbFileMtimeMs(),
+  };
+}
+
 function writeDatabase(data: any, allowAutoSnapshot = true, autoIncrementRev = false): boolean {
   try {
     const currentRev = typeof data.revision === 'number' ? data.revision : 1;
     const nowIso = new Date().toISOString();
-    const payload = {
-      ...data,
+    const { checksum: _prevChecksum, ...payloadWithoutChecksum } = data;
+    const payload: any = {
+      ...payloadWithoutChecksum,
       revision: autoIncrementRev ? currentRev + 1 : currentRev,
       updatedAt: data.updatedAt || nowIso,
     };
 
-    // Calculate integrity checksum
-    const rawContent = JSON.stringify(payload, null, 2);
-    payload.checksum = crypto.createHash('sha256').update(rawContent).digest('hex');
+    // Single serialization pass for checksum, then single formatted write to disk
+    const canonicalForHash = JSON.stringify(payload);
+    payload.checksum = crypto.createHash('sha256').update(canonicalForHash).digest('hex');
     data.checksum = payload.checksum;
     data.revision = payload.revision;
 
@@ -991,9 +1019,18 @@ function writeDatabase(data: any, allowAutoSnapshot = true, autoIncrementRev = f
     fs.writeFileSync(tempFile, finalJson, 'utf-8');
     fs.renameSync(tempFile, DB_FILE);
 
-    // Auto-snapshot if more than 4 hours elapsed since last auto-backup
+    updateConvergedDbCache(payload, 'local-file');
+
+    // Defer periodic 4-hour auto-snapshot asynchronously so write responses are never blocked
     if (allowAutoSnapshot && (Date.now() - lastAutoBackupTime > 4 * 60 * 60 * 1000 || lastAutoBackupTime === 0)) {
-      createBackup('auto', 'پشتیبان‌گیری خودکار دوره‌ای سیستم');
+      lastAutoBackupTime = Date.now();
+      setImmediate(() => {
+        try {
+          createBackup('auto', 'پشتیبان‌گیری خودکار دوره‌ای سیستم', payload);
+        } catch (snapErr) {
+          console.warn('[Database] Deferred auto-snapshot error:', snapErr);
+        }
+      });
     }
 
     return true;
@@ -1239,7 +1276,8 @@ function verifyUserPasswordServer(user: any, rawPassword: string): boolean {
   const raw = String(rawPassword || '').trim();
   if (!user || !raw) return false;
   const normalized = normalizePersianDigitsServer(raw);
-  const storedPass = user.password || user.pin || '1234';
+  const storedPass = user.password || user.pin;
+  if (!storedPass) return false;
   if (verifySecret(raw, storedPass) || (normalized !== raw && verifySecret(normalized, storedPass))) {
     return true;
   }
@@ -1249,6 +1287,79 @@ function verifyUserPasswordServer(user: any, rawPassword: string): boolean {
     }
   }
   return false;
+}
+
+function getSharePinEncryptionKey(): Buffer {
+  return crypto.createHash('sha256').update(`${SESSION_SECRET}:share-pin-v1`).digest();
+}
+
+function encryptSharePinServer(plainPin?: string): string | undefined {
+  const clean = String(plainPin || '').trim();
+  if (!clean) return undefined;
+  const iv = crypto.randomBytes(12);
+  const cipher = crypto.createCipheriv('aes-256-gcm', getSharePinEncryptionKey(), iv);
+  const enc = Buffer.concat([cipher.update(clean, 'utf8'), cipher.final()]);
+  const tag = cipher.getAuthTag();
+  return `encv1$${iv.toString('hex')}$${tag.toString('hex')}$${enc.toString('hex')}`;
+}
+
+function decryptSharePinServer(stored?: string): string | undefined {
+  if (!stored || typeof stored !== 'string' || !stored.startsWith('encv1$')) return undefined;
+  const parts = stored.split('$');
+  if (parts.length !== 4) return undefined;
+  try {
+    const iv = Buffer.from(parts[1], 'hex');
+    const tag = Buffer.from(parts[2], 'hex');
+    const enc = Buffer.from(parts[3], 'hex');
+    const decipher = crypto.createDecipheriv('aes-256-gcm', getSharePinEncryptionKey(), iv);
+    decipher.setAuthTag(tag);
+    return Buffer.concat([decipher.update(enc), decipher.final()]).toString('utf8');
+  } catch {
+    return undefined;
+  }
+}
+
+function sealShareLinkServer(link: any, prevLink?: any): any {
+  if (!link || typeof link !== 'object') return link;
+  const { pinHash: _ph, pinCodeEncrypted: _pce, pinCode: incomingRawPin, ...rest } = link;
+  const result: any = { ...rest };
+
+  if (incomingRawPin !== undefined) {
+    const cleanPin = String(incomingRawPin || '').trim();
+    if (cleanPin) {
+      result.pinHash = hashSecret(cleanPin);
+      result.pinCodeEncrypted = encryptSharePinServer(cleanPin);
+    } else {
+      result.pinRequired = false;
+    }
+    return result;
+  }
+
+  if (prevLink && typeof prevLink === 'object' && (!link.token || prevLink.token === link.token)) {
+    if (prevLink.pinHash && prevLink.pinCodeEncrypted) {
+      result.pinHash = prevLink.pinHash;
+      result.pinCodeEncrypted = prevLink.pinCodeEncrypted;
+    } else if (typeof prevLink.pinCode === 'string' && prevLink.pinCode.trim()) {
+      const legacyPin = prevLink.pinCode.trim();
+      result.pinHash = hashSecret(legacyPin);
+      result.pinCodeEncrypted = encryptSharePinServer(legacyPin);
+    }
+  }
+  return result;
+}
+
+function sanitizeShareLinkForClient(link: any, canViewPin: boolean): any {
+  if (!link || typeof link !== 'object') return link;
+  const { pinHash: _ph, pinCodeEncrypted, pinCode: legacyPin, ...safe } = link;
+  if (canViewPin) {
+    const recovered =
+      decryptSharePinServer(pinCodeEncrypted) ||
+      (typeof legacyPin === 'string' && legacyPin.trim() ? legacyPin.trim() : undefined);
+    if (recovered) {
+      return { ...safe, pinCode: recovered };
+    }
+  }
+  return safe;
 }
 
 function computeSessionFingerprint(user: any): string {
@@ -1428,6 +1539,16 @@ function sanitizeDbForClient(data: any, authUser?: AuthSessionPayload): any {
   const isAdmin = isAdminUser(authUser);
   const canManageUsers = isAdmin || Boolean(authUser?.permissions?.canManageUsers);
   const canViewLogs = isAdmin || canManageUsers;
+  const canViewBuyPrices = isAdmin || Boolean(authUser?.permissions?.canViewBuyPrices);
+  const canManageShareLinks =
+    isAdmin ||
+    Boolean(authUser?.permissions?.canCreateInvoice) ||
+    Boolean(authUser?.permissions?.canManageCustomers);
+  const canViewPurchases =
+    isAdmin ||
+    Boolean(authUser?.permissions?.canViewPurchaseInvoices) ||
+    Boolean(authUser?.permissions?.canCreatePurchaseInvoice);
+
   const allUsers = Array.isArray(data.users) ? data.users : [];
   const safeUsers = canManageUsers
     ? allUsers.map(sanitizeUserForClient)
@@ -1437,12 +1558,18 @@ function sanitizeDbForClient(data: any, authUser?: AuthSessionPayload): any {
     const hasTelegramToken = Boolean(
       sanitizeTelegramBotToken(safeSettings.telegramBotToken || process.env.TELEGRAM_BOT_TOKEN)
     );
+    const hasTelegramWebhookSecret = Boolean(String(safeSettings.telegramWebhookSecret || '').trim());
+    const hasTelegramProxyUrl = Boolean(String(safeSettings.telegramProxyUrl || process.env.TELEGRAM_PROXY_URL || '').trim());
     const hasAiKey = Boolean(String(safeSettings.aiApiKey || process.env.GEMINI_API_KEY || '').trim());
     if (!isAdmin) {
       safeSettings = {
         ...safeSettings,
         telegramBotToken: '',
         telegramBotTokenConfigured: hasTelegramToken,
+        telegramWebhookSecret: '',
+        telegramWebhookSecretConfigured: hasTelegramWebhookSecret,
+        telegramProxyUrl: '',
+        telegramProxyUrlConfigured: hasTelegramProxyUrl,
         aiApiKey: '',
         aiApiKeyConfigured: hasAiKey,
       };
@@ -1450,6 +1577,8 @@ function sanitizeDbForClient(data: any, authUser?: AuthSessionPayload): any {
       safeSettings = {
         ...safeSettings,
         telegramBotTokenConfigured: hasTelegramToken,
+        telegramWebhookSecretConfigured: hasTelegramWebhookSecret,
+        telegramProxyUrlConfigured: hasTelegramProxyUrl,
         aiApiKeyConfigured: hasAiKey,
       };
     }
@@ -1464,6 +1593,83 @@ function sanitizeDbForClient(data: any, authUser?: AuthSessionPayload): any {
     data.exitSlipLogs,
     deletedInvIds
   );
+
+  const safeProducts = canViewBuyPrices
+    ? data.products
+    : (Array.isArray(data.products) ? data.products : []).map((prod: any) => {
+        if (!prod || typeof prod !== 'object') return prod;
+        return {
+          ...prod,
+          buyPrice: 0,
+          purchasePrice: 0,
+          priceHistory: [],
+          ...(Array.isArray(prod.variants)
+            ? {
+                variants: prod.variants.map((v: any) =>
+                  v && typeof v === 'object' ? { ...v, buyPrice: 0 } : v
+                ),
+              }
+            : {}),
+        };
+      });
+
+  const safeInvoices = (Array.isArray(reconciled.invoices) ? reconciled.invoices : []).map((inv: any) => {
+    if (!inv || typeof inv !== 'object') return inv;
+    const sanitizedItems =
+      canViewBuyPrices || !Array.isArray(inv.items)
+        ? inv.items
+        : inv.items.map((it: any) =>
+            it && typeof it === 'object' ? { ...it, buyPrice: 0 } : it
+          );
+    return {
+      ...inv,
+      ...(sanitizedItems ? { items: sanitizedItems } : {}),
+      ...(inv.shareLink ? { shareLink: sanitizeShareLinkForClient(inv.shareLink, canManageShareLinks) } : {}),
+    };
+  });
+
+  const safeCustomers = (Array.isArray(data.customers) ? data.customers : []).map((c: any) => {
+    if (!c || typeof c !== 'object' || !c.shareLink) return c;
+    return {
+      ...c,
+      shareLink: sanitizeShareLinkForClient(c.shareLink, canManageShareLinks),
+    };
+  });
+
+  const safeInboundReceipts = canViewBuyPrices
+    ? data.inboundReceipts
+    : (Array.isArray(data.inboundReceipts) ? data.inboundReceipts : []).map((r: any) => {
+        if (!r || typeof r !== 'object' || !Array.isArray(r.items)) return r;
+        return {
+          ...r,
+          items: r.items.map((it: any) =>
+            it && typeof it === 'object' ? { ...it, buyPrice: 0 } : it
+          ),
+        };
+      });
+
+  const safePurchaseInvoices = !canViewPurchases
+    ? []
+    : canViewBuyPrices
+      ? data.purchaseInvoices
+      : (Array.isArray(data.purchaseInvoices) ? data.purchaseInvoices : []).map((pi: any) => {
+          if (!pi || typeof pi !== 'object') return pi;
+          return {
+            ...pi,
+            subtotal: 0,
+            totalDiscount: 0,
+            taxAmount: 0,
+            shippingCost: 0,
+            finalTotal: 0,
+            paidAmount: 0,
+            items: Array.isArray(pi.items)
+              ? pi.items.map((it: any) =>
+                  it && typeof it === 'object' ? { ...it, buyPrice: 0, discount: 0, total: 0 } : it
+                )
+              : pi.items,
+          };
+        });
+
   const sanitizedMessages = filterUserMessagesForClient(
     data.userMessages,
     authUser?.userId,
@@ -1472,7 +1678,11 @@ function sanitizeDbForClient(data: any, authUser?: AuthSessionPayload): any {
   const safeRecipients = buildSafeMessageRecipients(allUsers, authUser, data.settings);
   return {
     ...data,
-    invoices: reconciled.invoices,
+    products: safeProducts,
+    invoices: safeInvoices,
+    customers: safeCustomers,
+    inboundReceipts: safeInboundReceipts,
+    purchaseInvoices: safePurchaseInvoices,
     exitSlipLogs: reconciled.exitSlipLogs,
     users: safeUsers,
     userMessages: sanitizedMessages,
@@ -1608,24 +1818,37 @@ function setSessionCookie(req: express.Request, res: express.Response, token: st
     `${SESSION_COOKIE_NAME}=${encodeURIComponent(token)}`,
     'Path=/',
     'HttpOnly',
-    'SameSite=Lax',
+    isSecure ? 'SameSite=None' : 'SameSite=Lax',
     `Max-Age=${Math.floor(SESSION_TTL_MS / 1000)}`,
   ];
-  if (isSecure) attrs.push('Secure');
+  if (isSecure) {
+    attrs.push('Secure');
+    attrs.push('Partitioned');
+  }
   res.setHeader('Set-Cookie', attrs.join('; '));
 }
 
-function clearSessionCookie(res: express.Response) {
-  res.setHeader(
-    'Set-Cookie',
-    `${SESSION_COOKIE_NAME}=; Path=/; HttpOnly; SameSite=Lax; Max-Age=0`
-  );
+function clearSessionCookie(res: express.Response, req?: express.Request) {
+  const isSecure = Boolean(req && (req.secure || req.headers['x-forwarded-proto'] === 'https'));
+  const attrs = [
+    `${SESSION_COOKIE_NAME}=`,
+    'Path=/',
+    'HttpOnly',
+    isSecure ? 'SameSite=None' : 'SameSite=Lax',
+    'Max-Age=0',
+  ];
+  if (isSecure) {
+    attrs.push('Secure');
+    attrs.push('Partitioned');
+  }
+  res.setHeader('Set-Cookie', attrs.join('; '));
 }
 
 // Server-side brute-force lockout tracker (5 consecutive failures -> 60s lockout)
 interface LoginAttemptState {
   count: number;
   lockedUntil: number;
+  updatedAt: number;
 }
 const loginAttemptsMap = new Map<string, LoginAttemptState>();
 const MAX_LOGIN_ATTEMPTS = 5;
@@ -1649,10 +1872,12 @@ function checkLoginLockout(key: string): number {
 }
 
 function recordFailedLoginAttempt(key: string): { attemptsLeft: number; lockedSeconds: number } {
-  const rec = loginAttemptsMap.get(key) || { count: 0, lockedUntil: 0 };
+  const now = Date.now();
+  const rec = loginAttemptsMap.get(key) || { count: 0, lockedUntil: 0, updatedAt: now };
   rec.count += 1;
+  rec.updatedAt = now;
   if (rec.count >= MAX_LOGIN_ATTEMPTS) {
-    rec.lockedUntil = Date.now() + LOCKOUT_DURATION_MS;
+    rec.lockedUntil = now + LOCKOUT_DURATION_MS;
     loginAttemptsMap.set(key, rec);
     return { attemptsLeft: 0, lockedSeconds: Math.ceil(LOCKOUT_DURATION_MS / 1000) };
   }
@@ -1997,7 +2222,6 @@ async function recordServerActivityLog(
       const entry = appendLogToDbObject(updatedDb, req, params);
       updatedDb.revision = (typeof currentDb.revision === 'number' ? currentDb.revision : 1) + 1;
       updatedDb.updatedAt = new Date().toISOString();
-      updatedDb.checksum = crypto.createHash('sha256').update(JSON.stringify(updatedDb, null, 2)).digest('hex');
 
       writeDatabase(updatedDb, true, false);
       if (getPostgresStatus().connected) {
@@ -2089,6 +2313,21 @@ const ADMIN_RECOVERY_TTL_MS = 5 * 60 * 1000; // 5 minutes
 const ADMIN_RECOVERY_COOLDOWN_MS = 60 * 1000; // 60 seconds between sends
 const ADMIN_RECOVERY_MAX_ATTEMPTS = 5;
 
+const authCleanupTimer = setInterval(() => {
+  const now = Date.now();
+  for (const [k, v] of adminRecoveryCodesMap.entries()) {
+    if (now > v.expiresAt) {
+      adminRecoveryCodesMap.delete(k);
+    }
+  }
+  for (const [k, v] of loginAttemptsMap.entries()) {
+    if ((v.lockedUntil > 0 && now > v.lockedUntil) || now - v.updatedAt > 15 * 60 * 1000) {
+      loginAttemptsMap.delete(k);
+    }
+  }
+}, 5 * 60 * 1000);
+authCleanupTimer.unref();
+
 // 1.0.0a Public Admin Recovery Step 1: Send 6-digit OTP to configured Admin Telegram Chat
 app.post('/api/auth/recovery/request-telegram', authLoginLimiter, async (req, res) => {
   try {
@@ -2099,21 +2338,6 @@ app.post('/api/auth/recovery/request-telegram', authLoginLimiter, async (req, re
     }
 
     const { data: dbData } = await getLatestConvergedDatabase();
-    const usersList = Array.isArray(dbData?.users) && dbData.users.length > 0
-      ? dbData.users
-      : DEFAULT_INITIAL_DATA.users;
-
-    const targetAdmin = usersList.find(
-      (u: any) => String(u?.username || '').trim().toLowerCase() === rawUsername && isAdminUser(u)
-    );
-
-    if (!targetAdmin) {
-      return res.status(404).json({
-        success: false,
-        message: 'حساب مدیر (Admin) با این نام کاربری یافت نشد.',
-      });
-    }
-
     const serverSettings = dbData?.settings || {};
     const botToken = sanitizeTelegramBotToken(
       serverSettings?.telegramBotToken || process.env.TELEGRAM_BOT_TOKEN
@@ -2127,6 +2351,24 @@ app.post('/api/auth/recovery/request-telegram', authLoginLimiter, async (req, re
         success: false,
         message: 'ربات تلگرام یا شناسه چت مدیر در سیستم پیکربندی نشده است. لطفاً از طریق ترمینال سرور (./reset-admin.sh) اقدام کنید.',
       });
+    }
+
+    const usersList = Array.isArray(dbData?.users) && dbData.users.length > 0
+      ? dbData.users
+      : DEFAULT_INITIAL_DATA.users;
+
+    const targetAdmin = usersList.find(
+      (u: any) => String(u?.username || '').trim().toLowerCase() === rawUsername && isAdminUser(u)
+    );
+
+    const genericSuccessResponse = {
+      success: true,
+      expiresInSeconds: Math.floor(ADMIN_RECOVERY_TTL_MS / 1000),
+      message: 'در صورت معتبر بودن نام کاربری مدیر، کد تأیید ۶ رقمی به تلگرام مدیر سیستم ارسال شد.',
+    };
+
+    if (!targetAdmin) {
+      return res.json(genericSuccessResponse);
     }
 
     const existing = adminRecoveryCodesMap.get(rawUsername);
@@ -2193,11 +2435,7 @@ app.post('/api/auth/recovery/request-telegram', authLoginLimiter, async (req, re
       entityLabel: targetAdmin.username,
     });
 
-    return res.json({
-      success: true,
-      expiresInSeconds: Math.floor(ADMIN_RECOVERY_TTL_MS / 1000),
-      message: 'کد تأیید ۶ رقمی با موفقیت به تلگرام مدیر سیستم ارسال شد.',
-    });
+    return res.json(genericSuccessResponse);
   } catch (err: any) {
     return res.status(500).json({
       success: false,
@@ -2303,8 +2541,6 @@ app.post('/api/auth/recovery/confirm-telegram', authLoginLimiter, async (req, re
         entityId: users[idx].id,
         entityLabel: rawUsername,
       });
-      nextDb.checksum = crypto.createHash('sha256').update(JSON.stringify(nextDb, null, 2)).digest('hex');
-
       writeDatabase(nextDb, false, false);
       if (getPostgresStatus().connected) {
         await saveStateToPostgres(nextDb);
@@ -2462,7 +2698,6 @@ app.post('/api/auth/login', authLoginLimiter, async (req, res) => {
       });
       latestDb.revision = (typeof latestDb.revision === 'number' ? latestDb.revision : 1) + 1;
       latestDb.updatedAt = new Date().toISOString();
-      latestDb.checksum = crypto.createHash('sha256').update(JSON.stringify(latestDb, null, 2)).digest('hex');
       writeDatabase(latestDb, true, false);
       if (getPostgresStatus().connected) {
         saveStateToPostgres(latestDb).catch(() => {});
@@ -2530,6 +2765,38 @@ const authGuardMiddleware: express.RequestHandler = async (req, res, next) => {
       return next();
     }
 
+    const hasBearerToken =
+      typeof req.headers.authorization === 'string' &&
+      req.headers.authorization.startsWith('Bearer ') &&
+      req.headers.authorization.slice(7).trim().length > 0;
+    const methodUpper = req.method.toUpperCase();
+    if (!hasBearerToken && !['GET', 'HEAD', 'OPTIONS'].includes(methodUpper)) {
+      const originHeader = typeof req.headers.origin === 'string' ? req.headers.origin.trim() : '';
+      const refererHeader = typeof req.headers.referer === 'string' ? req.headers.referer.trim() : '';
+      const sourceOrigin = originHeader || (() => {
+        if (!refererHeader) return '';
+        try { return new URL(refererHeader).origin; } catch { return ''; }
+      })();
+      if (sourceOrigin) {
+        const host = req.headers.host;
+        const forwardedHost = typeof req.headers['x-forwarded-host'] === 'string'
+          ? req.headers['x-forwarded-host'].split(',')[0].trim()
+          : '';
+        const matchesHost = Boolean(
+          (host && (sourceOrigin === `https://${host}` || sourceOrigin === `http://${host}`)) ||
+          (forwardedHost && (sourceOrigin === `https://${forwardedHost}` || sourceOrigin === `http://${forwardedHost}`)) ||
+          ALLOWED_ORIGINS.includes(sourceOrigin)
+        );
+        if (!matchesHost) {
+          return res.status(403).json({
+            success: false,
+            code: 'CSRF_ORIGIN_MISMATCH',
+            message: 'درخواست تغییر داده از مبدا نامعتبر مسدود شد.',
+          });
+        }
+      }
+    }
+
     const token = extractAuthToken(req);
     const payload = verifySessionToken(token);
     if (!payload) {
@@ -2540,7 +2807,9 @@ const authGuardMiddleware: express.RequestHandler = async (req, res, next) => {
       });
     }
 
-    const { data: dbData } = await getLatestConvergedDatabase();
+    const converged = await getLatestConvergedDatabase();
+    (req as any)._convergedDb = converged;
+    const { data: dbData } = converged;
     const usersList = Array.isArray(dbData?.users) && dbData.users.length > 0
       ? dbData.users
       : DEFAULT_INITIAL_DATA.users;
@@ -2664,7 +2933,7 @@ app.get('/api/auth/me', async (req, res) => {
   try {
     setNoCacheHeaders(res);
     const authUser = (req as AuthenticatedRequest).authUser!;
-    const { data: dbData } = await getLatestConvergedDatabase();
+    const { data: dbData } = await getRequestConvergedDatabase(req);
     const liveUser = (dbData?.users || []).find((u: any) => u.id === authUser.userId);
     if (!liveUser || liveUser.isActive === false) {
       clearSessionCookie(res);
@@ -2904,16 +3173,28 @@ app.post('/api/database/import-sql', requireAdmin, express.text({ type: ['applic
       });
     }
 
-    const execResult = await executeRawSql(rawSql);
-    if (!execResult.success) {
-      return res.status(500).json(execResult);
-    }
+    const freshData = await enqueueDbWrite(async () => {
+      const execResult = await executeRawSql(rawSql);
+      if (!execResult.success) {
+        const err: any = new Error(execResult.message || 'خطا در اجرای اسکریپت SQL');
+        err.execResult = execResult;
+        throw err;
+      }
 
-    // Reload system_state from PostgreSQL if updated
-    const freshData = await loadStateFromPostgres();
-    if (freshData) {
-      writeDatabase(freshData, true);
-    }
+      // Reload system_state from PostgreSQL if updated
+      const reloaded = await loadStateFromPostgres();
+      if (reloaded) {
+        writeDatabase(reloaded, true, false);
+      }
+      return reloaded;
+    }).catch((err: any) => {
+      if (err?.execResult) {
+        res.status(500).json(err.execResult);
+        return undefined;
+      }
+      throw err;
+    });
+    if (res.headersSent) return;
 
     const authUser = (req as AuthenticatedRequest).authUser;
     const liveUsers = freshData?.users || [];
@@ -2961,15 +3242,32 @@ app.post('/api/database/snapshot', requireAdmin, async (req, res) => {
 
 // Sequential promise chain to serialize all database writes and eliminate race conditions
 let dbWriteQueue: Promise<any> = Promise.resolve();
+let activeWriteQueueCount = 0;
 
 function enqueueDbWrite<T>(task: () => Promise<T>): Promise<T> {
-  const next = dbWriteQueue.then(() => task(), () => task());
+  const runTask = async () => {
+    activeWriteQueueCount++;
+    try {
+      return await task();
+    } finally {
+      activeWriteQueueCount = Math.max(0, activeWriteQueueCount - 1);
+    }
+  };
+  const next = dbWriteQueue.then(runTask, runTask);
   dbWriteQueue = next.catch(() => {});
   return next;
 }
 
-// Bi-directional state convergence: resolve to authoritative data without mutating on read
-async function getLatestConvergedDatabase(): Promise<{ data: any; source: 'postgresql' | 'local-file' }> {
+// Bi-directional state convergence: resolve to authoritative data with short TTL + mtime cache
+async function getLatestConvergedDatabase(forceFresh = false): Promise<{ data: any; source: 'postgresql' | 'local-file' }> {
+  if (!forceFresh && activeWriteQueueCount === 0 && convergedDbCache) {
+    const age = Date.now() - convergedDbCache.loadedAt;
+    const currentMtime = getDbFileMtimeMs();
+    if (age < CONVERGED_CACHE_TTL_MS && currentMtime === convergedDbCache.fileMtimeMs) {
+      return { data: convergedDbCache.data, source: convergedDbCache.source };
+    }
+  }
+
   const localData = readDatabase();
   const localRev = typeof localData?.revision === 'number' ? localData.revision : 1;
   const localUpdated = localData?.updatedAt ? new Date(localData.updatedAt).getTime() : 0;
@@ -2983,6 +3281,11 @@ async function getLatestConvergedDatabase(): Promise<{ data: any; source: 'postg
     }
   }
 
+  let resolved: { data: any; source: 'postgresql' | 'local-file' } = {
+    data: localData,
+    source: 'local-file',
+  };
+
   // If Postgres has populated data, PostgreSQL is the authoritative source of truth
   if (pgData && typeof pgData === 'object' && Array.isArray(pgData.products) && pgData.products.length > 0) {
     const pgRev = typeof pgData.revision === 'number' ? pgData.revision : 1;
@@ -2994,18 +3297,24 @@ async function getLatestConvergedDatabase(): Promise<{ data: any; source: 'postg
       Array.isArray(localData?.products) &&
       localData.products.length > 0
     ) {
-      return { data: localData, source: 'local-file' };
+      resolved = { data: localData, source: 'local-file' };
+    } else {
+      resolved = { data: pgData, source: 'postgresql' };
     }
-
-    return { data: pgData, source: 'postgresql' };
+  } else if (pgData && typeof pgData === 'object' && (Array.isArray(pgData.invoices) || Array.isArray(pgData.customers))) {
+    resolved = { data: pgData, source: 'postgresql' };
   }
 
-  // If PostgreSQL returned valid state even if products array is empty
-  if (pgData && typeof pgData === 'object' && (Array.isArray(pgData.invoices) || Array.isArray(pgData.customers))) {
-    return { data: pgData, source: 'postgresql' };
-  }
+  updateConvergedDbCache(resolved.data, resolved.source);
+  return resolved;
+}
 
-  return { data: localData, source: 'local-file' };
+async function getRequestConvergedDatabase(req: express.Request): Promise<{ data: any; source: 'postgresql' | 'local-file' }> {
+  const cached = (req as any)._convergedDb;
+  if (cached && cached.data) return cached;
+  const fresh = await getLatestConvergedDatabase();
+  (req as any)._convergedDb = fresh;
+  return fresh;
 }
 
 // Helper to set aggressive no-cache headers on real-time sync endpoints
@@ -3020,8 +3329,30 @@ function setNoCacheHeaders(res: express.Response) {
 app.get('/api/db', async (req, res) => {
   try {
     setNoCacheHeaders(res);
-    const { data, source } = await getLatestConvergedDatabase();
+    const { data, source } = await getRequestConvergedDatabase(req);
     const authUser = (req as AuthenticatedRequest).authUser;
+    const knownRev = Number(req.query.knownRev || 0);
+    const knownChecksum = String(req.query.knownChecksum || '').trim();
+    const currentRev = typeof data?.revision === 'number' ? data.revision : 1;
+    const currentChecksum = String(data?.checksum || '').trim();
+
+    if (
+      knownRev > 0 &&
+      knownRev === currentRev &&
+      knownChecksum &&
+      knownChecksum === currentChecksum
+    ) {
+      return res.json({
+        success: true,
+        unchanged: true,
+        revision: currentRev,
+        checksum: currentChecksum,
+        source,
+        database: 'mana_db',
+        serverTime: new Date().toISOString(),
+      });
+    }
+
     res.json({
       success: true,
       data: sanitizeDbForClient(data, authUser),
@@ -3070,7 +3401,7 @@ app.post('/api/db', dbWriteLimiter, async (req, res) => {
 
     // Execute save operation inside the serialized write queue to prevent concurrent race conditions
     const result = await enqueueDbWrite(async () => {
-      const { data: currentDb } = await getLatestConvergedDatabase();
+      const { data: currentDb } = await getLatestConvergedDatabase(true);
       const currentRev = typeof currentDb.revision === 'number' ? currentDb.revision : 1;
       const nowIso = new Date().toISOString();
       const isStaleRevision =
@@ -3274,60 +3605,335 @@ app.post('/api/db', dbWriteLimiter, async (req, res) => {
         });
       };
 
-      const canWriteSalesInvoices =
+      const callerCanViewBuyPrices = callerIsAdmin || Boolean(authUser?.permissions?.canViewBuyPrices);
+      const canCreateSalesInv = callerIsAdmin || Boolean(authUser?.permissions?.canCreateInvoice);
+      const canViewPurch =
         callerIsAdmin ||
-        Boolean(authUser?.permissions?.canCreateInvoice) ||
-        Boolean(authUser?.permissions?.canSettleInvoices) ||
-        Boolean(authUser?.permissions?.canDeleteInvoice);
-      const canWriteProducts =
-        callerIsAdmin ||
-        Boolean(authUser?.permissions?.canManageInventory) ||
-        Boolean(authUser?.permissions?.canCreateInvoice) ||
-        Boolean(authUser?.permissions?.canCreatePurchaseInvoice);
-      const canWriteCustomers =
-        callerIsAdmin ||
-        Boolean(authUser?.permissions?.canManageCustomers) ||
-        Boolean(authUser?.permissions?.canCreateInvoice) ||
-        Boolean(authUser?.permissions?.canCreatePurchaseInvoice) ||
-        Boolean(authUser?.permissions?.canSettleInvoices);
-      const canWritePurchases =
-        callerIsAdmin ||
-        Boolean(authUser?.permissions?.canCreatePurchaseInvoice) ||
-        Boolean(authUser?.permissions?.canManageInventory) ||
-        Boolean(authUser?.permissions?.canSettleInvoices) ||
-        Boolean(authUser?.permissions?.canDeleteInvoice);
-      const canWriteWarehouseDocs =
-        callerIsAdmin ||
-        Boolean(authUser?.permissions?.canManageInventory) ||
-        Boolean(authUser?.permissions?.canCreatePurchaseInvoice) ||
-        Boolean(authUser?.permissions?.canCreateInvoice);
+        Boolean(authUser?.permissions?.canViewPurchaseInvoices) ||
+        canCreatePurch;
 
-      // Safe collections handling: enforce per-collection RBAC + tombstones + concurrent merge
-      const finalInvoices = canWriteSalesInvoices
-        ? preserveReminderMarkers(
-            currentDb.invoices,
-            resolveCollection(currentDb.invoices, incomingData.invoices, invoiceDelSet)
-          )
-        : (Array.isArray(currentDb.invoices) ? currentDb.invoices : []);
-      const finalProducts = canWriteProducts
-        ? resolveCollection(currentDb.products, incomingData.products, productDelSet)
-        : (Array.isArray(currentDb.products) ? currentDb.products : []);
+      const canFullWriteSalesInvoices = canCreateSalesInv || canDeleteInv;
+      const canSettleSalesInvoicesOnly = !canFullWriteSalesInvoices && canSettleInv;
+
+      const canManageProductCatalog = callerIsAdmin || canManageInv || canCreatePurch;
+      const canAdjustProductStockOnly = !canManageProductCatalog && canCreateSalesInv;
+
+      const canWriteCustomers = callerIsAdmin || canManageCust;
+
+      const canFullWritePurchases = callerIsAdmin || canCreatePurch;
+      const canSyncPurchaseStatusOnly = !canFullWritePurchases && canManageInv;
+      const canSettlePurchasesOnly = !canFullWritePurchases && canSettleInv && canViewPurch;
+
+      const canWriteInboundReceipts = callerIsAdmin || canManageInv || canCreatePurch;
+      const canWriteVehicles = callerIsAdmin || canManageInv || canCreatePurch || canCreateSalesInv;
+      const canWriteMovements = callerIsAdmin || canManageInv || canCreatePurch || canCreateSalesInv || canDeleteInv;
+
+      const currentProductsList = Array.isArray(currentDb.products) ? currentDb.products : [];
+      const currentProductsById = new Map<string, any>();
+      currentProductsList.forEach((p: any) => {
+        if (p?.id) currentProductsById.set(p.id, p);
+      });
+      const currentInvoicesList = Array.isArray(currentDb.invoices) ? currentDb.invoices : [];
+      const currentInvoicesById = new Map<string, any>();
+      currentInvoicesList.forEach((inv: any) => {
+        if (inv?.id) currentInvoicesById.set(inv.id, inv);
+      });
+      const currentPurchasesList = Array.isArray(currentDb.purchaseInvoices) ? currentDb.purchaseInvoices : [];
+      const currentPurchasesById = new Map<string, any>();
+      currentPurchasesList.forEach((p: any) => {
+        if (p?.id) currentPurchasesById.set(p.id, p);
+      });
+      const currentInboundList = Array.isArray(currentDb.inboundReceipts) ? currentDb.inboundReceipts : [];
+      const currentInboundById = new Map<string, any>();
+      currentInboundList.forEach((r: any) => {
+        if (r?.id) currentInboundById.set(r.id, r);
+      });
+
+      const lookupServerBuyPrice = (productId?: string, variantId?: string): number => {
+        if (!productId) return 0;
+        const prod = currentProductsById.get(productId);
+        if (!prod) return 0;
+        if (variantId && Array.isArray(prod.variants)) {
+          const v = prod.variants.find((vr: any) => vr?.id === variantId);
+          if (v && Number(v.buyPrice) > 0) return Number(v.buyPrice);
+        }
+        return Math.max(0, Number(prod.buyPrice ?? prod.purchasePrice) || 0);
+      };
+
+      // 1. Products (enforce catalog vs stock-only permissions + protect hidden buy prices)
+      let finalProducts: any[];
+      if (canManageProductCatalog) {
+        const resolvedProducts = resolveCollection(currentProductsList, incomingData.products, productDelSet);
+        finalProducts = callerCanViewBuyPrices
+          ? resolvedProducts
+          : resolvedProducts.map((prod: any) => {
+              if (!prod || typeof prod !== 'object') return prod;
+              const prevProd = prod.id ? currentProductsById.get(prod.id) : null;
+              const prevVarMap = new Map<string, any>();
+              if (prevProd && Array.isArray(prevProd.variants)) {
+                prevProd.variants.forEach((v: any) => {
+                  if (v?.id) prevVarMap.set(v.id, v);
+                });
+              }
+              const nextVariants = Array.isArray(prod.variants)
+                ? prod.variants.map((v: any) => {
+                    if (!v || typeof v !== 'object') return v;
+                    const pv = v.id ? prevVarMap.get(v.id) : null;
+                    return {
+                      ...v,
+                      buyPrice: pv ? Math.max(0, Number(pv.buyPrice) || 0) : 0,
+                    };
+                  })
+                : prod.variants;
+              return {
+                ...prod,
+                buyPrice: prevProd ? Math.max(0, Number(prevProd.buyPrice ?? prevProd.purchasePrice) || 0) : 0,
+                purchasePrice: prevProd ? Math.max(0, Number(prevProd.purchasePrice ?? prevProd.buyPrice) || 0) : 0,
+                priceHistory: prevProd && Array.isArray(prevProd.priceHistory) ? prevProd.priceHistory : [],
+                ...(nextVariants !== undefined ? { variants: nextVariants } : {}),
+              };
+            });
+      } else if (canAdjustProductStockOnly && Array.isArray(incomingData.products)) {
+        const incomingProdById = new Map<string, any>();
+        incomingData.products.forEach((p: any) => {
+          if (p?.id) incomingProdById.set(p.id, p);
+        });
+        finalProducts = currentProductsList.map((prevProd: any) => {
+          const incProd = prevProd?.id ? incomingProdById.get(prevProd.id) : null;
+          if (!incProd) return prevProd;
+          const hasVars = Boolean(prevProd.hasVariants && Array.isArray(prevProd.variants) && prevProd.variants.length > 0);
+          if (hasVars && Array.isArray(incProd.variants)) {
+            const incVarById = new Map<string, any>();
+            incProd.variants.forEach((v: any) => {
+              if (v?.id) incVarById.set(v.id, v);
+            });
+            const nextVariants = prevProd.variants.map((pv: any) => {
+              const iv = pv?.id ? incVarById.get(pv.id) : null;
+              if (!iv || iv.stock === undefined) return pv;
+              const parsedStock = Number(iv.stock);
+              return Number.isFinite(parsedStock) ? { ...pv, stock: parsedStock } : pv;
+            });
+            const totalStock = nextVariants.reduce((sum: number, v: any) => sum + (Number(v.stock) || 0), 0);
+            return {
+              ...prevProd,
+              variants: nextVariants,
+              stock: totalStock,
+              updatedAt: incProd.updatedAt || prevProd.updatedAt,
+            };
+          }
+          const parsedStock = Number(incProd.stock);
+          if (!Number.isFinite(parsedStock) || parsedStock === Number(prevProd.stock)) {
+            return prevProd;
+          }
+          return {
+            ...prevProd,
+            stock: parsedStock,
+            updatedAt: incProd.updatedAt || prevProd.updatedAt,
+          };
+        });
+      } else {
+        finalProducts = currentProductsList;
+      }
+
+      const callerCanManageShareLinks = callerIsAdmin || canCreateSalesInv || canManageCust;
+
+      // 2. Sales Invoices (full create/edit/delete vs settlement-only + protect hidden item buyPrice & shareLink secrets)
+      let finalInvoices: any[];
+      if (canFullWriteSalesInvoices) {
+        const resolvedInvoices = preserveReminderMarkers(
+          currentInvoicesList,
+          resolveCollection(currentInvoicesList, incomingData.invoices, invoiceDelSet)
+        );
+        finalInvoices = resolvedInvoices.map((inv: any) => {
+          if (!inv || typeof inv !== 'object') return inv;
+          const prevInv = inv.id ? currentInvoicesById.get(inv.id) : null;
+          let nextInv = inv;
+          if (!callerCanViewBuyPrices && Array.isArray(inv.items)) {
+            const prevItemsById = new Map<string, any>();
+            if (prevInv && Array.isArray(prevInv.items)) {
+              prevInv.items.forEach((it: any) => {
+                if (it?.id) prevItemsById.set(it.id, it);
+              });
+            }
+            nextInv = {
+              ...inv,
+              items: inv.items.map((it: any) => {
+                if (!it || typeof it !== 'object') return it;
+                const prevIt = it.id ? prevItemsById.get(it.id) : null;
+                const serverBuy =
+                  prevIt && Number(prevIt.buyPrice) > 0
+                    ? Number(prevIt.buyPrice)
+                    : lookupServerBuyPrice(it.productId, it.variantId);
+                return { ...it, buyPrice: serverBuy };
+              }),
+            };
+          }
+          if (callerCanManageShareLinks && nextInv.shareLink) {
+            nextInv = { ...nextInv, shareLink: sealShareLinkServer(nextInv.shareLink, prevInv?.shareLink) };
+          } else if (prevInv?.shareLink) {
+            nextInv = { ...nextInv, shareLink: prevInv.shareLink };
+          }
+          return nextInv;
+        });
+      } else if (canSettleSalesInvoicesOnly && Array.isArray(incomingData.invoices)) {
+        const incomingInvById = new Map<string, any>();
+        incomingData.invoices.forEach((inv: any) => {
+          if (inv?.id) incomingInvById.set(inv.id, inv);
+        });
+        finalInvoices = currentInvoicesList.map((prevInv: any) => {
+          const incInv = prevInv?.id ? incomingInvById.get(prevInv.id) : null;
+          if (!incInv) return prevInv;
+          const dueChanged =
+            incInv.paymentMethod === 'cheque' &&
+            normalizeJalaliDateServer(incInv.chequeDueDate) !== normalizeJalaliDateServer(prevInv.chequeDueDate);
+          return {
+            ...prevInv,
+            paymentStatus: incInv.paymentStatus ?? prevInv.paymentStatus,
+            paidAmount: incInv.paidAmount !== undefined ? incInv.paidAmount : prevInv.paidAmount,
+            paymentMethod: incInv.paymentMethod ?? prevInv.paymentMethod,
+            chequeNumber: incInv.chequeNumber !== undefined ? incInv.chequeNumber : prevInv.chequeNumber,
+            chequeDueDate: incInv.chequeDueDate !== undefined ? incInv.chequeDueDate : prevInv.chequeDueDate,
+            chequeName: incInv.chequeName !== undefined ? incInv.chequeName : prevInv.chequeName,
+            transferDescription:
+              incInv.transferDescription !== undefined ? incInv.transferDescription : prevInv.transferDescription,
+            chequeReminderSentAt: dueChanged ? undefined : prevInv.chequeReminderSentAt,
+            chequeReminderSentForDate: dueChanged ? undefined : prevInv.chequeReminderSentForDate,
+            updatedAt: incInv.updatedAt || prevInv.updatedAt,
+          };
+        });
+      } else {
+        finalInvoices = currentInvoicesList;
+      }
+
+      // 3. Customers (protect & seal customer portal shareLink PINs)
+      const currentCustomersList = Array.isArray(currentDb.customers) ? currentDb.customers : [];
+      const currentCustomersById = new Map<string, any>();
+      currentCustomersList.forEach((c: any) => {
+        if (c?.id) currentCustomersById.set(c.id, c);
+      });
       const finalCustomers = canWriteCustomers
-        ? resolveCollection(currentDb.customers, incomingData.customers, customerDelSet)
-        : (Array.isArray(currentDb.customers) ? currentDb.customers : []);
-      const finalPurchases = canWritePurchases
-        ? preserveReminderMarkers(
-            currentDb.purchaseInvoices,
-            resolveCollection(currentDb.purchaseInvoices, incomingData.purchaseInvoices, purchaseDelSet)
-          )
-        : (Array.isArray(currentDb.purchaseInvoices) ? currentDb.purchaseInvoices : []);
-      const finalInbound = canWriteWarehouseDocs
-        ? resolveCollection(currentDb.inboundReceipts, incomingData.inboundReceipts, inboundDelSet)
-        : (Array.isArray(currentDb.inboundReceipts) ? currentDb.inboundReceipts : []);
+        ? resolveCollection(currentCustomersList, incomingData.customers, customerDelSet).map((c: any) => {
+            if (!c || typeof c !== 'object') return c;
+            const prevC = c.id ? currentCustomersById.get(c.id) : null;
+            if (callerCanManageShareLinks && c.shareLink) {
+              return { ...c, shareLink: sealShareLinkServer(c.shareLink, prevC?.shareLink) };
+            }
+            if (prevC?.shareLink) {
+              return { ...c, shareLink: prevC.shareLink };
+            }
+            return c;
+          })
+        : currentCustomersList;
+
+      // 4. Purchase Invoices (full write vs status/settlement-only; cashiers cannot mutate purchase invoices)
+      let finalPurchases: any[];
+      if (canFullWritePurchases) {
+        const resolvedPurchases = preserveReminderMarkers(
+          currentPurchasesList,
+          resolveCollection(currentPurchasesList, incomingData.purchaseInvoices, purchaseDelSet)
+        );
+        finalPurchases = callerCanViewBuyPrices
+          ? resolvedPurchases
+          : resolvedPurchases.map((pi: any) => {
+              if (!pi || typeof pi !== 'object') return pi;
+              const prevPi = pi.id ? currentPurchasesById.get(pi.id) : null;
+              if (!prevPi) return pi;
+              const prevPiItemsById = new Map<string, any>();
+              if (Array.isArray(prevPi.items)) {
+                prevPi.items.forEach((it: any) => {
+                  if (it?.id) prevPiItemsById.set(it.id, it);
+                });
+              }
+              return {
+                ...pi,
+                subtotal: prevPi.subtotal ?? pi.subtotal,
+                totalDiscount: prevPi.totalDiscount ?? pi.totalDiscount,
+                taxAmount: prevPi.taxAmount ?? pi.taxAmount,
+                shippingCost: prevPi.shippingCost ?? pi.shippingCost,
+                finalTotal: prevPi.finalTotal ?? pi.finalTotal,
+                paidAmount: prevPi.paidAmount ?? pi.paidAmount,
+                items: Array.isArray(pi.items)
+                  ? pi.items.map((it: any) => {
+                      const prevIt = it?.id ? prevPiItemsById.get(it.id) : null;
+                      return prevIt
+                        ? { ...it, buyPrice: prevIt.buyPrice, discount: prevIt.discount, total: prevIt.total }
+                        : it;
+                    })
+                  : pi.items,
+              };
+            });
+      } else if ((canSyncPurchaseStatusOnly || canSettlePurchasesOnly) && Array.isArray(incomingData.purchaseInvoices)) {
+        const incomingPiById = new Map<string, any>();
+        incomingData.purchaseInvoices.forEach((pi: any) => {
+          if (pi?.id) incomingPiById.set(pi.id, pi);
+        });
+        finalPurchases = currentPurchasesList.map((prevPi: any) => {
+          const incPi = prevPi?.id ? incomingPiById.get(prevPi.id) : null;
+          if (!incPi) return prevPi;
+          const nextPi = { ...prevPi };
+          if (canSyncPurchaseStatusOnly && incPi.status) {
+            nextPi.status = incPi.status;
+          }
+          if (canSettlePurchasesOnly) {
+            const dueChanged =
+              incPi.paymentMethod === 'cheque' &&
+              normalizeJalaliDateServer(incPi.chequeDueDate) !== normalizeJalaliDateServer(prevPi.chequeDueDate);
+            nextPi.paymentStatus = incPi.paymentStatus ?? prevPi.paymentStatus;
+            nextPi.paidAmount = incPi.paidAmount !== undefined ? incPi.paidAmount : prevPi.paidAmount;
+            nextPi.paymentMethod = incPi.paymentMethod ?? prevPi.paymentMethod;
+            nextPi.chequeNumber = incPi.chequeNumber !== undefined ? incPi.chequeNumber : prevPi.chequeNumber;
+            nextPi.chequeDueDate = incPi.chequeDueDate !== undefined ? incPi.chequeDueDate : prevPi.chequeDueDate;
+            nextPi.chequeName = incPi.chequeName !== undefined ? incPi.chequeName : prevPi.chequeName;
+            nextPi.transferDescription =
+              incPi.transferDescription !== undefined ? incPi.transferDescription : prevPi.transferDescription;
+            if (dueChanged) {
+              nextPi.chequeReminderSentAt = undefined;
+              nextPi.chequeReminderSentForDate = undefined;
+            }
+          }
+          nextPi.updatedAt = incPi.updatedAt || prevPi.updatedAt;
+          return nextPi;
+        });
+      } else {
+        finalPurchases = currentPurchasesList;
+      }
+
+      // 5. Inbound Receipts (warehouse & purchase creators only — never cashiers)
+      let finalInbound: any[];
+      if (canWriteInboundReceipts) {
+        const resolvedInbound = resolveCollection(currentInboundList, incomingData.inboundReceipts, inboundDelSet);
+        finalInbound = callerCanViewBuyPrices
+          ? resolvedInbound
+          : resolvedInbound.map((r: any) => {
+              if (!r || !Array.isArray(r.items)) return r;
+              const prevR = r.id ? currentInboundById.get(r.id) : null;
+              const prevItemsById = new Map<string, any>();
+              if (prevR && Array.isArray(prevR.items)) {
+                prevR.items.forEach((it: any) => {
+                  if (it?.id) prevItemsById.set(it.id, it);
+                });
+              }
+              return {
+                ...r,
+                items: r.items.map((it: any) => {
+                  if (!it || typeof it !== 'object') return it;
+                  const prevIt = it.id ? prevItemsById.get(it.id) : null;
+                  const serverBuy =
+                    prevIt && Number(prevIt.buyPrice) > 0
+                      ? Number(prevIt.buyPrice)
+                      : lookupServerBuyPrice(it.productId, it.variantId);
+                  return { ...it, buyPrice: serverBuy };
+                }),
+              };
+            });
+      } else {
+        finalInbound = currentInboundList;
+      }
+
       const finalTransfers = canManageInv
         ? resolveCollection(currentDb.directTransfers, incomingData.directTransfers, transferDelSet)
         : (Array.isArray(currentDb.directTransfers) ? currentDb.directTransfers : []);
-      const finalVehicles = canWriteWarehouseDocs
+      const finalVehicles = canWriteVehicles
         ? resolveCollection(currentDb.savedVehicles, incomingData.savedVehicles, vehicleDelSet)
         : (Array.isArray(currentDb.savedVehicles) ? currentDb.savedVehicles : []);
       const finalTransactions = (callerIsAdmin || canManageCust || canSettleInv)
@@ -3336,6 +3942,26 @@ app.post('/api/db', dbWriteLimiter, async (req, res) => {
             resolveCollection(currentDb.customerTransactions, incomingData.customerTransactions, transactionDelSet)
           )
         : (Array.isArray(currentDb.customerTransactions) ? currentDb.customerTransactions : []);
+
+      // 6. Stock Movements (Kardex) — preserve newest-first ordering and merge concurrently on stale revision
+      const currentMovementsList = Array.isArray(currentDb.movements) ? currentDb.movements : [];
+      let finalMovements: any[];
+      if (canWriteMovements && Array.isArray(incomingData.movements)) {
+        if (isStaleRevision) {
+          const movMap = new Map<string, any>();
+          for (const m of incomingData.movements) {
+            if (m && m.id && !movMap.has(m.id)) movMap.set(m.id, m);
+          }
+          for (const m of currentMovementsList) {
+            if (m && m.id && !movMap.has(m.id)) movMap.set(m.id, m);
+          }
+          finalMovements = Array.from(movMap.values());
+        } else {
+          finalMovements = incomingData.movements;
+        }
+      } else {
+        finalMovements = currentMovementsList;
+      }
 
       // Protect users array: only admin / canManageUsers may alter users; always preserve & scrypt-hash passwords
       const existingUsersById = new Map<string, any>();
@@ -3440,13 +4066,18 @@ app.post('/api/db', dbWriteLimiter, async (req, res) => {
               }
             }
           }
+          if (!incomingPass && !incomingPin && !prev?.password && !prev?.pin) {
+            const err: any = new Error('برای ایجاد کاربر جدید، تعیین رمز عبور الزامی است.');
+            err.statusCode = 400;
+            throw err;
+          }
           const nextPassword = incomingPass
             ? hashSecret(incomingPass)
             : incomingPin
             ? hashSecret(incomingPin)
             : prev?.password
             ? (isHashedSecret(prev.password) ? prev.password : hashSecret(prev.password))
-            : hashSecret('1234');
+            : (isHashedSecret(prev.pin) ? prev.pin : hashSecret(prev.pin));
           const nextPin = incomingPin
             ? hashSecret(incomingPin)
             : incomingPass
@@ -3492,7 +4123,7 @@ app.post('/api/db', dbWriteLimiter, async (req, res) => {
 
       // Merge & reconcile exitSlipLogs and invoice.exitSlip on the server so every official physical-goods invoice
       // is guaranteed to have a sequential EXT-xxxx exit slip even across concurrent writes or network delays
-      const rawExitLogs = canWriteWarehouseDocs || canWriteSalesInvoices
+      const rawExitLogs = canWriteVehicles || canFullWriteSalesInvoices
         ? { ...(currentDb.exitSlipLogs || {}), ...(incomingData.exitSlipLogs || {}) }
         : { ...(currentDb.exitSlipLogs || {}) };
       const reconciledExit = reconcileServerExitSlips(
@@ -3514,6 +4145,7 @@ app.post('/api/db', dbWriteLimiter, async (req, res) => {
         customers: finalCustomers,
         purchaseInvoices: finalPurchases,
         inboundReceipts: finalInbound,
+        movements: finalMovements,
         directTransfers: finalTransfers,
         savedVehicles: finalVehicles,
         customerTransactions: finalTransactions,
@@ -3530,11 +4162,7 @@ app.post('/api/db', dbWriteLimiter, async (req, res) => {
       delete updatedDb.reviveCategories;
       delete updatedDb.baseRevision;
 
-      // Calculate checksum
-      const rawContent = JSON.stringify(updatedDb, null, 2);
-      updatedDb.checksum = crypto.createHash('sha256').update(rawContent).digest('hex');
-
-      // Dual-write: write to local file snapshot first
+      // Dual-write: writeDatabase calculates checksum and writes formatted JSON once
       const successLocal = writeDatabase(updatedDb, true, false);
 
       // Write to PostgreSQL mana_db
@@ -3671,7 +4299,6 @@ app.post('/api/activity-logs', dbWriteLimiter, async (req, res) => {
       updatedDb.activityLogs = mergeActivityLogs([entry], currentDb.activityLogs);
       updatedDb.revision = (typeof currentDb.revision === 'number' ? currentDb.revision : 1) + 1;
       updatedDb.updatedAt = new Date().toISOString();
-      updatedDb.checksum = crypto.createHash('sha256').update(JSON.stringify(updatedDb, null, 2)).digest('hex');
 
       writeDatabase(updatedDb, true, false);
       if (getPostgresStatus().connected) {
@@ -3713,7 +4340,6 @@ app.delete('/api/activity-logs', requireAdmin, async (req, res) => {
       });
       updatedDb.revision = (typeof currentDb.revision === 'number' ? currentDb.revision : 1) + 1;
       updatedDb.updatedAt = new Date().toISOString();
-      updatedDb.checksum = crypto.createHash('sha256').update(JSON.stringify(updatedDb, null, 2)).digest('hex');
 
       writeDatabase(updatedDb, true, false);
       if (getPostgresStatus().connected) {
@@ -4282,9 +4908,6 @@ app.post('/api/db/delete-item', dbWriteLimiter, async (req, res) => {
       updatedDb.revision = currentRev + 1;
       updatedDb.updatedAt = nowIso;
 
-      const rawContent = JSON.stringify(updatedDb, null, 2);
-      updatedDb.checksum = crypto.createHash('sha256').update(rawContent).digest('hex');
-
       const successLocal = writeDatabase(updatedDb, true, false);
       let pgSaved = false;
       if (getPostgresStatus().connected) {
@@ -4402,11 +5025,32 @@ app.post('/api/backups/create', requireAdmin, async (req, res) => {
   }
 });
 
+function resolveSafeBackupPath(rawFilename: unknown): { safeFilename: string; filePath: string } | null {
+  if (!rawFilename || typeof rawFilename !== 'string') return null;
+  const safeFilename = path.basename(rawFilename.trim());
+  if (
+    !safeFilename ||
+    !safeFilename.endsWith('.json') ||
+    /[\/\\<>:"|?*\x00-\x1f]/.test(safeFilename)
+  ) {
+    return null;
+  }
+  const baseDir = path.resolve(BACKUPS_DIR);
+  const resolved = path.resolve(baseDir, safeFilename);
+  if (!resolved.startsWith(baseDir + path.sep)) {
+    return null;
+  }
+  return { safeFilename, filePath: resolved };
+}
+
 // 6.5. Backups API: Inspect & verify a specific backup file before restore
 app.get('/api/backups/inspect/:filename', requireAdmin, (req, res) => {
   try {
-    const safeFilename = path.basename(req.params.filename);
-    const backupFilePath = path.join(BACKUPS_DIR, safeFilename);
+    const target = resolveSafeBackupPath(req.params.filename);
+    if (!target) {
+      return res.status(400).json({ success: false, message: 'نام فایل پشتیبان نامعتبر است.' });
+    }
+    const { safeFilename, filePath: backupFilePath } = target;
 
     if (!fs.existsSync(backupFilePath)) {
       return res.status(404).json({ success: false, message: 'فایل پشتیبان یافت نشد.' });
@@ -4455,9 +5099,9 @@ app.post('/api/backups/prune', requireAdmin, (req, res) => {
       const toRemove = autoBackups.slice(keepAutoCount);
       for (const b of toRemove) {
         try {
-          const fp = path.join(BACKUPS_DIR, path.basename(b.filename));
-          if (fs.existsSync(fp)) {
-            fs.unlinkSync(fp);
+          const target = resolveSafeBackupPath(b.filename);
+          if (target && fs.existsSync(target.filePath)) {
+            fs.unlinkSync(target.filePath);
             deletedCount++;
           }
         } catch {}
@@ -4485,13 +5129,11 @@ app.post('/api/backups/restore', requireAdmin, async (req, res) => {
     const rawFilename = req.body?.filename;
     const selectedModules: string[] | undefined = Array.isArray(req.body?.modules) ? req.body.modules : undefined;
 
-    if (!rawFilename || typeof rawFilename !== 'string') {
+    const target = resolveSafeBackupPath(rawFilename);
+    if (!target) {
       return res.status(400).json({ success: false, message: 'نام فایل پشتیبان نامعتبر است.' });
     }
-
-    // Prevent directory traversal attacks
-    const safeFilename = path.basename(rawFilename);
-    const backupFilePath = path.join(BACKUPS_DIR, safeFilename);
+    const { safeFilename, filePath: backupFilePath } = target;
 
     if (!fs.existsSync(backupFilePath)) {
       return res.status(404).json({ success: false, message: 'فایل پشتیبان مورد نظر یافت نشد.' });
@@ -4572,15 +5214,18 @@ app.post('/api/backups/restore', requireAdmin, async (req, res) => {
 // 8. Backups API: Download a specific backup file
 app.get('/api/backups/download/:filename', requireAdmin, (req, res) => {
   try {
-    const safeFilename = path.basename(req.params.filename);
-    const backupFilePath = path.join(BACKUPS_DIR, safeFilename);
+    const target = resolveSafeBackupPath(req.params.filename);
+    if (!target) {
+      return res.status(400).json({ success: false, message: 'نام فایل پشتیبان نامعتبر است.' });
+    }
+    const { safeFilename, filePath: backupFilePath } = target;
 
     if (!fs.existsSync(backupFilePath)) {
       return res.status(404).json({ success: false, message: 'فایل پشتیبان یافت نشد.' });
     }
 
-    res.setHeader('Content-disposition', `attachment; filename=${safeFilename}`);
-    res.setHeader('Content-type', 'application/json');
+    res.setHeader('Content-Disposition', `attachment; filename="${safeFilename}"`);
+    res.setHeader('Content-Type', 'application/json; charset=utf-8');
     const content = fs.readFileSync(backupFilePath, 'utf-8');
     res.send(content);
   } catch (error: any) {
@@ -4591,8 +5236,11 @@ app.get('/api/backups/download/:filename', requireAdmin, (req, res) => {
 // 9. Backups API: Delete a backup file
 app.delete('/api/backups/:filename', requireAdmin, async (req, res) => {
   try {
-    const safeFilename = path.basename(req.params.filename);
-    const backupFilePath = path.join(BACKUPS_DIR, safeFilename);
+    const target = resolveSafeBackupPath(req.params.filename);
+    if (!target) {
+      return res.status(400).json({ success: false, message: 'نام فایل پشتیبان نامعتبر است.' });
+    }
+    const { safeFilename, filePath: backupFilePath } = target;
 
     if (!fs.existsSync(backupFilePath)) {
       return res.status(404).json({ success: false, message: 'فایل پشتیبان یافت نشد.' });
@@ -4787,6 +5435,109 @@ export function sanitizeTelegramBotToken(rawToken?: string): string {
   return token.trim();
 }
 
+function isPrivateOrMetadataIp(rawIp: string): boolean {
+  const cleaned = String(rawIp || '').trim().toLowerCase().replace(/^\[|\]$/g, '');
+  if (!cleaned) return true;
+  const ipv4Mapped = cleaned.startsWith('::ffff:') ? cleaned.slice(7) : cleaned;
+
+  if (ipv4Mapped === '0.0.0.0' || ipv4Mapped === '::1' || ipv4Mapped === '::') {
+    return true;
+  }
+
+  // IPv6 link-local / unique-local
+  if (ipv4Mapped.startsWith('fe80:') || ipv4Mapped.startsWith('fc') || ipv4Mapped.startsWith('fd')) {
+    return true;
+  }
+
+  // Dotted-quad IPv4 checks
+  const v4 = ipv4Mapped.match(/^(\d{1,3})\.(\d{1,3})\.(\d{1,3})\.(\d{1,3})$/);
+  if (v4) {
+    const a = Number(v4[1]);
+    const b = Number(v4[2]);
+    if (a === 127 || a === 10 || a === 0) return true;
+    if (a === 169 && b === 254) return true; // Cloud metadata / link-local
+    if (a === 192 && b === 168) return true;
+    if (a === 172 && b >= 16 && b <= 31) return true;
+    if (a === 100 && b >= 64 && b <= 127) return true; // Carrier-grade NAT
+  }
+  return false;
+}
+
+function isPrivateOrMetadataHost(rawHostname: string): boolean {
+  const host = String(rawHostname || '').trim().toLowerCase().replace(/^\[|\]$/g, '');
+  if (!host) return true;
+  const ipv4Mapped = host.startsWith('::ffff:') ? host.slice(7) : host;
+
+  if (
+    ipv4Mapped === 'localhost' ||
+    ipv4Mapped === 'metadata.google.internal' ||
+    ipv4Mapped === 'metadata' ||
+    ipv4Mapped.endsWith('.internal') ||
+    ipv4Mapped.endsWith('.local')
+  ) {
+    return true;
+  }
+
+  return isPrivateOrMetadataIp(ipv4Mapped);
+}
+
+function assertSafeOutboundUrl(rawUrl: string, opts?: { allowLocalProxy?: boolean }): string {
+  const trimmed = String(rawUrl || '').trim();
+  let parsed: URL;
+  try {
+    parsed = new URL(trimmed);
+  } catch {
+    throw new Error('آدرس URL نامعتبر است.');
+  }
+
+  const allowedProtocols = opts?.allowLocalProxy
+    ? ['http:', 'https:', 'socks:', 'socks4:', 'socks4a:', 'socks5:', 'socks5h:']
+    : ['http:', 'https:'];
+  if (!allowedProtocols.includes(parsed.protocol)) {
+    throw new Error(`پروتکل ${parsed.protocol} برای ارتباط خروجی مجاز نیست.`);
+  }
+
+  const host = parsed.hostname.toLowerCase().replace(/^\[|\]$/g, '');
+  const mappedHost = host.startsWith('::ffff:') ? host.slice(7) : host;
+  // Always block cloud metadata endpoints even in proxy mode
+  if (mappedHost === 'metadata.google.internal' || mappedHost === 'metadata' || mappedHost.startsWith('169.254.')) {
+    throw new Error('دسترسی به آدرس‌های متادیتای شبکه مسدود است.');
+  }
+
+  if (!opts?.allowLocalProxy && process.env.ALLOW_PRIVATE_API_URLS !== 'true' && isPrivateOrMetadataHost(host)) {
+    throw new Error('آدرس‌های شبکه داخلی یا لوکال برای API خروجی مجاز نیستند.');
+  }
+
+  return trimmed;
+}
+
+async function assertSafeOutboundUrlResolved(rawUrl: string, opts?: { allowLocalProxy?: boolean }): Promise<string> {
+  const safeUrl = assertSafeOutboundUrl(rawUrl, opts);
+  if (opts?.allowLocalProxy || process.env.ALLOW_PRIVATE_API_URLS === 'true') {
+    return safeUrl;
+  }
+  const parsed = new URL(safeUrl);
+  const host = parsed.hostname.toLowerCase().replace(/^\[|\]$/g, '');
+  const isLiteralIp =
+    /^\d{1,3}(\.\d{1,3}){3}$/.test(host) || host.includes(':');
+  if (!isLiteralIp) {
+    try {
+      const records = await dns.promises.lookup(host, { all: true });
+      for (const rec of records) {
+        if (isPrivateOrMetadataIp(rec.address)) {
+          throw new Error('دامنه مقصد به آدرس شبکه داخلی یا مسدودشده اشاره دارد.');
+        }
+      }
+    } catch (err: any) {
+      if (err?.message?.includes('دامنه مقصد به آدرس شبکه داخلی')) {
+        throw err;
+      }
+      // If DNS resolution itself failed temporarily, let upstream fetch/fallback handle the network error cleanly
+    }
+  }
+  return safeUrl;
+}
+
 async function getTelegramDispatcher(proxyUrl?: string) {
   const proxy = (
     proxyUrl ||
@@ -4798,10 +5549,11 @@ async function getTelegramDispatcher(proxyUrl?: string) {
   ).trim();
   if (!proxy) return undefined;
   try {
+    const safeProxy = assertSafeOutboundUrl(proxy, { allowLocalProxy: true });
     const undiciMod = await import('undici');
     const ProxyAgentClass = undiciMod.ProxyAgent || (undiciMod as any).default?.ProxyAgent;
     if (ProxyAgentClass) {
-      return new ProxyAgentClass(proxy);
+      return new ProxyAgentClass(safeProxy);
     }
     return undefined;
   } catch (err) {
@@ -4887,7 +5639,7 @@ function httpsTelegramFallback(
 }
 
 async function callTelegramApi(endpoint: string, options: TelegramCallOptions = {}) {
-  const dbData = readDatabase();
+  const { data: dbData } = await getLatestConvergedDatabase();
   const serverSettings = dbData?.settings || {};
 
   const cleanToken = sanitizeTelegramBotToken(
@@ -4898,12 +5650,13 @@ async function callTelegramApi(endpoint: string, options: TelegramCallOptions = 
   }
 
   // Base API URL (supports custom reverse proxies like Cloudflare Worker)
-  let baseUrl = (
+  const rawBaseUrl = (
     options.apiUrl ||
     serverSettings?.telegramApiUrl ||
     process.env.TELEGRAM_API_URL ||
     'https://api.telegram.org'
   ).trim().replace(/\/+$/, '');
+  const baseUrl = (await assertSafeOutboundUrlResolved(rawBaseUrl, { allowLocalProxy: false })).replace(/\/+$/, '');
 
   const proxyUrl = (options.proxyUrl || serverSettings?.telegramProxyUrl || '').trim();
   const dispatcher = await getTelegramDispatcher(proxyUrl);
@@ -5135,10 +5888,28 @@ function resolveAuthorizedTelegramChatIdServer(
   return knownChats.has(cleanRequested) ? cleanRequested : defaultChatId;
 }
 
+function canUserSendTelegram(authUser?: AuthSessionPayload): boolean {
+  if (!authUser) return false;
+  if (isAdminUser(authUser)) return true;
+  const p = authUser.permissions;
+  if (!p) return false;
+  return Boolean(
+    p.canCreateInvoice ||
+      p.canSettleInvoices ||
+      p.canViewReports ||
+      p.canManageCustomers ||
+      p.canManageInventory ||
+      p.canCreatePurchaseInvoice
+  );
+}
+
 // 12.2.1 Send Text Report / Message to Chat/Channel/Group (Direct & Unfiltered)
 app.post('/api/telegram/send-message', async (req, res) => {
   try {
     const authUser = (req as AuthenticatedRequest).authUser;
+    if (!canUserSendTelegram(authUser)) {
+      return res.status(403).json({ success: false, error: 'شما مجوز ارسال پیام یا گزارش به تلگرام را ندارید.' });
+    }
     const callerIsAdmin = isAdminUser(authUser);
     const { data: dbData } = await getLatestConvergedDatabase();
     const serverSettings = dbData?.settings || {};
@@ -5156,8 +5927,8 @@ app.post('/api/telegram/send-message', async (req, res) => {
       req.body?.chatId
     );
 
-    const text = (req.body?.text || '').trim();
-    const parseMode = req.body?.parse_mode || 'HTML';
+    const text = String(req.body?.text || '').trim();
+    const parseMode = req.body?.parse_mode === 'Markdown' ? 'Markdown' : 'HTML';
     const apiUrl = callerIsAdmin ? req.body?.apiUrl : serverSettings?.telegramApiUrl;
     const proxyUrl = callerIsAdmin ? req.body?.proxyUrl : serverSettings?.telegramProxyUrl;
 
@@ -5169,6 +5940,9 @@ app.post('/api/telegram/send-message', async (req, res) => {
     }
     if (!text) {
       return res.status(400).json({ success: false, error: 'متن پیام خالی است.' });
+    }
+    if (text.length > 4096) {
+      return res.status(400).json({ success: false, error: 'طول متن پیام بیش از حد مجاز تلگرام (۴۰۹۶ کاراکتر) است.' });
     }
 
     let { ok, data } = await callTelegramApi('sendMessage', {
@@ -5310,7 +6084,7 @@ async function checkAndSendServerProformaReminders(overrides?: {
 
     const isManualTest = Boolean(overrides?.botToken && overrides?.chatId);
     const isEnabled = isManualTest || (Boolean(serverSettings?.telegramBotEnabled) && serverSettings?.telegramAutoSendProformaReminder !== false);
-    const botToken = (overrides?.botToken || serverSettings?.telegramBotToken || process.env.TELEGRAM_BOT_TOKEN || '').trim();
+    const botToken = sanitizeTelegramBotToken(overrides?.botToken || serverSettings?.telegramBotToken || process.env.TELEGRAM_BOT_TOKEN || '');
     const defaultChatId = (overrides?.chatId || serverSettings?.telegramChatId || process.env.TELEGRAM_CHAT_ID || '').trim();
 
     if (!isEnabled || !botToken || !defaultChatId) {
@@ -5578,7 +6352,7 @@ async function checkAndSendCustomerFollowUpReminders(overrides?: {
 
     const isManualForce = Boolean(overrides?.forceSend);
     const isEnabled = isManualForce || Boolean(serverSettings?.telegramBotEnabled);
-    const botToken = (overrides?.botToken || serverSettings?.telegramBotToken || process.env.TELEGRAM_BOT_TOKEN || '').trim();
+    const botToken = sanitizeTelegramBotToken(overrides?.botToken || serverSettings?.telegramBotToken || process.env.TELEGRAM_BOT_TOKEN || '');
     const targetChatId = (overrides?.chatId || serverSettings?.telegramChatId || process.env.TELEGRAM_CHAT_ID || '').trim();
 
     if (!isEnabled || !botToken || !targetChatId) {
@@ -5595,7 +6369,7 @@ async function checkAndSendCustomerFollowUpReminders(overrides?: {
       };
     }
 
-    const todayJalali = getJalaliDateStr(new Date());
+    const todayJalali = getTehranJalaliDateTime().dateOnly;
     const sentCustomerNames: string[] = [];
     const sentUpdates: Array<{
       customerId?: string;
@@ -6350,6 +7124,9 @@ setInterval(() => {
 app.post('/api/telegram/send-pdf', async (req, res) => {
   try {
     const authUser = (req as AuthenticatedRequest).authUser;
+    if (!canUserSendTelegram(authUser)) {
+      return res.status(403).json({ success: false, error: 'شما مجوز ارسال فایل PDF به تلگرام را ندارید.' });
+    }
     const callerIsAdmin = isAdminUser(authUser);
     const { data: dbData } = await getLatestConvergedDatabase();
     const serverSettings = dbData?.settings || {};
@@ -6380,17 +7157,30 @@ app.post('/api/telegram/send-pdf', async (req, res) => {
     if (!pdfBase64) {
       return res.status(400).json({ success: false, error: 'محتوای فایل PDF یافت نشد.' });
     }
+    const rawCaption = typeof caption === 'string' ? caption.trim() : '';
+    if (rawCaption.length > 2048) {
+      return res.status(400).json({ success: false, error: 'طول توضیحات همراه فایل PDF بیش از حد مجاز است.' });
+    }
+    const safeCaption = rawCaption.slice(0, 1024);
 
-    const safeFilename = (filename || 'invoice.pdf').endsWith('.pdf') ? filename : `${filename}.pdf`;
+    const rawBaseName = path.basename(String(filename || 'invoice.pdf')).replace(/["\\/\r\n\x00-\x1f]/g, '_').trim();
+    const cleanedName = (rawBaseName || 'invoice.pdf').slice(0, 120);
+    const safeFilename = cleanedName.toLowerCase().endsWith('.pdf') ? cleanedName : `${cleanedName}.pdf`;
     const cleanBase64 = String(pdfBase64).replace(/^data:[^;]+;base64,/, '').trim();
     const pdfBuffer = Buffer.from(cleanBase64, 'base64');
+    if (pdfBuffer.length === 0) {
+      return res.status(400).json({ success: false, error: 'محتوای فایل PDF معتبر نیست.' });
+    }
+    if (pdfBuffer.length > 25 * 1024 * 1024) {
+      return res.status(413).json({ success: false, error: 'حجم فایل PDF بیش از حد مجاز (۲۵ مگابایت) است.' });
+    }
     const fileBlob = new Blob([pdfBuffer], { type: 'application/pdf' });
 
     const formData = new FormData();
     formData.append('chat_id', chatId);
     formData.append('document', fileBlob, safeFilename);
-    if (caption) {
-      formData.append('caption', caption);
+    if (safeCaption) {
+      formData.append('caption', safeCaption);
       formData.append('parse_mode', 'HTML');
     }
 
@@ -6407,8 +7197,8 @@ app.post('/api/telegram/send-pdf', async (req, res) => {
       const fallbackFd = new FormData();
       fallbackFd.append('chat_id', chatId);
       fallbackFd.append('document', fileBlob, safeFilename);
-      if (caption) {
-        fallbackFd.append('caption', caption.replace(/<[^>]+>/g, ''));
+      if (safeCaption) {
+        fallbackFd.append('caption', safeCaption.replace(/<[^>]+>/g, '').slice(0, 1024));
       }
       const retryRes = await callTelegramApi('sendDocument', {
         token: botToken,
@@ -6448,12 +7238,12 @@ app.post('/api/telegram/send-backup', requireAdmin, async (req, res) => {
     const { data: dbData } = await getLatestConvergedDatabase();
     const serverSettings = dbData?.settings || {};
 
-    const botToken = (
+    const botToken = sanitizeTelegramBotToken(
       req.body?.botToken ||
       serverSettings?.telegramBotToken ||
       process.env.TELEGRAM_BOT_TOKEN ||
       ''
-    ).trim();
+    );
 
     const chatId = (
       req.body?.chatId ||
@@ -6514,16 +7304,16 @@ app.post('/api/telegram/send-backup', requireAdmin, async (req, res) => {
       sqlScript = generatePostgresSqlDump(dbPayload);
     }
 
-    const now = new Date();
-    const jalaliStr = getJalaliDateStr(now).replace(/\//g, '-');
-    const timeStr = `${String(now.getHours()).padStart(2, '0')}-${String(now.getMinutes()).padStart(2, '0')}`;
+    const tehranNow = getTehranJalaliDateTime();
+    const jalaliDate = tehranNow.dateOnly;
+    const jalaliStr = jalaliDate.replace(/\//g, '-');
+    const jalaliTime = tehranNow.time.slice(0, 5);
+    const timeStr = jalaliTime.replace(':', '-');
     const safeFilename = `mana_db_backup_${jalaliStr}_${timeStr}.sql`;
 
     const fileBuffer = Buffer.from(sqlScript, 'utf-8');
     const fileBlob = new Blob([fileBuffer], { type: 'application/sql' });
 
-    const jalaliDate = getJalaliDateStr(now);
-    const jalaliTime = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
     const productsCount = Array.isArray(dbPayload?.products) ? dbPayload.products.length : 0;
     const invoicesCount = Array.isArray(dbPayload?.invoices) ? dbPayload.invoices.length : 0;
     const customersCount = Array.isArray(dbPayload?.customers) ? dbPayload.customers.length : 0;
@@ -7128,9 +7918,10 @@ app.post('/api/ai/test-connection', requireAdmin, async (req, res) => {
         rawResponse: responseText,
       });
     } else if (provider === 'openai' || provider === 'custom') {
-      const targetUrl = baseUrl
-        ? `${baseUrl.replace(/\/$/, '')}/chat/completions`
-        : 'https://api.openai.com/v1/chat/completions';
+      const targetUrl = await assertSafeOutboundUrlResolved(
+        baseUrl ? `${baseUrl.replace(/\/$/, '')}/chat/completions` : 'https://api.openai.com/v1/chat/completions',
+        { allowLocalProxy: false }
+      );
       const targetModel = rawModel || (provider === 'openai' ? 'gpt-4o-mini' : 'custom-model');
 
       const response = await fetch(targetUrl, {
@@ -7368,9 +8159,10 @@ async function processVoiceWithAI(
     // Stage 1: Whisper transcription when audio is provided
     if (options.audioBuffer && options.audioBuffer.length > 0 && !transcript) {
       transcriptionModel = 'whisper-1';
-      const whisperUrl = baseUrl
-        ? `${baseUrl.replace(/\/$/, '')}/audio/transcriptions`
-        : 'https://api.openai.com/v1/audio/transcriptions';
+      const whisperUrl = await assertSafeOutboundUrlResolved(
+        baseUrl ? `${baseUrl.replace(/\/$/, '')}/audio/transcriptions` : 'https://api.openai.com/v1/audio/transcriptions',
+        { allowLocalProxy: false }
+      );
       const form = new FormData();
       const normalizedMime = options.mimeType || 'audio/ogg';
       const audioBlob = new Blob([new Uint8Array(options.audioBuffer)], { type: normalizedMime });
@@ -7404,9 +8196,10 @@ async function processVoiceWithAI(
       buildExtractionInstruction(rankedProducts) +
       '\n\nفقط و فقط یک آبجکت JSON خالص با کلیدهای transcript, supplierName, items (شامل productName, quantity, unit, matchedProductId, notes) بازگردان.';
 
-    const chatUrl = baseUrl
-      ? `${baseUrl.replace(/\/$/, '')}/chat/completions`
-      : 'https://api.openai.com/v1/chat/completions';
+    const chatUrl = await assertSafeOutboundUrlResolved(
+      baseUrl ? `${baseUrl.replace(/\/$/, '')}/chat/completions` : 'https://api.openai.com/v1/chat/completions',
+      { allowLocalProxy: false }
+    );
 
     const chatRes = await withAiRetry(() =>
       fetch(chatUrl, {
@@ -7610,17 +8403,17 @@ app.post('/api/telegram/webhook', async (req, res) => {
     const { data: dbData } = await getLatestConvergedDatabase();
     const settings = dbData?.settings || {};
 
-    // 1. Verify webhook secret token if configured
+    // 1. Strictly verify webhook secret token (constant-time comparison; reject empty secret)
     const expectedSecret = String(settings?.telegramWebhookSecret || '').trim();
-    if (expectedSecret) {
-      const receivedSecret = String(req.headers['x-telegram-bot-api-secret-token'] || '').trim();
-      if (receivedSecret !== expectedSecret) {
-        console.warn('[Telegram Webhook] Rejected request with invalid secret token.');
-        return;
-      }
+    const receivedSecret = String(req.headers['x-telegram-bot-api-secret-token'] || '').trim();
+    const expectedSecretHash = crypto.createHash('sha256').update(expectedSecret).digest();
+    const receivedSecretHash = crypto.createHash('sha256').update(receivedSecret).digest();
+    if (!expectedSecret || !receivedSecret || !crypto.timingSafeEqual(expectedSecretHash, receivedSecretHash)) {
+      console.warn('[Telegram Webhook] Rejected request: missing or invalid secret token.');
+      return;
     }
 
-    const botToken = String(settings?.telegramBotToken || process.env.TELEGRAM_BOT_TOKEN || '').trim();
+    const botToken = sanitizeTelegramBotToken(settings?.telegramBotToken || process.env.TELEGRAM_BOT_TOKEN);
     if (!botToken || !settings.telegramBotEnabled) {
       return;
     }
@@ -7776,10 +8569,11 @@ app.post('/api/telegram/webhook', async (req, res) => {
         throw new Error('امکان دریافت آدرس فایل صوتی از سرور تلگرام وجود نداشت.');
       }
 
-      // Download voice file with timeout & validation
-      const tgBaseUrl = String(settings.telegramApiUrl || process.env.TELEGRAM_API_URL || 'https://api.telegram.org')
+      // Download voice file with SSRF validation, timeout & size validation
+      const rawTgBaseUrl = String(settings.telegramApiUrl || process.env.TELEGRAM_API_URL || 'https://api.telegram.org')
         .trim()
         .replace(/\/+$/, '');
+      const tgBaseUrl = (await assertSafeOutboundUrlResolved(rawTgBaseUrl, { allowLocalProxy: false })).replace(/\/+$/, '');
       const downloadUrl = `${tgBaseUrl}/file/bot${sanitizeTelegramBotToken(botToken)}/${fileInfo.result.file_path}`;
       const dispatcher = await getTelegramDispatcher(settings.telegramProxyUrl);
 
@@ -7845,8 +8639,9 @@ app.post('/api/telegram/webhook', async (req, res) => {
     }
 
     // 8. Build InboundReceipt & save atomically with proper revision increment, checksum & ActivityLog
-    const nowJalali = getJalaliDateStr();
-    const nowTime = new Date().toLocaleTimeString('fa-IR', { hour: '2-digit', minute: '2-digit' });
+    const tehranNow = getTehranJalaliDateTime();
+    const nowJalali = tehranNow.dateOnly;
+    const nowTime = tehranNow.time.slice(0, 5);
     const receiptCode = `REC-VC-${Date.now().toString().slice(-5)}`;
     const productsList = Array.isArray(dbData?.products) ? dbData.products : [];
 
@@ -8314,14 +9109,28 @@ const handlePublicInvoiceRequest: express.RequestHandler = async (req, res) => {
     }
 
     // Check PIN protection (prefer POST body or X-Invoice-Pin header; keep query fallback for compatibility)
-    if (shareLink.pinRequired && shareLink.pinCode && shareLink.pinCode.trim().length > 0) {
+    const hasConfiguredPin = Boolean(
+      shareLink.pinHash ||
+      shareLink.pinCodeEncrypted ||
+      (shareLink.pinCode && String(shareLink.pinCode).trim().length > 0)
+    );
+    if (shareLink.pinRequired && hasConfiguredPin) {
       const bodyPin = typeof req.body?.pin === 'string' ? req.body.pin : '';
       const headerPin = typeof req.headers['x-invoice-pin'] === 'string' ? req.headers['x-invoice-pin'] : '';
       const queryPin = typeof req.query.pin === 'string' ? req.query.pin : '';
       const clientPin = (bodyPin || headerPin || queryPin).trim();
-      const requiredPin = shareLink.pinCode.trim();
+      const plainPin =
+        decryptSharePinServer(shareLink.pinCodeEncrypted) ||
+        (typeof shareLink.pinCode === 'string' ? shareLink.pinCode.trim() : '');
+      const isPinValid = Boolean(
+        clientPin &&
+        (
+          (shareLink.pinHash && verifySecret(clientPin, shareLink.pinHash)) ||
+          (plainPin && timingSafeComparePin(clientPin, plainPin))
+        )
+      );
 
-      if (!clientPin || !timingSafeComparePin(clientPin, requiredPin)) {
+      if (!isPinValid) {
         // Do NOT leak customerName or financial PII prior to PIN verification
         return res.status(clientPin ? 401 : 200).json({
           success: false,
@@ -8359,25 +9168,25 @@ const handlePublicInvoiceRequest: express.RequestHandler = async (req, res) => {
         customers[customerIndex].shareLink = invoice.shareLink;
       }
 
-      // Asynchronous non-blocking write to avoid delaying response
+      // Asynchronous non-blocking write inside serialized queue with revision bump + Postgres await
       enqueueDbWrite(async () => {
-        const current = readDatabase();
+        const { data: current } = await getLatestConvergedDatabase(true);
         if (invoiceIndex !== -1 && Array.isArray(current.invoices)) {
           const idx = current.invoices.findIndex((i: any) => i.id === invoice.id);
           if (idx !== -1) {
             current.invoices[idx].shareLink = invoice.shareLink;
-            writeDatabase(current, false);
+            writeDatabase(current, false, true);
             if (getPostgresStatus().connected) {
-              saveStateToPostgres(current).catch(() => {});
+              await saveStateToPostgres(current).catch((e: any) => console.warn('[Postgres Public View Sync]:', e?.message));
             }
           }
         } else if (customerIndex !== -1 && Array.isArray(current.customers)) {
           const cIdx = current.customers.findIndex((c: any) => c.id === matchedCustomer.id);
           if (cIdx !== -1) {
             current.customers[cIdx].shareLink = invoice.shareLink;
-            writeDatabase(current, false);
+            writeDatabase(current, false, true);
             if (getPostgresStatus().connected) {
-              saveStateToPostgres(current).catch(() => {});
+              await saveStateToPostgres(current).catch((e: any) => console.warn('[Postgres Public View Sync]:', e?.message));
             }
           }
         }
@@ -8484,14 +9293,22 @@ const handlePublicInvoiceRequest: express.RequestHandler = async (req, res) => {
     const customerNameNorm = (invoice.customerName || '').trim().toLowerCase();
     const customerPhoneNorm = (invoice.customerPhone || '').replace(/[^0-9]/g, '');
 
-    const isMatchCustomer = (cId?: string, cName?: string, cPhone?: string) => {
+    const isMatchCustomer = (
+      cId?: string,
+      cName?: string,
+      cPhone?: string,
+      requirePhoneIfNoId = false
+    ) => {
       const targetId = String(cId || '').trim();
       if (customerId && targetId) {
         return targetId === customerId;
       }
-      if (customerPhoneNorm && cPhone) {
-        const pClean = cPhone.replace(/[^0-9]/g, '');
-        if (pClean && pClean.length >= 7 && pClean === customerPhoneNorm) return true;
+      const pClean = String(cPhone || '').replace(/[^0-9]/g, '');
+      if (customerPhoneNorm.length >= 7 && pClean.length >= 7) {
+        return pClean === customerPhoneNorm;
+      }
+      if (requirePhoneIfNoId && customerPhoneNorm.length >= 7) {
+        return false;
       }
       if (customerNameNorm && cName && cName.trim().toLowerCase() === customerNameNorm) {
         return true;
@@ -8586,7 +9403,7 @@ const handlePublicInvoiceRequest: express.RequestHandler = async (req, res) => {
 
     const allDirectTransfers = Array.isArray(dbData?.directTransfers) ? dbData.directTransfers : [];
     const directTransferRemittances = allDirectTransfers
-      .filter((trf: any) => isMatchCustomer(undefined, trf.receiverName, trf.receiverPhone))
+      .filter((trf: any) => isMatchCustomer(undefined, trf.receiverName, trf.receiverPhone, true))
       .map((trf: any) => ({
         id: `trf-${trf.id}`,
         remittanceNumber: trf.transferNumber || trf.id,
@@ -8680,13 +9497,15 @@ const handlePublicInvoiceRequest: express.RequestHandler = async (req, res) => {
 
       if (Number(inv.paidAmount) > 0) {
         const payMethodTxt = inv.paymentMethod ? paymentMethodLabels[inv.paymentMethod] || inv.paymentMethod : 'نقدی';
+        const effectivePayDate = inv.paidDate || inv.date || '';
+        const isDeferredPay = Boolean(inv.paidDate && inv.paidDate !== inv.date);
         rawLedgerEntries.push({
           id: `inv-pay-${inv.id}`,
-          date: inv.date || '',
+          date: effectivePayDate,
           documentNumber: String(inv.invoiceNumber || ''),
           documentType: 'invoice_payment',
-          documentTypeLabel: 'واریز همزمان با فاکتور',
-          description: `پرداخت وجه همزمان با صدور فاکتور شماره ${inv.invoiceNumber} [${payMethodTxt}]${inv.transferDescription ? ` (${inv.transferDescription})` : ''}`,
+          documentTypeLabel: isDeferredPay ? 'واریز تسویه فاکتور' : 'واریز همزمان با فاکتور',
+          description: `${isDeferredPay ? 'پرداخت و تسویه' : 'پرداخت وجه همزمان با صدور'} فاکتور شماره ${inv.invoiceNumber} [${payMethodTxt}]${inv.transferDescription ? ` (${inv.transferDescription})` : ''}`,
           debit: 0,
           credit: Number(inv.paidAmount) || 0,
           paymentMethod: payMethodTxt,
@@ -8738,7 +9557,7 @@ const handlePublicInvoiceRequest: express.RequestHandler = async (req, res) => {
     // Purchase invoices where this customer/party is also a supplier
     const allPurchases = Array.isArray(dbData?.purchaseInvoices) ? dbData.purchaseInvoices : [];
     const customerPurchases = allPurchases.filter((pur: any) =>
-      isMatchCustomer(undefined, pur.supplierName, pur.supplierPhone)
+      isMatchCustomer(undefined, pur.supplierName, pur.supplierPhone, true)
     );
     customerPurchases.forEach((pur: any) => {
       const remPur = Math.max(0, (Number(pur.finalTotal) || 0) - (Number(pur.paidAmount) || 0));
@@ -8894,7 +9713,6 @@ app.post('/api/invoices/:id/share-link', async (req, res) => {
     if (
       !isAdminUser(authUser) &&
       !authUser?.permissions?.canCreateInvoice &&
-      !authUser?.permissions?.canViewInvoices &&
       !authUser?.permissions?.canManageCustomers
     ) {
       return res.status(403).json({
@@ -8969,7 +9787,7 @@ app.post('/api/invoices/:id/share-link', async (req, res) => {
     const resolvedPinCode =
       body.pinCode !== undefined
         ? String(body.pinCode || '').trim() || undefined
-        : existingShareLink?.pinCode;
+        : decryptSharePinServer(existingShareLink?.pinCodeEncrypted) || existingShareLink?.pinCode;
 
     const resolvedAllowPdf =
       body.allowPdfDownload !== undefined
@@ -8985,20 +9803,23 @@ app.post('/api/invoices/:id/share-link', async (req, res) => {
         ? existingShareLink.includeCustomerStatement !== false
         : true;
 
-    const updatedShareLink = {
-      token,
-      enabled: body.enabled !== undefined ? body.enabled !== false : true,
-      createdAt: existingShareLink?.createdAt || new Date().toISOString(),
-      expiresAt: resolvedExpiresAt,
-      isOneTime: resolvedIsOneTime,
-      maxViews: resolvedMaxViews,
-      viewCount: regenerateToken ? 0 : (Number(existingShareLink?.viewCount) || 0),
-      lastViewedAt: regenerateToken ? undefined : existingShareLink?.lastViewedAt,
-      pinRequired: resolvedPinRequired,
-      pinCode: resolvedPinCode,
-      allowPdfDownload: resolvedAllowPdf,
-      includeCustomerStatement: resolvedIncludeStatement,
-    };
+    const updatedShareLink = sealShareLinkServer(
+      {
+        token,
+        enabled: body.enabled !== undefined ? body.enabled !== false : true,
+        createdAt: existingShareLink?.createdAt || new Date().toISOString(),
+        expiresAt: resolvedExpiresAt,
+        isOneTime: resolvedIsOneTime,
+        maxViews: resolvedMaxViews,
+        viewCount: regenerateToken ? 0 : (Number(existingShareLink?.viewCount) || 0),
+        lastViewedAt: regenerateToken ? undefined : existingShareLink?.lastViewedAt,
+        pinRequired: resolvedPinRequired,
+        pinCode: resolvedPinCode,
+        allowPdfDownload: resolvedAllowPdf,
+        includeCustomerStatement: resolvedIncludeStatement,
+      },
+      existingShareLink
+    );
 
     if (invoiceIndex !== -1) {
       const currentInvoice = invoices[invoiceIndex];
@@ -9009,7 +9830,7 @@ app.post('/api/invoices/:id/share-link', async (req, res) => {
     }
 
     await enqueueDbWrite(async () => {
-      const current = readDatabase();
+      const { data: current } = await getLatestConvergedDatabase(true);
       const actor = (current?.users || []).find((u: any) => u.id === authUser?.userId);
       const targetLabel =
         invoiceIndex !== -1
@@ -9034,9 +9855,9 @@ app.post('/api/invoices/:id/share-link', async (req, res) => {
             entityId: invoiceId,
             entityLabel: targetLabel,
           });
-          writeDatabase(current, false);
+          writeDatabase(current, false, true);
           if (getPostgresStatus().connected) {
-            saveStateToPostgres(current).catch(() => {});
+            await saveStateToPostgres(current).catch((e: any) => console.warn('[Postgres ShareLink Sync]:', e?.message));
           }
         }
       } else if (customerIndex !== -1 && Array.isArray(current.customers)) {
@@ -9057,9 +9878,9 @@ app.post('/api/invoices/:id/share-link', async (req, res) => {
             entityId: rawCustomerId,
             entityLabel: targetLabel,
           });
-          writeDatabase(current, false);
+          writeDatabase(current, false, true);
           if (getPostgresStatus().connected) {
-            saveStateToPostgres(current).catch(() => {});
+            await saveStateToPostgres(current).catch((e: any) => console.warn('[Postgres ShareLink Sync]:', e?.message));
           }
         }
       }
@@ -9072,7 +9893,7 @@ app.post('/api/invoices/:id/share-link', async (req, res) => {
     return res.json({
       success: true,
       message: 'پیوند نسخه تحت وب فاکتور با موفقیت صادر و تنظیم شد.',
-      shareLink: updatedShareLink,
+      shareLink: sanitizeShareLinkForClient(updatedShareLink, true),
       fullUrl,
     });
   } catch (err: any) {
@@ -9088,7 +9909,6 @@ app.delete('/api/invoices/:id/share-link', async (req, res) => {
     if (
       !isAdminUser(authUser) &&
       !authUser?.permissions?.canCreateInvoice &&
-      !authUser?.permissions?.canViewInvoices &&
       !authUser?.permissions?.canManageCustomers
     ) {
       return res.status(403).json({
@@ -9111,7 +9931,7 @@ app.delete('/api/invoices/:id/share-link', async (req, res) => {
     }
 
     await enqueueDbWrite(async () => {
-      const current = readDatabase();
+      const { data: current } = await getLatestConvergedDatabase(true);
       const actor = (current?.users || []).find((u: any) => u.id === authUser?.userId);
 
       if (invoiceIndex !== -1 && Array.isArray(current.invoices)) {
@@ -9132,9 +9952,9 @@ app.delete('/api/invoices/:id/share-link', async (req, res) => {
             entityId: invoiceId,
             entityLabel: `فاکتور #${current.invoices[idx].invoiceNumber || invoiceId}`,
           });
-          writeDatabase(current, false);
+          writeDatabase(current, false, true);
           if (getPostgresStatus().connected) {
-            saveStateToPostgres(current).catch(() => {});
+            await saveStateToPostgres(current).catch((e: any) => console.warn('[Postgres ShareLink Revoke Sync]:', e?.message));
           }
         }
       } else if (customerIndex !== -1 && Array.isArray(current.customers)) {
@@ -9155,9 +9975,9 @@ app.delete('/api/invoices/:id/share-link', async (req, res) => {
             entityId: rawCustomerId,
             entityLabel: `پورتال مشتری «${current.customers[cIdx].name || rawCustomerId}»`,
           });
-          writeDatabase(current, false);
+          writeDatabase(current, false, true);
           if (getPostgresStatus().connected) {
-            saveStateToPostgres(current).catch(() => {});
+            await saveStateToPostgres(current).catch((e: any) => console.warn('[Postgres ShareLink Revoke Sync]:', e?.message));
           }
         }
       }
@@ -9229,32 +10049,32 @@ async function startServer() {
     console.log(`[Factor Server] Centralized multi-user server running on http://0.0.0.0:${PORT}`);
     console.log(`[Factor Server] Persistent storage mounted at: ${DATA_DIR}`);
 
-    // Initialize PostgreSQL asynchronously right after port binding
-    testAndInitPostgres().catch((err: any) => {
-      console.warn('[PostgreSQL Bootstrap Warning]:', err.message);
-    });
-
-    // One-time transparent password hashing migration on startup (no plaintext left at rest)
-    setTimeout(async () => {
+    // Initialize PostgreSQL cleanly after port binding, then run queued startup migration & backup check
+    (async () => {
       try {
-        const { data: current } = await getLatestConvergedDatabase();
-        const migrated = ensureUsersPasswordsHashed(current.users || []);
-        if (migrated.changed) {
-          current.users = migrated.users;
-          writeDatabase(current, false, false);
-          if (getPostgresStatus().connected) {
-            await saveStateToPostgres(current).catch(() => {});
+        await testAndInitPostgres().catch((err: any) => {
+          console.warn('[PostgreSQL Bootstrap Warning]:', err.message);
+        });
+        await enqueueDbWrite(async () => {
+          const { data: current } = await getLatestConvergedDatabase(true);
+          const migrated = ensureUsersPasswordsHashed(current.users || []);
+          if (migrated.changed) {
+            current.users = migrated.users;
+            writeDatabase(current, false, false);
+            if (getPostgresStatus().connected) {
+              await saveStateToPostgres(current).catch(() => {});
+            }
+            console.log('[Security] Migrated legacy plaintext user passwords to scrypt hashes.');
           }
-          console.log('[Security] Migrated legacy plaintext user passwords to scrypt hashes.');
-        }
-        const existingBackups = getBackupsList();
-        if (existingBackups.length === 0) {
-          createBackup('startup', 'نسخه اولیه راه‌اندازی سیستم و دیتابیس');
-        }
+          const existingBackups = getBackupsList();
+          if (existingBackups.length === 0) {
+            createBackup('startup', 'نسخه اولیه راه‌اندازی سیستم و دیتابیس');
+          }
+        });
       } catch (e) {
         console.error('[Backup Engine] Failed initial startup tasks:', e);
       }
-    }, 1500);
+    })();
 
     // Schedule automated periodic backup check (every 4 hours)
     setInterval(() => {

@@ -308,6 +308,15 @@ export async function loadStateFromPostgres(): Promise<any | null> {
               isDefault: w.is_default,
             })),
           },
+          users: [],
+          categories: ['عمومی'],
+          purchaseInvoices: [],
+          inboundReceipts: [],
+          movements: [],
+          directTransfers: [],
+          savedVehicles: [],
+          customerTransactions: [],
+          deletedInvoiceIds: [],
           revision: 1,
           updatedAt: new Date().toISOString(),
         };
@@ -378,7 +387,9 @@ export async function saveStateToPostgres(data: any): Promise<boolean> {
              ON CONFLICT (entity_type, entity_id) DO NOTHING`,
             [tombstoneTypes, tombstoneIds]
           );
-        } catch (_) {}
+        } catch (tombErr: any) {
+          console.warn('[PostgreSQL Tombstones Warning]:', tombErr?.message || tombErr);
+        }
       }
     }
 
@@ -591,6 +602,23 @@ export async function saveStateToPostgres(data: any): Promise<boolean> {
             invoices.map((inv) => String(inv.paymentStatus || inv.status || 'completed')),
           ]
         );
+      }
+
+      // Clean up orphaned relational rows not present in active state (beyond tombstone window)
+      if (products.length > 0) {
+        await client.query(`DELETE FROM products WHERE NOT (id = ANY($1::text[]))`, [products.map((p) => String(p.id))]);
+      } else {
+        await client.query(`DELETE FROM products`);
+      }
+      if (customers.length > 0) {
+        await client.query(`DELETE FROM customers WHERE NOT (id = ANY($1::text[]))`, [customers.map((c) => String(c.id))]);
+      } else {
+        await client.query(`DELETE FROM customers`);
+      }
+      if (invoices.length > 0) {
+        await client.query(`DELETE FROM invoices WHERE NOT (id = ANY($1::text[]))`, [invoices.map((inv) => String(inv.id))]);
+      } else {
+        await client.query(`DELETE FROM invoices`);
       }
 
       await client.query('RELEASE SAVEPOINT relational_sync');

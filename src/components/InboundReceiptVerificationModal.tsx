@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useMemo, useRef, useState } from 'react';
 import { InboundReceipt, InboundReceiptItem, AppUser } from '../types';
 import { toPersianDigits, getCurrentJalaliDate } from '../utils/jalali';
 import { StorageService } from '../utils/storage';
@@ -40,17 +40,22 @@ export const InboundReceiptVerificationModal: React.FC<InboundReceiptVerificatio
   onPrint,
 }) => {
   const isReadOnly = isReadOnlyUser(currentUser);
+  const wasAlreadyVerified = receipt.status !== 'pending_verification';
+  const submittingRef = useRef(false);
   const [items, setItems] = useState<InboundReceiptItem[]>(() => {
-    return receipt.items.map((item) => ({
-      ...item,
-      receivedQuantity:
-        item.receivedQuantity > 0 ? item.receivedQuantity : item.expectedQuantity,
-      discrepancy:
-        item.receivedQuantity > 0
-          ? item.receivedQuantity - item.expectedQuantity
-          : 0,
-      discrepancyReason: item.discrepancyReason || '',
-    }));
+    return receipt.items.map((item) => {
+      const initialReceived = wasAlreadyVerified
+        ? Math.max(0, Number(item.receivedQuantity) || 0)
+        : item.receivedQuantity > 0
+        ? item.receivedQuantity
+        : item.expectedQuantity;
+      return {
+        ...item,
+        receivedQuantity: initialReceived,
+        discrepancy: initialReceived - item.expectedQuantity,
+        discrepancyReason: item.discrepancyReason || '',
+      };
+    });
   });
 
   const [warehouseNotes, setWarehouseNotes] = useState(
@@ -167,7 +172,8 @@ export const InboundReceiptVerificationModal: React.FC<InboundReceiptVerificatio
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (isReadOnly) return;
+    if (isReadOnly || submittingRef.current) return;
+    submittingRef.current = true;
     onConfirm(receipt.id, items, warehouseNotes, verifiedByName);
   };
 

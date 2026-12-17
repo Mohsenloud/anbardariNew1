@@ -1025,7 +1025,7 @@ export const QuickDashboard: React.FC<QuickDashboardProps> = ({
                     >
                       <span className="flex items-center gap-1.5">
                         <BarChart3 className="w-3.5 h-3.5 text-purple-600" />
-                        <span>گزارشات و تحلیل سود</span>
+                        <span>{canUserViewBuyPrices(currentUser) ? 'گزارشات و تحلیل سود' : 'گزارشات و تحلیل فروش'}</span>
                       </span>
                       <ChevronLeft className="w-3.5 h-3.5 text-slate-400" />
                     </button>
@@ -1046,18 +1046,20 @@ export const QuickDashboard: React.FC<QuickDashboardProps> = ({
                     </button>
                   )}
 
-                  <button
-                    type="button"
-                    id="hub-btn-settings"
-                    onClick={() => {
-                      if (onOpenSettings) onOpenSettings();
-                      else onNavigate('admin');
-                    }}
-                    className="w-full py-1.5 px-2 bg-slate-50 hover:bg-slate-100 text-slate-600 border border-slate-200 rounded-xl text-[11px] font-bold transition-all flex items-center justify-center gap-1.5 cursor-pointer"
-                  >
-                    <Store className="w-3 h-3 text-slate-500" />
-                    <span>تنظیمات فروشگاه و قالب چاپ</span>
-                  </button>
+                  {canAdmin && (
+                    <button
+                      type="button"
+                      id="hub-btn-settings"
+                      onClick={() => {
+                        if (onOpenSettings) onOpenSettings();
+                        else onNavigate('admin');
+                      }}
+                      className="w-full py-1.5 px-2 bg-slate-50 hover:bg-slate-100 text-slate-600 border border-slate-200 rounded-xl text-[11px] font-bold transition-all flex items-center justify-center gap-1.5 cursor-pointer"
+                    >
+                      <Store className="w-3 h-3 text-slate-500" />
+                      <span>تنظیمات فروشگاه و قالب چاپ</span>
+                    </button>
+                  )}
                 </div>
               </div>
             </div>

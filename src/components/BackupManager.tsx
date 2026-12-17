@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useMemo } from 'react';
+import React, { useState, useEffect, useMemo, useRef } from 'react';
 import { StorageService } from '../utils/storage';
 import { downloadAuthenticatedFile } from '../utils/authClient';
 import { ServerBackupInfo, AppUser, RestoreModuleKey } from '../types';
@@ -179,9 +179,17 @@ export const BackupManager: React.FC<BackupManagerProps> = ({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [liveVersion, backups.length]);
 
+  const statusTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  useEffect(() => {
+    return () => {
+      if (statusTimerRef.current) clearTimeout(statusTimerRef.current);
+    };
+  }, []);
+
   const showNotification = (type: 'success' | 'error', text: string) => {
+    if (statusTimerRef.current) clearTimeout(statusTimerRef.current);
     setStatusMessage({ type, text });
-    setTimeout(() => setStatusMessage(null), 5500);
+    statusTimerRef.current = setTimeout(() => setStatusMessage(null), 5500);
   };
 
   // Load backups on mount

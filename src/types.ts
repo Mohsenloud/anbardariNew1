@@ -287,6 +287,7 @@ export interface Invoice {
   sellerPostalCode?: string;
   createdAt: string;
   updatedAt?: string; // تاریخ آخرین ویرایش فاکتور
+  paidDate?: string; // تاریخ آخرین پرداخت/تسویه فاکتور
   createdById?: string; // شناسه کاربر ایجادکننده فاکتور یا پیش‌فاکتور
   createdByName?: string; // نام و نام‌خانوادگی کاربر ایجادکننده فاکتور یا پیش‌فاکتور
   createdByRole?: string; // نقش یا عنوان سمت کاربر ایجادکننده

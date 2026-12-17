@@ -47,7 +47,7 @@ import {
   generateNextTransferNumber,
   renameCategoryCode,
 } from './codeGenerator';
-import { apiFetch, hasAuthToken } from './authClient';
+import { apiFetch, hasAuthToken, waitForSessionReady } from './authClient';
 import { normalizeSearchText } from './searchHelper';
 
 function safeLocalStorageSet(key: string, value: string): boolean {
@@ -362,8 +362,7 @@ const initialUsers: AppUser[] = [
     isActive: true,
     avatarColor: 'emerald',
     phone: '۰۹۱۲۳۴۵۶۷۸۹',
-    pin: '1234',
-    password: '1234',
+    hasPassword: true,
     createdAt: getCurrentJalaliDate(),
   },
   {
@@ -376,8 +375,7 @@ const initialUsers: AppUser[] = [
     isActive: true,
     avatarColor: 'blue',
     phone: '۰۹۳۵۱۱۱۲۲۳۳',
-    pin: '1234',
-    password: '1234',
+    hasPassword: true,
     createdAt: getCurrentJalaliDate(),
   },
   {
@@ -390,8 +388,7 @@ const initialUsers: AppUser[] = [
     isActive: true,
     avatarColor: 'amber',
     phone: '۰۹۱۹۷۷۷۸۸۹۹',
-    pin: '1234',
-    password: '1234',
+    hasPassword: true,
     createdAt: getCurrentJalaliDate(),
   },
   {
@@ -404,8 +401,7 @@ const initialUsers: AppUser[] = [
     isActive: true,
     avatarColor: 'purple',
     phone: '۰۹۱۲۸۸۸۹۹۰۰',
-    pin: '1234',
-    password: '1234',
+    hasPassword: true,
     createdAt: getCurrentJalaliDate(),
   },
   {
@@ -418,8 +414,7 @@ const initialUsers: AppUser[] = [
     isActive: true,
     avatarColor: 'teal',
     phone: '۰۹۱۲۰۱۱۴۴۵۵',
-    pin: '1234',
-    password: '1234',
+    hasPassword: true,
     createdAt: getCurrentJalaliDate(),
   },
 ];
@@ -1238,13 +1233,16 @@ export const StorageService = {
   },
 
   // Asynchronously sync local changes to centralized server database (strictly serialized queue to prevent revision races)
-  pushToServer(customPayload?: any): Promise<boolean> {
+  async pushToServer(customPayload?: any): Promise<boolean> {
     if (!hasAuthToken()) {
-      return Promise.resolve(false);
+      const ready = await waitForSessionReady();
+      if (!ready) {
+        return false;
+      }
     }
     // Read-only accountant role must never push mutations to the server
     if (this.getCurrentUser()?.role === 'accountant') {
-      return Promise.resolve(false);
+      return false;
     }
 
     const executePush = async (): Promise<boolean> => {
@@ -1311,14 +1309,27 @@ export const StorageService = {
   // Fetch updated records from server and sync into local storage with Zero-Loss Protection & Cache Busting
   async syncFromServer(force: boolean = false, isRestore: boolean = false): Promise<boolean> {
     if (!hasAuthToken()) {
-      return false;
+      const ready = await waitForSessionReady();
+      if (!ready) {
+        return false;
+      }
     }
     // Skip background sync while a local write is actively in flight (unless forced or restoring)
     if (!force && !isRestore && this._inFlightPushCount > 0) {
       return false;
     }
     try {
-      const res = await apiFetch(`/api/db?_t=${Date.now()}`, {
+      const canUseDeltaCheck =
+        !force &&
+        !isRestore &&
+        this._lastServerRevision > 0 &&
+        Boolean(this._lastServerChecksum);
+      const syncParams = new URLSearchParams({ _t: String(Date.now()) });
+      if (canUseDeltaCheck) {
+        syncParams.set('knownRev', String(this._lastServerRevision));
+        syncParams.set('knownChecksum', this._lastServerChecksum);
+      }
+      const res = await apiFetch(`/api/db?${syncParams.toString()}`, {
         cache: 'no-store',
         headers: {
           'Cache-Control': 'no-cache',
@@ -1327,6 +1338,12 @@ export const StorageService = {
       });
       if (!res.ok) return false;
       const json = await res.json();
+      if (json && json.success && json.unchanged) {
+        if (typeof window !== 'undefined') {
+          window.dispatchEvent(new CustomEvent('sepehr-server-sync-success'));
+        }
+        return false;
+      }
       if (json && json.success && json.data) {
         if (typeof window !== 'undefined') {
           window.dispatchEvent(new CustomEvent('sepehr-server-sync-success'));
@@ -1782,46 +1799,7 @@ export const StorageService = {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(payload),
       });
-      const data = await res.json();
-      if (data?.success) {
-        return data;
-      }
-
-      // در صورتی که سرور VPS داخل ایران باشد و دسترسی سرور به تلگرام مسدود باشد، فایل بکاپ را مستقیماً از مرورگر ارسال کن
-      const errMsg = String(data?.error || data?.message || '');
-      if (errMsg.includes('fetch failed') || errMsg.includes('عدم برقراری ارتباط') || res.status >= 500) {
-        const settings = this.getSettings();
-        const rawToken = payload.botToken || settings?.telegramBotToken || '';
-        const cleanToken = String(rawToken).trim().replace(/^bot/i, '');
-        const cleanChatId = String(payload.chatId || settings?.telegramChatId || '').trim();
-        const baseUrl = (settings?.telegramApiUrl || 'https://api.telegram.org').trim().replace(/\/+$/, '');
-
-        if (cleanToken && cleanChatId) {
-          const jsonBlob = new Blob([JSON.stringify(clientSnapshot, null, 2)], { type: 'application/json' });
-          const dateStr = new Date().toISOString().slice(0, 10);
-          const form = new FormData();
-          form.append('chat_id', cleanChatId);
-          form.append('document', jsonBlob, `mana_backup_${dateStr}.json`);
-          form.append(
-            'caption',
-            `🛡️ <b>نسخه پشتیبان کامل پایگاه‌داده</b>\n📦 تعداد کالاها: ${clientSnapshot.products?.length || 0}\n🧾 تعداد فاکتورها: ${clientSnapshot.invoices?.length || 0}\n👥 تعداد مشتریان: ${clientSnapshot.customers?.length || 0}`
-          );
-          form.append('parse_mode', 'HTML');
-
-          const directRes = await fetch(`${baseUrl}/bot${cleanToken}/sendDocument`, {
-            method: 'POST',
-            body: form,
-          });
-          const directJson = await directRes.json();
-          if (directRes.ok && directJson?.ok) {
-            return {
-              success: true,
-              message: 'نسخه پشتیبان پایگاه‌داده با موفقیت به تلگرام ارسال گردید.',
-            };
-          }
-        }
-      }
-
+      const data = await res.json().catch(() => ({}));
       return data;
     } catch (e: any) {
       return {
@@ -3148,13 +3126,15 @@ export const StorageService = {
           : hasServices
           ? `فاکتور فروش و خدمات شماره ${inv.invoiceNumber}`
           : `فاکتور شماره ${inv.invoiceNumber}`;
+        const paymentEffectiveDate = inv.paidDate || inv.date;
+        const isDeferredSettlement = Boolean(inv.paidDate && inv.paidDate !== inv.date);
         rawEntries.push({
           id: `inv-pay-${inv.id}`,
-          date: inv.date,
+          date: paymentEffectiveDate,
           documentNumber: inv.invoiceNumber,
           documentType: 'invoice_payment',
-          documentTypeLabel: 'واریز همزمان با فاکتور',
-          description: `پرداخت وجه همزمان با صدور ${payDocTarget}${inv.paymentMethod ? ` [${PAYMENT_METHOD_LABELS[inv.paymentMethod] || inv.paymentMethod}]` : ''}${inv.transferDescription ? ` (${inv.transferDescription})` : ''}`,
+          documentTypeLabel: isDeferredSettlement ? 'واریز تسویه فاکتور' : 'واریز همزمان با فاکتور',
+          description: `${isDeferredSettlement ? 'پرداخت و تسویه' : 'پرداخت وجه همزمان با صدور'} ${payDocTarget}${inv.paymentMethod ? ` [${PAYMENT_METHOD_LABELS[inv.paymentMethod] || inv.paymentMethod}]` : ''}${inv.transferDescription ? ` (${inv.transferDescription})` : ''}`,
           debit: 0,
           credit: inv.paidAmount,
           paymentMethod: inv.paymentMethod ? PAYMENT_METHOD_LABELS[inv.paymentMethod] || inv.paymentMethod : undefined,
@@ -4147,14 +4127,15 @@ export const StorageService = {
     quantity: number,
     note?: string,
     referenceInvoice?: string,
-    variantId?: string
-  ) {
+    variantId?: string,
+    variantName?: string
+  ): boolean {
     const absQuantity = Math.abs(Number(quantity) || 0);
-    if (absQuantity === 0) return;
+    if (absQuantity === 0) return false;
 
     const products = this.getProducts();
     const prod = products.find((p) => p.id === productId);
-    if (!prod) return;
+    if (!prod) return false;
 
     const isAdding = type === 'purchase' || type === 'return' || (type === 'adjustment' && quantity > 0);
     const hasVariants = !!prod.hasVariants && Array.isArray(prod.variants) && prod.variants.length > 0;
@@ -4170,9 +4151,20 @@ export const StorageService = {
       if (targetIdx === -1 && !variantId && prod.variants.length === 1) {
         targetIdx = 0;
       }
+      if (targetIdx === -1 && variantName && variantName.trim()) {
+        const normalized = variantName.trim().toLowerCase();
+        targetIdx = prod.variants.findIndex((v) => String(v.name || '').trim().toLowerCase() === normalized);
+      }
       if (targetIdx === -1) {
-        // Variant product without matching variantId: do not desync prod.stock from prod.variants
-        return;
+        // Variant product without matching variantId/variantName: notify caller/UI instead of silent desync
+        if (typeof window !== 'undefined') {
+          window.dispatchEvent(
+            new CustomEvent('sepehr-toast', {
+              detail: { message: `⚠️ تنوع کالای «${prod.name}» مشخص یا یافت نشد و موجودی تغییر نکرد.` },
+            })
+          );
+        }
+        return false;
       }
       const targetVariant = prod.variants[targetIdx];
       const oldVStock = Number(targetVariant.stock) || 0;
@@ -4218,6 +4210,7 @@ export const StorageService = {
     }
 
     this.notifyChange();
+    return true;
   },
 
   getMovements(): StockMovement[] {
@@ -4603,9 +4596,12 @@ export const StorageService = {
   },
 
   logout(): void {
+    this._lastServerRevision = 0;
+    this._lastServerChecksum = '';
     localStorage.removeItem(STORAGE_KEYS.CURRENT_USER_ID);
     localStorage.removeItem(STORAGE_KEYS.USER_MESSAGES);
     localStorage.removeItem(STORAGE_KEYS.MESSAGE_RECIPIENTS);
+    localStorage.removeItem(STORAGE_KEYS.PURCHASE_INVOICES);
     try {
       const rawSettings = localStorage.getItem(STORAGE_KEYS.SETTINGS);
       if (rawSettings) {
@@ -5322,7 +5318,10 @@ export const StorageService = {
 
   async fetchActivityLogsFromServer(): Promise<{ success: boolean; logs: ActivityLog[]; message?: string }> {
     if (!hasAuthToken()) {
-      return { success: false, logs: this.getActivityLogs(), message: 'نشست کاربری فعال نیست.' };
+      const ready = await waitForSessionReady();
+      if (!ready) {
+        return { success: false, logs: this.getActivityLogs(), message: 'نشست کاربری فعال نیست.' };
+      }
     }
     try {
       const res = await apiFetch(`/api/activity-logs?_t=${Date.now()}`, {
@@ -5412,26 +5411,27 @@ export const StorageService = {
       this.notifyChange();
 
       // Send ONLY the new log atomically via POST /api/activity-logs instead of pushing the entire DB array
-      if (hasAuthToken()) {
-        apiFetch('/api/activity-logs', {
+      void (async () => {
+        if (!hasAuthToken()) {
+          const ready = await waitForSessionReady();
+          if (!ready) return;
+        }
+        const res = await apiFetch('/api/activity-logs', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-cache' },
           body: JSON.stringify(newLog),
-        })
-          .then(async (res) => {
-            if (!res.ok) return;
-            const json = await res.json().catch(() => null);
-            if (json?.success && json.log?.id) {
-              const latestLocal = this.getActivityLogs();
-              const merged = mergeActivityLogsClient(latestLocal, [json.log], 2000);
-              safeLocalStorageSet(STORAGE_KEYS.ACTIVITY_LOGS, JSON.stringify(merged));
-              this.notifyChange();
-            }
-          })
-          .catch(() => {
-            // Retain local copy if temporarily offline
-          });
-      }
+        });
+        if (!res.ok) return;
+        const json = await res.json().catch(() => null);
+        if (json?.success && json.log?.id) {
+          const latestLocal = this.getActivityLogs();
+          const merged = mergeActivityLogsClient(latestLocal, [json.log], 2000);
+          safeLocalStorageSet(STORAGE_KEYS.ACTIVITY_LOGS, JSON.stringify(merged));
+          this.notifyChange();
+        }
+      })().catch(() => {
+        // Retain local copy if temporarily offline
+      });
 
       return newLog;
     } catch (err) {
@@ -5456,7 +5456,10 @@ export const StorageService = {
 
   async clearActivityLogs(): Promise<{ success: boolean; logs: ActivityLog[]; message?: string }> {
     if (!hasAuthToken()) {
-      return { success: false, logs: this.getActivityLogs(), message: 'نشست کاربری معتبر نیست.' };
+      const ready = await waitForSessionReady();
+      if (!ready) {
+        return { success: false, logs: this.getActivityLogs(), message: 'نشست کاربری معتبر نیست.' };
+      }
     }
     try {
       const res = await apiFetch('/api/activity-logs', {
@@ -5730,6 +5733,7 @@ export const StorageService = {
     const currentMovements = this.getMovements();
     const updatedProducts = [...currentProducts];
     const newMovements: StockMovement[] = [];
+    const skippedVariantNames: string[] = [];
     const isScrapped = returnData.healthStatus === 'scrapped';
 
     const updatedItems = targetTransfer.items.map((item) => {
@@ -5750,8 +5754,15 @@ export const StorageService = {
             if (!matchedVariant && hasVariants && !item.variantId && prod.variants!.length === 1) {
               matchedVariant = prod.variants![0];
             }
+            if (!matchedVariant && hasVariants && item.variantName && item.variantName.trim() && prod.variants) {
+              const norm = item.variantName.trim().toLowerCase();
+              matchedVariant = prod.variants.find((v) => String(v.name || '').trim().toLowerCase() === norm);
+            }
 
             if (hasVariants && !matchedVariant) {
+              if (!skippedVariantNames.includes(prod.name)) {
+                skippedVariantNames.push(prod.name);
+              }
               return {
                 ...item,
                 returnedQuantity: newReturnedQty,
@@ -5845,6 +5856,13 @@ export const StorageService = {
     });
 
     this.notifyChange();
+    if (skippedVariantNames.length > 0) {
+      const warningMsg = `⚠️ تنوع کالاهای زیر یافت نشد و به موجودی انبار برنگشت: ${skippedVariantNames.join('، ')}`;
+      if (typeof window !== 'undefined') {
+        window.dispatchEvent(new CustomEvent('sepehr-toast', { detail: { message: warningMsg } }));
+      }
+      return { success: true, transfer: targetTransfer, message: warningMsg };
+    }
     return { success: true, transfer: targetTransfer };
   },
 

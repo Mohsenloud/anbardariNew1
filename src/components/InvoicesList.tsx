@@ -174,9 +174,18 @@ export const InvoicesList: React.FC<InvoicesListProps> = ({
   const [conversionNewNumber, setConversionNewNumber] = useState<string>('');
 
   const isReadOnly = isReadOnlyUser(currentUser);
+  const canManageShareLinks =
+    !isReadOnly &&
+    Boolean(
+      !currentUser ||
+        currentUser.role === 'admin' ||
+        currentUser.permissions?.canAccessAdmin ||
+        currentUser.permissions?.canCreateInvoice ||
+        currentUser.permissions?.canManageCustomers
+    );
 
   const handleOpenShareModal = (inv: Invoice) => {
-    if (isReadOnly) return;
+    if (!canManageShareLinks) return;
     if (onOpenShareLinkModal) {
       onOpenShareLinkModal(inv);
     } else {
@@ -1482,7 +1491,7 @@ export const InvoicesList: React.FC<InvoicesListProps> = ({
                             <Printer className="w-4 h-4" />
                           </button>
 
-                          {!isReadOnly && (
+                          {canManageShareLinks && (
                             <button
                               id={`share-link-btn-${inv.id}`}
                               type="button"

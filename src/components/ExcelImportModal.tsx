@@ -41,7 +41,7 @@ export const ExcelImportModal: React.FC<ExcelImportModalProps> = ({
   type,
   mode: propMode,
   isOpen,
-  currency = 'ریال',
+  currency = 'تومان',
   onClose,
   existingProducts,
   existingCustomers,
@@ -68,7 +68,7 @@ export const ExcelImportModal: React.FC<ExcelImportModalProps> = ({
 
   const handleDownloadTemplate = () => {
     if (targetType === 'products') {
-      generateProductExcelTemplate();
+      generateProductExcelTemplate(currency);
     } else {
       generateCustomerExcelTemplate();
     }

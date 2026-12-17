@@ -219,10 +219,18 @@ export const InventoryManager: React.FC<InventoryManagerProps> = ({
   // Internal toast notifications
   const [internalToast, setInternalToast] = useState<{ message: string; type: 'success' | 'error' | 'info' } | null>(null);
 
+  const internalToastTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  useEffect(() => {
+    return () => {
+      if (internalToastTimerRef.current) clearTimeout(internalToastTimerRef.current);
+    };
+  }, []);
+
   const notifyToast = (msg: string, type: 'success' | 'error' | 'info' = 'info') => {
+    if (internalToastTimerRef.current) clearTimeout(internalToastTimerRef.current);
     setInternalToast({ message: msg, type });
     if (onToast) onToast(msg);
-    setTimeout(() => {
+    internalToastTimerRef.current = setTimeout(() => {
       setInternalToast(null);
     }, 4500);
   };
@@ -718,11 +726,23 @@ export const InventoryManager: React.FC<InventoryManagerProps> = ({
 
   const handleOpenExitSlip = (inv: Invoice) => {
     if (inv.isProforma) {
-      alert('امکان صدور حواله خروج برای پیش‌فاکتور وجود ندارد. حواله خروج انبار صرفاً برای فاکتورهای رسمی و قطعی صادر می‌گردد.');
+      window.dispatchEvent(
+        new CustomEvent('sepehr-toast', {
+          detail: {
+            message: 'امکان صدور حواله خروج برای پیش‌فاکتور وجود ندارد. حواله خروج انبار صرفاً برای فاکتورهای رسمی و قطعی صادر می‌گردد.',
+          },
+        })
+      );
       return;
     }
     if (!hasPhysicalGoods(inv, products)) {
-      alert('این سند مربوط به ثبت خدمات بوده و فاقد کالای فیزیکی است؛ بنابراین نیازی به تولید حواله خروج انبار ندارد.');
+      window.dispatchEvent(
+        new CustomEvent('sepehr-toast', {
+          detail: {
+            message: 'این سند مربوط به ثبت خدمات بوده و فاقد کالای فیزیکی است؛ بنابراین نیازی به تولید حواله خروج انبار ندارد.',
+          },
+        })
+      );
       return;
     }
     // اطمینان از تخصیص شماره ترتیبی و منظم به حواله خروج انبار (در حالت فقط مشاهده بدون نوشتن در دیتابیس)
@@ -1144,7 +1164,7 @@ export const InventoryManager: React.FC<InventoryManagerProps> = ({
                     id="export-inventory-excel-btn"
                     onClick={() => {
                       setIsActionsDropdownOpen(false);
-                      exportProductsToExcel(products, canUserViewBuyPrices(currentUser));
+                      exportProductsToExcel(products, canUserViewBuyPrices(currentUser), settings.currency);
                     }}
                     className="w-full flex items-center gap-2 px-3 py-2 text-xs font-bold rounded-xl text-slate-700 hover:bg-slate-100 transition-colors cursor-pointer text-right"
                   >
@@ -3239,6 +3259,7 @@ export const InventoryManager: React.FC<InventoryManagerProps> = ({
           isOpen={isImportModalOpen}
           onClose={() => setIsImportModalOpen(false)}
           mode="products"
+          currency={settings.currency}
           existingProducts={products}
           onImportProducts={(imported, importMode) => {
             if (!canMutateInventory) return;
